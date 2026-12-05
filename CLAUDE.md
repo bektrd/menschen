@@ -1,10 +1,10 @@
-# Menschen A1.1 lug'at sayti — loyiha qo'llanmasi
+# diePerspektive — Menschen A1.1 lug'at sayti, loyiha qo'llanmasi
 
 Foydalanuvchi: Bekzod (GitHub: `bektrd`). Javoblarni **o'zbek tilida**, qisqa va jadval bilan bering.
 O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 
 ## Nima bu
-Menschen A1.1 (Kursbuch) darsligining so'zlarini yodlash uchun test sayti.
+**diePerspektive** — Menschen A1.1 (Kursbuch) darsligining so'zlarini yodlash uchun test sayti.
 - Sayt: https://bektrd.github.io/menschen/ (GitHub Pages, `main` branch, root)
 - Oddiy HTML/JS, build yo'q. `push` qilinganda Pages o'zi yangilanadi (1–2 daqiqa).
 - Ma'lumotlar: Supabase (loyiha `menschen`), login-parol va natijalar shu yerda.
@@ -14,6 +14,8 @@ Menschen A1.1 (Kursbuch) darsligining so'zlarini yodlash uchun test sayti.
 |---|---|
 | `index.html` | Asosiy CSS (sokin, muted ranglar, dark mode), skriptlarni ulaydi. supabase-js UMD versiyasi aniq pin qilingan |
 | `app.js` | Butun ilova: hash-router (`#/`, `#/vocab`, `#/vocab/m`, `#/words`, `#/quiz`, `#/result/<id>`, `#/results`, `#/mistakes`, `#/admin`, `#/admin/user/<id>`) |
+| `bg.js` | Jonli fon (osmon, shahar siluetlari, fasl zarrachalari) va kun/tun tugmasi; `window.BG`. Sinash: `?season=spring\|summer\|autumn\|winter` |
+| `assets/` | Rasmlar: `logo.png` (diePerspektive logotipi, nav va favicon), `hero.jpg` (login sahifasidagi rasm) |
 | `vocab.js` | `window.VOCAB = [{id,u,de,uz,ru,en,e}]` — u=dars (1–12), e=emoji |
 | `config.js` | `SUPABASE_URL`, `SUPABASE_KEY` (publishable — ochiq kalit, maxfiy emas) |
 | `supabase.sql`, `admin.sql` | Baza sxemasi (SQL Editor'da qo'lda ishga tushirilgan) |

@@ -8,10 +8,9 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .tag{display:inline-block;font-size:.7rem;padding:1px 7px;margin-left:6px;border-radius:6px;background:var(--slate);color:#fff;vertical-align:middle}
 .tiles{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:110px}.tile b{display:block;font-size:1.4rem}.tile span{color:var(--mute);font-size:.8rem}
 .pill{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 14px;margin:3px 4px 3px 0;font:inherit;cursor:pointer}
-.pill.on{background:var(--sage);color:#fff;border-color:var(--sage)}.pill.sm{padding:3px 10px;font-size:.85rem}
+.pill.on{background:var(--sage);color:var(--on-acc);border-color:var(--sage)}.pill.sm{padding:3px 10px;font-size:.85rem}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:2px}.seg{display:inline-flex;gap:2px}.seg .pill{margin:0}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
-.hc{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink)}.hc:hover{border-color:var(--sage)}.hc .ico{font-size:2rem}
 .qtg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
 .qt{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:4px;margin:0}
 .qt.on{border-color:var(--sage);background:color-mix(in srgb,var(--sage) 18%,var(--card))}.qt b{font-size:1.1rem}.qt small{color:var(--mute)}
@@ -60,6 +59,11 @@ const T = {
   unitProg: "Darslar bo'yicha natijangiz|Ваши результаты по урокам|Your progress by lesson",
   hLesson: "Dars|Урок|Lesson", hTopic: "Mavzu|Тема|Topic", hWords: "So'zlar|Слова|Words", hCorrect: "To'g'ri javob|Верные ответы|Correct",
   noYet: "hali yo'q|пока нет|none yet", nAns: "{n} javob|ответов: {n}|{n} answers", recent: "Oxirgi urinishlar|Последние попытки|Recent attempts",
+  welcomeBack: "diePerspektive'ga qaytganingizdan xursandmiz!|С возвращением в diePerspektive!|Welcome back to diePerspektive!",
+  welcomeNew: "diePerspektive'ga xush kelibsiz!|Добро пожаловать в diePerspektive!|Welcome to diePerspektive!",
+  noAcc: "Hisobingiz yo'qmi?|Нет аккаунта?|No account yet?", regNow: "Ro'yxatdan o'ting|Зарегистрируйтесь|Sign up now",
+  haveAcc: "Hisobingiz bormi?|Уже есть аккаунт?|Already have an account?", showPw: "Parolni ko'rsatish|Показать пароль|Show password",
+  themeT: "Kun / tun rejimi|Дневной / ночной режим|Day / night mode", fxT: "Fon animatsiyasi|Анимация фона|Background animation",
   hDate: "Sana|Дата|Date", hRes: "Natija|Результат|Result", view: "ko'rish|смотреть|view"
 };
 const t = (k, o) => { let s = (T[k] || k).split('|')[LANGS.indexOf(LANG)] ?? k; for (const x in o || {}) s = s.replace('{' + x + '}', o[x]); return s };
@@ -157,28 +161,38 @@ function bindPick(redraw, start) {
 }
 function nav() {
   const lg = LANGS.map(l => `<button class="pill sm${l == LANG ? ' on' : ''}" data-lang="${l}">${l.toUpperCase()}</button>`).join('');
-  $('#nav').innerHTML = `<a href="#/"><b>📘 Menschen A1.1</b></a><span class="seg">${lg}</span><span class="sp"></span>` + (ME ? `<span class="mute">${esc(ME)}${PROF?.badge ? `<span class="tag">${esc(PROF.badge)}</span>` : ''}${SB ? '' : ' (lokal)'}</span><button class="alt" id="out" style="padding:5px 12px">${t('logout')}</button>` : '');
+  $('#nav').innerHTML = `<a href="#/" aria-label="diePerspektive"><img class="logo" src="assets/logo.png" alt="diePerspektive" width="602" height="132"></a><span class="seg">${lg}</span><span class="sp"></span>${window.BG ? `<button class="pill sm" id="tgTheme" title="${t('themeT')}" aria-label="${t('themeT')}">${BG.theme == 'dark' ? '🌙' : '☀️'}</button><button class="pill sm${BG.fx ? ' on' : ''}" id="tgFx" title="${t('fxT')}" aria-label="${t('fxT')}" aria-pressed="${BG.fx}">${BG.icon}</button>` : ''}` + (ME ? `<span class="mute">${esc(ME)}${PROF?.badge ? `<span class="tag">${esc(PROF.badge)}</span>` : ''}${SB ? '' : ' (lokal)'}</span><button class="alt" id="out" style="padding:5px 12px">${t('logout')}</button>` : '');
   $('#nav').querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { LANG = b.dataset.lang; S.lang = LANG; localStorage.setItem('mz_lang', LANG); route() });
+  if (window.BG) { $('#tgTheme').onclick = () => { BG.toggleTheme(); nav() }; $('#tgFx').onclick = () => { BG.toggleFx(); nav() } }
   if (ME) $('#out').onclick = async () => { await DB.signOut(); location.hash = '#/login'; route() };
 }
+const ICO = {
+  user: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  eye: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'
+};
 function authView(reg) {
-  app.innerHTML = `<div class="card" style="max-width:400px;margin:40px auto"><h1>${reg ? t('register') : t('login')}</h1>
-  <form id="f"><input type="text" id="u" placeholder="${t('loginPh')}" autocomplete="username" required><input type="password" id="p" placeholder="${t('passPh')}" autocomplete="${reg ? 'new' : 'current'}-password" required minlength="6">
-  <p id="err" class="bad"></p><button>${reg ? t('create') : t('login')}</button> <a class="btn alt" href="#/${reg ? 'login' : 'register'}">${reg ? t('login') : t('register')}</a></form>
-  ${SB ? '' : `<p class="mute"><small>${t('localNote')}</small></p>`}</div>`;
+  app.innerHTML = `<div class="auth"><div class="auth-art"><img src="assets/hero.jpg" alt="diePerspektive — Deutsch lernen. Neue Perspektiven." width="1462" height="1090"></div>
+  <div class="card auth-card"><span class="acc-bar"></span><h1>${reg ? t('register') : t('login')}</h1><p class="mute">${reg ? t('welcomeNew') : t('welcomeBack')}</p>
+  <form id="f"><label class="fld">${ICO.user}<input type="text" id="u" placeholder="${t('loginPh')}" autocomplete="username" autocapitalize="off" required></label>
+  <label class="fld">${ICO.lock}<input type="password" id="p" placeholder="${t('passPh')}" autocomplete="${reg ? 'new' : 'current'}-password" required minlength="6"><button type="button" class="eye" id="eye" aria-label="${t('showPw')}" aria-pressed="false">${ICO.eye}</button></label>
+  <p id="err" class="bad" style="margin:0;min-height:1.2em;font-size:.9rem"></p><button class="go">${reg ? t('create') : t('login')} →</button></form>
+  <div class="sw"><span class="mute">${reg ? t('haveAcc') : t('noAcc')}</span> <a href="#/${reg ? 'login' : 'register'}">${reg ? t('login') : t('regNow')}</a></div>
+  ${SB ? '' : `<p class="mute" style="margin:10px 0 0"><small>${t('localNote')}</small></p>`}</div></div>`;
+  $('#eye').onclick = () => { const p = $('#p'), show = p.type == 'password'; p.type = show ? 'text' : 'password'; $('#eye').setAttribute('aria-pressed', show) };
   $('#f').onsubmit = async e => {
     e.preventDefault(); const u = $('#u').value.trim().toLowerCase(), p = $('#p').value;
     if (!/^[a-z0-9_.-]{3,20}$/.test(u)) return $('#err').textContent = t('badLogin');
     try { await (reg ? DB.signUp(u, p) : DB.signIn(u, p)); await DB.init(); location.hash = '#/'; route() } catch (x) { $('#err').textContent = x.message }
   };
 }
-const card = (ico, ttl, sub, href, extra = '') => `<a class="hc" href="${href}"><div class="ico">${ico}</div><b>${ttl}</b><span class="mute">${sub}</span>${extra}</a>`;
+const card = (de, ttl, sub, href, extra = '') => `<a class="hc" href="${href}"><span class="arr" aria-hidden="true">→</span><div class="de" lang="de">${de}</div><b>${ttl}</b><span class="mute">${sub}</span>${extra}</a>`;
 function home() {
   const sm = summary(mine()), m = mistakeIds().length, pc = Math.round(100 * sm.mastered / WORDS.length);
   app.innerHTML = `<h1>${t('hello')}, ${esc(ME)}!</h1><p class="mute">${t('sub')}</p>
   <div class="tiles">${tile(sm.tests, t('tTests'))}${tile(sm.acc + '%', t('tAcc'))}${tile(sm.mastered + '/' + WORDS.length, t('tMastered'))}${tile(sm.mistakes, t('tMist'))}</div>
-  <div class="cards">${card('📘', t('vocab'), t('vocabSub', { n: WORDS.length }), '#/vocab', `<div class="bar" style="margin-top:8px"><i style="width:${pc}%"></i></div><small class="mute">${sm.mastered}/${WORDS.length} ${t('tMastered')}</small>`)}
-  ${card('🔁', t('mistCard'), t('mistSub', { n: m }), '#/mistakes')}${card('📊', t('results'), t('nTests', { n: sm.tests }), '#/results')}${ADMIN ? card('⚙️', t('admin'), 'Foydalanuvchilar va natijalar', '#/admin') : ''}</div><div id="lb"></div>`;
+  <div class="cards">${card('Wortschatz', t('vocab'), t('vocabSub', { n: WORDS.length }), '#/vocab', `<div class="bar" style="margin-top:8px"><i style="width:${pc}%"></i></div><small class="mute">${sm.mastered}/${WORDS.length} ${t('tMastered')}</small>`)}
+  ${card('Fehler', t('mistCard'), t('mistSub', { n: m }), '#/mistakes')}${card('Ergebnisse', t('results'), t('nTests', { n: sm.tests }), '#/results')}${ADMIN ? card('Verwaltung', t('admin'), 'Foydalanuvchilar va natijalar', '#/admin') : ''}</div><div id="lb"></div>`;
   if (SB) SB.rpc('leaderboard').then(r => { if (r.data?.length && $('#lb')) $('#lb').innerHTML = `<div class="card"><h2>${t('leader')}</h2><table><tr><th>#</th><th>${t('cUser')}</th><th>${t('cTests')}</th><th>${t('cQ')}</th></tr>${r.data.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.username)}${x.badge ? `<span class="tag">${esc(x.badge)}</span>` : ''}</td><td>${x.tests}</td><td>${x.questions}</td></tr>`).join('')}</table></div>` });
 }
 function setup(err) {
@@ -297,7 +311,7 @@ async function adminUser(id) {
   };
 }
 function route() {
-  const [, r, p, q] = (location.hash || '#/').split('/'); app.onclick = null; nav();
+  const [, r, p, q] = (location.hash || '#/').split('/'); app.onclick = null; app.classList.toggle('wide', !ME); nav();
   if (!ME) return authView(r == 'register');
   if (r == 'quiz') quiz(); else if (r == 'vocab') { S.onlyM = p == 'm'; if (p == 'm') S.units = new Set(UNITS); setup() }
   else if (r == 'words') words(); else if (r == 'results') results(); else if (r == 'result') result(p); else if (r == 'mistakes') mistakes();

@@ -1,26 +1,64 @@
 <!doctype html><html lang="uz"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Menschen A1.1 lug'at</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>diePerspektive — Menschen A1.1</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&family=Noto+Serif:wght@500;600&display=swap" rel="stylesheet">
+<script>(function(){try{document.documentElement.dataset.theme=localStorage.getItem('mz_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}})()</script>
 <style>
-:root{--bg:#f4f1ea;--card:#fbfaf6;--ink:#2f3a36;--mute:#7b837f;--line:#e0dbcf;--sage:#6f8f7f;--slate:#5b6b7a;--ok:#5f8f6b;--bad:#b0605a}
-@media(prefers-color-scheme:dark){:root{--bg:#1f2523;--card:#283029;--ink:#e6e8e3;--mute:#98a39d;--line:#3a443f;--sage:#86a898;--slate:#8aa0b3;--ok:#7fb08a;--bad:#d08a84}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
-nav{display:flex;gap:14px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+:root{--acc:#3f6593;--glow:rgba(63,101,147,.45);--page:#eef5fb;--bg:rgba(34,48,74,.05);--card:rgba(255,255,255,.82);--field:rgba(255,255,255,.9);--solid:#f7f9fc;--ink:#22304a;--mute:#5d6b84;--line:rgba(34,48,74,.13);--sage:var(--acc);--on-acc:#fff;--slate:#3f5578;--ok:#3e7d5a;--bad:#b0505a}
+[data-theme=dark]{--acc:#8fb3e0;--glow:rgba(143,179,224,.45);--page:#15233a;--field:rgba(255,255,255,.06);--bg:rgba(255,255,255,.06);--card:rgba(16,24,42,.74);--solid:#141d31;--ink:#e8edf6;--mute:#9eabc4;--line:rgba(255,255,255,.10);--on-acc:#0b1424;--slate:#a9bde0;--ok:#86c29b;--bad:#e39a94}
+html{background:var(--page);color-scheme:light}[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:transparent;color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.btn,button,.pill,.tile b,.hc b,.qt b{font-family:Sora,Inter,system-ui,sans-serif;letter-spacing:-.01em}
+h1{font-weight:700;letter-spacing:-.02em}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}main.wide{max-width:1080px}
+nav{display:flex;gap:10px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:var(--card);position:sticky;top:0;z-index:5}
 nav a{color:var(--slate);text-decoration:none}nav .sp{flex:1}nav b{color:var(--sage)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
+.logo{height:34px;width:auto;display:block;border-radius:8px}
+.card,.hc,.tile,nav,.qt{-webkit-backdrop-filter:blur(12px) saturate(1.15);backdrop-filter:blur(12px) saturate(1.15)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
 h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.15rem;margin:.8em 0 .5em}
-.btn,button{background:var(--sage);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
-.btn.alt,button.alt{background:transparent;color:var(--slate);border:1px solid var(--line)}
+.btn,button{background:var(--sage);color:var(--on-acc);border:0;border-radius:8px;padding:10px 18px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.alt,button.alt{background:var(--card);color:var(--slate);border:1px solid var(--line)}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:600;font-size:.85rem}
-input[type=text],input[type=password],input[type=number],select{padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;width:100%;margin:4px 0}
+input[type=text],input[type=password],input[type=number],input[type=date],select{padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;width:100%;margin:4px 0}
+select option{background:var(--solid);color:var(--ink)}
 label{display:block;margin:6px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}
 .chip{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg)}.chip input{margin-right:6px}
 .mute{color:var(--mute)}.ok{color:var(--ok)}.bad{color:var(--bad)}
 .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sage)}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;text-align:left}
 .opts button{text-align:left}
+/* bosh sahifa kartochkalari: hoverda muzli yorug'lik */
+.hc{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;text-decoration:none;color:var(--ink);transition:border-color .25s,box-shadow .3s,transform .25s}
+.hc .de{font-family:'Noto Serif',Georgia,serif;font-weight:500;font-size:1.9rem;line-height:1.15;color:var(--sage);letter-spacing:.2px}
+.hc b{font-size:1.1rem}
+.hc .arr{position:absolute;top:14px;right:16px;color:var(--mute);font-size:1.2rem;transition:transform .25s,color .25s}
+.hc::after{content:'';position:absolute;right:-42px;bottom:-42px;width:124px;height:124px;border-radius:50%;background:var(--sage);opacity:.08;transition:opacity .3s,transform .45s;pointer-events:none}
+.hc:hover,.hc:focus-visible{border-color:var(--sage);box-shadow:0 0 0 1px var(--sage),0 12px 34px -8px var(--glow);transform:translateY(-3px);outline:none}
+.hc:hover .arr,.hc:focus-visible .arr{color:var(--sage);transform:translateX(5px)}
+.hc:hover::after,.hc:focus-visible::after{opacity:.17;transform:scale(1.18)}
+.hc:active{transform:translateY(-1px) scale(.985);box-shadow:0 0 0 1px var(--sage),0 0 46px -4px var(--glow)}
+@media(prefers-reduced-motion:reduce){.hc,.hc .arr,.hc::after{transition:none}}
+/* kirish sahifasi: chapda rasm, o'ngda forma */
+.auth{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center;margin:5vh auto 22vh}
+.auth-art img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 24px 60px -24px rgba(20,40,70,.55),0 0 0 1px var(--line)}
+.auth-card{padding:28px 26px;margin:0;border-radius:18px}
+.auth-card .acc-bar{display:block;width:34px;height:4px;border-radius:2px;background:var(--sage);margin-bottom:14px}
+.auth-card h1{font-size:1.7rem;margin:0 0 2px}.auth-card>p{margin:0 0 18px}
+.fld{position:relative;display:block;margin:0 0 12px}
+.fld svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--mute);fill:none;stroke-width:1.8;pointer-events:none}
+.fld input[type]{height:48px;margin:0;padding:0 44px 0 42px;border-radius:12px;background:var(--field);font-size:15px}
+.fld input:focus{outline:none;border-color:var(--sage);box-shadow:0 0 0 3px var(--glow)}
+.fld .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;padding:8px;cursor:pointer;display:flex}
+.fld .eye svg{position:static;transform:none}
+.auth-card .go{width:100%;height:48px;border-radius:12px;font-weight:600;margin-top:6px}
+.auth-card .sw{text-align:center;border-top:1px solid var(--line);margin-top:18px;padding-top:14px;font-size:.9rem}
+.auth-card .sw a{color:var(--sage);font-weight:600;text-decoration:none}
+@media(max-width:760px){nav{gap:6px;padding:8px 10px}nav .pill.sm{padding:3px 8px;margin:0}nav .seg{gap:2px}.auth{grid-template-columns:1fr;gap:18px;margin:2vh auto 6vh}.auth-card{padding:22px 18px}.logo{height:28px}}
 </style></head><body>
 <nav id="nav"></nav><main id="app">Yuklanmoqda…</main>
+<script src="bg.js"></script>
 <script src="config.js"></script><script src="vocab.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script src="app.js"></script></body></html>
