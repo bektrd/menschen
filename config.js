@@ -1,3 +1,3 @@
-// Supabase kalitlari (ochiq kalitlar, maxfiy emas). Bo'sh qoldirsangiz sayt faqat shu brauzerda (lokal rejim) ishlaydi.
-window.SUPABASE_URL = "";
-window.SUPABASE_KEY = "";
+// Supabase kalitlari (ochiq kalitlar, maxfiy emas).
+window.SUPABASE_URL = "https://vgejkqblgeolqspevods.supabase.co";
+window.SUPABASE_KEY = "sb_publishable_QFEttsR9OSJqBaE1y85yxQ_4gvI5Q7o";
