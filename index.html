@@ -40,6 +40,24 @@ label{display:block;margin:6px 0}.grid{display:grid;grid-template-columns:repeat
 .hc:hover::after,.hc:focus-visible::after{opacity:.17;transform:scale(1.18)}
 .hc:active{transform:translateY(-1px) scale(.985);box-shadow:0 0 0 1px var(--sage),0 0 46px -4px var(--glow)}
 @media(prefers-reduced-motion:reduce){.hc,.hc .arr,.hc::after{transition:none}}
+/* profil, prefiks, reyting */
+textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;margin:4px 0;resize:vertical}
+input[type=color]{width:42px;height:34px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}
+.pfx{display:inline-block;font:600 .72rem/1.5 Sora,Inter,sans-serif;padding:1px 8px;border-radius:6px;margin-right:6px;vertical-align:1px;letter-spacing:.2px}
+nav .me{color:var(--ink);font-weight:500}
+main a:not(.btn):not(.hc){color:var(--sage)}
+.grid2 input[type=color]{display:block;width:100%;height:42px;margin:4px 0}
+.medal{font-size:1.25rem;line-height:1}
+.lb tr.lbr{cursor:pointer;transition:background .15s}.lb tr.lbr:hover td,.lb tr.lbr:focus-visible td{background:var(--bg)}.lb tr.lbr:focus-visible{outline:none}
+.lb tr.act td{padding:4px 8px 14px}.lb tr.act .btn{padding:7px 14px;font-size:.9rem}
+.prof-head{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.avatar{width:96px;height:96px;flex:none;border-radius:50%;object-fit:cover;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font:600 2.3rem Sora,sans-serif;color:var(--sage)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+.sw{gap:6px}.swb{width:28px;height:28px;padding:0;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+.fg-row{text-align:right;margin:-4px 0 6px;font-size:.88rem}.fg-row a{color:var(--sage);text-decoration:none}
+.fg-box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px;font-size:.92rem}
+button.danger{background:var(--bad);color:#fff}
+.adm{border-color:var(--sage)}
 /* kirish sahifasi: chapda rasm, o'ngda forma */
 .auth{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center;margin:5vh auto 22vh}
 .auth-art img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 24px 60px -24px rgba(20,40,70,.55),0 0 0 1px var(--line)}

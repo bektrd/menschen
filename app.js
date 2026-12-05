@@ -3,7 +3,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const WORDS = window.VOCAB, WMAP = Object.fromEntries(WORDS.map(w => [w.id, w]));
 const UNITS = [...new Set(WORDS.map(w => w.u))].sort((a, b) => a - b);
 const SB = (window.SUPABASE_URL && window.supabase) ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
-let ME = null, ADMIN = false, ATT = [], QZ = null, PROF = null, UID = null, ADM = null;
+let ME = null, ADMIN = false, ATT = [], QZ = null, PROF = null, UID = null, ADM = null, BLOCKED = false;
 document.head.insertAdjacentHTML('beforeend', `<style>
 .tag{display:inline-block;font-size:.7rem;padding:1px 7px;margin-left:6px;border-radius:6px;background:var(--slate);color:#fff;vertical-align:middle}
 .tiles{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:110px}.tile b{display:block;font-size:1.4rem}.tile span{color:var(--mute);font-size:.8rem}
@@ -31,7 +31,7 @@ const T = {
   vocab: "Lug'at|Словарь|Vocabulary", vocabSub: "{n} so'z · Lektion 1–12|{n} слов · Lektion 1–12|{n} words · Lektion 1–12",
   mistCard: "Xatolar ustida ishlash|Работа над ошибками|Review mistakes", mistSub: "{n} ta xato so'z|Слов с ошибками: {n}|{n} words to review",
   results: "Natijalarim|Мои результаты|My results", nTests: "{n} ta test|Тестов: {n}|{n} tests", admin: "Admin|Админ|Admin",
-  leader: "🏆 Reyting (eng faol 10 ta)|🏆 Рейтинг (10 самых активных)|🏆 Leaderboard (10 most active)",
+  leader: "🏆 Reyting|🏆 Рейтинг|🏆 Leaderboard",
   cUser: "Login|Логин|User", cTests: "Testlar|Тесты|Tests", cQ: "Savollar|Вопросы|Questions",
   test: "✍️ Test|✍️ Тест|✍️ Test", words: "📖 So'zlar|📖 Слова|📖 Words",
   s1: "1. Darslar (Lektion)|1. Уроки (Lektion)|1. Lessons (Lektion)", s2: "2. Tarjima tili|2. Язык перевода|2. Translation language",
@@ -63,6 +63,30 @@ const T = {
   welcomeNew: "diePerspektive'ga xush kelibsiz!|Добро пожаловать в diePerspektive!|Welcome to diePerspektive!",
   noAcc: "Hisobingiz yo'qmi?|Нет аккаунта?|No account yet?", regNow: "Ro'yxatdan o'ting|Зарегистрируйтесь|Sign up now",
   haveAcc: "Hisobingiz bormi?|Уже есть аккаунт?|Already have an account?", showPw: "Parolni ko'rsatish|Показать пароль|Show password",
+  profile: "Profil|Профиль|Profile", profileSub: "Prefiks, bio, Telegram va rasm|Префикс, био, Telegram и фото|Prefix, bio, Telegram and photo",
+  hTime: "Vaqt|Время|Time", tTime: "o'qish vaqti|время учёбы|study time",
+  dHM: "{h} soat {m} daq|{h} ч {m} мин|{h}h {m}m", dM: "{m} daq|{m} мин|{m}m",
+  online: "onlayn|в сети|online", agoM: "{n} daq oldin|{n} мин назад|{n}m ago", agoH: "{n} soat oldin|{n} ч назад|{n}h ago", agoD: "{n} kun oldin|{n} дн. назад|{n}d ago",
+  viewProfile: "Profilni ko'rish|Открыть профиль|View profile", editProfile: "Profilni ko'rish va tahrirlash|Открыть и редактировать|View and edit profile",
+  leaderSub: "Eng faol 10 ta o'quvchi: testlar soni bo'yicha|10 самых активных учеников по числу тестов|The 10 most active learners, by tests taken",
+  upload: "Rasm yuklash|Загрузить фото|Upload photo", remove: "O'chirish|Удалить|Remove",
+  photoNote: "Rasm faqat profilingizda ko'rinadi, reytingda emas.|Фото видно только в профиле, не в рейтинге.|Your photo shows on your profile only, not on the leaderboard.",
+  prefixL: "Prefiks (loginingiz oldida turadi)|Префикс (перед логином)|Prefix (shown before your username)", prefixPh: "Masalan: Lerner|Например: Lerner|e.g. Lerner", colorL: "Rang|Цвет|Colour",
+  prefixLeft: "Bugun yana {n} marta o'zgartira olasiz.|Сегодня можно изменить ещё {n} раз(а).|You can change it {n} more time(s) today.", savePrefix: "Prefiksni saqlash|Сохранить префикс|Save prefix",
+  bioL: "Bio|О себе|Bio", bioPh: "O'zingiz haqingizda qisqacha|Коротко о себе|A few words about you", tgL: "Telegram", saveProfile: "Profilni saqlash|Сохранить профиль|Save profile", saved: "Saqlandi ✔|Сохранено ✔|Saved ✔",
+  since: "A'zo|Участник с|Member since", lastSeen: "Oxirgi faollik|Последняя активность|Last active", myEdit: "Profilni tahrirlash|Редактировать профиль|Edit your profile",
+  e_prefix_limit: "Bugungi 3 ta o'zgartirish tugadi. Ertaga yana urinib ko'ring.|Лимит 3 изменения на сегодня исчерпан. Попробуйте завтра.|You've used today's 3 changes. Try again tomorrow.",
+  e_prefix_reserved: "Bu prefiksni faqat admin qo'ya oladi. Boshqasini tanlang.|Этот префикс доступен только админу. Выберите другой.|Only admins can use this prefix. Pick another one.",
+  e_prefix_too_long: "Prefiks 12 belgidan oshmasin.|Префикс — не более 12 символов.|Keep the prefix to 12 characters.",
+  e_telegram_invalid: "Telegram manzili noto'g'ri. @username yoki https://t.me/username yozing.|Неверный Telegram. Укажите @username или https://t.me/username.|That Telegram link isn't valid. Use @username or https://t.me/username.",
+  e_bio_too_long: "Bio 300 belgidan oshmasin.|Био — не более 300 символов.|Keep the bio to 300 characters.",
+  e_generic: "Saqlab bo'lmadi: |Не удалось сохранить: |Couldn't save: ", e_photo: "Rasm yuklanmadi: |Фото не загружено: |Photo upload failed: ",
+  forgot: "Parolni unutdingizmi?|Забыли пароль?|Forgot your password?",
+  forgotTxt: "Login yoki parolingizni unutgan bo'lsangiz, adminga Telegram orqali yozing. U sizga yangi parol beradi.|Если вы забыли логин или пароль, напишите администратору в Telegram — он выдаст новый пароль.|If you've forgotten your username or password, message the admin on Telegram. They'll set a new password for you.",
+  forgotBtn: "Telegram'da yozish|Написать в Telegram|Message on Telegram", forgotNone: "Admin hali Telegram manzilini qo'shmagan.|Администратор пока не добавил Telegram.|The admin hasn't added a Telegram contact yet.",
+  blocked: "Hisobingiz bloklangan. Savollar bo'lsa, adminga murojaat qiling.|Ваш аккаунт заблокирован. По вопросам обратитесь к администратору.|Your account is blocked. Contact the admin if you have questions.",
+  notFound: "Profil topilmadi.|Профиль не найден.|Profile not found.", localOnly: "Profil Supabase ulanganda ishlaydi.|Профиль работает при подключённом Supabase.|Profiles need Supabase to be connected.",
+  bannedLabel: "bloklangan|заблокирован|blocked",
   themeT: "Kun / tun rejimi|Дневной / ночной режим|Day / night mode", fxT: "Fon animatsiyasi|Анимация фона|Background animation",
   hDate: "Sana|Дата|Date", hRes: "Natija|Результат|Result", view: "ko'rish|смотреть|view"
 };
@@ -83,7 +107,9 @@ const DB = {
     if (SB) {
       const { data } = await SB.auth.getSession(); const u = data.session?.user; UID = u?.id || null;
       ME = u ? (u.user_metadata?.username || u.email.split('@')[0]) : null;
-      if (ME) { const r = await SB.from('profiles').select('*').eq('id', UID).maybeSingle(); PROF = r.data || null; ADMIN = PROF?.role == 'admin'; SB.rpc('touch_active').then(() => {}) }
+      if (ME) { const r = await SB.from('profiles').select('*').eq('id', UID).maybeSingle(); PROF = r.data || null;
+        if (PROF?.blocked) { await SB.auth.signOut(); ME = null; UID = null; PROF = null; BLOCKED = true; return }
+        ADMIN = PROF?.role == 'admin'; SB.rpc('touch_active').then(() => {}) }
     } else ME = localStorage.getItem('mz_me');
     if (ME) await DB.load();
   },
@@ -93,7 +119,7 @@ const DB = {
     us[u] = await sha(p); localStorage.setItem('mz_users', JSON.stringify(us)); localStorage.setItem('mz_me', u); ME = u;
   },
   async signIn(u, p) {
-    if (SB) { const { error } = await SB.auth.signInWithPassword({ email: mail(u), password: p }); if (error) throw new Error(t('wrong')); await DB.init(); return }
+    if (SB) { const { error } = await SB.auth.signInWithPassword({ email: mail(u), password: p }); if (error) throw new Error(/banned/i.test(error.message) ? t('blocked') : t('wrong')); await DB.init(); if (BLOCKED) throw new Error(t('blocked')); return }
     if (LS('mz_users', {})[u] !== await sha(p)) throw new Error(t('wrong'));
     localStorage.setItem('mz_me', u); ME = u;
   },
@@ -110,6 +136,7 @@ const DB = {
   }
 };
 const mine = () => ATT;
+setInterval(() => { if (SB && ME && !document.hidden) SB.rpc('touch_active').then(() => {}) }, 120000);
 
 /* ---------- yordamchilar ---------- */
 const norm = s => s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/ё/g,'е').replace(/[’'`.?!]/g,'').replace(/\s+/g,' ').trim();
@@ -125,8 +152,19 @@ function stats(att = mine()) {
   const s = {}; att.forEach(a => (a.answers || []).forEach(x => { if (!WMAP[x.id]) return; const r = s[x.id] ??= { w: 0, r: 0 }; x.ok ? r.r++ : r.w++ })); return s;
 }
 const mistakeIds = att => Object.entries(stats(att)).filter(([, v]) => v.w > v.r).map(([k]) => +k);
-const fmt = d => new Date(d).toLocaleString(LANG, { dateStyle: 'short', timeStyle: 'short' });
+const p2 = n => String(n).padStart(2, '0'), fmtD = d => { d = new Date(d); return `${p2(d.getDate())}.${p2(d.getMonth() + 1)}.${d.getFullYear()}` };
+const fmt = d => { const x = new Date(d); return `${fmtD(x)} ${p2(x.getHours())}:${p2(x.getMinutes())}` };
 const pct = a => a.total ? Math.round(100 * a.correct / a.total) : 0;
+const dur = s => { s = Math.round(s || 0); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? t('dHM', { h, m }) : t('dM', { m }) };
+const ago = d => { if (!d) return '—'; const m = (Date.now() - new Date(d)) / 60000; if (m < 3) return `<span class="ok">● ${t('online')}</span>`; if (m < 60) return t('agoM', { n: Math.max(1, Math.round(m)) }); if (m < 1440) return t('agoH', { n: Math.round(m / 60) }); return t('agoD', { n: Math.round(m / 1440) }) };
+const okHex = c => /^#[0-9a-f]{6}$/i.test(c || '') ? c : '#3f6593';
+const txtOn = c => { const n = parseInt(okHex(c).slice(1), 16); return ((n >> 16) * 299 + (n >> 8 & 255) * 587 + (n & 255) * 114) / 1000 > 150 ? '#1b2333' : '#ffffff' };
+const pfx = p => p?.prefix ? `<span class="pfx" style="background:${okHex(p.prefix_color)};color:${txtOn(p.prefix_color)}">${esc(p.prefix)}</span>` : '';
+const nameHtml = p => `${pfx(p)}${esc(p.username)}${p.role == 'admin' ? '<span class="tag">admin</span>' : ''}${p.badge ? `<span class="tag">${esc(p.badge)}</span>` : ''}`;
+const avatarUrl = p => SB && p?.avatar_v ? `${SUPABASE_URL}/storage/v1/object/public/avatars/${p.id}/avatar.jpg?v=${p.avatar_v}` : '';
+const tgOk = u => /^https:\/\/t\.me\/[A-Za-z0-9_]{5,32}$/.test(u || '');
+const errMsg = e => { const m = String(e?.message || e); for (const k of ['prefix_limit', 'prefix_reserved', 'prefix_too_long', 'telegram_invalid', 'bio_too_long']) if (m.includes(k)) return t('e_' + k); return t('e_generic') + m };
+const totalSec = att => att.reduce((n, a) => n + (a.duration || 0), 0);
 const tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`;
 const UHf = () => `<tr><th>${t('hLesson')}</th><th>${t('hTopic')}</th><th>${t('hWords')}</th><th>${t('hCorrect')}</th></tr>`;
 function unitRows(att) {
@@ -161,7 +199,7 @@ function bindPick(redraw, start) {
 }
 function nav() {
   const lg = LANGS.map(l => `<button class="pill sm${l == LANG ? ' on' : ''}" data-lang="${l}">${l.toUpperCase()}</button>`).join('');
-  $('#nav').innerHTML = `<a href="#/" aria-label="diePerspektive"><img class="logo" src="assets/logo.png" alt="diePerspektive" width="602" height="132"></a><span class="seg">${lg}</span><span class="sp"></span>${window.BG ? `<button class="pill sm" id="tgTheme" title="${t('themeT')}" aria-label="${t('themeT')}">${BG.theme == 'dark' ? '🌙' : '☀️'}</button><button class="pill sm${BG.fx ? ' on' : ''}" id="tgFx" title="${t('fxT')}" aria-label="${t('fxT')}" aria-pressed="${BG.fx}">${BG.icon}</button>` : ''}` + (ME ? `<span class="mute">${esc(ME)}${PROF?.badge ? `<span class="tag">${esc(PROF.badge)}</span>` : ''}${SB ? '' : ' (lokal)'}</span><button class="alt" id="out" style="padding:5px 12px">${t('logout')}</button>` : '');
+  $('#nav').innerHTML = `<a href="#/" aria-label="diePerspektive"><img class="logo" src="assets/logo.png" alt="diePerspektive" width="602" height="132"></a><span class="seg">${lg}</span><span class="sp"></span>${window.BG ? `<button class="pill sm" id="tgTheme" title="${t('themeT')}" aria-label="${t('themeT')}">${BG.theme == 'dark' ? '🌙' : '☀️'}</button><button class="pill sm${BG.fx ? ' on' : ''}" id="tgFx" title="${t('fxT')}" aria-label="${t('fxT')}" aria-pressed="${BG.fx}">${BG.icon}</button>` : ''}` + (ME ? `<a class="me" href="#/me">${pfx(PROF)}${esc(ME)}${SB ? '' : ' (lokal)'}</a><button class="alt" id="out" style="padding:5px 12px">${t('logout')}</button>` : '');
   $('#nav').querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { LANG = b.dataset.lang; S.lang = LANG; localStorage.setItem('mz_lang', LANG); route() });
   if (window.BG) { $('#tgTheme').onclick = () => { BG.toggleTheme(); nav() }; $('#tgFx').onclick = () => { BG.toggleFx(); nav() } }
   if (ME) $('#out').onclick = async () => { await DB.signOut(); location.hash = '#/login'; route() };
@@ -176,9 +214,15 @@ function authView(reg) {
   <div class="card auth-card"><span class="acc-bar"></span><h1>${reg ? t('register') : t('login')}</h1><p class="mute">${reg ? t('welcomeNew') : t('welcomeBack')}</p>
   <form id="f"><label class="fld">${ICO.user}<input type="text" id="u" placeholder="${t('loginPh')}" autocomplete="username" autocapitalize="off" required></label>
   <label class="fld">${ICO.lock}<input type="password" id="p" placeholder="${t('passPh')}" autocomplete="${reg ? 'new' : 'current'}-password" required minlength="6"><button type="button" class="eye" id="eye" aria-label="${t('showPw')}" aria-pressed="false">${ICO.eye}</button></label>
-  <p id="err" class="bad" style="margin:0;min-height:1.2em;font-size:.9rem"></p><button class="go">${reg ? t('create') : t('login')} →</button></form>
+  <p class="fg-row"><a href="#" id="fg">${t('forgot')}</a></p><div id="fgBox" class="fg-box" hidden></div>
+  <p id="err" class="bad" style="margin:0;min-height:1.2em;font-size:.9rem">${BLOCKED ? t('blocked') : ''}</p><button class="go">${reg ? t('create') : t('login')} →</button></form>
   <div class="sw"><span class="mute">${reg ? t('haveAcc') : t('noAcc')}</span> <a href="#/${reg ? 'login' : 'register'}">${reg ? t('login') : t('regNow')}</a></div>
   ${SB ? '' : `<p class="mute" style="margin:10px 0 0"><small>${t('localNote')}</small></p>`}</div></div>`;
+  $('#fg').onclick = async e => {
+    e.preventDefault(); const box = $('#fgBox'); if (!box.hidden) return box.hidden = true; box.hidden = false; box.textContent = '…';
+    let link = ''; if (SB) { const r = await SB.from('site_settings').select('value').eq('key', 'support_telegram').maybeSingle(); link = r.data?.value || '' }
+    box.innerHTML = `<p style="margin:0 0 10px">${t('forgotTxt')}</p>` + (tgOk(link) ? `<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">✈️ ${t('forgotBtn')}</a>` : `<span class="mute">${t('forgotNone')}</span>`);
+  };
   $('#eye').onclick = () => { const p = $('#p'), show = p.type == 'password'; p.type = show ? 'text' : 'password'; $('#eye').setAttribute('aria-pressed', show) };
   $('#f').onsubmit = async e => {
     e.preventDefault(); const u = $('#u').value.trim().toLowerCase(), p = $('#p').value;
@@ -187,13 +231,27 @@ function authView(reg) {
   };
 }
 const card = (de, ttl, sub, href, extra = '') => `<a class="hc" href="${href}"><span class="arr" aria-hidden="true">→</span><div class="de" lang="de">${de}</div><b>${ttl}</b><span class="mute">${sub}</span>${extra}</a>`;
+const MED = ['🥇', '🥈', '🥉'];
+function leaderboardHtml(rows) {
+  return `<div class="card lb"><h2>${t('leader')}</h2><p class="mute" style="margin:-6px 0 8px;font-size:.9rem">${t('leaderSub')}</p><div style="overflow-x:auto"><table>
+  <tr><th>#</th><th>${t('cUser')}</th><th>${t('cTests')}</th><th>${t('cQ')}</th><th>${t('hTime')}</th></tr>
+  ${rows.map((x, i) => `<tr class="lbr" tabindex="0" data-u="${esc(x.username)}"><td>${i < 3 ? `<span class="medal" aria-label="${i + 1}">${MED[i]}</span>` : i + 1}</td><td>${nameHtml(x)}</td><td>${x.tests}</td><td>${x.questions}</td><td>${dur(x.seconds)}</td></tr>`).join('')}</table></div></div>`;
+}
+function bindLeaderboard(box) {
+  const open = tr => {
+    const next = tr.nextElementSibling, had = next?.classList.contains('act'); box.querySelectorAll('tr.act').forEach(r => r.remove()); if (had) return;
+    tr.insertAdjacentHTML('afterend', `<tr class="act"><td colspan="5"><a class="btn" href="#/u/${encodeURIComponent(tr.dataset.u)}">${ADMIN ? t('editProfile') : t('viewProfile')} →</a></td></tr>`);
+  };
+  box.onclick = e => { const tr = e.target.closest("tr.lbr"); if (tr) open(tr) };
+  box.onkeydown = e => { const tr = e.target.closest("tr.lbr"); if (tr && (e.key == 'Enter' || e.key == ' ')) { e.preventDefault(); open(tr) } };
+}
 function home() {
   const sm = summary(mine()), m = mistakeIds().length, pc = Math.round(100 * sm.mastered / WORDS.length);
   app.innerHTML = `<h1>${t('hello')}, ${esc(ME)}!</h1><p class="mute">${t('sub')}</p>
-  <div class="tiles">${tile(sm.tests, t('tTests'))}${tile(sm.acc + '%', t('tAcc'))}${tile(sm.mastered + '/' + WORDS.length, t('tMastered'))}${tile(sm.mistakes, t('tMist'))}</div>
+  <div class="tiles">${tile(sm.tests, t('tTests'))}${tile(sm.acc + '%', t('tAcc'))}${tile(sm.mastered + '/' + WORDS.length, t('tMastered'))}${tile(dur(totalSec(mine())), t('tTime'))}</div>
   <div class="cards">${card('Wortschatz', t('vocab'), t('vocabSub', { n: WORDS.length }), '#/vocab', `<div class="bar" style="margin-top:8px"><i style="width:${pc}%"></i></div><small class="mute">${sm.mastered}/${WORDS.length} ${t('tMastered')}</small>`)}
-  ${card('Fehler', t('mistCard'), t('mistSub', { n: m }), '#/mistakes')}${card('Ergebnisse', t('results'), t('nTests', { n: sm.tests }), '#/results')}${ADMIN ? card('Verwaltung', t('admin'), 'Foydalanuvchilar va natijalar', '#/admin') : ''}</div><div id="lb"></div>`;
-  if (SB) SB.rpc('leaderboard').then(r => { if (r.data?.length && $('#lb')) $('#lb').innerHTML = `<div class="card"><h2>${t('leader')}</h2><table><tr><th>#</th><th>${t('cUser')}</th><th>${t('cTests')}</th><th>${t('cQ')}</th></tr>${r.data.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.username)}${x.badge ? `<span class="tag">${esc(x.badge)}</span>` : ''}</td><td>${x.tests}</td><td>${x.questions}</td></tr>`).join('')}</table></div>` });
+  ${card('Fehler', t('mistCard'), t('mistSub', { n: m }), '#/mistakes')}${card('Ergebnisse', t('results'), t('nTests', { n: sm.tests }), '#/results')}${card('Profil', t('profile'), t('profileSub'), '#/me')}${ADMIN ? card('Verwaltung', t('admin'), 'Foydalanuvchilar, bloklash, parollar', '#/admin') : ''}</div><div id="lb"></div>`;
+  if (SB) SB.rpc('leaderboard').then(r => { const box = $('#lb'); if (r.data?.length && box) { box.innerHTML = leaderboardHtml(r.data); bindLeaderboard(box) } });
 }
 function setup(err) {
   const ws = WORDS.filter(w => S.units.has(w.u)).length, L = S.lang.toUpperCase();
@@ -235,9 +293,9 @@ function quiz() {
   <div style="font-size:3rem;margin-top:14px">${q.emoji}</div><div style="font-size:1.6rem;margin:8px 0 18px">${esc(q.q)}</div><div class="mute">${to == 'de' ? t('findDe') : t('findTr')}</div>
   ${o.mode == 'choice' ? `<div class="opts" id="opts">${q.opts.map(x => `<button class="alt">${esc(x)}</button>`).join('')}</div>` : `<form id="tf"><input type="text" id="ti" autocomplete="off" autocapitalize="off" placeholder="${t('typePh')}"><button>${t('check')}</button></form>`}
   <p id="fb" style="min-height:2em;font-size:1.1rem"></p><button id="next" style="display:none">${t('next')}</button></div>`;
-  QZ.done = false;
+  QZ.done = false; QZ.ts = Date.now();
   const answer = (g, ok, btn) => {
-    if (QZ.done) return; QZ.done = true; QZ.res.push({ id: q.id, d: q.dir, g, ok });
+    if (QZ.done) return; QZ.done = true; QZ.res.push({ id: q.id, d: q.dir, g, ok }); QZ.ms = (QZ.ms || 0) + Math.min(Date.now() - QZ.ts, 120000);
     if (o.mode == 'choice') document.querySelectorAll('#opts button').forEach(b => { b.disabled = true; if (b.textContent == q.a) { b.style.background = 'var(--ok)'; b.style.color = '#fff' } });
     if (btn && !ok) { btn.style.background = 'var(--bad)'; btn.style.color = '#fff' }
     $('#fb').className = ok ? 'ok' : 'bad'; $('#fb').textContent = ok ? t('right') : t('wrongA') + q.a;
@@ -250,7 +308,7 @@ function quiz() {
 async function next() {
   if (!QZ?.done) return; QZ.i++; if (QZ.i < QZ.qs.length) return quiz();
   $('#next').disabled = true; $('#fb').textContent = t('saving');
-  const o = QZ.o, a = { units: [...o.units].sort((x, y) => x - y).join(','), mode: o.mode, direction: o.lang + ':' + o.dir, total: QZ.res.length, correct: QZ.res.filter(r => r.ok).length, answers: QZ.res };
+  const o = QZ.o, a = { units: [...o.units].sort((x, y) => x - y).join(','), mode: o.mode, direction: o.lang + ':' + o.dir, total: QZ.res.length, correct: QZ.res.filter(r => r.ok).length, answers: QZ.res, duration: Math.round((QZ.ms || 0) / 1000) };
   QZ = null; try { const s = await DB.save(a); location.hash = '#/result/' + s.id } catch (e) { $('#fb').textContent = t('saveErr') + e.message }
 }
 function result(id) {
@@ -269,6 +327,90 @@ function results() {
   app.innerHTML = `<h1>${t('results')}</h1><div class="card"><h2>${t('unitProg')}</h2><table>${UHf()}${unitRows(mine())}</table></div>
   ${mine().length ? `<div class="card"><h2>${t('recent')}</h2><table><tr><th>${t('hDate')}</th><th>${t('hLesson')}</th><th>${t('hRes')}</th><th></th></tr>${histRows(mine())}</table></div>` : ''}`;
 }
+
+/* ---------- profil ---------- */
+const SW = ['#3f6593', '#2f7d6b', '#a8557a', '#b8352f', '#d4a017', '#7a5cc4', '#1b2333', '#e07b39'];
+async function resizeImg(file) {
+  const img = await createImageBitmap(file), s = Math.min(img.width, img.height), c = document.createElement('canvas'); c.width = c.height = 256;
+  c.getContext('2d').drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 256, 256);
+  return new Promise(r => c.toBlob(r, 'image/jpeg', .86));
+}
+function avatarHtml(p) {
+  const u = avatarUrl(p); return u ? `<img class="avatar" src="${u}" alt="" id="avImg">` : `<div class="avatar">${esc((p.username || '?')[0].toUpperCase())}</div>`;
+}
+async function profile(name) {
+  if (!SB) return app.innerHTML = `<div class="card">${t('localOnly')}</div>`;
+  app.innerHTML = '<p class="mute">…</p>';
+  const r = await SB.rpc('get_profile', { p_username: decodeURIComponent(name || ME) }), p = r.data;
+  if (r.error || !p) return app.innerHTML = `<div class="card">${t('notFound')}</div>`;
+  const own = p.id == UID, acc = p.questions ? Math.round(100 * p.correct / p.questions) : 0;
+  let h = `<div class="card prof-head">${avatarHtml(p)}<div style="min-width:0;flex:1"><h1 style="margin:0">${nameHtml(p)}${p.blocked ? `<span class="tag" style="background:var(--bad)">${t('bannedLabel')}</span>` : ''}</h1>
+  <div class="mute" style="font-size:.9rem">${t('since')}: ${fmtD(p.created)} · ${t('lastSeen')}: ${ago(p.last_active)}</div>
+  ${p.bio ? `<p style="margin:.6em 0 0;white-space:pre-wrap">${esc(p.bio)}</p>` : ''}
+  ${tgOk(p.telegram) ? `<p style="margin:.7em 0 0"><a class="btn alt" href="${esc(p.telegram)}" target="_blank" rel="noopener">✈️ Telegram</a></p>` : ''}</div></div>
+  <div class="tiles">${tile(p.tests, t('tTests'))}${tile(acc + '%', t('tAcc'))}${tile(p.questions, t('cQ'))}${tile(dur(p.seconds), t('tTime'))}</div>`;
+  if (own) h += `<div class="card"><h2>${t('myEdit')}</h2>
+  <div class="row" style="gap:8px"><label class="btn alt" style="margin:0">${t('upload')}<input type="file" id="avIn" accept="image/jpeg,image/png,image/webp" hidden></label>${p.avatar_v ? `<button class="alt" id="avDel">${t('remove')}</button>` : ''}<span id="avMsg"></span></div>
+  <p class="mute" style="font-size:.85rem;margin:.4em 0 1em">${t('photoNote')}</p>
+  <label>${t('prefixL')}<input type="text" id="pfT" maxlength="12" placeholder="${t('prefixPh')}" value="${esc(p.prefix || '')}"></label>
+  <label>${t('colorL')}</label><div class="row sw">${SW.map(c => `<button type="button" class="swb" data-c="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}<input type="color" id="pfC" value="${okHex(p.prefix_color)}"></div>
+  <p style="margin:.6em 0">${t('prefixL').split(' (')[0]}: <span id="pfPrev"></span>${esc(p.username)}</p>
+  <p class="row" style="gap:10px"><button id="pfSave">${t('savePrefix')}</button><span class="mute" id="pfLeft">${t('prefixLeft', { n: p.prefix_left ?? 3 })}</span><span id="pfMsg"></span></p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+  <label>${t('bioL')} <small class="mute" id="bioN"></small><textarea id="bio" maxlength="300" rows="3" placeholder="${t('bioPh')}">${esc(p.bio || '')}</textarea></label>
+  <label>${t('tgL')}<input type="text" id="tg" placeholder="@username" value="${esc(p.telegram || '')}"></label>
+  <p class="row" style="gap:10px"><button id="bioSave">${t('saveProfile')}</button><span id="bioMsg"></span></p></div>`;
+  if (ADMIN) h += `<div class="card adm"><h2>⚙️ Admin boshqaruvi</h2><p class="mute" style="margin-top:-6px">Login: <b>${esc(p.username)}</b> · <a href="#/admin/user/${p.id}">Batafsil statistika →</a></p>
+  <div class="grid2"><label>Prefiks<input type="text" id="aPf" maxlength="12" value="${esc(p.prefix || '')}"></label><label>Prefiks rangi<input type="color" id="aPc" value="${okHex(p.prefix_color)}"></label>
+  <label>Belgi (masalan VIP)<input type="text" id="aBd" maxlength="12" value="${esc(p.badge || '')}"></label><label>Rol<select id="aRl"><option value="user">user</option><option value="admin">admin</option></select></label>
+  <label>Premium muddati<input type="date" id="aPr" value="${p.premium_until ? p.premium_until.slice(0, 10) : ''}"></label><label>Telegram<input type="text" id="aTg" value="${esc(p.telegram || '')}"></label></div>
+  <label>Bio<textarea id="aBio" maxlength="300" rows="2">${esc(p.bio || '')}</textarea></label>
+  <p class="row" style="gap:10px"><button id="aSave">Saqlash</button><span id="aMsg"></span></p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+  <h3 style="margin:0 0 6px">Parolni tiklash</h3><p class="mute" style="margin:0 0 8px;font-size:.9rem">Eski parolni hech kim ko'ra olmaydi, u shifrlangan. Yangi parol qo'ying va uni foydalanuvchiga yuboring.</p>
+  <div class="row" style="gap:8px;flex-wrap:nowrap"><input type="text" id="aPw" minlength="6" placeholder="Yangi parol (kamida 6 belgi)" style="margin:0"><button type="button" class="alt" id="aGen" style="white-space:nowrap">🎲 Yaratish</button><button type="button" id="aPwSet" style="white-space:nowrap">Qo'yish</button></div><p id="aPwMsg" style="margin:.4em 0 0"></p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+  <p class="row" style="gap:8px">${own ? '' : `<button type="button" id="aBlk" class="${p.blocked ? '' : 'danger'}">${p.blocked ? '🔓 Blokdan chiqarish' : '🚫 Bloklash'}</button>`}${p.avatar_v ? '<button type="button" class="alt" id="aAvDel">Rasmni o\'chirish</button>' : ''}<button type="button" class="alt" id="aRst">Natijalarini o'chirish</button><span id="aMsg2"></span></p></div>`;
+  app.innerHTML = h;
+  const img = $('#avImg'); if (img) img.onerror = () => img.replaceWith(Object.assign(document.createElement('div'), { className: 'avatar', textContent: p.username[0].toUpperCase() }));
+  const say = (id, txt, ok) => { const e = $(id); if (e) { e.textContent = txt; e.className = ok ? 'ok' : 'bad' } };
+  if (own) {
+    const prev = () => { $('#pfPrev').innerHTML = pfx({ prefix: $('#pfT').value.trim(), prefix_color: $('#pfC').value }) }; prev();
+    $('#pfT').oninput = prev; $('#pfC').oninput = prev;
+    document.querySelectorAll('.swb').forEach(b => b.onclick = () => { $('#pfC').value = b.dataset.c; prev() });
+    $('#pfSave').onclick = async () => { const r = await SB.rpc('set_prefix', { p_text: $('#pfT').value, p_color: $('#pfC').value }); if (r.error) return say('#pfMsg', errMsg(r.error)); $('#pfLeft').textContent = t('prefixLeft', { n: r.data }); say('#pfMsg', t('saved'), 1); PROF = Object.assign(PROF || {}, { prefix: $('#pfT').value.trim() || null, prefix_color: $('#pfC').value }); nav() };
+    const cnt = () => $('#bioN').textContent = $('#bio').value.length + '/300'; cnt(); $('#bio').oninput = cnt;
+    $('#bioSave').onclick = async () => { const r = await SB.rpc('update_my_profile', { p_bio: $('#bio').value, p_telegram: $('#tg').value }); r.error ? say('#bioMsg', errMsg(r.error)) : say('#bioMsg', t('saved'), 1) };
+    $('#avIn').onchange = async e => {
+      const f = e.target.files[0]; if (!f) return; say('#avMsg', '…', 1);
+      try { const blob = await resizeImg(f), up = await SB.storage.from('avatars').upload(UID + '/avatar.jpg', blob, { upsert: true, contentType: 'image/jpeg' }); if (up.error) throw up.error; const r = await SB.rpc('set_my_avatar', { p_has: true }); if (r.error) throw r.error; profile(p.username) }
+      catch (x) { say('#avMsg', t('e_photo') + (x.message || x)) }
+    };
+    if ($('#avDel')) $('#avDel').onclick = async () => { await SB.storage.from('avatars').remove([UID + '/avatar.jpg']); await SB.rpc('set_my_avatar', { p_has: false }); profile(p.username) };
+  }
+  if (ADMIN) {
+    $('#aRl').value = p.role;
+    $('#aSave').onclick = async () => {
+      const r = await SB.rpc('admin_update_profile', { p_id: p.id, p_prefix: $('#aPf').value, p_prefix_color: $('#aPc').value, p_bio: $('#aBio').value, p_telegram: $('#aTg').value, p_badge: $('#aBd').value, p_role: $('#aRl').value, p_premium: $('#aPr').value ? $('#aPr').value + 'T23:59:59Z' : null });
+      r.error ? say('#aMsg', errMsg(r.error)) : (say('#aMsg', 'Saqlandi ✔', 1), ADM = null);
+    };
+    $('#aGen').onclick = () => { const a = 'abcdefghjkmnpqrstuvwxyz23456789'; $('#aPw').value = Array.from(crypto.getRandomValues(new Uint32Array(8)), n => a[n % a.length]).join('') };
+    $('#aPwSet').onclick = async () => {
+      const pw = $('#aPw').value.trim(); if (pw.length < 6) return say('#aPwMsg', 'Parol kamida 6 belgi bo\'lsin.');
+      const r = await SB.rpc('admin_set_password', { p_id: p.id, p_password: pw });
+      r.error ? say('#aPwMsg', 'Xato: ' + r.error.message) : say('#aPwMsg', `✔ Yangi parol qo'yildi. Foydalanuvchiga yuboring — login: ${p.username}, parol: ${pw}`, 1);
+    };
+    if ($('#aBlk')) $('#aBlk').onclick = async () => {
+      if (!confirm(p.blocked ? `${p.username} blokdan chiqarilsinmi?` : `${p.username} bloklansinmi? U saytga kira olmaydi.`)) return;
+      const r = await SB.rpc('admin_set_blocked', { p_id: p.id, p_blocked: !p.blocked }); r.error ? say('#aMsg2', 'Xato: ' + r.error.message) : (ADM = null, profile(p.username));
+    };
+    if ($('#aAvDel')) $('#aAvDel').onclick = async () => { const r = await SB.storage.from('avatars').remove([p.id + '/avatar.jpg']); r.error ? say('#aMsg2', 'Xato: ' + r.error.message) : profile(p.username) };
+    $('#aRst').onclick = async () => {
+      if (!confirm(p.username + ' ning barcha natijalari o\'chiriladi. Davom etasizmi?')) return;
+      const r = await SB.from('attempts').delete().eq('user_id', p.id); r.error ? say('#aMsg2', 'Xato: ' + r.error.message) : (ADM = null, profile(p.username));
+    };
+  }
+}
 async function loadAdm() {
   const [p, a] = await Promise.all([SB.from('profiles').select('*').order('created', { ascending: false }), SB.from('attempts').select('*').order('created', { ascending: false }).limit(5000)]);
   if (p.error || a.error) throw new Error((p.error || a.error).message);
@@ -278,44 +420,42 @@ const byUser = () => { const g = {}; ADM.attempts.forEach(a => (g[a.user_id] ??=
 async function admin() {
   if (!ADMIN) return location.hash = '#/';
   app.innerHTML = '<p class="mute">Yuklanmoqda…</p>';
-  try { await loadAdm() } catch (e) { return app.innerHTML = `<div class="card bad">Xato: ${esc(e.message)}. admin.sql ishga tushirilganmi?</div>` }
-  const g = byUser(), all = summary(ADM.attempts);
-  app.innerHTML = `<h1>Admin panel</h1><div class="tiles">${tile(ADM.profiles.length, 'foydalanuvchi')}${tile(all.tests, 'test')}${tile(all.q, 'javob')}${tile(all.acc + '%', "o'rtacha aniqlik")}</div>
-  <div class="card"><h2>Foydalanuvchilar</h2><div style="overflow-x:auto"><table><tr><th>Login</th><th>Ro'yxatdan o'tgan</th><th>Oxirgi faollik</th><th>Test</th><th>Aniqlik</th><th>O'zlashtirgan</th><th>Xato</th><th></th></tr>
-  ${ADM.profiles.map(p => { const sm = summary(g[p.id] || []); return `<tr><td>${esc(p.username)}${p.role == 'admin' ? '<span class="tag">admin</span>' : ''}${p.badge ? `<span class="tag">${esc(p.badge)}</span>` : ''}</td><td>${fmt(p.created)}</td><td>${fmt(p.last_active)}</td><td>${sm.tests}</td><td>${sm.acc}%</td><td>${sm.mastered}/${WORDS.length}</td><td>${sm.mistakes}</td><td><a href="#/admin/user/${p.id}">Batafsil</a></td></tr>` }).join('')}</table></div></div>`;
+  try { await loadAdm() } catch (e) { return app.innerHTML = `<div class="card bad">Xato: ${esc(e.message)}. profiles.sql ishga tushirilganmi?</div>` }
+  const g = byUser(), all = summary(ADM.attempts), now = Date.now();
+  const on = ADM.profiles.filter(p => now - new Date(p.last_active) < 180000).length;
+  const list = ADM.profiles.slice().sort((a, b) => new Date(b.last_active) - new Date(a.last_active));
+  const st = await SB.from('site_settings').select('value').eq('key', 'support_telegram').maybeSingle();
+  app.innerHTML = `<h1>Admin panel</h1><div class="tiles">${tile(ADM.profiles.length, 'foydalanuvchi')}${tile(on, 'hozir onlayn')}${tile(all.tests, 'test')}${tile(dur(totalSec(ADM.attempts)), "umumiy vaqt")}${tile(all.acc + '%', "o'rtacha aniqlik")}${tile(ADM.profiles.filter(p => p.blocked).length, 'bloklangan')}</div>
+  <div class="card"><h2>Foydalanuvchilar</h2><input type="text" id="q" placeholder="🔎 Login bo'yicha qidirish" style="max-width:320px">
+  <div style="overflow-x:auto"><table id="ut"><tr><th>Login</th><th>Oxirgi faollik</th><th>Ro'yxatdan o'tgan</th><th>Test</th><th>Vaqt</th><th>Aniqlik</th><th>Xato</th><th></th></tr>
+  ${list.map(p => { const at = g[p.id] || [], sm = summary(at); return `<tr data-n="${esc(p.username)}"><td>${nameHtml(p)}${p.blocked ? '<span class="tag" style="background:var(--bad)">bloklangan</span>' : ''}</td><td>${ago(p.last_active)}</td><td>${fmtD(p.created)}</td><td>${sm.tests}</td><td>${dur(totalSec(at))}</td><td>${sm.acc}%</td><td>${sm.mistakes}</td><td style="white-space:nowrap"><a href="#/u/${encodeURIComponent(p.username)}">Profil</a> · <a href="#/admin/user/${p.id}">Statistika</a></td></tr>` }).join('')}</table></div></div>
+  <div class="card"><h2>Sozlamalar</h2><label>"Parolni unutdingizmi?" tugmasi uchun Telegram manzili<input type="text" id="sTg" placeholder="https://t.me/username yoki @username" value="${esc(st.data?.value || '')}"></label>
+  <p class="row" style="gap:10px"><button id="sSave">Saqlash</button><span id="sMsg"></span></p></div>`;
+  $('#q').oninput = e => { const v = e.target.value.trim().toLowerCase(); document.querySelectorAll('#ut tr[data-n]').forEach(r => r.hidden = v && !r.dataset.n.includes(v)) };
+  $('#sSave').onclick = async () => {
+    let v = $('#sTg').value.trim(); if (/^@?[A-Za-z0-9_]{5,32}$/.test(v)) v = 'https://t.me/' + v.replace('@', '');
+    const m = $('#sMsg'); if (v && !tgOk(v)) { m.className = 'bad'; return m.textContent = 'Manzil noto\'g\'ri: https://t.me/username yoki @username yozing.' }
+    const r = await SB.from('site_settings').upsert({ key: 'support_telegram', value: v }); m.className = r.error ? 'bad' : 'ok'; m.textContent = r.error ? 'Xato: ' + r.error.message : 'Saqlandi ✔'; $('#sTg').value = v;
+  };
 }
 async function adminUser(id) {
   if (!ADMIN) return location.hash = '#/';
   if (!ADM) try { await loadAdm() } catch (e) { return location.hash = '#/admin' }
   const p = ADM.profiles.find(x => x.id == id); if (!p) return location.hash = '#/admin';
   const att = ADM.attempts.filter(a => a.user_id == id), sm = summary(att), ws = mistakeIds(att).map(i => WMAP[i]).filter(Boolean);
-  app.innerHTML = `<p><a href="#/admin">← Admin</a></p><h1>${esc(p.username)}${p.role == 'admin' ? '<span class="tag">admin</span>' : ''}${p.badge ? `<span class="tag">${esc(p.badge)}</span>` : ''}</h1>
+  app.innerHTML = `<p><a href="#/admin">← Admin</a></p><h1>${nameHtml(p)}</h1><p class="mute">Oxirgi faollik: ${ago(p.last_active)} · Umumiy vaqt: ${dur(totalSec(att))}</p>
   <div class="tiles">${tile(sm.tests, 'testlar')}${tile(sm.acc + '%', "to'g'ri javob")}${tile(sm.mastered + '/' + WORDS.length, "o'zlashtirilgan")}${tile(sm.mistakes, 'xatolar')}</div>
-  <div class="card"><h2>Boshqaruv</h2><label>Rol <select id="role"><option value="user">user</option><option value="admin">admin</option></select></label>
-  <label>Belgi (masalan VIP) <input type="text" id="bdg" maxlength="12" value="${esc(p.badge || '')}"></label>
-  <label>Premium muddati <input type="date" id="prem" value="${p.premium_until ? p.premium_until.slice(0, 10) : ''}"></label>
-  <p><button id="sv">Saqlash</button> <button class="alt" id="rst">Natijalarini o'chirish</button> <span id="msg"></span></p></div>
+  <p><a class="btn" href="#/u/${encodeURIComponent(p.username)}">Profilni tahrirlash, bloklash, parol →</a></p>
   <div class="card"><h2>Darslar bo'yicha</h2><table>${UHf()}${unitRows(att)}</table></div>
   <div class="card"><h2>Xato so'zlar (${ws.length})</h2>${ws.length ? `<table>${ws.map(w => `<tr><td>L${w.u}</td><td>${w.e} ${esc(w.de)}</td><td>${esc(w.uz)}</td></tr>`).join('')}</table>` : '<span class="mute">Xato yo\'q</span>'}</div>
   <div class="card"><h2>Test tarixi</h2>${att.length ? `<table><tr><th>Sana</th><th>Darslar</th><th>Natija</th><th></th></tr>${histRows(att)}</table>` : '<span class="mute">Hali test yo\'q</span>'}</div>`;
-  $('#role').value = p.role;
-  const say = (t, c) => { $('#msg').textContent = t; $('#msg').className = c };
-  $('#sv').onclick = async () => {
-    const r = await SB.from('profiles').update({ role: $('#role').value, badge: $('#bdg').value.trim() || null, premium_until: $('#prem').value ? $('#prem').value + 'T23:59:59Z' : null }).eq('id', id).select().single();
-    if (r.error) say('Xato: ' + r.error.message, 'bad'); else { Object.assign(p, r.data); say('Saqlandi ✔', 'ok') }
-  };
-  $('#rst').onclick = async () => {
-    if (!confirm(p.username + ' ning barcha natijalari o\'chiriladi. Davom etasizmi?')) return;
-    const r = await SB.from('attempts').delete().eq('user_id', id);
-    if (r.error) return say('Xato: ' + r.error.message, 'bad'); ADM.attempts = ADM.attempts.filter(a => a.user_id != id); adminUser(id);
-  };
 }
 function route() {
   const [, r, p, q] = (location.hash || '#/').split('/'); app.onclick = null; app.classList.toggle('wide', !ME); nav();
   if (!ME) return authView(r == 'register');
   if (r == 'quiz') quiz(); else if (r == 'vocab') { S.onlyM = p == 'm'; if (p == 'm') S.units = new Set(UNITS); setup() }
   else if (r == 'words') words(); else if (r == 'results') results(); else if (r == 'result') result(p); else if (r == 'mistakes') mistakes();
-  else if (r == 'admin') (p == 'user' ? adminUser(q) : admin()); else home();
+  else if (r == 'admin') (p == 'user' ? adminUser(q) : admin()); else if (r == 'u') profile(p); else if (r == 'me') profile(ME); else home();
 }
 window.addEventListener('hashchange', route);
 DB.init().then(route).catch(e => app.innerHTML = '<div class="card bad">Xato: ' + esc(e.message) + '</div>');

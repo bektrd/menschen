@@ -13,12 +13,13 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 | Fayl | Vazifasi |
 |---|---|
 | `index.html` | Asosiy CSS (sokin, muted ranglar, dark mode), skriptlarni ulaydi. supabase-js UMD versiyasi aniq pin qilingan |
-| `app.js` | Butun ilova: hash-router (`#/`, `#/vocab`, `#/vocab/m`, `#/words`, `#/quiz`, `#/result/<id>`, `#/results`, `#/mistakes`, `#/admin`, `#/admin/user/<id>`) |
+| `app.js` | Butun ilova: hash-router (`#/`, `#/vocab`, `#/vocab/m`, `#/words`, `#/quiz`, `#/result/<id>`, `#/results`, `#/mistakes`, `#/me`, `#/u/<username>`, `#/admin`, `#/admin/user/<id>`) |
 | `bg.js` | Jonli fon (osmon, shahar siluetlari, fasl zarrachalari) va kun/tun tugmasi; `window.BG`. Sinash: `?season=spring\|summer\|autumn\|winter` |
 | `assets/` | Rasmlar: `logo.png` (diePerspektive logotipi, nav va favicon), `hero.jpg` (login sahifasidagi rasm) |
 | `vocab.js` | `window.VOCAB = [{id,u,de,uz,ru,en,e}]` — u=dars (1–12), e=emoji |
 | `config.js` | `SUPABASE_URL`, `SUPABASE_KEY` (publishable — ochiq kalit, maxfiy emas) |
 | `supabase.sql`, `admin.sql` | Baza sxemasi (SQL Editor'da qo'lda ishga tushirilgan) |
+| `profiles.sql` | Profil, prefiks, blok, parol tiklash, avatar ombori, `site_settings`. Qayta ishga tushirish xavfsiz |
 
 ## Qoidalar
 1. **`vocab.js`: yangi so'zlarni faqat OXIRIGA qo'shing, mavjud `id`larni hech qachon o'zgartirmang yoki qayta ishlatmang.** Natijalar so'zlarga `id` orqali bog'langan.
@@ -31,10 +32,19 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 ## Baza (Supabase)
 - `attempts(id, user_id, username, created, units, mode, direction, total, correct, answers jsonb)` — `answers`: `[{id, d:'uz-de'|'de-ru'|..., g, ok}]`
 - `profiles(id, username, created, last_active, role 'user'|'admin', badge, premium_until)` — ro'yxatdan o'tganda trigger bilan yaratiladi
-- RPC: `is_admin()`, `touch_active()`, `leaderboard()`
+- `profiles` qo'shimcha ustunlari: `prefix, prefix_color, prefix_day, prefix_count, bio, telegram, avatar_v, blocked`; `attempts.duration` (soniya)
+- `site_settings(key, value)` — hamma o'qiydi, faqat admin yozadi (`support_telegram`)
+- RPC: `is_admin()`, `touch_active()`, `leaderboard()` (bloklanganlarsiz, vaqt bilan), `get_profile`, `set_prefix`, `update_my_profile`, `set_my_avatar`, `admin_update_profile`, `admin_set_blocked`, `admin_set_password`
+- Storage: `avatars` bucket, har kim faqat `<uid>/` papkasiga, maks. 300 KB, JPEG/WebP
 - Login `username@menschen.app` ko'rinishidagi soxta email bilan ishlaydi ("Confirm email" o'chirilgan).
+
+## Profil, prefiks, blok, parol
+- **Profil** (`#/me`, `#/u/<username>`): bio (≤300 belgi), Telegram (`@user` yoki `https://t.me/user`), avatar, statistika (testlar, savollar, to'g'ri javoblar, umumiy vaqt). `get_profile` parol/email qaytarmaydi; `premium_until` faqat egasi va adminga ko'rinadi.
+- **Prefiks**: ≤12 belgi, rang `#rrggbb`. **Kuniga 3 marta** (Toshkent vaqti bo'yicha), tekshiruv `set_prefix` da serverda. `admin`, `moderator`, `support` kabi so'zlar faqat adminga. Admin cheklovsiz o'zgartiradi.
+- **Blok**: `admin_set_blocked` — `profiles.blocked` + `auth.users.banned_until = infinity`, ya'ni saytga kira olmaydi, natija saqlay olmaydi, reytingda ko'rinmaydi. Admin o'zini bloklay olmaydi.
+- **Parol tiklash**: email yo'q, shuning uchun "Parolni unutdingizmi?" admin Telegram'iga yo'naltiradi (`site_settings.support_telegram`). Admin `admin_set_password` bilan yangi parol qo'yadi (≥6 belgi); eski parolni hech kim ko'ra olmaydi.
 
 ## Holat va keyingi ishlar
 - Tayyor: 357 so'z (12 dars, uz/ru/en tarjimalar), 3 tilli UI, test sozlamalari, xatolar ustida ishlash, natijalar, reyting, admin panel (rol, belgi, premium muddati, natijalarni o'chirish).
 - Tarjimalar Claude tomonidan yozilgan, to'liq tekshirilmagan.
-- Keyingi: premium nimani ochishini hal qilish; Arbeitsbuch so'zlarini qo'shish; admin panelini 3 tilga o'tkazish; foydalanuvchini o'chirish/parol tiklash (Edge Function kerak).
+- Keyingi: premium nimani ochishini hal qilish; Arbeitsbuch so'zlarini qo'shish; admin panelini 3 tilga o'tkazish; foydalanuvchini o'chirish (Edge Function kerak).
