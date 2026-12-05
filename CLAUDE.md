@@ -14,7 +14,6 @@ Menschen A1.1 (Kursbuch) darsligining so'zlarini yodlash uchun test sayti.
 |---|---|
 | `index.html` | Asosiy CSS (sokin, muted ranglar, dark mode), skriptlarni ulaydi. supabase-js UMD versiyasi aniq pin qilingan |
 | `app.js` | Butun ilova: hash-router (`#/`, `#/vocab`, `#/vocab/m`, `#/words`, `#/quiz`, `#/result/<id>`, `#/results`, `#/mistakes`, `#/admin`, `#/admin/user/<id>`) |
-| `bg.js` | Jonli fon (Alp tog'lari, qal'a, archazor): fasllar (qish/bahor/yoz/kuz zarrachalari va urg'u rangi), Rojdestvo bozori sanasi (`MARKET_FROM`/`MARKET_TO`, hozir 1-dekabr – 1-yanvar), kun/tun rejimi va animatsiya tugmasi uchun `window.BG`. Sinash: `?season=winter\|spring\|summer\|autumn`, `?market=1\|0` |
 | `vocab.js` | `window.VOCAB = [{id,u,de,uz,ru,en,e}]` — u=dars (1–12), e=emoji |
 | `config.js` | `SUPABASE_URL`, `SUPABASE_KEY` (publishable — ochiq kalit, maxfiy emas) |
 | `supabase.sql`, `admin.sql` | Baza sxemasi (SQL Editor'da qo'lda ishga tushirilgan) |
