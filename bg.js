@@ -12,14 +12,15 @@
   let fx = get('mz_fx', reduce ? '0' : '1') == '1';
 
   const BASE = {
-    light: { top: '#d6e7f5', bot: '#eef5fb', orb: 'rgba(255,255,255,.55)', sil: ['#dce8f3', '#cadcec'], flag: ['#2a2a2a', '#cc3a32', '#eebc39'], flagA: .88, stars: 0 },
-    dark: { top: '#0b1424', bot: '#15233a', orb: 'rgba(143,179,224,.07)', sil: ['#18253c', '#1f2f4b'], flag: ['#04060a', '#b3352f', '#d6a733'], flagA: .7, stars: 1 }
+    // palitra: #0F1F17 · #1E3A2E · #3E5A3F · #6B7F67 · #C7CBB8 · #3D4337
+    light: { top: '#dde3d0', bot: '#eef0e7', orb: 'rgba(255,255,244,.6)', glow: 'rgba(214,236,120,.20)', sil: ['#d5dbc6', '#c4cbb2'], flag: ['#3D4337', '#b9473f', '#d9b04a'], flagA: .78, stars: 0 },
+    dark: { top: '#0b1712', bot: '#17291f', orb: 'rgba(199,203,184,.06)', glow: 'rgba(196,230,110,.10)', sil: ['#19301f', '#203a2a'], flag: ['#0a120d', '#9c3a33', '#c49a3e'], flagA: .6, stars: 1 }
   };
   const SEAS = {
-    winter: { icon: '❄️', p: 'snow', dark: { col: '226,236,250', acc: '#8fb3e0' }, light: { col: '78,118,166', acc: '#3f6593' } },
-    spring: { icon: '🌸', p: 'petal', dark: { col: '236,170,196', acc: '#e8a3bd' }, light: { col: '214,120,158', acc: '#a8557a' } },
-    summer: { icon: '✨', p: 'glow', dark: { col: '255,214,120', acc: '#8fd1b6' }, light: { col: '255,255,255', acc: '#3d7c67' } },
-    autumn: { icon: '🍂', p: 'leaf', dark: { col: '222,150,84', acc: '#e3a66b' }, light: { col: '196,112,50', acc: '#a5622a' } }
+    winter: { icon: '❄️', p: 'snow', dark: { col: '232,238,222', acc: '#a9c29a' }, light: { col: '96,118,92', acc: '#3E5A3F' } },
+    spring: { icon: '🌸', p: 'petal', dark: { col: '236,170,196', acc: '#a9c29a' }, light: { col: '214,120,158', acc: '#3E5A3F' } },
+    summer: { icon: '✨', p: 'glow', dark: { col: '255,214,120', acc: '#a9c29a' }, light: { col: '255,255,255', acc: '#3E5A3F' } },
+    autumn: { icon: '🍂', p: 'leaf', dark: { col: '222,150,84', acc: '#a9c29a' }, light: { col: '196,112,50', acc: '#3E5A3F' } }
   };
   const pal = () => Object.assign({}, BASE[theme], SEAS[SEASON][theme]);
   const hexA = (h, a) => `rgba(${parseInt(h.slice(1, 3), 16)},${parseInt(h.slice(3, 5), 16)},${parseInt(h.slice(5, 7), 16)},${a})`;
@@ -70,7 +71,7 @@
     const fg = el('g', { fill: 'none', 'stroke-width': 31, opacity: c.flagA }, flag);
     c.flag.forEach((col, k) => el('path', { d: `M-20 ${236 + k * 30} C 230 ${232 + k * 29} 430 ${150 + k * 27} 640 ${32 + k * 31}`, stroke: col }, fg));
     // ranglar
-    host.style.background = `linear-gradient(180deg, ${c.top} 0%, ${c.bot} 72%)`; orb.style.background = c.orb;
+    host.style.background = `radial-gradient(ellipse 45% 38% at 0% 42%, ${c.glow}, transparent 70%), radial-gradient(ellipse 40% 34% at 100% 68%, ${c.glow}, transparent 70%), linear-gradient(180deg, ${c.top} 0%, ${c.bot} 72%)`; orb.style.background = c.orb;
     const root = document.documentElement; root.dataset.theme = theme;
     root.style.setProperty('--acc', c.acc); root.style.setProperty('--glow', hexA(c.acc, .45)); root.style.background = c.bot;
     layout();

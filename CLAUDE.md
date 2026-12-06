@@ -17,10 +17,12 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 | `bg.js` | Jonli fon (osmon, shahar siluetlari, fasl zarrachalari) va kun/tun tugmasi; `window.BG`. Sinash: `?season=spring\|summer\|autumn\|winter` |
 | `assets/` | Rasmlar: `logo.png` (diePerspektive logotipi, nav va favicon), `hero.jpg` (login sahifasidagi rasm) |
 | `vocab.js` | `window.VOCAB = [{id,u,de,uz,ru,en,e}]` — u=dars (1–12), e=emoji |
+| `grammar.js` | `window.GRAMMAR` — lektionlar bo'yicha grammatika qoidalari va mashqlar (pastda "Grammatika" bo'limi) |
 | `config.js` | `SUPABASE_URL`, `SUPABASE_KEY` (publishable — ochiq kalit, maxfiy emas) |
 | `supabase.sql`, `admin.sql` | Baza sxemasi (SQL Editor'da qo'lda ishga tushirilgan) |
 | `profiles.sql` | Profil, prefiks, blok, parol tiklash, avatar ombori, `site_settings`. Qayta ishga tushirish xavfsiz |
 | `account.sql` | Prefiks limitini olib tashlaydi, login o'zgartirish (`change_username`, `admin_rename`). `profiles.sql` dan keyin ishga tushiriladi |
+| `panel.sql` | Reyting turlari (`leaderboard(p_kind)`), `admin_set_role`, `admin_delete_user`. `account.sql` dan keyin |
 
 ## Qoidalar
 1. **`vocab.js`: yangi so'zlarni faqat OXIRIGA qo'shing, mavjud `id`larni hech qachon o'zgartirmang yoki qayta ishlatmang.** Natijalar so'zlarga `id` orqali bog'langan.
@@ -61,3 +63,21 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Login: user 24 soatda 1 marta (`change_username`), admin cheklovsiz (`admin_rename`). Login o'zgarganda `auth.users.email` ham `<login>@menschen.app` ga o'zgaradi.
 - Parol: admin `admin_set_password` bilan vaqtinchalik parol qo'yadi, user profilida joriy parolni kiritib o'zinikiga almashtiradi (`auth.updateUser`).
 - Ro'yxatdan o'tishda faqat 6+ belgili parol va 2 marta kiritish talab qilinadi. Login: 3–20 ta lotin harf, raqam, `_ . -`.
+
+## Grammatika (grammar.js)
+- `window.GRAMMAR['a1.1'] = [{ u, name, points: [{ t, x, tbl, ex, tip }], mc, fill }]`. Tushuntirish va mashqlar mustaqil yozilgan (kitobdan ko'chirilmagan).
+- `t / x / tip` = `{ uz, ru, en }` (HTML: `<b>`, `<i>`, `<br>`). `ex` = `[nemischa, uz, ru, en]`. `tbl` = `{ h: [...], r: [[...]] }`.
+- `mc`: `[savol_bilan_'___', [variantlar], to'g'ri_indeks]`. `fill`: `[savol, 'javob|muqobil_javob']` (umlaut o'rniga ae/oe/ue ham qabul qilinadi).
+- Yangi darslik grammatikasi: `GRAMMAR['a1.2'] = [...]` qo'shing va `BOOKS` dagi `soon` ni olib tashlang.
+- Yo'llar: `#/grammar` darsliklar, `#/grammar/<id>` lektionlar, `#/grammar/<id>/<u>` qoida + mashqlar (A: tanlash, B: to'ldirish, C: test).
+- Test natijasi `attempts` ga `mode: 'grammar'`, `direction: <kitob id>`, `units: 'A1.1 · L6'` bilan saqlanadi; `answers` ichida `{ d: 'g', q, a, g, ok }`.
+
+## Reyting va admin (panel.sql)
+- `leaderboard(p_kind)`: `'all' | 'vocab' | 'grammar'`. Tablar: 🔥 Umumiy, 📚 Wortschatz, ✍️ Grammatik; top-3 da stiker, onlayn nuqta (`last_active` < 3 daqiqa).
+- Admin foydalanuvchi sahifasi (`#/admin/user/<id>`): `admin_set_role`, `admin_set_blocked`, `admin_set_password`, `admin_delete_user`, natijalarni o'chirish.
+
+## Interfeys
+- Har sahifada "← Orqaga" (`#crumb`, `route()` ichidagi `par` xaritasi). Testdan chiqishda tasdiq so'raladi.
+- Foydalanuvchi menyusi: nav'dagi ism → Profilim, Natijalarim, Parolni o'zgartirish (`#/me/pw`), Admin, Chiqish.
+- Yuklanish oynasi: `#loader` (sahifa ochilganda ko'rinadi), `busy()` / `withBusy(promise)` tarmoq so'rovlarida.
+- Palitra: #0F1F17 · #1E3A2E · #3E5A3F · #6B7F67 · #C7CBB8 · #3D4337 (`index.html` CSS o'zgaruvchilari va `bg.js` BASE).
