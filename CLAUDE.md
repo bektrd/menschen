@@ -20,6 +20,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 | `config.js` | `SUPABASE_URL`, `SUPABASE_KEY` (publishable — ochiq kalit, maxfiy emas) |
 | `supabase.sql`, `admin.sql` | Baza sxemasi (SQL Editor'da qo'lda ishga tushirilgan) |
 | `profiles.sql` | Profil, prefiks, blok, parol tiklash, avatar ombori, `site_settings`. Qayta ishga tushirish xavfsiz |
+| `account.sql` | Prefiks limitini olib tashlaydi, login o'zgartirish (`change_username`, `admin_rename`). `profiles.sql` dan keyin ishga tushiriladi |
 
 ## Qoidalar
 1. **`vocab.js`: yangi so'zlarni faqat OXIRIGA qo'shing, mavjud `id`larni hech qachon o'zgartirmang yoki qayta ishlatmang.** Natijalar so'zlarga `id` orqali bog'langan.
@@ -40,7 +41,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 
 ## Profil, prefiks, blok, parol
 - **Profil** (`#/me`, `#/u/<username>`): bio (≤300 belgi), Telegram (`@user` yoki `https://t.me/user`), avatar, statistika (testlar, savollar, to'g'ri javoblar, umumiy vaqt). `get_profile` parol/email qaytarmaydi; `premium_until` faqat egasi va adminga ko'rinadi.
-- **Prefiks**: ≤12 belgi, rang `#rrggbb`. **Kuniga 3 marta** (Toshkent vaqti bo'yicha), tekshiruv `set_prefix` da serverda. `admin`, `moderator`, `support` kabi so'zlar faqat adminga. Admin cheklovsiz o'zgartiradi.
+- **Prefiks**: ≤12 belgi, rang `#rrggbb`. Limit yo'q (`account.sql` dan keyin), tekshiruv `set_prefix` da serverda. `admin`, `moderator`, `support` kabi so'zlar faqat adminga. Admin cheklovsiz o'zgartiradi.
 - **Blok**: `admin_set_blocked` — `profiles.blocked` + `auth.users.banned_until = infinity`, ya'ni saytga kira olmaydi, natija saqlay olmaydi, reytingda ko'rinmaydi. Admin o'zini bloklay olmaydi.
 - **Parol tiklash**: email yo'q, shuning uchun "Parolni unutdingizmi?" admin Telegram'iga yo'naltiradi (`site_settings.support_telegram`). Admin `admin_set_password` bilan yangi parol qo'yadi (≥6 belgi); eski parolni hech kim ko'ra olmaydi.
 
@@ -48,3 +49,15 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Tayyor: 357 so'z (12 dars, uz/ru/en tarjimalar), 3 tilli UI, test sozlamalari, xatolar ustida ishlash, natijalar, reyting, admin panel (rol, belgi, premium muddati, natijalarni o'chirish).
 - Tarjimalar Claude tomonidan yozilgan, to'liq tekshirilmagan.
 - Keyingi: premium nimani ochishini hal qilish; Arbeitsbuch so'zlarini qo'shish; admin panelini 3 tilga o'tkazish; foydalanuvchini o'chirish (Edge Function kerak).
+
+## Darsliklar (Wortschatz bo'limlari)
+- `vocab.js` boshida `window.BOOKS` ro'yxati bor: `{ id: 'a1.1', name: 'Menschen', level: 'A1.1' }`. `soon: true` bo'lsa, kartochka "Tez orada" bo'lib turadi va ochilmaydi.
+- Yangi darslik qo'shish: `BOOKS` dagi yozuvdan `soon` ni olib tashlang, so'zlarni `VOCAB` oxiriga yangi `id` bilan va `"b": "a1.2"` bilan qo'shing. `b` yo'q so'zlar birinchi darslikka tegishli.
+- Dars mavzulari (`TT`) faqat birinchi darslik uchun. Boshqa darsliklar uchun `BOOKS` yozuviga `topics: { uz: {13: '...'}, ru: {...}, en: {...} }` qo'shing.
+- Yo'llar: `#/vocab` darsliklar ro'yxati, `#/vocab/<id>` test sozlamalari, `#/vocab/<id>/m` faqat xatolar, `#/words/<id>` so'zlar ro'yxati.
+
+## Akkaunt qoidalari (account.sql)
+- Prefiksni cheklovsiz o'zgartirish mumkin (kunlik limit olib tashlangan).
+- Login: user 24 soatda 1 marta (`change_username`), admin cheklovsiz (`admin_rename`). Login o'zgarganda `auth.users.email` ham `<login>@menschen.app` ga o'zgaradi.
+- Parol: admin `admin_set_password` bilan vaqtinchalik parol qo'yadi, user profilida joriy parolni kiritib o'zinikiga almashtiradi (`auth.updateUser`).
+- Ro'yxatdan o'tishda faqat 6+ belgili parol va 2 marta kiritish talab qilinadi. Login: 3–20 ta lotin harf, raqam, `_ . -`.

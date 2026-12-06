@@ -1,7 +1,12 @@
 const $ = s => document.querySelector(s), app = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const WORDS = window.VOCAB, WMAP = Object.fromEntries(WORDS.map(w => [w.id, w]));
-const UNITS = [...new Set(WORDS.map(w => w.u))].sort((a, b) => a - b);
+const BOOKS = (window.BOOKS && window.BOOKS.length) ? window.BOOKS : [{ id: 'a1.1', name: 'Menschen', level: 'A1.1' }];
+const bookOf = w => w.b || BOOKS[0].id, BMAP = Object.fromEntries(BOOKS.map(b => [b.id, b]));
+const bookName = id => { const b = BMAP[id] || BOOKS[0]; return `${b.name} ${b.level}` };
+const bookWords = id => WORDS.filter(w => bookOf(w) == id);
+const unitsOf = id => [...new Set(bookWords(id).map(w => w.u))].sort((a, b) => a - b);
+const UNITS = unitsOf(BOOKS[0].id);
 const SB = (window.SUPABASE_URL && window.supabase) ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 let ME = null, ADMIN = false, ATT = [], QZ = null, PROF = null, UID = null, ADM = null, BLOCKED = false;
 document.head.insertAdjacentHTML('beforeend', `<style>
@@ -28,7 +33,7 @@ const T = {
   logout: "Chiqish|Выйти|Log out", hello: "Salom|Привет|Hello",
   sub: "Bugun nimani o'rganamiz? Bo'limni tanlang.|Что учим сегодня? Выберите раздел.|What shall we learn today? Pick a section.",
   tTests: "testlar|тесты|tests", tAcc: "to'g'ri javob|верных ответов|accuracy", tMastered: "o'zlashtirilgan|выучено|mastered", tMist: "xatolar|ошибки|mistakes",
-  vocab: "Lug'at|Словарь|Vocabulary", vocabSub: "{n} so'z · Lektion 1–12|{n} слов · Lektion 1–12|{n} words · Lektion 1–12",
+  vocab: "Lug'at|Словарь|Vocabulary", vocabSub: "Menschen {b} · {n} so'z|Menschen {b} · {n} слов|Menschen {b} · {n} words",
   mistCard: "Xatolar ustida ishlash|Работа над ошибками|Review mistakes", mistSub: "{n} ta xato so'z|Слов с ошибками: {n}|{n} words to review",
   results: "Natijalarim|Мои результаты|My results", nTests: "{n} ta test|Тестов: {n}|{n} tests", admin: "Admin|Админ|Admin",
   leader: "🏆 Reyting|🏆 Рейтинг|🏆 Leaderboard",
@@ -65,7 +70,7 @@ const T = {
   haveAcc: "Hisobingiz bormi?|Уже есть аккаунт?|Already have an account?", showPw: "Parolni ko'rsatish|Показать пароль|Show password",
   profile: "Profil|Профиль|Profile", profileSub: "Prefiks, bio, Telegram va rasm|Префикс, био, Telegram и фото|Prefix, bio, Telegram and photo",
   hTime: "Vaqt|Время|Time", tTime: "o'qish vaqti|время учёбы|study time",
-  dHM: "{h} soat {m} daq|{h} ч {m} мин|{h}h {m}m", dM: "{m} daq|{m} мин|{m}m",
+  durHM: "{h} soat {m} daq|{h} ч {m} мин|{h}h {m}m", durM: "{m} daq|{m} мин|{m}m",
   online: "onlayn|в сети|online", agoM: "{n} daq oldin|{n} мин назад|{n}m ago", agoH: "{n} soat oldin|{n} ч назад|{n}h ago", agoD: "{n} kun oldin|{n} дн. назад|{n}d ago",
   viewProfile: "Profilni ko'rish|Открыть профиль|View profile", editProfile: "Profilni ko'rish va tahrirlash|Открыть и редактировать|View and edit profile",
   leaderSub: "Eng faol 10 ta o'quvchi: testlar soni bo'yicha|10 самых активных учеников по числу тестов|The 10 most active learners, by tests taken",
@@ -87,6 +92,16 @@ const T = {
   blocked: "Hisobingiz bloklangan. Savollar bo'lsa, adminga murojaat qiling.|Ваш аккаунт заблокирован. По вопросам обратитесь к администратору.|Your account is blocked. Contact the admin if you have questions.",
   notFound: "Profil topilmadi.|Профиль не найден.|Profile not found.", localOnly: "Profil Supabase ulanganda ishlaydi.|Профиль работает при подключённом Supabase.|Profiles need Supabase to be connected.",
   bannedLabel: "bloklangan|заблокирован|blocked",
+  booksSub: "Darslikni tanlang|Выберите учебник|Choose a textbook", soon: "Tez orada|Скоро|Coming soon", backBooks: "← Darsliklar|← Учебники|← Textbooks",
+  lessonsN: "Lektion {a}–{b} · {w} so'z|Lektion {a}–{b} · {w} слов|Lektion {a}–{b} · {w} words",
+  lblLogin: "Login|Логин|Username", lblPass: "Parol|Пароль|Password", lblPassHint: "(kamida 6 belgi)|(минимум 6 символов)|(at least 6 characters)", lblPass2: "Parolni takrorlang|Повторите пароль|Repeat password",
+  pwMismatch: "Parollar bir xil emas.|Пароли не совпадают.|The passwords don't match.", pwShort: "Parol kamida 6 belgi bo'lsin.|Пароль — минимум 6 символов.|Use at least 6 characters.",
+  pwTitle: "Parolni o'zgartirish|Смена пароля|Change password", pwHint: "Admin sizga vaqtinchalik parol bergan bo'lsa, uni shu yerda o'zingiznikiga almashtiring.|Если админ выдал временный пароль, смените его здесь на свой.|If the admin gave you a temporary password, replace it with your own here.",
+  pwChange: "Parolni o'zgartirish|Изменить пароль|Change password",
+  pwCur: "Joriy parol|Текущий пароль|Current password", pwNew: "Yangi parol|Новый пароль|New password", pwWrongCur: "Joriy parol noto'g'ri.|Текущий пароль неверный.|The current password is wrong.", pwDone: "Parol o'zgartirildi ✔|Пароль изменён ✔|Password changed ✔",
+  loginChange: "Loginni o'zgartirish|Сменить логин|Change username", loginRule: "Loginni 24 soatda 1 marta o'zgartirish mumkin. Keyin saytga yangi login bilan kirasiz.|Логин можно менять раз в 24 часа. Затем входите с новым логином.|You can change your username once every 24 hours. You'll log in with the new one afterwards.",
+  loginNext: "Keyingi o'zgartirish: {d}|Следующая смена: {d}|Next change: {d}", loginDone: "Login o'zgartirildi ✔ Endi {u} bilan kirasiz.|Логин изменён ✔ Теперь входите как {u}.|Username changed ✔ Log in as {u} from now on.",
+  e_username_wait: "Loginni {d} dan keyin o'zgartira olasiz.|Сменить логин можно после {d}.|You can change your username after {d}.", e_username_taken: "Bu login band.|Этот логин занят.|That username is taken.",
   themeT: "Kun / tun rejimi|Дневной / ночной режим|Day / night mode", fxT: "Fon animatsiyasi|Анимация фона|Background animation",
   hDate: "Sana|Дата|Date", hRes: "Natija|Результат|Result", view: "ko'rish|смотреть|view"
 };
@@ -96,7 +111,7 @@ const TT = {
   ru: {1:"Приветствия, страны, алфавит",2:"Профессии, семейное положение, числа",3:"Семья и языки",4:"Мебель, прилагательные, цены",5:"Цвета, предметы, материалы",6:"Офис и компьютер",7:"Досуг, хобби",8:"Дни недели, время суток, часы",9:"Еда и напитки",10:"Транспорт и путешествия",11:"Повседневные дела",12:"Времена года, месяцы, праздники"},
   en: {1:"Greetings, countries, alphabet",2:"Jobs, marital status, numbers",3:"Family and languages",4:"Furniture, adjectives, prices",5:"Colours, objects, materials",6:"Office and computer",7:"Free time, hobbies",8:"Weekdays, times of day, clock",9:"Food and drinks",10:"Transport and travel",11:"Daily routines",12:"Seasons, months, holidays"}
 };
-const title = u => TT[LANG][u] || '';
+const title = (u, b = BOOKS[0].id) => BMAP[b]?.topics?.[LANG]?.[u] || (b == BOOKS[0].id ? TT[LANG][u] : '') || '';
 
 /* ---------- ma'lumotlar qatlami: Supabase yoki lokal ---------- */
 const LS = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } };
@@ -109,12 +124,12 @@ const DB = {
       ME = u ? (u.user_metadata?.username || u.email.split('@')[0]) : null;
       if (ME) { const r = await SB.from('profiles').select('*').eq('id', UID).maybeSingle(); PROF = r.data || null;
         if (PROF?.blocked) { await SB.auth.signOut(); ME = null; UID = null; PROF = null; BLOCKED = true; return }
-        ADMIN = PROF?.role == 'admin'; SB.rpc('touch_active').then(() => {}) }
+        if (PROF?.username) ME = PROF.username; ADMIN = PROF?.role == 'admin'; SB.rpc('touch_active').then(() => {}) }
     } else ME = localStorage.getItem('mz_me');
     if (ME) await DB.load();
   },
   async signUp(u, p) {
-    if (SB) { const { error } = await SB.auth.signUp({ email: mail(u), password: p, options: { data: { username: u } } }); if (error) throw error; return DB.signIn(u, p) }
+    if (SB) { const { error } = await SB.auth.signUp({ email: mail(u), password: p, options: { data: { username: u } } }); if (error) throw new Error(/registered|exists/i.test(error.message) ? t('taken') : error.message); return DB.signIn(u, p) }
     const us = LS('mz_users', {}); if (us[u]) throw new Error(t('taken'));
     us[u] = await sha(p); localStorage.setItem('mz_users', JSON.stringify(us)); localStorage.setItem('mz_me', u); ME = u;
   },
@@ -155,7 +170,7 @@ const mistakeIds = att => Object.entries(stats(att)).filter(([, v]) => v.w > v.r
 const p2 = n => String(n).padStart(2, '0'), fmtD = d => { d = new Date(d); return `${p2(d.getDate())}.${p2(d.getMonth() + 1)}.${d.getFullYear()}` };
 const fmt = d => { const x = new Date(d); return `${fmtD(x)} ${p2(x.getHours())}:${p2(x.getMinutes())}` };
 const pct = a => a.total ? Math.round(100 * a.correct / a.total) : 0;
-const dur = s => { s = Math.round(s || 0); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? t('dHM', { h, m }) : t('dM', { m }) };
+const dur = s => { s = Math.round(s || 0); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? t('durHM', { h, m }) : t('durM', { m }) };
 const ago = d => { if (!d) return '—'; const m = (Date.now() - new Date(d)) / 60000; if (m < 3) return `<span class="ok">● ${t('online')}</span>`; if (m < 60) return t('agoM', { n: Math.max(1, Math.round(m)) }); if (m < 1440) return t('agoH', { n: Math.round(m / 60) }); return t('agoD', { n: Math.round(m / 1440) }) };
 const okHex = c => /^#[0-9a-f]{6}$/i.test(c || '') ? c : '#3f6593';
 const txtOn = c => { const n = parseInt(okHex(c).slice(1), 16); return ((n >> 16) * 299 + (n >> 8 & 255) * 587 + (n & 255) * 114) / 1000 > 150 ? '#1b2333' : '#ffffff' };
@@ -163,15 +178,16 @@ const pfx = p => p?.prefix ? `<span class="pfx" style="background:${okHex(p.pref
 const nameHtml = p => `${pfx(p)}${esc(p.username)}${p.role == 'admin' ? '<span class="tag">admin</span>' : ''}${p.badge ? `<span class="tag">${esc(p.badge)}</span>` : ''}`;
 const avatarUrl = p => SB && p?.avatar_v ? `${SUPABASE_URL}/storage/v1/object/public/avatars/${p.id}/avatar.jpg?v=${p.avatar_v}` : '';
 const tgOk = u => /^https:\/\/t\.me\/[A-Za-z0-9_]{5,32}$/.test(u || '');
-const errMsg = e => { const m = String(e?.message || e); for (const k of ['prefix_limit', 'prefix_reserved', 'prefix_too_long', 'telegram_invalid', 'bio_too_long']) if (m.includes(k)) return t('e_' + k); return t('e_generic') + m };
+const errMsg = e => { const m = String(e?.message || e); const w = m.match(/username_wait:(\S+)/); if (w) return t('e_username_wait', { d: fmt(w[1]) }); if (m.includes('username_invalid')) return t('badLogin');
+  for (const k of ['prefix_limit', 'prefix_reserved', 'prefix_too_long', 'telegram_invalid', 'bio_too_long', 'username_taken']) if (m.includes(k)) return t('e_' + k); return t('e_generic') + m };
 const totalSec = att => att.reduce((n, a) => n + (a.duration || 0), 0);
 const tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`;
 const UHf = () => `<tr><th>${t('hLesson')}</th><th>${t('hTopic')}</th><th>${t('hWords')}</th><th>${t('hCorrect')}</th></tr>`;
-function unitRows(att) {
+function unitRows(att, book = BOOKS[0].id) {
   const s = stats(att);
-  return UNITS.map(u => {
-    const ws = WORDS.filter(w => w.u == u); let n = 0, ok = 0; ws.forEach(w => { const r = s[w.id]; if (r) { n += r.w + r.r; ok += r.r } });
-    return `<tr><td>L${u}</td><td>${title(u)}</td><td>${ws.length}</td><td>${n ? `<div class="bar"><i style="width:${Math.round(100 * ok / n)}%"></i></div><small>${Math.round(100 * ok / n)}% (${t('nAns', { n })})</small>` : `<span class="mute">${t('noYet')}</span>`}</td></tr>`;
+  return unitsOf(book).map(u => {
+    const ws = bookWords(book).filter(w => w.u == u); let n = 0, ok = 0; ws.forEach(w => { const r = s[w.id]; if (r) { n += r.w + r.r; ok += r.r } });
+    return `<tr><td>L${u}</td><td>${title(u, book)}</td><td>${ws.length}</td><td>${n ? `<div class="bar"><i style="width:${Math.round(100 * ok / n)}%"></i></div><small>${Math.round(100 * ok / n)}% (${t('nAns', { n })})</small>` : `<span class="mute">${t('noYet')}</span>`}</td></tr>`;
   }).join('');
 }
 function summary(att) {
@@ -182,16 +198,16 @@ function summary(att) {
 const histRows = att => att.slice(0, 15).map(a => `<tr><td>${fmt(a.created)}</td><td>${esc(a.units)}</td><td>${a.correct}/${a.total} (${pct(a)}%)</td><td><a href="#/result/${a.id}">${t('view')}</a></td></tr>`).join('');
 
 /* ---------- ko'rinishlar ---------- */
-let S = { units: new Set([1]), lang: LANG, dir: 'mix', mode: 'choice', n: 8, cnt: 20, emo: true, onlyM: false };
+let S = { book: BOOKS[0].id, units: new Set([unitsOf(BOOKS[0].id)[0]]), lang: LANG, dir: 'mix', mode: 'choice', n: 8, cnt: 20, emo: true, onlyM: false };
 const P = (txt, on, k, v, cls = '') => `<button type="button" class="pill ${cls}${on ? ' on' : ''}" data-k="${k}" data-v="${v}">${txt}</button>`;
 const QT = (code, d, on, k, v) => `<button type="button" class="qt${on ? ' on' : ''}" data-k="${k}" data-v="${v}"><b>${code}</b><small>${d}</small></button>`;
-const tabs = cur => `<p class="row"><a class="btn${cur == 'test' ? '' : ' alt'}" href="#/vocab">${t('test')}</a> <a class="btn${cur == 'words' ? '' : ' alt'}" href="#/words">${t('words')}</a></p>`;
-const unitPills = () => `<div class="row"><button type="button" class="pill sm" data-act="all">${t('all')}</button><button type="button" class="pill sm" data-act="none">${t('clear')}</button></div><div class="row">${UNITS.map(u => P('Lektion ' + u, S.units.has(u), 'u', u)).join('')}</div>`;
+const tabs = cur => `<p class="row"><a class="btn alt" href="#/vocab">${t('backBooks')}</a> <a class="btn${cur == 'test' ? '' : ' alt'}" href="#/vocab/${S.book}">${t('test')}</a> <a class="btn${cur == 'words' ? '' : ' alt'}" href="#/words/${S.book}">${t('words')}</a></p>`;
+const unitPills = () => `<div class="row"><button type="button" class="pill sm" data-act="all">${t('all')}</button><button type="button" class="pill sm" data-act="none">${t('clear')}</button></div><div class="row">${unitsOf(S.book).map(u => P('Lektion ' + u, S.units.has(u), 'u', u)).join('')}</div>`;
 const langPills = () => `<div class="row">${P("O'zbek", S.lang == 'uz', 'lang', 'uz')}${P('Русский', S.lang == 'ru', 'lang', 'ru')}${P('English', S.lang == 'en', 'lang', 'en')}</div>`;
 function bindPick(redraw, start) {
   app.onclick = e => {
     const b = e.target.closest('[data-k],[data-act]'); if (!b) return; const d = b.dataset;
-    if (d.act == 'all') S.units = new Set(UNITS); else if (d.act == 'none') S.units = new Set(); else if (d.act == 'start') return start();
+    if (d.act == 'all') S.units = new Set(unitsOf(S.book)); else if (d.act == 'none') S.units = new Set(); else if (d.act == 'start') return start();
     else if (d.k == 'u') { const u = +d.v; S.units.has(u) ? S.units.delete(u) : S.units.add(u) }
     else if (d.k == 'emo' || d.k == 'onlyM') S[d.k] = !S[d.k]; else S[d.k] = ['n', 'cnt'].includes(d.k) ? +d.v : d.v;
     redraw();
@@ -204,6 +220,7 @@ function nav() {
   if (window.BG) { $('#tgTheme').onclick = () => { BG.toggleTheme(); nav() }; $('#tgFx').onclick = () => { BG.toggleFx(); nav() } }
   if (ME) $('#out').onclick = async () => { await DB.signOut(); location.hash = '#/login'; route() };
 }
+const bindEyes = () => document.querySelectorAll('[data-eye]').forEach(b => b.onclick = () => { const i = document.getElementById(b.dataset.eye), show = i.type == 'password'; i.type = show ? 'text' : 'password'; b.setAttribute('aria-pressed', show) });
 const ICO = {
   user: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
   lock: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
@@ -212,21 +229,24 @@ const ICO = {
 function authView(reg) {
   app.innerHTML = `<div class="auth"><div class="auth-art"><img src="assets/hero.jpg" alt="diePerspektive — Deutsch lernen. Neue Perspektiven." width="1462" height="1090"></div>
   <div class="card auth-card"><span class="acc-bar"></span><h1>${reg ? t('register') : t('login')}</h1><p class="mute">${reg ? t('welcomeNew') : t('welcomeBack')}</p>
-  <form id="f"><label class="fld">${ICO.user}<input type="text" id="u" placeholder="${t('loginPh')}" autocomplete="username" autocapitalize="off" required></label>
-  <label class="fld">${ICO.lock}<input type="password" id="p" placeholder="${t('passPh')}" autocomplete="${reg ? 'new' : 'current'}-password" required minlength="6"><button type="button" class="eye" id="eye" aria-label="${t('showPw')}" aria-pressed="false">${ICO.eye}</button></label>
-  <p class="fg-row"><a href="#" id="fg">${t('forgot')}</a></p><div id="fgBox" class="fg-box" hidden></div>
+  <form id="f" novalidate><label class="lbl" for="u">${t('lblLogin')}</label><div class="fld"><input type="text" id="u" autocomplete="username" autocapitalize="off" spellcheck="false"></div>
+  <label class="lbl" for="p">${t('lblPass')} ${reg ? `<small class="mute">${t('lblPassHint')}</small>` : ''}</label><div class="fld"><input type="password" id="p" autocomplete="${reg ? 'new' : 'current'}-password"><button type="button" class="eye" data-eye="p" aria-label="${t('showPw')}" aria-pressed="false">${ICO.eye}</button></div>
+  ${reg ? `<label class="lbl" for="p2">${t('lblPass2')}</label><div class="fld"><input type="password" id="p2" autocomplete="new-password"><button type="button" class="eye" data-eye="p2" aria-label="${t('showPw')}" aria-pressed="false">${ICO.eye}</button></div>` : ''}
+  ${reg ? '' : `<p class="fg-row"><a href="#" id="fg">${t('forgot')}</a></p><div id="fgBox" class="fg-box" hidden></div>`}
   <p id="err" class="bad" style="margin:0;min-height:1.2em;font-size:.9rem">${BLOCKED ? t('blocked') : ''}</p><button class="go">${reg ? t('create') : t('login')} →</button></form>
   <div class="sw"><span class="mute">${reg ? t('haveAcc') : t('noAcc')}</span> <a href="#/${reg ? 'login' : 'register'}">${reg ? t('login') : t('regNow')}</a></div>
   ${SB ? '' : `<p class="mute" style="margin:10px 0 0"><small>${t('localNote')}</small></p>`}</div></div>`;
-  $('#fg').onclick = async e => {
+  if ($('#fg')) $('#fg').onclick = async e => {
     e.preventDefault(); const box = $('#fgBox'); if (!box.hidden) return box.hidden = true; box.hidden = false; box.textContent = '…';
     let link = ''; if (SB) { const r = await SB.from('site_settings').select('value').eq('key', 'support_telegram').maybeSingle(); link = r.data?.value || '' }
     box.innerHTML = `<p style="margin:0 0 10px">${t('forgotTxt')}</p>` + (tgOk(link) ? `<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">✈️ ${t('forgotBtn')}</a>` : `<span class="mute">${t('forgotNone')}</span>`);
   };
-  $('#eye').onclick = () => { const p = $('#p'), show = p.type == 'password'; p.type = show ? 'text' : 'password'; $('#eye').setAttribute('aria-pressed', show) };
+  bindEyes();
   $('#f').onsubmit = async e => {
     e.preventDefault(); const u = $('#u').value.trim().toLowerCase(), p = $('#p').value;
     if (!/^[a-z0-9_.-]{3,20}$/.test(u)) return $('#err').textContent = t('badLogin');
+    if (p.length < 6) return $('#err').textContent = t('pwShort');
+    if (reg && p != $('#p2').value) return $('#err').textContent = t('pwMismatch');
     try { await (reg ? DB.signUp(u, p) : DB.signIn(u, p)); await DB.init(); location.hash = '#/'; route() } catch (x) { $('#err').textContent = x.message }
   };
 }
@@ -249,13 +269,13 @@ function home() {
   const sm = summary(mine()), m = mistakeIds().length, pc = Math.round(100 * sm.mastered / WORDS.length);
   app.innerHTML = `<h1>${t('hello')}, ${esc(ME)}!</h1><p class="mute">${t('sub')}</p>
   <div class="tiles">${tile(sm.tests, t('tTests'))}${tile(sm.acc + '%', t('tAcc'))}${tile(sm.mastered + '/' + WORDS.length, t('tMastered'))}${tile(dur(totalSec(mine())), t('tTime'))}</div>
-  <div class="cards">${card('Wortschatz', t('vocab'), t('vocabSub', { n: WORDS.length }), '#/vocab', `<div class="bar" style="margin-top:8px"><i style="width:${pc}%"></i></div><small class="mute">${sm.mastered}/${WORDS.length} ${t('tMastered')}</small>`)}
+  <div class="cards">${card('Wortschatz', t('vocab'), t('vocabSub', { n: WORDS.length, b: BOOKS.filter(b => !b.soon).map(b => b.level).join(', ') }), '#/vocab', `<div class="bar" style="margin-top:8px"><i style="width:${pc}%"></i></div><small class="mute">${sm.mastered}/${WORDS.length} ${t('tMastered')}</small>`)}
   ${card('Fehler', t('mistCard'), t('mistSub', { n: m }), '#/mistakes')}${card('Ergebnisse', t('results'), t('nTests', { n: sm.tests }), '#/results')}${card('Profil', t('profile'), t('profileSub'), '#/me')}${ADMIN ? card('Verwaltung', t('admin'), 'Foydalanuvchilar, bloklash, parollar', '#/admin') : ''}</div><div id="lb"></div>`;
   if (SB) SB.rpc('leaderboard').then(r => { const box = $('#lb'); if (r.data?.length && box) { box.innerHTML = leaderboardHtml(r.data); bindLeaderboard(box) } });
 }
 function setup(err) {
-  const ws = WORDS.filter(w => S.units.has(w.u)).length, L = S.lang.toUpperCase();
-  app.innerHTML = `${tabs('test')}<h1>${t('vocab')} · Wortschatz</h1>${err ? `<p class="bad">${err}</p>` : ''}
+  const ws = bookWords(S.book).filter(w => S.units.has(w.u)).length, L = S.lang.toUpperCase();
+  app.innerHTML = `${tabs('test')}<h1>${bookName(S.book)} · Wortschatz</h1>${err ? `<p class="bad">${err}</p>` : ''}
   <div class="card"><h2>${t('s1')}</h2>${unitPills()}
   <h2>${t('s2')}</h2>${langPills()}
   <h2>${t('s3')}</h2><div class="qtg">${QT('DE → ' + L, t('dA'), S.dir == 'a', 'dir', 'a')}${QT(L + ' → DE', t('dB'), S.dir == 'b', 'dir', 'b')}${QT('DE ⇄ ' + L, t('dM'), S.dir == 'mix', 'dir', 'mix')}</div>
@@ -267,17 +287,17 @@ function setup(err) {
   bindPick(() => setup(), () => startQuiz(S));
 }
 function words() {
-  const ws = WORDS.filter(w => S.units.has(w.u));
-  app.innerHTML = `${tabs('words')}<h1>${t('words')}</h1><div class="card"><h2>${t('s2')}</h2>${langPills()}<h2>${t('s1')}</h2>${unitPills()}</div>
+  const ws = bookWords(S.book).filter(w => S.units.has(w.u));
+  app.innerHTML = `${tabs('words')}<h1>${bookName(S.book)} · ${t('words').replace(/^\S+ /, '')}</h1><div class="card"><h2>${t('s2')}</h2>${langPills()}<h2>${t('s1')}</h2>${unitPills()}</div>
   <div class="card"><table>${ws.map(w => `<tr><td class="mute">L${w.u}</td><td>${w.e}</td><td><b>${esc(w.de)}</b></td><td>${esc(w[S.lang])}</td></tr>`).join('')}</table></div>`;
   bindPick(() => words(), () => { });
 }
 function startQuiz(o) {
-  const un = [...o.units]; let ws = WORDS.filter(w => un.includes(w.u));
+  const un = [...o.units], bw = bookWords(o.book); let ws = bw.filter(w => un.includes(w.u));
   if (o.onlyM) { const m = new Set(mistakeIds()); ws = ws.filter(w => m.has(w.id)) }
   if (!ws.length) return setup(t('noWords'));
   ws = shuffle(ws.slice()); if (o.cnt) ws = ws.slice(0, o.cnt);
-  let pool = WORDS.filter(w => un.includes(w.u)); if (pool.length < o.n) pool = WORDS;
+  let pool = bw.filter(w => un.includes(w.u)); if (pool.length < o.n) pool = bw.length >= o.n ? bw : WORDS;
   const L = o.lang, qs = ws.map(w => {
     const d = o.dir == 'a' ? 'de-' + L : o.dir == 'b' ? L + '-de' : (Math.random() < .5 ? 'de-' + L : L + '-de'), [f, to] = d.split('-'), a = w[to];
     const it = { id: w.id, dir: d, q: w[f], a, acc: accepts(a, to), emoji: o.emo ? w.e : '' };
@@ -308,24 +328,36 @@ function quiz() {
 async function next() {
   if (!QZ?.done) return; QZ.i++; if (QZ.i < QZ.qs.length) return quiz();
   $('#next').disabled = true; $('#fb').textContent = t('saving');
-  const o = QZ.o, a = { units: [...o.units].sort((x, y) => x - y).join(','), mode: o.mode, direction: o.lang + ':' + o.dir, total: QZ.res.length, correct: QZ.res.filter(r => r.ok).length, answers: QZ.res, duration: Math.round((QZ.ms || 0) / 1000) };
+  const o = QZ.o, a = { units: BMAP[o.book].level + ': ' + [...o.units].sort((x, y) => x - y).join(','), mode: o.mode, direction: o.lang + ':' + o.dir, total: QZ.res.length, correct: QZ.res.filter(r => r.ok).length, answers: QZ.res, duration: Math.round((QZ.ms || 0) / 1000) };
   QZ = null; try { const s = await DB.save(a); location.hash = '#/result/' + s.id } catch (e) { $('#fb').textContent = t('saveErr') + e.message }
 }
 function result(id) {
   const a = [...ATT, ...(ADM?.attempts || [])].find(x => String(x.id) == id); if (!a) return location.hash = '#/';
   const row = (x, c) => { const w = WMAP[x.id] || {}, [f, to] = (x.d || 'uz-de').split('-'); return `<tr><td>${w.e || ''} ${esc(w[f])}</td>${c ? `<td class="bad">${esc(x.g) || '—'}</td>` : ''}<td class="${c ? 'ok' : ''}">${esc(w[to])}</td></tr>` };
   const wr = a.answers.filter(x => !x.ok), rt = a.answers.filter(x => x.ok);
-  app.innerHTML = `<h1>${t('result')}: ${a.correct} / ${a.total} (${pct(a)}%)</h1><p><a class="btn" href="#/vocab">${t('newTest')}</a> ${wr.length ? `<a class="btn alt" href="#/vocab/m">${t('reviewM')}</a>` : ''}</p>
+  app.innerHTML = `<h1>${t('result')}: ${a.correct} / ${a.total} (${pct(a)}%)</h1><p><a class="btn" href="#/vocab">${t('newTest')}</a> ${wr.length ? `<a class="btn alt" href="#/mistakes">${t('reviewM')}</a>` : ''}</p>
   ${wr.length ? `<div class="card"><h2 class="bad">${t('mistakes')} (${wr.length})</h2><table><tr><th>${t('qCol')}</th><th>${t('yourA')}</th><th>${t('corrA')}</th></tr>${wr.map(x => row(x, 1)).join('')}</table></div>` : `<div class="card">${t('allRight')}</div>`}
   ${rt.length ? `<div class="card"><h2 class="ok">${t('correctA')} (${rt.length})</h2><table>${rt.map(x => row(x, 0)).join('')}</table></div>` : ''}`;
 }
 function mistakes() {
-  const ws = mistakeIds().map(i => WMAP[i]).filter(Boolean).sort((a, b) => a.u - b.u);
-  app.innerHTML = `<h1>${t('mistCard')}</h1>` + (ws.length ? `<div class="card"><table>${ws.map(w => `<tr><td>L${w.u}</td><td>${w.e} ${esc(w.de)}</td><td>${esc(w[LANG])}</td></tr>`).join('')}</table><p><a class="btn" href="#/vocab/m">${t('practiceOnly')}</a></p></div>` : `<div class="card">${t('noMist')}</div>`);
+  const ids = new Set(mistakeIds()), parts = BOOKS.filter(b => !b.soon).map(b => {
+    const ws = bookWords(b.id).filter(w => ids.has(w.id)).sort((x, y) => x.u - y.u); if (!ws.length) return '';
+    return `<div class="card"><h2>${bookName(b.id)}</h2><table>${ws.map(w => `<tr><td>L${w.u}</td><td>${w.e} ${esc(w.de)}</td><td>${esc(w[LANG])}</td></tr>`).join('')}</table><p><a class="btn" href="#/vocab/${b.id}/m">${t('practiceOnly')}</a></p></div>`;
+  }).join('');
+  app.innerHTML = `<h1>${t('mistCard')}</h1>` + (parts || `<div class="card">${t('noMist')}</div>`);
 }
 function results() {
-  app.innerHTML = `<h1>${t('results')}</h1><div class="card"><h2>${t('unitProg')}</h2><table>${UHf()}${unitRows(mine())}</table></div>
+  app.innerHTML = `<h1>${t('results')}</h1>${BOOKS.filter(b => !b.soon).map(b => `<div class="card"><h2>${bookName(b.id)} — ${t('unitProg')}</h2><table>${UHf()}${unitRows(mine(), b.id)}</table></div>`).join('')}
   ${mine().length ? `<div class="card"><h2>${t('recent')}</h2><table><tr><th>${t('hDate')}</th><th>${t('hLesson')}</th><th>${t('hRes')}</th><th></th></tr>${histRows(mine())}</table></div>` : ''}`;
+}
+function books() {
+  const s = stats(mine());
+  app.innerHTML = `<h1>Wortschatz</h1><p class="mute">${t('booksSub')}</p><div class="cards">${BOOKS.map(b => {
+    const ws = bookWords(b.id), us = unitsOf(b.id), m = ws.filter(w => { const r = s[w.id]; return r && r.r >= 2 && r.r > r.w }).length, pc = ws.length ? Math.round(100 * m / ws.length) : 0;
+    const range = us.length ? t('lessonsN', { a: us[0], b: us[us.length - 1], w: ws.length }) : '';
+    return b.soon ? `<div class="hc soon" aria-disabled="true"><span class="tag" style="position:absolute;top:14px;right:16px">${t('soon')}</span><div class="de" lang="de">${esc(b.name)} ${esc(b.level)}</div><b>Wortschatz</b><span class="mute">${t('soon')}</span></div>`
+      : `<a class="hc" href="#/vocab/${b.id}"><span class="arr" aria-hidden="true">→</span><div class="de" lang="de">${esc(b.name)} ${esc(b.level)}</div><b>Wortschatz</b><span class="mute">${range}</span><div class="bar" style="margin-top:8px"><i style="width:${pc}%"></i></div><small class="mute">${m}/${ws.length} ${t('tMastered')}</small></a>`;
+  }).join('')}</div>`;
 }
 
 /* ---------- profil ---------- */
@@ -355,19 +387,26 @@ async function profile(name) {
   <label>${t('prefixL')}<input type="text" id="pfT" maxlength="12" placeholder="${t('prefixPh')}" value="${esc(p.prefix || '')}"></label>
   <label>${t('colorL')}</label><div class="row sw">${SW.map(c => `<button type="button" class="swb" data-c="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}<input type="color" id="pfC" value="${okHex(p.prefix_color)}"></div>
   <p style="margin:.6em 0">${t('prefixL').split(' (')[0]}: <span id="pfPrev"></span>${esc(p.username)}</p>
-  <p class="row" style="gap:10px"><button id="pfSave">${t('savePrefix')}</button><span class="mute" id="pfLeft">${t('prefixLeft', { n: p.prefix_left ?? 3 })}</span><span id="pfMsg"></span></p>
+  <p class="row" style="gap:10px"><button id="pfSave">${t('savePrefix')}</button><span id="pfMsg"></span></p>
   <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
   <label>${t('bioL')} <small class="mute" id="bioN"></small><textarea id="bio" maxlength="300" rows="3" placeholder="${t('bioPh')}">${esc(p.bio || '')}</textarea></label>
   <label>${t('tgL')}<input type="text" id="tg" placeholder="@username" value="${esc(p.telegram || '')}"></label>
-  <p class="row" style="gap:10px"><button id="bioSave">${t('saveProfile')}</button><span id="bioMsg"></span></p></div>`;
-  if (ADMIN) h += `<div class="card adm"><h2>⚙️ Admin boshqaruvi</h2><p class="mute" style="margin-top:-6px">Login: <b>${esc(p.username)}</b> · <a href="#/admin/user/${p.id}">Batafsil statistika →</a></p>
+  <p class="row" style="gap:10px"><button id="bioSave">${t('saveProfile')}</button><span id="bioMsg"></span></p></div>
+  <div class="card"><h2>${t('lblLogin')}</h2><p class="mute" style="margin-top:-6px;font-size:.9rem">${t('loginRule')}${p.rename_after ? ' ' + t('loginNext', { d: fmt(p.rename_after) }) : ''}</p>
+  <div class="row" style="gap:8px;flex-wrap:nowrap"><input type="text" id="unNew" value="${esc(p.username)}" autocapitalize="off" spellcheck="false" style="margin:0"><button id="unSave" style="white-space:nowrap">${t('loginChange')}</button></div><p id="unMsg" style="margin:.4em 0 0"></p></div>
+  <div class="card"><h2>${t('pwTitle')}</h2><p class="mute" style="margin-top:-6px;font-size:.9rem">${t('pwHint')}</p>
+  <div class="grid2"><label>${t('pwCur')}<input type="password" id="pwC" autocomplete="current-password"></label><span></span>
+  <label>${t('pwNew')} <small class="mute">${t('lblPassHint')}</small><input type="password" id="pwN" autocomplete="new-password"></label><label>${t('lblPass2')}<input type="password" id="pwN2" autocomplete="new-password"></label></div>
+  <p class="row" style="gap:10px"><button id="pwSave">${t('pwChange')}</button><span id="pwMsg"></span></p></div>`;
+  if (ADMIN) h += `<div class="card adm"><h2>⚙️ Admin boshqaruvi</h2><p class="mute" style="margin-top:-6px"><a href="#/admin/user/${p.id}">Batafsil statistika →</a></p>
+  <label>Login (cheklovsiz o'zgartirish mumkin)</label><div class="row" style="gap:8px;flex-wrap:nowrap"><input type="text" id="aUn" value="${esc(p.username)}" autocapitalize="off" spellcheck="false" style="margin:0"><button type="button" id="aUnSave" style="white-space:nowrap">Loginni o'zgartirish</button></div><p id="aUnMsg" style="margin:.4em 0 10px"></p>
   <div class="grid2"><label>Prefiks<input type="text" id="aPf" maxlength="12" value="${esc(p.prefix || '')}"></label><label>Prefiks rangi<input type="color" id="aPc" value="${okHex(p.prefix_color)}"></label>
   <label>Belgi (masalan VIP)<input type="text" id="aBd" maxlength="12" value="${esc(p.badge || '')}"></label><label>Rol<select id="aRl"><option value="user">user</option><option value="admin">admin</option></select></label>
   <label>Premium muddati<input type="date" id="aPr" value="${p.premium_until ? p.premium_until.slice(0, 10) : ''}"></label><label>Telegram<input type="text" id="aTg" value="${esc(p.telegram || '')}"></label></div>
   <label>Bio<textarea id="aBio" maxlength="300" rows="2">${esc(p.bio || '')}</textarea></label>
   <p class="row" style="gap:10px"><button id="aSave">Saqlash</button><span id="aMsg"></span></p>
   <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
-  <h3 style="margin:0 0 6px">Parolni tiklash</h3><p class="mute" style="margin:0 0 8px;font-size:.9rem">Eski parolni hech kim ko'ra olmaydi, u shifrlangan. Yangi parol qo'ying va uni foydalanuvchiga yuboring.</p>
+  <h3 style="margin:0 0 6px">Parolni tiklash</h3><p class="mute" style="margin:0 0 8px;font-size:.9rem">Eski parolni hech kim ko'ra olmaydi, u shifrlangan. Yangi parol qo'ying va uni foydalanuvchiga yuboring. Foydalanuvchi keyin profilida o'z parolini qo'ya oladi.</p>
   <div class="row" style="gap:8px;flex-wrap:nowrap"><input type="text" id="aPw" minlength="6" placeholder="Yangi parol (kamida 6 belgi)" style="margin:0"><button type="button" class="alt" id="aGen" style="white-space:nowrap">🎲 Yaratish</button><button type="button" id="aPwSet" style="white-space:nowrap">Qo'yish</button></div><p id="aPwMsg" style="margin:.4em 0 0"></p>
   <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
   <p class="row" style="gap:8px">${own ? '' : `<button type="button" id="aBlk" class="${p.blocked ? '' : 'danger'}">${p.blocked ? '🔓 Blokdan chiqarish' : '🚫 Bloklash'}</button>`}${p.avatar_v ? '<button type="button" class="alt" id="aAvDel">Rasmni o\'chirish</button>' : ''}<button type="button" class="alt" id="aRst">Natijalarini o'chirish</button><span id="aMsg2"></span></p></div>`;
@@ -378,8 +417,19 @@ async function profile(name) {
     const prev = () => { $('#pfPrev').innerHTML = pfx({ prefix: $('#pfT').value.trim(), prefix_color: $('#pfC').value }) }; prev();
     $('#pfT').oninput = prev; $('#pfC').oninput = prev;
     document.querySelectorAll('.swb').forEach(b => b.onclick = () => { $('#pfC').value = b.dataset.c; prev() });
-    $('#pfSave').onclick = async () => { const r = await SB.rpc('set_prefix', { p_text: $('#pfT').value, p_color: $('#pfC').value }); if (r.error) return say('#pfMsg', errMsg(r.error)); $('#pfLeft').textContent = t('prefixLeft', { n: r.data }); say('#pfMsg', t('saved'), 1); PROF = Object.assign(PROF || {}, { prefix: $('#pfT').value.trim() || null, prefix_color: $('#pfC').value }); nav() };
+    $('#pfSave').onclick = async () => { const r = await SB.rpc('set_prefix', { p_text: $('#pfT').value, p_color: $('#pfC').value }); if (r.error) return say('#pfMsg', errMsg(r.error)); say('#pfMsg', t('saved'), 1); PROF = Object.assign(PROF || {}, { prefix: $('#pfT').value.trim() || null, prefix_color: $('#pfC').value }); nav() };
     const cnt = () => $('#bioN').textContent = $('#bio').value.length + '/300'; cnt(); $('#bio').oninput = cnt;
+    $('#unSave').onclick = async () => {
+      const v = $('#unNew').value.trim().toLowerCase(); if (v == p.username) return; if (!/^[a-z0-9_.-]{3,20}$/.test(v)) return say('#unMsg', t('badLogin'));
+      const r = await SB.rpc('change_username', { p_new: v }); if (r.error) return say('#unMsg', errMsg(r.error));
+      ME = v; if (PROF) PROF.username = v; nav(); location.hash = '#/u/' + encodeURIComponent(v); setTimeout(() => say('#unMsg', t('loginDone', { u: v }), 1), 400);
+    };
+    $('#pwSave').onclick = async () => {
+      const c = $('#pwC').value, n = $('#pwN').value; if (n.length < 6) return say('#pwMsg', t('pwShort')); if (n != $('#pwN2').value) return say('#pwMsg', t('pwMismatch'));
+      const chk = await SB.auth.signInWithPassword({ email: mail(p.username), password: c }); if (chk.error) return say('#pwMsg', t('pwWrongCur'));
+      const r = await SB.auth.updateUser({ password: n }); if (r.error) return say('#pwMsg', t('e_generic') + r.error.message);
+      ['#pwC', '#pwN', '#pwN2'].forEach(i => $(i).value = ''); say('#pwMsg', t('pwDone'), 1);
+    };
     $('#bioSave').onclick = async () => { const r = await SB.rpc('update_my_profile', { p_bio: $('#bio').value, p_telegram: $('#tg').value }); r.error ? say('#bioMsg', errMsg(r.error)) : say('#bioMsg', t('saved'), 1) };
     $('#avIn').onchange = async e => {
       const f = e.target.files[0]; if (!f) return; say('#avMsg', '…', 1);
@@ -390,6 +440,11 @@ async function profile(name) {
   }
   if (ADMIN) {
     $('#aRl').value = p.role;
+    $('#aUnSave').onclick = async () => {
+      const v = $('#aUn').value.trim().toLowerCase(); if (v == p.username) return;
+      const r = await SB.rpc('admin_rename', { p_id: p.id, p_new: v }); if (r.error) return say('#aUnMsg', errMsg(r.error));
+      ADM = null; if (p.id == UID) { ME = v; if (PROF) PROF.username = v; nav() } location.hash = '#/u/' + encodeURIComponent(v);
+    };
     $('#aSave').onclick = async () => {
       const r = await SB.rpc('admin_update_profile', { p_id: p.id, p_prefix: $('#aPf').value, p_prefix_color: $('#aPc').value, p_bio: $('#aBio').value, p_telegram: $('#aTg').value, p_badge: $('#aBd').value, p_role: $('#aRl').value, p_premium: $('#aPr').value ? $('#aPr').value + 'T23:59:59Z' : null });
       r.error ? say('#aMsg', errMsg(r.error)) : (say('#aMsg', 'Saqlandi ✔', 1), ADM = null);
@@ -453,8 +508,9 @@ async function adminUser(id) {
 function route() {
   const [, r, p, q] = (location.hash || '#/').split('/'); app.onclick = null; app.classList.toggle('wide', !ME); nav();
   if (!ME) return authView(r == 'register');
-  if (r == 'quiz') quiz(); else if (r == 'vocab') { S.onlyM = p == 'm'; if (p == 'm') S.units = new Set(UNITS); setup() }
-  else if (r == 'words') words(); else if (r == 'results') results(); else if (r == 'result') result(p); else if (r == 'mistakes') mistakes();
+  const pickBook = (id, m) => { if (!BMAP[id] || BMAP[id].soon) return false; if (S.book != id) { S.book = id; S.units = new Set([unitsOf(id)[0]]) } S.onlyM = !!m; if (m) S.units = new Set(unitsOf(id)); return true };
+  if (r == 'quiz') quiz(); else if (r == 'vocab') { if (p == 'm') location.hash = '#/vocab/' + BOOKS[0].id + '/m'; else if (p && pickBook(p, q == 'm')) setup(); else books() }
+  else if (r == 'words') { pickBook(p || S.book) ? words() : books() } else if (r == 'results') results(); else if (r == 'result') result(p); else if (r == 'mistakes') mistakes();
   else if (r == 'admin') (p == 'user' ? adminUser(q) : admin()); else if (r == 'u') profile(p); else if (r == 'me') profile(ME); else home();
 }
 window.addEventListener('hashchange', route);
