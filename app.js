@@ -27,7 +27,12 @@ let LANG = localStorage.getItem('mz_lang'); if (!LANGS.includes(LANG)) LANG = 'u
 const T = {
   login: "Kirish|Вход|Log in", register: "Ro'yxatdan o'tish|Регистрация|Sign up", create: "Hisob yaratish|Создать аккаунт|Create account",
   loginPh: "Login (a-z, 0-9)|Логин (a-z, 0-9)|Username (a-z, 0-9)", passPh: "Parol (kamida 6 belgi)|Пароль (минимум 6 символов)|Password (min 6 characters)",
-  badLogin: "Login: 3–20 ta lotin harf, raqam yoki _ . -|Логин: 3–20 латинских букв, цифр или _ . -|Username: 3–20 Latin letters, digits or _ . -",
+  badLogin: "Login: 3–20 ta lotin harf, raqam yoki _ . - (nuqta boshida, oxirida yoki ketma-ket bo'lmasin)|Логин: 3–20 латинских букв, цифр или _ . - (точка не в начале, не в конце и не две подряд)|Username: 3–20 Latin letters, digits or _ . - (no dot at the start, at the end or twice in a row)",
+  e_rate: "Hozir juda ko'p urinish bo'ldi. 5 daqiqa kutib, qayta urinib ko'ring.|Слишком много попыток. Подождите 5 минут и попробуйте снова.|Too many attempts right now. Wait 5 minutes and try again.",
+  e_net: "Internet bilan aloqa uzildi. Internetni tekshirib, qayta urinib ko'ring.|Нет связи с интернетом. Проверьте подключение и попробуйте снова.|Connection lost. Check your internet and try again.",
+  e_pwWeak: "Bu parol juda oddiy. Boshqa, uzunroq parol tanlang.|Пароль слишком простой. Выберите другой, подлиннее.|This password is too simple. Choose a different, longer one.",
+  e_server: "Serverda xatolik. Birozdan keyin qayta urinib ko'ring yoki adminga yozing.|Ошибка сервера. Попробуйте позже или напишите администратору.|Server error. Try again later or contact the admin.",
+  regDone: "Akkaunt ochildi ✔ Endi shu login va parol bilan kiring.|Аккаунт создан ✔ Теперь войдите с этим логином и паролем.|Account created ✔ Now log in with this username and password.",
   taken: "Bu login band|Этот логин занят|This username is taken", wrong: "Login yoki parol noto'g'ri|Неверный логин или пароль|Wrong username or password",
   localNote: "Lokal rejim: hisoblar faqat shu brauzerda saqlanadi.|Локальный режим: аккаунты хранятся только в этом браузере.|Local mode: accounts are stored in this browser only.",
   logout: "Chiqish|Выйти|Log out", hello: "Salom|Привет|Hello",
@@ -163,6 +168,17 @@ const title = (u, b = BOOKS[0].id) => BMAP[b]?.topics?.[LANG]?.[u] || (b == BOOK
 const LS = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } };
 const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('mz:' + s)))].map(b => b.toString(16).padStart(2, '0')).join('');
 const mail = u => u + '@menschen.app';
+let REGDONE = null;   // akkaunt ochildi, lekin avtomatik kirish o'xshamadi: kirish sahifasida login to'ldiriladi
+// Login qoidasi: 3–20 ta a-z 0-9 _ . -, nuqta boshida, oxirida yoki ketma-ket emas (email sifatida to'g'ri bo'lishi uchun)
+const LOGIN_OK = u => /^[a-z0-9_.-]{3,20}$/.test(u) && !/^\.|\.$|\.\./.test(u);
+// Supabase auth xatosini tushunarli matnga aylantiradi. Mos kelmasa null.
+const authErr = e => { const m = String(e?.message || e || ''), s = e?.status;
+  if (s == 429 || /rate limit|too many/i.test(m)) return t('e_rate');
+  if (/fetch|network|load failed|timeout|timed out/i.test(m) || (e && s === 0)) return t('e_net');
+  if (/password/i.test(m) && /should|weak|least|pwned|leaked|known/i.test(m)) return t('e_pwWeak');
+  if (/email/i.test(m) && /invalid|validate/i.test(m)) return t('badLogin');
+  if (/database error|unexpected_failure|internal/i.test(m) || s >= 500) return t('e_server');
+  return null };
 const DB = {
   async init() {
     if (SB) {
@@ -175,12 +191,19 @@ const DB = {
     if (ME) await DB.load();
   },
   async signUp(u, p) {
-    if (SB) { const { error } = await SB.auth.signUp({ email: mail(u), password: p, options: { data: { username: u } } }); if (error) throw new Error(/registered|exists/i.test(error.message) ? t('taken') : error.message); return DB.signIn(u, p) }
+    if (SB) {
+      let r; try { r = await SB.auth.signUp({ email: mail(u), password: p, options: { data: { username: u } } }) } catch (x) { throw new Error(authErr(x) || t('e_net')) }
+      if (r.error) throw new Error(/registered|exists/i.test(r.error.message) ? t('taken') : authErr(r.error) || r.error.message);
+      if (r.data?.session) return;   // "Confirm email" o'chiq — Supabase sessiyani o'zi beradi, qayta kirish shart emas
+      try { await DB.signIn(u, p) } catch { throw new Error(t('regDone')) }   // akkaunt ochildi, faqat kirish o'xshamadi
+      return }
     const us = LS('mz_users', {}); if (us[u]) throw new Error(t('taken'));
     us[u] = await sha(p); localStorage.setItem('mz_users', JSON.stringify(us)); localStorage.setItem('mz_me', u); ME = u;
   },
   async signIn(u, p) {
-    if (SB) { const { error } = await SB.auth.signInWithPassword({ email: mail(u), password: p }); if (error) throw new Error(/banned/i.test(error.message) ? t('blocked') : t('wrong')); await DB.init(); if (BLOCKED) throw new Error(t('blocked')); return }
+    if (SB) { let error; try { ({ error } = await SB.auth.signInWithPassword({ email: mail(u), password: p })) } catch (x) { throw new Error(authErr(x) || t('e_net')) }
+      if (error) throw new Error(/banned/i.test(error.message) ? t('blocked') : /invalid login|credentials/i.test(error.message) ? t('wrong') : authErr(error) || t('wrong'));
+      await DB.init(); if (BLOCKED) throw new Error(t('blocked')); return }
     if (LS('mz_users', {})[u] !== await sha(p)) throw new Error(t('wrong'));
     localStorage.setItem('mz_me', u); ME = u;
   },
@@ -210,7 +233,7 @@ function accepts(tx, lang) {
 }
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]] } return a };
 function stats(att = mine()) {
-  const s = {}; att.forEach(a => (a.answers || []).forEach(x => { if (!WMAP[x.id]) return; const r = s[x.id] ??= { w: 0, r: 0 }; x.ok ? r.r++ : r.w++ })); return s;
+  const s = {}; att.forEach(a => (a.answers || []).forEach(x => { if (!WMAP[x.id]) return; const r = s[x.id] || (s[x.id] = { w: 0, r: 0 }); x.ok ? r.r++ : r.w++ })); return s;
 }
 const mistakeIds = att => Object.entries(stats(att)).filter(([, v]) => v.w > v.r).map(([k]) => +k);
 const p2 = n => String(n).padStart(2, '0'), fmtD = d => { d = new Date(d); return `${p2(d.getDate())}.${p2(d.getMonth() + 1)}.${d.getFullYear()}` };
@@ -325,13 +348,16 @@ function authView(reg) {
     box.innerHTML = `<p style="margin:0 0 10px">${t('forgotTxt')}</p>` + (tgOk(link) ? `<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">✈️ ${t('forgotBtn')}</a>` : `<span class="mute">${t('forgotNone')}</span>`);
   };
   bindEyes();
+  if (!reg && REGDONE) { $('#u').value = REGDONE; $('#err').className = 'ok'; $('#err').textContent = t('regDone'); REGDONE = null; $('#p').focus() }
   $('#f').onsubmit = async e => {
     e.preventDefault(); const u = $('#u').value.trim().toLowerCase(), p = $('#p').value;
-    if (!/^[a-z0-9_.-]{3,20}$/.test(u)) return $('#err').textContent = t('badLogin');
+    if (!(reg ? LOGIN_OK(u) : /^[a-z0-9_.-]{3,20}$/.test(u))) return $('#err').textContent = t('badLogin');   // eski loginlar bilan kirish buzilmasin
     if (p.length < 6) return $('#err').textContent = t('pwShort');
     if (reg && p != $('#p2').value) return $('#err').textContent = t('pwMismatch');
     const go = $('#f .go'); go.disabled = true; $('#err').textContent = ''; busy(1, reg ? t('creating') : t('signingIn'), true);
-    try { await (reg ? DB.signUp(u, p) : DB.signIn(u, p)); await DB.init(); busy(0); location.hash = '#/'; route(); pollUnread() } catch (x) { busy(0); go.disabled = false; $('#err').textContent = x.message }
+    try { await (reg ? DB.signUp(u, p) : DB.signIn(u, p)); await DB.init(); busy(0); location.hash = '#/'; route(); pollUnread() } catch (x) { busy(0); go.disabled = false;
+      if (x.message == t('regDone')) { REGDONE = u; location.hash = '#/login'; return }   // kirish sahifasi xabarni ko'rsatadi
+      $('#err').textContent = x.message }
   };
 }
 const card = (de, ttl, sub, href, extra = '') => `<a class="hc" href="${href}"><span class="arr" aria-hidden="true">→</span><div class="de" lang="de">${de}</div><b>${ttl}</b><span class="mute">${sub}</span>${extra}</a>`;
@@ -585,7 +611,7 @@ async function profile(name, goPw) {
     $('#pfSave').onclick = async () => { const r = await SB.rpc('set_prefix', { p_text: $('#pfT').value, p_color: $('#pfC').value }); if (r.error) return say('#pfMsg', errMsg(r.error)); say('#pfMsg', t('saved'), 1); PROF = Object.assign(PROF || {}, { prefix: $('#pfT').value.trim() || null, prefix_color: $('#pfC').value }); nav() };
     const cnt = () => $('#bioN').textContent = $('#bio').value.length + '/300'; cnt(); $('#bio').oninput = cnt;
     $('#unSave').onclick = async () => {
-      const v = $('#unNew').value.trim().toLowerCase(); if (v == p.username) return; if (!/^[a-z0-9_.-]{3,20}$/.test(v)) return say('#unMsg', t('badLogin'));
+      const v = $('#unNew').value.trim().toLowerCase(); if (v == p.username) return; if (!LOGIN_OK(v)) return say('#unMsg', t('badLogin'));
       const r = await SB.rpc('change_username', { p_new: v }); if (r.error) return say('#unMsg', errMsg(r.error));
       ME = v; if (PROF) PROF.username = v; nav(); location.hash = '#/u/' + encodeURIComponent(v); setTimeout(() => say('#unMsg', t('loginDone', { u: v }), 1), 400);
     };
@@ -622,7 +648,7 @@ async function loadAdm() {
   if (p.error || a.error) throw new Error((p.error || a.error).message);
   ADM = { profiles: p.data, attempts: a.data };
 }
-const byUser = () => { const g = {}; ADM.attempts.forEach(a => (g[a.user_id] ??= []).push(a)); return g };
+const byUser = () => { const g = {}; ADM.attempts.forEach(a => (g[a.user_id] || (g[a.user_id] = [])).push(a)); return g };
 async function admin() {
   if (!ADMIN) return location.hash = '#/';
   app.innerHTML = '<p class="mute">Yuklanmoqda…</p>';

@@ -63,7 +63,8 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Prefiksni cheklovsiz o'zgartirish mumkin (kunlik limit olib tashlangan).
 - Login: user 24 soatda 1 marta (`change_username`), admin cheklovsiz (`admin_rename`). Login o'zgarganda `auth.users.email` ham `<login>@menschen.app` ga o'zgaradi.
 - Parol: admin `admin_set_password` bilan vaqtinchalik parol qo'yadi, user profilida joriy parolni kiritib o'zinikiga almashtiradi (`auth.updateUser`).
-- Ro'yxatdan o'tishda faqat 6+ belgili parol va 2 marta kiritish talab qilinadi. Login: 3–20 ta lotin harf, raqam, `_ . -`.
+- Ro'yxatdan o'tishda faqat 6+ belgili parol va 2 marta kiritish talab qilinadi. Login: 3–20 ta lotin harf, raqam, `_ . -`; ro'yxatdan o'tish va login o'zgartirishda nuqta boshida, oxirida yoki ketma-ket bo'lmaydi (`LOGIN_OK`). Kirishda eski qoida qoladi.
+- Ro'yxatdan o'tish: Supabase sessiya bersa qayta kirmaydi; kirish o'xshamasa "Akkaunt ochildi" deb kirish sahifasiga o'tadi (`REGDONE`). Server xatolari `authErr()` orqali uz/ru/en matnga aylanadi (limit, internet, kuchsiz parol, server). Tekshiruv boti: `../tools/reg-bot.mjs`.
 
 ## Grammatika (grammar.js)
 - `window.GRAMMAR['a1.1'] = [{ u, name, points: [{ t, x, tbl, ex, tip }], mc, fill }]`. Tushuntirish va mashqlar mustaqil yozilgan (kitobdan ko'chirilmagan).
