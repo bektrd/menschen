@@ -23,6 +23,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 | `profiles.sql` | Profil, prefiks, blok, parol tiklash, avatar ombori, `site_settings`. Qayta ishga tushirish xavfsiz |
 | `account.sql` | Prefiks limitini olib tashlaydi, login o'zgartirish (`change_username`, `admin_rename`). `profiles.sql` dan keyin ishga tushiriladi |
 | `panel.sql` | Reyting turlari (`leaderboard(p_kind)`), `admin_set_role`, `admin_delete_user`. `account.sql` dan keyin |
+| `messages.sql` | Xabarlar jadvali va funksiyalari, `report_telegram` sozlamasi. `panel.sql` dan keyin |
 
 ## Qoidalar
 1. **`vocab.js`: yangi so'zlarni faqat OXIRIGA qo'shing, mavjud `id`larni hech qachon o'zgartirmang yoki qayta ishlatmang.** Natijalar so'zlarga `id` orqali bog'langan.
@@ -73,11 +74,24 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Test natijasi `attempts` ga `mode: 'grammar'`, `direction: <kitob id>`, `units: 'A1.1 · L6'` bilan saqlanadi; `answers` ichida `{ d: 'g', q, a, g, ok }`.
 
 ## Reyting va admin (panel.sql)
-- `leaderboard(p_kind)`: `'all' | 'vocab' | 'grammar'`. Tablar: 🔥 Umumiy, 📚 Wortschatz, ✍️ Grammatik; top-3 da stiker, onlayn nuqta (`last_active` < 3 daqiqa).
+- `leaderboard(p_kind)`: `'all' | 'vocab' | 'grammar'`. Tablar: 🔥 Umumiy, 📚 Wortschatz, ✍️ Grammatik; onlayn nuqta (`last_active` < 3 daqiqa).
+- Titullar (`titlesOf`): har bir reytingning top-3 i shu reyting stikerini oladi. Umumiy tabda odamning barcha titullari, boshqa tablarda faqat shu tabniki. Sahifa uchala reytingni birga yuklaydi (`LBC`).
 - Admin foydalanuvchi sahifasi (`#/admin/user/<id>`): `admin_set_role`, `admin_set_blocked`, `admin_set_password`, `admin_delete_user`, natijalarni o'chirish.
 
 ## Interfeys
 - Har sahifada "← Orqaga" (`#crumb`, `route()` ichidagi `par` xaritasi). Testdan chiqishda tasdiq so'raladi.
-- Foydalanuvchi menyusi: nav'dagi ism → Profilim, Natijalarim, Parolni o'zgartirish (`#/me/pw`), Admin, Chiqish.
-- Yuklanish oynasi: `#loader` (sahifa ochilganda ko'rinadi), `busy()` / `withBusy(promise)` tarmoq so'rovlarida.
+- Foydalanuvchi menyusi: nav'dagi ism → Profilim, Xabarlar, Natijalarim, Parolni o'zgartirish (`#/me/pw`), Admin, Xatolik haqida xabar, Chiqish. Menyu `#umMenu` `body` ichida (nav ichida emas), `position:fixed` va JS bilan tugma ostiga, ekran chegarasidan chiqmaydigan qilib joylashadi.
+- Yuklanish oynasi: `#loader` (sahifa ochilganda ko'rinadi), `busy(on, matn, darhol)` / `withBusy(promise, matn)`. Kirish va ro'yxatdan o'tishda darhol "Kirilmoqda…" / "Akkaunt ochilmoqda…" chiqadi; 7 soniyadan oshsa "Internet sekinroq…" qo'shiladi.
+- Tarjimon (`TR`): o'ng pastki burchakdagi to'q sariq tugma (`#trFab`), panel `#trPanel`. Sahifa almashmaydi, shuning uchun test/o'qish jarayoni saqlanadi. Telefonda "orqaga" panelni yopadi (`history.pushState`). Input bosilganda tugma yashirinadi. Avval `vocab.js` dan qidiradi, keyin onlayn: `translate.googleapis.com` (gtx), u ishlamasa `api.mymemory.translated.net`, ikkalasi ham bo'lmasa Google Translate havolasi.
+- Xatolik haqida xabar: har sahifa pastida (`#foot`) va menyuda. Telegram havolasi `site_settings.report_telegram` (bo'sh bo'lsa `support_telegram`), `?text=` bilan sahifa manzili, login va qurilma tayyor yoziladi. Skrinshotni foydalanuvchi o'zi biriktiradi.
+- Oyna (modal): `modal(html)` / `closeModal()`.
 - Palitra: #0F1F17 · #1E3A2E · #3E5A3F · #6B7F67 · #C7CBB8 · #3D4337 (`index.html` CSS o'zgaruvchilari va `bg.js` BASE).
+
+## Xabarlar (messages.sql)
+- Jadval `messages(sender, recipient, support, body, created_at, read_at)`. Jadvalga to'g'ridan-to'g'ri kirish yopiq, faqat RPC orqali.
+- `support=true`, `recipient=null`: foydalanuvchi → adminlar ("Adminga yozish"). Admin javobi: `support=true`, `recipient=<foydalanuvchi>`.
+- RPC: `send_message(p_to, p_body, p_support)` (2000 belgigacha, daqiqasiga 15 ta, bloklanganlar yoza olmaydi), `my_threads()`, `get_thread(p_kind 'dm'|'support'|'inbox', p_other)` (o'qilgan deb belgilaydi), `unread_count()`.
+- Admin nazorati: `admin_conversations()`, `admin_conversation(p_a, p_b)` (o'qilgan deb belgilamaydi), `admin_delete_message(p_id)`.
+- Yo'llar: `#/msg` ro'yxat, `#/msg/s` adminga yozish, `#/msg/u/<login>` shaxsiy suhbat, `#/msg/a/<login>` admin javobi, `#/admin/msgs[/<login>]` barcha suhbatlar, `#/admin/chat/<a>/<b>` suhbatni ko'rish.
+- Foydalanuvchilarga xabarlarni admin ko'ra olishi ochiq yozilgan (`msgPriv`). Buni olib tashlamang.
+- Suhbat ochiq turganda 8 soniyada, o'qilmaganlar soni 45 soniyada yangilanadi.

@@ -118,6 +118,39 @@ const T = {
   themeT: "Kun / tun rejimi|Дневной / ночной режим|Day / night mode", fxT: "Fon animatsiyasi|Анимация фона|Background animation",
   hDate: "Sana|Дата|Date", hRes: "Natija|Результат|Result", view: "ko'rish|смотреть|view"
 };
+Object.assign(T, {
+  creating: "Akkaunt ochilmoqda…|Создаём аккаунт…|Creating your account…", signingIn: "Kirilmoqda…|Входим…|Signing in…",
+  slowNet: "Internet sekinroq. Iltimos, sahifani yopmang, kuting…|Интернет медленный. Пожалуйста, не закрывайте страницу…|Slow connection. Please keep this page open…",
+  durHMs: "{h} s {m} daq|{h}ч {m}м|{h}h {m}m", durMs: "{m} daq|{m} мин|{m} min",
+  titles: "Titullar|Титулы|Titles",
+  // tarjimon
+  trT: "Tarjimon|Переводчик|Translator", trPh: "Matn yoki so'z yozing…|Введите текст или слово…|Type a word or text…", trGo: "Tarjima qilish|Перевести|Translate",
+  trSwap: "Yo'nalishni almashtirish|Поменять направление|Swap direction", trDict: "Lug'atimizdan|Из нашего словаря|From our word list", trNet: "Onlayn tarjima|Онлайн-перевод|Online translation",
+  trErr: "Onlayn tarjima hozir ishlamadi. Internetni tekshiring yoki Google Translate'da oching.|Онлайн-перевод сейчас недоступен. Проверьте интернет или откройте Google Translate.|Online translation failed. Check your connection or open Google Translate.",
+  trOpen: "Google Translate'da ochish|Открыть в Google Translate|Open in Google Translate", trNone: "Lug'atda topilmadi.|В словаре не найдено.|Not in our word list.",
+  trListen: "Tinglash|Прослушать|Listen", trCopy: "Nusxa olish|Копировать|Copy", trCopied: "Nusxa olindi ✔|Скопировано ✔|Copied ✔", trClose: "Yopish|Закрыть|Close", trClear: "Tozalash|Очистить|Clear",
+  // xatolik haqida xabar
+  rpLink: "🐞 Xatolik topdingizmi? Xabar bering|🐞 Нашли ошибку? Сообщите нам|🐞 Found a bug? Let us know", rpMenu: "Xatolik haqida xabar|Сообщить об ошибке|Report a bug",
+  rpT: "Xatolik haqida xabar berish|Сообщить об ошибке|Report a bug",
+  rpS1: "Xatolik ko'ringan joyni <b>skrinshot</b> qiling.|Сделайте <b>скриншот</b> места, где видна ошибка.|Take a <b>screenshot</b> of where the bug appears.",
+  rpS2: "Pastdagi tugmani bosing: Telegram ochiladi, xabar matni tayyor turadi.|Нажмите кнопку ниже: откроется Telegram с готовым текстом.|Tap the button below: Telegram opens with the message ready.",
+  rpS3: "Skrinshotni biriktiring va nima bo'lganini qisqa yozib, yuboring.|Прикрепите скриншот, коротко опишите, что случилось, и отправьте.|Attach the screenshot, describe what happened and send.",
+  rpBtn: "Telegram'da yuborish|Отправить в Telegram|Send via Telegram", rpNone: "Telegram manzili hali qo'yilmagan.|Адрес Telegram ещё не указан.|No Telegram contact has been set yet.",
+  rpOr: "Yoki sayt ichida adminga yozing:|Или напишите админу на сайте:|Or message the admin on the site:", rpMsg: "Bu sahifa|Эта страница|This page",
+  rpText: "Salom! diePerspektive saytida xatolik topdim.|Здравствуйте! Нашёл ошибку на сайте diePerspektive.|Hi! I found a bug on diePerspektive.", rpDesc: "Nima bo'ldi:|Что случилось:|What happened:",
+  // xabarlar
+  msgs: "Xabarlar|Сообщения|Messages", msgSupport: "Adminga yozish|Написать админу|Message the admin", msgSupportSub: "Savol, taklif yoki muammo bo'lsa|Вопрос, предложение или проблема|Questions, ideas or problems",
+  msgNew: "Yangi suhbat|Новый диалог|New conversation", msgTo: "Kimga (login)|Кому (логин)|To (username)", msgOpen: "Ochish|Открыть|Open",
+  msgPh: "Xabar yozing…|Напишите сообщение…|Write a message…", msgSend: "Yuborish|Отправить|Send", msgNone: "Hali xabarlar yo'q.|Сообщений пока нет.|No messages yet.",
+  msgEmptyThread: "Suhbatni boshlang — birinchi xabarni yozing.|Начните диалог — напишите первое сообщение.|Start the conversation — write the first message.",
+  msgPriv: "🔒 Xavfsizlik uchun barcha xabarlarni sayt administratori ko'ra oladi. Parol va shaxsiy ma'lumotlarni yubormang.|🔒 В целях безопасности администратор сайта может видеть все сообщения. Не отправляйте пароли и личные данные.|🔒 For safety, the site admin can see all messages. Don't send passwords or personal data.",
+  msgYou: "Siz|Вы|You", msgAdmin: "Administrator|Администратор|Admin", msgWrite: "✉️ Xabar yozish|✉️ Написать|✉️ Message", msgRead: "o'qildi|прочитано|seen",
+  msgEnter: "Enter — yuborish, Shift+Enter — yangi qator|Enter — отправить, Shift+Enter — новая строка|Enter to send, Shift+Enter for a new line",
+  e_msg_rate: "Juda tez yozyapsiz. Bir daqiqadan keyin urinib ko'ring.|Слишком часто. Попробуйте через минуту.|Too fast. Try again in a minute.",
+  e_msg_long: "Xabar juda uzun (2000 belgigacha).|Сообщение слишком длинное (до 2000 символов).|Message is too long (up to 2000 characters).",
+  e_msg_self: "O'zingizga yozib bo'lmaydi.|Нельзя писать самому себе.|You can't message yourself.", e_user_not_found: "Bunday foydalanuvchi topilmadi.|Пользователь не найден.|User not found.",
+  e_noSql: "Xabarlar hali yoqilmagan (messages.sql ishga tushirilmagan).|Сообщения ещё не включены (не запущен messages.sql).|Messages are not enabled yet (messages.sql not run)."
+});
 const t = (k, o) => { let s = (T[k] || k).split('|')[LANGS.indexOf(LANG)] ?? k; for (const x in o || {}) s = s.replace('{' + x + '}', o[x]); return s };
 const TT = {
   uz: {1:"Salomlashish, davlatlar, alifbo",2:"Kasblar, oilaviy holat, raqamlar",3:"Oila va tillar",4:"Mebel, sifatlar, narxlar",5:"Ranglar, buyumlar, materiallar",6:"Ofis va kompyuter",7:"Bo'sh vaqt, hobbi",8:"Hafta kunlari, kun vaqti, soat",9:"Ovqat va ichimliklar",10:"Transport va sayohat",11:"Kundalik ishlar",12:"Fasllar, oylar, bayramlar"},
@@ -192,7 +225,8 @@ const nameHtml = p => `${pfx(p)}${esc(p.username)}${p.role == 'admin' ? '<span c
 const avatarUrl = p => SB && p?.avatar_v ? `${SUPABASE_URL}/storage/v1/object/public/avatars/${p.id}/avatar.jpg?v=${p.avatar_v}` : '';
 const tgOk = u => /^https:\/\/t\.me\/[A-Za-z0-9_]{5,32}$/.test(u || '');
 const errMsg = e => { const m = String(e?.message || e); const w = m.match(/username_wait:(\S+)/); if (w) return t('e_username_wait', { d: fmt(w[1]) }); if (m.includes('username_invalid')) return t('badLogin');
-  for (const k of ['prefix_limit', 'prefix_reserved', 'prefix_too_long', 'telegram_invalid', 'bio_too_long', 'username_taken']) if (m.includes(k)) return t('e_' + k); return t('e_generic') + m };
+  for (const k of ['prefix_limit', 'prefix_reserved', 'prefix_too_long', 'telegram_invalid', 'bio_too_long', 'username_taken', 'msg_rate', 'msg_long', 'msg_self', 'user_not_found']) if (m.includes(k)) return t('e_' + k);
+  if (/send_message|get_thread|my_threads|unread_count|admin_conversation/.test(m) && /not find|does not exist|schema cache/i.test(m)) return t('e_noSql'); return t('e_generic') + m };
 const totalSec = att => att.reduce((n, a) => n + (a.duration || 0), 0);
 const tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`;
 const UHf = () => `<tr><th>${t('hLesson')}</th><th>${t('hTopic')}</th><th>${t('hWords')}</th><th>${t('hCorrect')}</th></tr>`;
@@ -228,22 +262,42 @@ function bindPick(redraw, start) {
     redraw();
   };
 }
+let UNREAD = 0;
 function nav() {
   const lg = LANGS.map(l => `<button class="pill sm${l == LANG ? ' on' : ''}" data-lang="${l}">${l.toUpperCase()}</button>`).join('');
-  $('#nav').innerHTML = `<a href="#/" aria-label="diePerspektive"><img class="logo" src="assets/logo.png" alt="diePerspektive" width="602" height="132"></a><span class="seg">${lg}</span><span class="sp"></span>${window.BG ? `<button class="pill sm" id="tgTheme" title="${t('themeT')}" aria-label="${t('themeT')}">${BG.theme == 'dark' ? '🌙' : '☀️'}</button><button class="pill sm${BG.fx ? ' on' : ''}" id="tgFx" title="${t('fxT')}" aria-label="${t('fxT')}" aria-pressed="${BG.fx}">${BG.icon}</button>` : ''}` + (ME ? `<div class="um"><button type="button" class="um-btn" id="umBtn" aria-haspopup="true" aria-expanded="false">${pfx(PROF)}<span class="um-name">${esc(ME)}</span>${SB ? '' : ' (lokal)'} <span aria-hidden="true">▾</span></button>
-  <div class="um-menu" id="umMenu" role="menu" hidden><a role="menuitem" href="#/me">👤 ${t('myProfile')}</a><a role="menuitem" href="#/results">📊 ${t('results')}</a><a role="menuitem" href="#/me/pw">🔑 ${t('pwTitle')}</a>${ADMIN ? `<a role="menuitem" href="#/admin">⚙️ ${t('admin')}</a>` : ''}<button type="button" role="menuitem" id="out">🚪 ${t('logout')}</button></div></div>` : '');
-  $('#nav').querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { LANG = b.dataset.lang; S.lang = LANG; localStorage.setItem('mz_lang', LANG); route() });
+  const nb = UNREAD ? `<span class="nbadge" aria-label="${UNREAD}">${UNREAD > 99 ? '99+' : UNREAD}</span>` : '';
+  $('#nav').innerHTML = `<a href="#/" aria-label="diePerspektive"><img class="logo" src="assets/logo.png" alt="diePerspektive" width="602" height="132"></a><span class="seg">${lg}</span><span class="sp"></span>${window.BG ? `<button class="pill sm" id="tgTheme" title="${t('themeT')}" aria-label="${t('themeT')}">${BG.theme == 'dark' ? '🌙' : '☀️'}</button><button class="pill sm${BG.fx ? ' on' : ''}" id="tgFx" title="${t('fxT')}" aria-label="${t('fxT')}" aria-pressed="${BG.fx}">${BG.icon}</button>` : ''}` + (ME ? `<div class="um"><button type="button" class="um-btn" id="umBtn" aria-haspopup="true" aria-expanded="false" aria-controls="umMenu">${pfx(PROF)}<span class="um-name">${esc(ME)}</span>${SB ? '' : ' (lokal)'}${nb} <span aria-hidden="true">▾</span></button></div>` : '');
+  const m = $('#umMenu'); m.hidden = true;
+  m.innerHTML = ME ? `<a role="menuitem" href="#/me">👤 ${t('myProfile')}</a>${SB ? `<a role="menuitem" href="#/msg">✉️ ${t('msgs')}${nb}</a>` : ''}<a role="menuitem" href="#/results">📊 ${t('results')}</a><a role="menuitem" href="#/me/pw">🔑 ${t('pwTitle')}</a>${ADMIN ? `<a role="menuitem" href="#/admin">⚙️ ${t('admin')}</a>` : ''}<button type="button" role="menuitem" id="umRep">🐞 ${t('rpMenu')}</button><button type="button" role="menuitem" id="out">🚪 ${t('logout')}</button>` : '';
+  $('#nav').querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { LANG = b.dataset.lang; S.lang = LANG; localStorage.setItem('mz_lang', LANG); route(); TR.redraw() });
   if (window.BG) { $('#tgTheme').onclick = () => { BG.toggleTheme(); nav() }; $('#tgFx').onclick = () => { BG.toggleFx(); nav() } }
   if (ME) {
-    const b = $('#umBtn'), m = $('#umMenu'), close = () => { m.hidden = true; b.setAttribute('aria-expanded', 'false') };
-    b.onclick = e => { e.stopPropagation(); m.hidden = !m.hidden; b.setAttribute('aria-expanded', String(!m.hidden)) };
-    m.onclick = () => close(); document.onclick = e => { if (!e.target.closest('.um')) close() }; document.onkeydown = e => { if (e.key == 'Escape') close() };
-    $('#out').onclick = async () => { await withBusy(DB.signOut()); location.hash = '#/login'; route() };
-  }
+    const b = $('#umBtn'), close = () => { m.hidden = true; b.setAttribute('aria-expanded', 'false') };
+    // menyu body ichida, tugma ostida joylashadi va ekrandan chiqib ketmaydi
+    const place = () => { const r = b.getBoundingClientRect(), w = Math.min(260, innerWidth - 16); m.style.width = w + 'px'; m.style.top = (r.bottom + 8) + 'px'; m.style.left = Math.max(8, Math.min(r.right - w, innerWidth - w - 8)) + 'px' };
+    b.onclick = e => { e.stopPropagation(); if (m.hidden) { place(); m.hidden = false; b.setAttribute('aria-expanded', 'true'); m.querySelector('a,button')?.focus({ preventScroll: true }) } else close() };
+    m.onclick = () => close(); document.onclick = e => { if (!e.target.closest('.um') && !e.target.closest('#umMenu')) close() };
+    document.onkeydown = e => { if (e.key == 'Escape') { close(); TR.close(); closeModal() } };
+    window.onresize = () => { if (!m.hidden) place() }; window.onscroll = () => { if (!m.hidden) place() };
+    $('#out').onclick = async () => { await withBusy(DB.signOut()); UNREAD = 0; location.hash = '#/login'; route() };
+    $('#umRep').onclick = () => reportBug();
+  } else document.onkeydown = e => { if (e.key == 'Escape') { TR.close(); closeModal() } };
+  foot();
 }
+async function pollUnread() {
+  if (!SB || !ME || document.hidden) return; const r = await SB.rpc('unread_count'); if (r.error) return;
+  const n = +r.data || 0; if (n != UNREAD) { UNREAD = n; const open = !$('#umMenu').hidden; nav(); if (open) $('#umBtn').click() }
+}
+setInterval(pollUnread, 45000);
 let LD = 0, LDT = null;
-function busy(on) { LD = Math.max(0, LD + (on ? 1 : -1)); clearTimeout(LDT); const el = $('#loader'); if (!el) return; if (LD) { $('#ldTxt').textContent = t('loading'); LDT = setTimeout(() => el.hidden = false, 220) } else el.hidden = true }
-const withBusy = async p => { busy(1); try { return await p } finally { busy(0) } };
+let LDS = null;
+function busy(on, txt, now) {
+  LD = Math.max(0, LD + (on ? 1 : -1)); clearTimeout(LDT); clearTimeout(LDS); const el = $('#loader'); if (!el) return;
+  if (LD) { if (on) { $('#ldTxt').textContent = txt || t('loading'); $('#ldSlow').hidden = true }
+    if (now) el.hidden = false; else LDT = setTimeout(() => el.hidden = false, 220); LDS = setTimeout(() => { $('#ldSlow').textContent = t('slowNet'); $('#ldSlow').hidden = false }, 7000) }
+  else el.hidden = true;
+}
+const withBusy = async (p, txt) => { busy(1, txt); try { return await p } finally { busy(0) } };
 function crumb(href) {
   const c = $('#crumb'); if (!c) return; if (!href) return c.innerHTML = '';
   c.innerHTML = `<a class="back" href="${href}"><span aria-hidden="true">←</span> ${t('back')}</a>`;
@@ -276,23 +330,32 @@ function authView(reg) {
     if (!/^[a-z0-9_.-]{3,20}$/.test(u)) return $('#err').textContent = t('badLogin');
     if (p.length < 6) return $('#err').textContent = t('pwShort');
     if (reg && p != $('#p2').value) return $('#err').textContent = t('pwMismatch');
-    try { await (reg ? DB.signUp(u, p) : DB.signIn(u, p)); await DB.init(); location.hash = '#/'; route() } catch (x) { $('#err').textContent = x.message }
+    const go = $('#f .go'); go.disabled = true; $('#err').textContent = ''; busy(1, reg ? t('creating') : t('signingIn'), true);
+    try { await (reg ? DB.signUp(u, p) : DB.signIn(u, p)); await DB.init(); busy(0); location.hash = '#/'; route(); pollUnread() } catch (x) { busy(0); go.disabled = false; $('#err').textContent = x.message }
   };
 }
 const card = (de, ttl, sub, href, extra = '') => `<a class="hc" href="${href}"><span class="arr" aria-hidden="true">→</span><div class="de" lang="de">${de}</div><b>${ttl}</b><span class="mute">${sub}</span>${extra}</a>`;
 const MED = ['🥇', '🥈', '🥉'], STK = { all: '🔥', vocab: '📚', grammar: '✍️' }, LBC = {};
 let LBK = 'all';
 const onDot = d => `<span class="dot${d && Date.now() - new Date(d) < 180000 ? ' on' : ''}" aria-hidden="true"></span>`;
+// titullar: kim qaysi reytingda top-3 da turgan bo'lsa, o'sha stiker. Umumiy tabda hammasi ko'rinadi.
+function titlesOf(name, kind) {
+  const ks = kind == 'all' ? ['all', 'vocab', 'grammar'] : [kind];
+  return ks.filter(k => (LBC[k] || []).slice(0, 3).some(x => x.username == name && +x.tests > 0)).map(k => STK[k]).join('');
+}
+const durC = s => { s = Math.round(s || 0); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? t('durHMs', { h, m }) : t('durMs', { m }) };
 function leaderboardHtml(rows, kind) {
   const tab = (k, lbl) => `<button type="button" class="pill${k == kind ? ' on' : ''}" data-lb="${k}">${lbl}</button>`;
   return `<div class="card lb"><h2>${t('leader')}</h2><div class="row lbtabs">${tab('all', '🔥 ' + t('lbAll'))}${tab('vocab', '📚 ' + t('lbVocab'))}${tab('grammar', '✍️ ' + t('lbGram'))}</div><p class="mute" style="margin:6px 0 8px;font-size:.9rem">${t('leaderSub')}</p>
   ${rows.length ? `<div style="overflow-x:auto"><table><tr><th>#</th><th>${t('cUser')}</th><th>${t('cTests')}</th><th>${t('cQ')}</th><th>${t('hTime')}</th></tr>
-  ${rows.map((x, i) => `<tr class="lbr${i == 0 ? ' top1' : ''}" tabindex="0" data-u="${esc(x.username)}"><td>${i < 3 ? `<span class="medal" aria-label="${i + 1}">${MED[i]}</span>` : `<span class="rank">${i + 1}</span>`}</td><td>${onDot(x.last_active)}${nameHtml(x)}${i < 3 ? ` <span class="stk" aria-hidden="true">${STK[kind]}</span>` : ''}</td><td><b>${x.tests}</b></td><td>${x.questions}</td><td>${dur(x.seconds)}</td></tr>`).join('')}</table></div>` : `<p class="mute">${t('lbEmpty')}</p>`}</div>`;
+  ${rows.map((x, i) => { const tl = titlesOf(x.username, kind); return `<tr class="lbr${i == 0 ? ' top1' : ''}" tabindex="0" data-u="${esc(x.username)}"><td>${i < 3 ? `<span class="medal" aria-label="${i + 1}">${MED[i]}</span>` : `<span class="rank">${i + 1}</span>`}</td><td>${onDot(x.last_active)}${nameHtml(x)}${tl ? ` <span class="stk" title="${t('titles')}">${tl}</span>` : ''}</td><td><b>${x.tests}</b></td><td>${x.questions}</td><td class="nw">${durC(x.seconds)}</td></tr>` }).join('')}</table></div>` : `<p class="mute">${t('lbEmpty')}</p>`}</div>`;
 }
 async function loadLeaderboard(kind) {
   const box = $('#lb'); if (!box || !SB) return; LBK = kind;
-  if (!LBC[kind]) { const r = await SB.rpc('leaderboard', { p_kind: kind }); if (r.error) return; LBC[kind] = r.data || [] }
-  if (!$('#lb')) return; box.innerHTML = leaderboardHtml(LBC[kind], kind); bindLeaderboard(box);
+  // titullar uchun uchala reyting kerak: yetishmaganlarini birga olamiz
+  const need = ['all', 'vocab', 'grammar'].filter(k => !LBC[k]);
+  if (need.length) { const rs = await Promise.all(need.map(k => SB.rpc('leaderboard', { p_kind: k }))); rs.forEach((r, i) => { if (!r.error) LBC[need[i]] = r.data || [] }) }
+  if (!LBC[kind] || !$('#lb')) return; box.innerHTML = leaderboardHtml(LBC[kind], kind); bindLeaderboard(box);
 }
 function bindLeaderboard(box) {
   const open = tr => {
@@ -483,7 +546,7 @@ async function profile(name, goPw) {
   let h = `<div class="card prof-head">${avatarHtml(p)}<div style="min-width:0;flex:1"><h1 style="margin:0">${nameHtml(p)}${p.blocked ? `<span class="tag" style="background:var(--bad)">${t('bannedLabel')}</span>` : ''}</h1>
   <div class="mute" style="font-size:.9rem">${t('since')}: ${fmtD(p.created)} · ${t('lastSeen')}: ${ago(p.last_active)}</div>
   ${p.bio ? `<p style="margin:.6em 0 0;white-space:pre-wrap">${esc(p.bio)}</p>` : ''}
-  ${tgOk(p.telegram) ? `<p style="margin:.7em 0 0"><a class="btn alt" href="${esc(p.telegram)}" target="_blank" rel="noopener">✈️ Telegram</a></p>` : ''}</div></div>
+  ${tgOk(p.telegram) || !own ? `<p class="row" style="margin:.7em 0 0;gap:8px">${tgOk(p.telegram) ? `<a class="btn alt" href="${esc(p.telegram)}" target="_blank" rel="noopener">✈️ Telegram</a>` : ''}${!own && ME ? `<a class="btn" href="#/msg/u/${encodeURIComponent(p.username)}">${t('msgWrite')}</a>` : ''}</p>` : ''}</div></div>
   <div class="tiles">${tile(p.tests, t('tTests'))}${tile(acc + '%', t('tAcc'))}${tile(p.questions, t('cQ'))}${tile(dur(p.seconds), t('tTime'))}</div>`;
   if (own) h += `<div class="card"><h2>${t('myEdit')}</h2>
   <div class="row" style="gap:8px"><label class="btn alt" style="margin:0">${t('upload')}<input type="file" id="avIn" accept="image/jpeg,image/png,image/webp" hidden></label>${p.avatar_v ? `<button class="alt" id="avDel">${t('remove')}</button>` : ''}<span id="avMsg"></span></div>
@@ -567,18 +630,21 @@ async function admin() {
   const g = byUser(), all = summary(ADM.attempts), now = Date.now();
   const on = ADM.profiles.filter(p => now - new Date(p.last_active) < 180000).length;
   const list = ADM.profiles.slice().sort((a, b) => new Date(b.last_active) - new Date(a.last_active));
-  const st = await withBusy(SB.from('site_settings').select('value').eq('key', 'support_telegram').maybeSingle());
-  app.innerHTML = `<h1>Admin panel</h1><div class="tiles">${tile(ADM.profiles.length, 'foydalanuvchi')}${tile(on, 'hozir onlayn')}${tile(all.tests, 'test')}${tile(dur(totalSec(ADM.attempts)), "umumiy vaqt")}${tile(all.acc + '%', "o'rtacha aniqlik")}${tile(ADM.profiles.filter(p => p.blocked).length, 'bloklangan')}</div>
+  const st0 = await withBusy(SB.from('site_settings').select('key,value').in('key', ['support_telegram', 'report_telegram'])), stv = Object.fromEntries((st0.data || []).map(x => [x.key, x.value]));
+  const ur = await SB.rpc('unread_count'), un = ur.error ? 0 : +ur.data;
+  app.innerHTML = `<h1>Admin panel</h1><p class="row" style="gap:8px"><a class="btn" href="#/msg">🛟 Yordam so'rovlari${un ? ` <span class="nbadge">${un}</span>` : ''}</a><a class="btn alt" href="#/admin/msgs">💬 Barcha xabarlar</a></p><div class="tiles">${tile(ADM.profiles.length, 'foydalanuvchi')}${tile(on, 'hozir onlayn')}${tile(all.tests, 'test')}${tile(dur(totalSec(ADM.attempts)), "umumiy vaqt")}${tile(all.acc + '%', "o'rtacha aniqlik")}${tile(ADM.profiles.filter(p => p.blocked).length, 'bloklangan')}</div>
   <div class="card"><h2>Foydalanuvchilar</h2><input type="text" id="q" placeholder="🔎 Login bo'yicha qidirish" style="max-width:320px">
   <div style="overflow-x:auto"><table id="ut"><tr><th>Login</th><th>Oxirgi faollik</th><th>Ro'yxatdan o'tgan</th><th>Test</th><th>Vaqt</th><th>Aniqlik</th><th>Xato</th><th></th></tr>
   ${list.map(p => { const at = g[p.id] || [], sm = summary(at); return `<tr data-n="${esc(p.username)}"><td>${onDot(p.last_active)}<a href="#/admin/user/${p.id}" style="color:var(--ink)">${nameHtml(p)}</a>${p.blocked ? '<span class="tag" style="background:var(--bad)">bloklangan</span>' : ''}</td><td>${ago(p.last_active)}</td><td>${fmtD(p.created)}</td><td>${sm.tests}</td><td>${dur(totalSec(at))}</td><td>${sm.acc}%</td><td>${sm.mistakes}</td><td style="white-space:nowrap"><a href="#/u/${encodeURIComponent(p.username)}">Profil</a> · <a href="#/admin/user/${p.id}">Statistika</a></td></tr>` }).join('')}</table></div></div>
-  <div class="card"><h2>Sozlamalar</h2><label>"Parolni unutdingizmi?" tugmasi uchun Telegram manzili<input type="text" id="sTg" placeholder="https://t.me/username yoki @username" value="${esc(st.data?.value || '')}"></label>
+  <div class="card"><h2>Sozlamalar</h2><label>"Parolni unutdingizmi?" tugmasi uchun Telegram manzili<input type="text" id="sTg" placeholder="https://t.me/username yoki @username" value="${esc(stv.support_telegram || '')}"></label>
+  <label>"🐞 Xatolik haqida xabar" uchun Telegram manzili <small class="mute">(bo'sh qolsa, yuqoridagisi ishlatiladi)</small><input type="text" id="sRp" placeholder="https://t.me/username yoki @username" value="${esc(stv.report_telegram || '')}"></label>
   <p class="row" style="gap:10px"><button id="sSave">Saqlash</button><span id="sMsg"></span></p></div>`;
   $('#q').oninput = e => { const v = e.target.value.trim().toLowerCase(); document.querySelectorAll('#ut tr[data-n]').forEach(r => r.hidden = v && !r.dataset.n.includes(v)) };
   $('#sSave').onclick = async () => {
-    let v = $('#sTg').value.trim(); if (/^@?[A-Za-z0-9_]{5,32}$/.test(v)) v = 'https://t.me/' + v.replace('@', '');
-    const m = $('#sMsg'); if (v && !tgOk(v)) { m.className = 'bad'; return m.textContent = 'Manzil noto\'g\'ri: https://t.me/username yoki @username yozing.' }
-    const r = await SB.from('site_settings').upsert({ key: 'support_telegram', value: v }); m.className = r.error ? 'bad' : 'ok'; m.textContent = r.error ? 'Xato: ' + r.error.message : 'Saqlandi ✔'; $('#sTg').value = v;
+    const fix = v => { v = v.trim(); return /^@?[A-Za-z0-9_]{5,32}$/.test(v) ? 'https://t.me/' + v.replace('@', '') : v };
+    const a = fix($('#sTg').value), b = fix($('#sRp').value), m = $('#sMsg');
+    if ((a && !tgOk(a)) || (b && !tgOk(b))) { m.className = 'bad'; return m.textContent = 'Manzil noto\'g\'ri: https://t.me/username yoki @username yozing.' }
+    const r = await withBusy(SB.from('site_settings').upsert([{ key: 'support_telegram', value: a }, { key: 'report_telegram', value: b }])); m.className = r.error ? 'bad' : 'ok'; m.textContent = r.error ? 'Xato: ' + r.error.message : 'Saqlandi ✔'; $('#sTg').value = a; $('#sRp').value = b;
   };
 }
 function unitBars(att, book) {
@@ -603,7 +669,7 @@ async function adminUser(id) {
   app.innerHTML = `<div class="card"><h1 style="margin:0">${nameHtml(p)}${p.blocked ? '<span class="tag" style="background:var(--bad)">bloklangan</span>' : ''}</h1>
   <p class="mute" style="margin:.3em 0 0">Ro'yxatdan o'tgan: ${fmt(p.created)} · Oxirgi faollik: ${onDot(p.last_active)}${ago(p.last_active)}${p.telegram ? ` · <a href="${esc(p.telegram)}" target="_blank" rel="noopener">Telegram</a>` : ''}</p>
   <div class="acts">${own ? '' : `<button type="button" class="alt" id="xRole">${p.role == 'admin' ? '⬇️ Adminlikdan olish' : '⭐ Admin qilish'}</button><button type="button" class="${p.blocked ? 'alt' : 'danger'}" id="xBlk">${p.blocked ? '🔓 Blokdan chiqarish' : '🚫 Bloklash'}</button>`}
-  <button type="button" class="alt" id="xPw">🔑 Parolni tiklash</button><a class="btn alt" href="#/u/${encodeURIComponent(p.username)}">👤 Profilni tahrirlash</a><button type="button" class="alt" id="xRst">🧹 Natijalarni o'chirish</button>${own ? '' : '<button type="button" class="danger" id="xDel">🗑 O\'chirish</button>'}</div>
+  ${own ? '' : `<a class="btn alt" href="#/msg/u/${encodeURIComponent(p.username)}">✉️ Xabar yozish</a><a class="btn alt" href="#/admin/msgs/${encodeURIComponent(p.username)}">💬 Suhbatlari</a>`}<button type="button" class="alt" id="xPw">🔑 Parolni tiklash</button><a class="btn alt" href="#/u/${encodeURIComponent(p.username)}">👤 Profilni tahrirlash</a><button type="button" class="alt" id="xRst">🧹 Natijalarni o'chirish</button>${own ? '' : '<button type="button" class="danger" id="xDel">🗑 O\'chirish</button>'}</div>
   <div id="pwBox" hidden style="margin-top:12px"><p class="mute" style="margin:0 0 6px;font-size:.9rem">Eski parolni hech kim ko'ra olmaydi. Yangi parol qo'ying va foydalanuvchiga yuboring — u keyin profilida o'z parolini qo'yadi.</p>
   <div class="row" style="gap:8px;flex-wrap:nowrap"><input type="text" id="xPwIn" placeholder="Yangi parol (kamida 6 belgi)" style="margin:0"><button type="button" class="alt" id="xGen" style="white-space:nowrap">🎲</button><button type="button" id="xPwSet" style="white-space:nowrap">Qo'yish</button></div></div>
   <p id="xMsg" style="margin:.6em 0 0"></p></div>
@@ -630,17 +696,183 @@ async function adminUser(id) {
     const r = await withBusy(SB.rpc('admin_delete_user', { p_id: id })); if (r.error) return say('Xato: ' + r.error.message); ADM = null; location.hash = '#/admin';
   };
 }
+/* ---------- oyna (modal) ---------- */
+function modal(html) {
+  let m = $('#modal'); if (!m) { m = document.createElement('div'); m.id = 'modal'; document.body.appendChild(m) }
+  m.innerHTML = `<div class="md-bg" data-x></div><div class="md card" role="dialog" aria-modal="true">${html}<button type="button" class="md-x" data-x aria-label="${t('trClose')}">✕</button></div>`;
+  m.hidden = false; m.onclick = e => { if (e.target.closest('[data-x]')) closeModal() }; m.querySelector('.md').focus?.();
+}
+function closeModal() { const m = $('#modal'); if (m) m.hidden = true }
+
+/* ---------- xatolik haqida xabar (Telegram) ---------- */
+let MSGPRE = '';
+function foot() { const f = $('#foot'); if (!f) return; f.innerHTML = `<button type="button" class="linkish" id="rpBtn">${t('rpLink')}</button><span class="mute">diePerspektive · ${new Date().getFullYear()}</span>`; $('#rpBtn').onclick = () => reportBug() }
+async function reportBug() {
+  modal(`<h2 style="margin-top:0">🐞 ${t('rpT')}</h2><p class="mute">…</p>`);
+  let link = '';
+  if (SB) { const r = await SB.from('site_settings').select('key,value').in('key', ['report_telegram', 'support_telegram']); const v = Object.fromEntries((r.data || []).map(x => [x.key, x.value])); link = tgOk(v.report_telegram) ? v.report_telegram : tgOk(v.support_telegram) ? v.support_telegram : '' }
+  const dev = innerWidth < 760 ? '📱' : '💻', info = `${t('rpMsg')}: ${location.href}\nLogin: ${ME || '—'} · ${dev} ${innerWidth}×${innerHeight} · ${LANG.toUpperCase()} · ${fmt(new Date())}`;
+  const text = `${t('rpText')}\n${info}\n\n${t('rpDesc')} `;
+  modal(`<h2 style="margin-top:0">🐞 ${t('rpT')}</h2><ol class="steps"><li>📸 ${t('rpS1')}</li><li>✈️ ${t('rpS2')}</li><li>📎 ${t('rpS3')}</li></ol>
+  ${link ? `<a class="btn tgb" href="${esc(link)}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">✈️ ${t('rpBtn')}</a>` : `<p class="mute">${t('rpNone')}</p>`}
+  ${SB && ME && !ADMIN ? `<p class="mute" style="margin:16px 0 6px;font-size:.9rem">${t('rpOr')}</p><a class="btn alt" href="#/msg/s" id="rpIn">✉️ ${t('msgSupport')}</a>` : ''}`);
+  if ($('#rpIn')) $('#rpIn').onclick = () => { MSGPRE = `🐞 ${info}\n${t('rpDesc')} `; closeModal() };
+}
+
+/* ---------- tarjimon (har sahifa burchagida) ---------- */
+const TR = (() => {
+  const L = { de: 'Deutsch', uz: "O'zbek", ru: 'Русский', en: 'English' };
+  let from = 'de', to = LS('mz_trl', 'uz'), last = '', out = '', pushed = false, fab, pan;
+  const other = () => from == 'de' ? to : from;
+  const strip = s => norm(s).replace(/^(der|die|das|ein|eine) /, '');
+  function dict(q) {
+    q = norm(q); if (!q || q.length > 40) return []; const ol = other(), sc = [];
+    for (const w of WORDS) { const src = from == 'de' ? strip(w.de) : norm(w[ol] || ''); let k = -1;
+      if (src == q || (from == 'de' && norm(w.de) == q)) k = 0; else if (src.split(/[,;/]\s*/).some(x => x.trim() == q)) k = 1; else if (q.length > 2 && src.startsWith(q)) k = 2; else if (q.length > 3 && src.includes(q)) k = 3;
+      if (k >= 0) sc.push([k, w]) }
+    return sc.sort((a, b) => a[0] - b[0]).slice(0, 6).map(x => x[1]);
+  }
+  async function online(q) {
+    const go = async u => { const c = new AbortController(), tm = setTimeout(() => c.abort(), 9000); try { const r = await fetch(u, { signal: c.signal }); if (!r.ok) throw 0; return await r.json() } finally { clearTimeout(tm) } };
+    try { const j = await go(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${from}&tl=${to2()}&dt=t&q=${encodeURIComponent(q)}`); const s = (j[0] || []).map(x => x[0]).join(''); if (s) return s } catch { }
+    const j = await go(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=${from}|${to2()}`); const s = j?.responseData?.translatedText; if (s && +j.responseStatus == 200) return s; throw 0;
+  }
+  const to2 = () => from == 'de' ? to : 'de';
+  const gUrl = q => `https://translate.google.com/?sl=${from}&tl=${to2()}&text=${encodeURIComponent(q)}&op=translate`;
+  const say = (s, l) => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(s); u.lang = l == 'de' ? 'de-DE' : l == 'ru' ? 'ru-RU' : l == 'en' ? 'en-US' : 'uz-UZ'; speechSynthesis.speak(u) } catch { } };
+  function dictHtml(q) {
+    const ws = dict(q), ol = other(); if (!q.trim()) return '';
+    return `<div class="tr-sec"><small class="mute">📘 ${t('trDict')}</small>${ws.length ? ws.map(w => `<div class="tr-w"><span lang="de"><b>${esc(w.de)}</b></span><span>${esc(w[ol] || '')}</span><small class="mute">L${w.u}</small></div>`).join('') : `<div class="mute" style="font-size:.88rem">${t('trNone')}</div>`}</div>`;
+  }
+  function draw() {
+    if (!pan) return; const val = $('#trIn')?.value ?? last;
+    pan.innerHTML = `<div class="tr-h"><b>🔤 ${t('trT')}</b><button type="button" class="tr-x" aria-label="${t('trClose')}">✕</button></div>
+    <div class="tr-dir"><span>${L[from]}</span><button type="button" class="tr-sw" title="${t('trSwap')}" aria-label="${t('trSwap')}">⇄</button><span>${L[from == 'de' ? to : 'de']}</span></div>
+    <div class="tr-ol">${['uz', 'ru', 'en'].map(l => `<button type="button" class="pill sm${other() == l ? ' on' : ''}" data-tl="${l}">${l.toUpperCase()}</button>`).join('')}</div>
+    <textarea id="trIn" rows="3" maxlength="500" placeholder="${t('trPh')}" lang="${from}">${esc(val)}</textarea>
+    <div class="row" style="gap:8px;margin:6px 0 4px"><button type="button" id="trGo">${t('trGo')}</button><button type="button" class="alt" id="trClr">${t('trClear')}</button></div>
+    <div id="trOut">${out}</div><div id="trD">${dictHtml(val)}</div>`;
+    const inp = $('#trIn');
+    pan.querySelector('.tr-x').onclick = () => close();
+    pan.querySelector('.tr-sw').onclick = () => { const o = $('#trOut .tr-res')?.dataset.v; from = from == 'de' ? to : 'de'; if (o) { $('#trIn').value = o } out = ''; draw(); $('#trIn').focus() };
+    pan.querySelectorAll('[data-tl]').forEach(b => b.onclick = () => { if (from == 'de') to = b.dataset.tl; else { from = b.dataset.tl; to = b.dataset.tl } localStorage.setItem('mz_trl', JSON.stringify(to)); out = ''; draw() });
+    inp.oninput = () => { last = inp.value; $('#trD').innerHTML = dictHtml(inp.value) };
+    inp.onkeydown = e => { if (e.key == 'Enter' && !e.shiftKey) { e.preventDefault(); run() } };
+    $('#trGo').onclick = run; $('#trClr').onclick = () => { last = ''; out = ''; draw(); $('#trIn').focus() };
+    bindOut();
+  }
+  function bindOut() {
+    const r = $('#trOut .tr-res'); if (!r) return;
+    $('#trOut [data-say]')?.addEventListener('click', () => say(r.dataset.v, to2()));
+    $('#trOut [data-cp]')?.addEventListener('click', async e => { try { await navigator.clipboard.writeText(r.dataset.v); e.target.textContent = t('trCopied') } catch { } });
+  }
+  async function run() {
+    const q = $('#trIn').value.trim(); last = $('#trIn').value; if (!q) return;
+    $('#trOut').innerHTML = `<div class="tr-sec"><div class="ld-bar"><i></i></div></div>`; $('#trGo').disabled = true;
+    try { const s = await online(q); out = `<div class="tr-sec"><small class="mute">🌐 ${t('trNet')} · ${L[to2()]}</small><div class="tr-res" data-v="${esc(s)}" lang="${to2()}">${esc(s)}</div><div class="row" style="gap:6px">${to2() == 'de' ? `<button type="button" class="pill sm" data-say>🔊 ${t('trListen')}</button>` : ''}<button type="button" class="pill sm" data-cp>📋 ${t('trCopy')}</button></div></div>` }
+    catch { out = `<div class="tr-sec"><p class="bad" style="margin:0 0 8px;font-size:.9rem">${t('trErr')}</p><a class="btn alt" href="${gUrl(q)}" target="_blank" rel="noopener">${t('trOpen')} ↗</a></div>` }
+    if ($('#trOut')) { $('#trOut').innerHTML = out; bindOut(); $('#trGo').disabled = false }
+  }
+  function open() { pan.hidden = false; fab.setAttribute('aria-expanded', 'true'); document.body.classList.add('tr-on'); draw(); if (!pushed) { history.pushState({ tr: 1 }, ''); pushed = true } setTimeout(() => $('#trIn')?.focus({ preventScroll: true }), 50) }
+  function close(fromPop) { if (!pan || pan.hidden) return; pan.hidden = true; fab.setAttribute('aria-expanded', 'false'); document.body.classList.remove('tr-on'); fab.focus({ preventScroll: true }); if (pushed && !fromPop) { pushed = false; history.back() } pushed = false }
+  function init() {
+    fab = document.createElement('button'); fab.id = 'trFab'; fab.type = 'button'; fab.setAttribute('aria-controls', 'trPanel'); fab.setAttribute('aria-expanded', 'false');
+    fab.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h9M8.5 3v2M6 5c.6 3.2 2.6 5.8 5.5 7.2M11 5c-.7 3.6-3.1 6.5-6.5 8"/><path d="M12.5 21l4-10 4 10M14 17.5h5"/></svg>`;
+    fab.title = fab.ariaLabel = 'Tarjimon · DE ⇄ UZ'; fab.onclick = () => pan.hidden ? open() : close();
+    pan = document.createElement('div'); pan.id = 'trPanel'; pan.setAttribute('role', 'dialog'); pan.setAttribute('aria-label', 'Tarjimon'); pan.hidden = true;
+    const bg = document.createElement('div'); bg.className = 'tr-bg'; bg.onclick = () => close();
+    document.body.append(bg, pan, fab);
+    addEventListener('popstate', () => { if (pushed && !pan.hidden) close(true) });
+    // telefonda klaviatura ochilganda (input bosilganda) tugma yashirinadi — hech narsaga xalaqit bermasin
+    document.addEventListener('focusin', e => { if (e.target.matches('input,textarea,select') && !pan.contains(e.target)) fab.classList.add('away') });
+    document.addEventListener('focusout', () => fab.classList.remove('away'));
+  }
+  return { init, close, redraw: () => { if (pan && !pan.hidden) { fab.title = t('trT'); draw() } } };
+})();
+
+/* ---------- xabarlar ---------- */
+let MSGT = null;
+const avL = n => `<span class="mav" aria-hidden="true">${esc((n || '?')[0].toUpperCase())}</span>`;
+const when = d => { const x = new Date(d), n = new Date(); return x.toDateString() == n.toDateString() ? `${p2(x.getHours())}:${p2(x.getMinutes())}` : fmtD(x) };
+const cut = (s, n = 70) => { s = String(s || '').replace(/\s+/g, ' '); return s.length > n ? s.slice(0, n) + '…' : s };
+async function msgInbox() {
+  if (!SB) return app.innerHTML = `<div class="card">${t('localOnly')}</div>`;
+  app.innerHTML = '<p class="mute">…</p>';
+  const r = await withBusy(SB.rpc('my_threads')); if (r.error) return app.innerHTML = `<div class="card bad">${esc(errMsg(r.error))}</div>`;
+  const xs = r.data || [], sup = xs.find(x => x.kind == 'support'), inb = xs.filter(x => x.kind == 'inbox'), dms = xs.filter(x => x.kind == 'dm');
+  const row = (x, href, name) => `<a class="thr${+x.unread ? ' un' : ''}" href="${href}">${avL(x.other || 'A')}<span class="tb"><b>${name}</b><small class="mute">${x.last_mine ? t('msgYou') + ': ' : ''}${esc(cut(x.last_body))}</small></span><span class="tm"><small class="mute">${when(x.last_at)}</small>${+x.unread ? `<span class="nbadge">${x.unread}</span>` : ''}</span></a>`;
+  app.innerHTML = `<h1>✉️ ${t('msgs')}</h1><p class="mute" style="font-size:.88rem">${t('msgPriv')}</p>
+  ${ADMIN ? '' : `<a class="hc thr-sup" href="#/msg/s"><span class="arr" aria-hidden="true">→</span><b>🛟 ${t('msgSupport')}</b><span class="mute">${sup ? esc(cut(sup.last_body, 90)) : t('msgSupportSub')}</span>${+sup?.unread ? `<span class="nbadge" style="position:absolute;top:16px;right:46px">${sup.unread}</span>` : ''}</a>`}
+  ${ADMIN ? `<div class="card"><h2>🛟 Yordam so'rovlari</h2>${inb.length ? `<div class="thl">${inb.map(x => row(x, '#/msg/a/' + encodeURIComponent(x.other), nameHtml({ username: x.other, prefix: x.prefix, prefix_color: x.prefix_color }))).join('')}</div>` : `<p class="mute">${t('msgNone')}</p>`}<p style="margin:10px 0 0"><a href="#/admin/msgs">💬 Barcha suhbatlar (nazorat) →</a></p></div>` : ''}
+  <div class="card"><h2>${t('msgNew')}</h2><form id="nf" class="row" style="gap:8px;flex-wrap:nowrap"><input type="text" id="nfU" placeholder="${t('msgTo')}" autocapitalize="off" spellcheck="false" style="margin:0"><button style="white-space:nowrap">${t('msgOpen')}</button></form><p id="nfE" class="bad" style="margin:6px 0 0;min-height:1em;font-size:.9rem"></p></div>
+  <div class="card"><h2>💬 ${t('msgs')}</h2>${dms.length ? `<div class="thl">${dms.map(x => row(x, '#/msg/u/' + encodeURIComponent(x.other), x.other ? nameHtml({ username: x.other, prefix: x.prefix, prefix_color: x.prefix_color, role: x.role }) : '—')).join('')}</div>` : `<p class="mute">${t('msgNone')}</p>`}</div>`;
+  $('#nf').onsubmit = e => { e.preventDefault(); const u = $('#nfU').value.trim().toLowerCase().replace(/^@/, ''); if (!/^[a-z0-9_.-]{3,20}$/.test(u)) return $('#nfE').textContent = t('badLogin'); if (u == ME) return $('#nfE').textContent = t('e_msg_self'); location.hash = '#/msg/u/' + encodeURIComponent(u) };
+}
+async function msgThread(kind, other) {
+  if (!SB) return app.innerHTML = `<div class="card">${t('localOnly')}</div>`;
+  other = other ? decodeURIComponent(other) : null; const h0 = location.hash;
+  const head = kind == 'support' ? `🛟 ${t('msgAdmin')}` : `<a href="#/u/${encodeURIComponent(other)}" style="color:var(--ink)">${esc(other)}</a>${kind == 'inbox' ? ' <span class="tag">yordam</span>' : ''}`;
+  app.innerHTML = `<div class="card chat"><div class="ch-h">${avL(kind == 'support' ? 'A' : other)}<h2 style="margin:0">${head}</h2></div><div id="chL" class="ch-l"><p class="mute">…</p></div>
+  <form id="chF" class="ch-f"><textarea id="chT" rows="1" maxlength="2000" placeholder="${t('msgPh')}"></textarea><button aria-label="${t('msgSend')}">➤</button></form>
+  <p id="chE" class="bad" style="margin:4px 0 0;font-size:.88rem;min-height:1em"></p><p class="mute" style="font-size:.8rem;margin:0">${innerWidth > 760 ? t('msgEnter') + ' · ' : ''}${t('msgPriv')}</p></div>`;
+  const L = $('#chL'), ta = $('#chT'); let sig = '';
+  if (kind == 'support' && MSGPRE) { ta.value = MSGPRE; MSGPRE = '' }
+  const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 160) + 'px' }; ta.oninput = grow; grow();
+  const load = async first => {
+    const r = await (first ? withBusy(SB.rpc('get_thread', { p_kind: kind, p_other: other })) : SB.rpc('get_thread', { p_kind: kind, p_other: other }));
+    if (location.hash != h0) return; if (r.error) { if (first) L.innerHTML = `<p class="bad">${esc(errMsg(r.error))}</p>`; return }
+    const xs = r.data || [], s = xs.map(x => x.id + (x.read_at ? 'r' : '')).join(); if (s == sig) return; sig = s;
+    const nearEnd = L.scrollHeight - L.scrollTop - L.clientHeight < 80; let day = '';
+    L.innerHTML = xs.length ? xs.map(x => { const d = fmtD(x.created_at), sep = d != day ? `<div class="ch-day"><span>${d}</span></div>` : ''; day = d;
+      const who = x.mine ? '' : kind == 'support' ? t('msgAdmin') : esc(x.sender_name);
+      return `${sep}<div class="bb${x.mine ? ' me' : ''}"><div class="bt">${esc(x.body)}</div><small>${who ? who + ' · ' : ''}${p2(new Date(x.created_at).getHours())}:${p2(new Date(x.created_at).getMinutes())}${x.mine && kind != 'inbox' ? ` <span title="${x.read_at ? t('msgRead') : ''}">${x.read_at ? '✓✓' : '✓'}</span>` : ''}</small></div>` }).join('') : `<p class="mute ch-empty">${t('msgEmptyThread')}</p>`;
+    if (first || nearEnd) L.scrollTop = L.scrollHeight; if (first) pollUnread();
+  };
+  const send = async () => {
+    const b = ta.value.trim(); if (!b) return; const btn = $('#chF button'); btn.disabled = true; $('#chE').textContent = '';
+    const r = await SB.rpc('send_message', { p_to: kind == 'support' ? null : other, p_body: b, p_support: kind != 'dm' }); btn.disabled = false;
+    if (r.error) return $('#chE').textContent = errMsg(r.error); ta.value = ''; grow(); await load(); L.scrollTop = L.scrollHeight; ta.focus();
+  };
+  $('#chF').onsubmit = e => { e.preventDefault(); send() };
+  ta.onkeydown = e => { if (e.key == 'Enter' && !e.shiftKey && innerWidth > 760) { e.preventDefault(); send() } };
+  await load(true); clearInterval(MSGT); MSGT = setInterval(() => { if (location.hash != h0) return clearInterval(MSGT); if (!document.hidden) load() }, 8000);
+}
+
+/* ---------- admin: barcha suhbatlar (nazorat) ---------- */
+async function adminMsgs(filter) {
+  if (!ADMIN) return location.hash = '#/';
+  app.innerHTML = '<p class="mute">…</p>';
+  const r = await withBusy(SB.rpc('admin_conversations')); if (r.error) return app.innerHTML = `<div class="card bad">${esc(errMsg(r.error))}</div>`;
+  const xs = r.data || [];
+  app.innerHTML = `<h1>💬 Xabarlar nazorati</h1><p class="mute" style="font-size:.9rem">Saytdagi barcha suhbatlar. Foydalanuvchilarga bu haqida xabarlar sahifasida yozib qo'yilgan.</p>
+  <div class="card"><input type="text" id="mq" placeholder="🔎 Login bo'yicha qidirish" value="${esc(filter ? decodeURIComponent(filter) : '')}" style="max-width:320px">
+  ${xs.length ? `<div style="overflow-x:auto"><table id="mt"><tr><th>Turi</th><th>Ishtirokchilar</th><th>Xabar</th><th>Oxirgi xabar</th><th>Sana</th></tr>
+  ${xs.map(x => `<tr data-n="${esc((x.a_name || '') + ' ' + (x.b_name || ''))}"><td>${x.kind == 'support' ? '<span class="tag">yordam</span>' : 'shaxsiy'}</td><td class="nw"><a href="#/admin/chat/${x.a_id}${x.b_id ? '/' + x.b_id : ''}">${esc(x.a_name || '—')}${x.kind == 'support' ? ' ↔ Admin' : ' ↔ ' + esc(x.b_name || '—')}</a></td><td>${x.n}</td><td class="mute">${esc(cut(x.last_body, 60))}</td><td class="nw">${fmt(x.last_at)}</td></tr>`).join('')}</table></div>` : `<p class="mute">${t('msgNone')}</p>`}</div>`;
+  const f = () => { const v = $('#mq').value.trim().toLowerCase(); document.querySelectorAll('#mt tr[data-n]').forEach(r => r.hidden = v && !r.dataset.n.includes(v)) }; $('#mq').oninput = f; f();
+}
+async function adminChat(a, b) {
+  if (!ADMIN) return location.hash = '#/';
+  app.innerHTML = '<p class="mute">…</p>';
+  const r = await withBusy(SB.rpc('admin_conversation', { p_a: a, p_b: b || null })); if (r.error) return app.innerHTML = `<div class="card bad">${esc(errMsg(r.error))}</div>`;
+  const xs = r.data || [], names = [...new Set(xs.map(x => x.sender_name).filter(Boolean))];
+  const uA = ADM?.profiles?.find(p => p.id == a)?.username || xs.find(x => x.sender_id == a)?.sender_name || '';
+  app.innerHTML = `<div class="card chat"><div class="ch-h"><h2 style="margin:0">${b ? esc(names.join(' ↔ ')) : `🛟 ${esc(uA)} ↔ Admin`}</h2></div>
+  <p class="mute" style="font-size:.85rem;margin:0 0 8px">Faqat ko'rish rejimi. Xabarni o'chirish uchun 🗑 tugmasini bosing.${!b && uA ? ` <a href="#/msg/a/${encodeURIComponent(uA)}">Javob yozish →</a>` : ''}</p>
+  <div class="ch-l" id="chL" style="max-height:none">${xs.length ? xs.map(x => `<div class="bb${x.sender_id == a ? '' : ' me'}" data-id="${x.id}"><div class="bt">${esc(x.body)}</div><small>${esc(x.sender_name || '—')} · ${fmt(x.created_at)}${x.read_at ? ' · ✓✓' : ''} <button type="button" class="linkish del" data-del="${x.id}" title="O'chirish">🗑</button></small></div>`).join('') : `<p class="mute">${t('msgNone')}</p>`}</div></div>`;
+  $('#chL').onclick = async e => { const d = e.target.closest('[data-del]'); if (!d || !confirm("Bu xabar butunlay o'chirilsinmi?")) return; const x = await withBusy(SB.rpc('admin_delete_message', { p_id: +d.dataset.del })); if (x.error) return alert(errMsg(x.error)); d.closest('.bb').remove() };
+}
 function route() {
-  const [, r, p, q] = (location.hash || '#/').split('/'); app.onclick = null; $('#main').classList.toggle('wide', !ME); nav(); window.scrollTo(0, 0);
+  const [, r, p, q, q2] = (location.hash || '#/').split('/'); app.onclick = null; clearInterval(MSGT); closeModal(); $('#main').classList.toggle('wide', !ME); nav(); window.scrollTo(0, 0);
   if (!ME) { crumb(null); return authView(r == 'register') }
   const par = { vocab: p ? (q == 'm' ? '#/vocab/' + p : '#/vocab') : '#/', words: '#/vocab/' + (p || S.book), grammar: q ? '#/grammar/' + p : p ? '#/grammar' : '#/',
-    quiz: QZ?.o.kind == 'grammar' ? `#/grammar/${QZ.o.book}/${QZ.o.u}` : '#/vocab/' + S.book, result: '#/results', results: '#/', mistakes: '#/', me: '#/', u: '#/', admin: p == 'user' ? '#/admin' : '#/' };
+    quiz: QZ?.o.kind == 'grammar' ? `#/grammar/${QZ.o.book}/${QZ.o.u}` : '#/vocab/' + S.book, result: '#/results', results: '#/', mistakes: '#/', me: '#/', u: '#/', msg: p ? '#/msg' : '#/', admin: p == 'user' || p == 'msgs' ? '#/admin' : p == 'chat' ? '#/admin/msgs' : '#/' };
   crumb(par[r] || null);
   const pickBook = (id, m) => { if (!BMAP[id] || BMAP[id].soon) return false; if (S.book != id) { S.book = id; S.units = new Set([unitsOf(id)[0]]) } S.onlyM = !!m; if (m) S.units = new Set(unitsOf(id)); return true };
   if (r == 'quiz') quiz(); else if (r == 'vocab') { if (p == 'm') location.hash = '#/vocab/' + BOOKS[0].id + '/m'; else if (p && pickBook(p, q == 'm')) setup(); else books() }
   else if (r == 'words') { pickBook(p || S.book) ? words() : books() } else if (r == 'results') results(); else if (r == 'result') result(p); else if (r == 'mistakes') mistakes();
   else if (r == 'grammar') { const ok = p && BMAP[p] && !BMAP[p].soon && gLessons(p).length; if (ok && q) grammarLesson(p, +q); else if (ok) grammarLessons(p); else grammarBooks() }
-  else if (r == 'admin') (p == 'user' ? adminUser(q) : admin()); else if (r == 'u') profile(p); else if (r == 'me') profile(ME, p == 'pw'); else home();
+  else if (r == 'admin') (p == 'user' ? adminUser(q) : p == 'msgs' ? adminMsgs(q) : p == 'chat' ? adminChat(q, q2) : admin());
+  else if (r == 'msg') (p == 's' ? msgThread('support') : p == 'u' && q ? msgThread('dm', q) : p == 'a' && q && ADMIN ? msgThread('inbox', q) : msgInbox()); else if (r == 'u') profile(p); else if (r == 'me') profile(ME, p == 'pw'); else home();
 }
 window.addEventListener('hashchange', route);
-busy(1); DB.init().then(() => { busy(0); route() }).catch(e => { busy(0); throw e }).catch(e => app.innerHTML = '<div class="card bad">Xato: ' + esc(e.message) + '</div>');
+TR.init(); busy(1); DB.init().then(() => { busy(0); route(); pollUnread() }).catch(e => { busy(0); throw e }).catch(e => app.innerHTML = '<div class="card bad">Xato: ' + esc(e.message) + '</div>');
