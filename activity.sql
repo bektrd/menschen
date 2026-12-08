@@ -45,14 +45,16 @@ returns json language sql stable security definer set search_path = public as $$
 $$;
 revoke all on function public._activity(uuid) from public, anon, authenticated;
 
--- har daqiqada saytdan keladi: faol bo'lingan soniyalar. Server haqiqiy o'tgan vaqtdan ko'pini qabul qilmaydi.
+-- har daqiqada saytdan keladi: faol bo'lingan soniyalar. Server oldingi heartbeat'dan beri haqiqatan o'tgan
+-- vaqtdan ko'pini qabul qilmaydi (pastga yaxlitlanadi, qo'shimcha soniya yo'q). Shuning uchun tez-tez chaqirish
+-- yoki bir nechta tab ochish vaqtni ko'paytirmaydi: barcha chaqiruvlar yig'indisi o'tgan vaqtdan oshmaydi.
 create or replace function public.heartbeat(p_sec int)
 returns json language plpgsql security definer set search_path = public as $$
 declare me uuid := auth.uid(); lh timestamptz; sec int; d date := (now() at time zone 'Asia/Tashkent')::date;
 begin
   if me is null then return null; end if;
-  select last_hb into lh from profiles where id = me;
-  sec := least(greatest(coalesce(p_sec, 0), 0), 120, coalesce(floor(extract(epoch from now() - lh))::int + 5, 60));
+  select last_hb into lh from profiles where id = me for update;   -- bir vaqtdagi ikki chaqiruv bir xil vaqtni ikki marta olmasin
+  sec := least(greatest(coalesce(p_sec, 0), 0), 120, coalesce(greatest(floor(extract(epoch from now() - lh))::int, 0), 60));
   update profiles set last_active = now(), last_hb = now() where id = me;
   if sec > 0 then
     insert into daily_activity(user_id, day, seconds) values (me, d, sec)

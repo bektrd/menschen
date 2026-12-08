@@ -107,7 +107,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Girlyandalar: `data-garland="nav"` (nav ostida) va `data-garland="card"` (reyting kartochkasi tepasida). 1-dekabr – 15-yanvar oralig'ida, qish faslida chiqadi. Animatsiya o'chirilsa (❄️ tugma yoki reduced motion) yonib-o'chmaydi.
 
 ## Seriya va vaqt (activity.sql)
-- Brauzer har soniyada faol vaqtni sanaydi (sahifa ko'rinib turgan va oxirgi 5 daqiqada harakat bo'lgan bo'lsa) va har 60 soniyada `heartbeat(p_sec)` yuboradi. Server haqiqiy o'tgan vaqtdan (+5 s, ko'pi bilan 120 s) ortig'ini qabul qilmaydi.
+- Brauzer har soniyada faol vaqtni sanaydi (sahifa ko'rinib turgan va oxirgi 5 daqiqada harakat bo'lgan bo'lsa) va har 60 soniyada `heartbeat(p_sec)` yuboradi. Server oldingi heartbeat'dan beri haqiqatan o'tgan vaqtdan (pastga yaxlitlangan, ko'pi bilan 120 s) ortig'ini qabul qilmaydi, shuning uchun tez-tez chaqirish yoki bir nechta tab vaqtni ko'paytirmaydi.
 - Kun Toshkent vaqti bilan. Faol kun = kamida 300 soniya. Hafta seriyasi: har haftada 3+ faol kun. Oy seriyasi: har oyda 10+ faol kun.
 - Bosh sahifada: "⏱️ testlarda" (testlar davomiyligi) va "🌐 saytda" (heartbeat) alohida; seriya kartochkasi `#stk`.
 - `activity.sql` ishga tushirilmagan bo'lsa, sayt eski `touch_active` ga qaytadi.
