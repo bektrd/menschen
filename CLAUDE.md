@@ -14,7 +14,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 |---|---|
 | `index.html` | Asosiy CSS (sokin, muted ranglar, dark mode), skriptlarni ulaydi. supabase-js UMD versiyasi aniq pin qilingan |
 | `app.js` | Butun ilova: hash-router (`#/`, `#/vocab`, `#/vocab/m`, `#/words`, `#/quiz`, `#/result/<id>`, `#/results`, `#/mistakes`, `#/me`, `#/u/<username>`, `#/admin`, `#/admin/user/<id>`) |
-| `bg.js` | Jonli fon (osmon, shahar siluetlari, fasl zarrachalari) va kun/tun tugmasi; `window.BG`. Sinash: `?season=spring\|summer\|autumn\|winter` |
+| `bg.js` | Jonli fon (xiralashtirilgan osmon va shahar siluetlari), kontent ustidagi qor (`#fxFront`, bosishlarga xalaqit bermaydi), qishda girlyandalar (`[data-garland]`), kun/tun tugmasi; `window.BG`. Sinash: `?season=spring\|summer\|autumn\|winter` |
 | `assets/` | Rasmlar: `logo.png` (diePerspektive logotipi, nav va favicon), `hero.jpg` (login sahifasidagi rasm) |
 | `vocab.js` | `window.VOCAB = [{id,u,de,uz,ru,en,e}]` — u=dars (1–12), e=emoji |
 | `grammar.js` | `window.GRAMMAR` — lektionlar bo'yicha grammatika qoidalari va mashqlar (pastda "Grammatika" bo'limi) |
@@ -24,6 +24,9 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 | `account.sql` | Prefiks limitini olib tashlaydi, login o'zgartirish (`change_username`, `admin_rename`). `profiles.sql` dan keyin ishga tushiriladi |
 | `panel.sql` | Reyting turlari (`leaderboard(p_kind)`), `admin_set_role`, `admin_delete_user`. `account.sql` dan keyin |
 | `messages.sql` | Xabarlar jadvali va funksiyalari, `report_telegram` sozlamasi. `panel.sql` dan keyin |
+| `lesen.js` | `window.LESEN_BOOKS`, `window.LESEN` — o'qish matnlari va ularning lug'ati (uz/ru/en), kitoblar bo'yicha |
+| `activity.sql` | Saytdagi vaqt (`heartbeat`), kunlik/haftalik/oylik seriya (`activity_of`). `messages.sql` dan keyin |
+| `live.sql` | Jonli o'yin: xonalar, takliflar, ball, chat. `activity.sql` dan keyin |
 
 ## Qoidalar
 1. **`vocab.js`: yangi so'zlarni faqat OXIRIGA qo'shing, mavjud `id`larni hech qachon o'zgartirmang yoki qayta ishlatmang.** Natijalar so'zlarga `id` orqali bog'langan.
@@ -96,3 +99,30 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Yo'llar: `#/msg` ro'yxat, `#/msg/s` adminga yozish, `#/msg/u/<login>` shaxsiy suhbat, `#/msg/a/<login>` admin javobi, `#/admin/msgs[/<login>]` barcha suhbatlar, `#/admin/chat/<a>/<b>` suhbatni ko'rish.
 - Foydalanuvchilarga xabarlarni admin ko'ra olishi ochiq yozilgan (`msgPriv`). Buni olib tashlamang.
 - Suhbat ochiq turganda 8 soniyada, o'qilmaganlar soni 45 soniyada yangilanadi.
+
+## Dizayn (2026-12-08)
+- Palitra: Navy `#0F1B3D` · White `#FFFFFF` · Hot pink `#FF3D8B` (yorug' rejimda matn uchun `#e02a78`). CSS o'zgaruvchilari `index.html` boshida, fasl rangi `bg.js` SEAS da.
+- Shriftlar: matn — DM Sans, sarlavha va tugmalar — Plus Jakarta Sans, nemischa kartochka sarlavhalari — Noto Serif.
+- Kartochkalar deyarli to'liq rangli fon + blur + soya: orqa fondan aniq ajralib turadi. Orqa fon `filter: blur()` bilan xiralashtirilgan.
+- Girlyandalar: `data-garland="nav"` (nav ostida) va `data-garland="card"` (reyting kartochkasi tepasida). 1-dekabr – 15-yanvar oralig'ida, qish faslida chiqadi. Animatsiya o'chirilsa (❄️ tugma yoki reduced motion) yonib-o'chmaydi.
+
+## Seriya va vaqt (activity.sql)
+- Brauzer har soniyada faol vaqtni sanaydi (sahifa ko'rinib turgan va oxirgi 5 daqiqada harakat bo'lgan bo'lsa) va har 60 soniyada `heartbeat(p_sec)` yuboradi. Server haqiqiy o'tgan vaqtdan (+5 s, ko'pi bilan 120 s) ortig'ini qabul qilmaydi.
+- Kun Toshkent vaqti bilan. Faol kun = kamida 300 soniya. Hafta seriyasi: har haftada 3+ faol kun. Oy seriyasi: har oyda 10+ faol kun.
+- Bosh sahifada: "⏱️ testlarda" (testlar davomiyligi) va "🌐 saytda" (heartbeat) alohida; seriya kartochkasi `#stk`.
+- `activity.sql` ishga tushirilmagan bo'lsa, sayt eski `touch_active` ga qaytadi.
+
+## Lesen (lesen.js)
+- Yo'llar: `#/lesen` kitoblar, `#/lesen/<kitob>` lektionlar, `#/lesen/<kitob>/<u>` matn + lug'at + mashqlar.
+- Matndagi lug'at so'zlari taxminiy shakl moslash bilan belgilanadi (`lForms`): artikl, ko'plik, fe'l qo'shimchalari, iboralar. Bosilganda tarjima oynasi (`#lwPop`).
+- Mashqlar: A — lug'at testi (natija `attempts` ga `mode: 'lesen'`, `direction: <kitob id>`, `units: 'Schritte Plus Neu A1.1 · L3'`), B — matndagi bo'shliqlar (saqlanmaydi).
+- Lesen so'zlari `LWMAP` da (id `L<kitob>:<u>:<k>`), `WMAP` ga qo'shilmaydi — Wortschatz statistikasi aralashmaydi.
+- Yangi kitob: `LESEN_BOOKS` ga qo'shing va `LESEN['<id>'] = [...]`. So'z qatori: `"nemischa|o'zbekcha|ruscha|inglizcha"`.
+
+## Jonli o'yin (live.sql)
+- Yo'llar: `#/live` (xona ochish / kod bilan qo'shilish), `#/live/<6 xonali kod>` (lobbi, o'yin, natija). Havola orqali kirgan foydalanuvchi avtomatik qo'shiladi.
+- Savollarni boshlovchining brauzeri tuzadi (`liveQuestions`), to'g'ri javob indekslari alohida `answers` ustunida saqlanadi va faqat savol vaqti tugagach (`q_reveal`) qaytariladi.
+- Bosqichlarni `live_state` o'zi suradi: vaqt tugasa yoki hamma javob bersa — natija 5 soniya, keyin keyingi savol. Boshlovchiga bog'liq emas.
+- Ball: `1000 - 500 * o'tgan_vaqt / savol_vaqti`, noto'g'ri — 0. Kamida 2 o'yinchi, ko'pi bilan 30.
+- Takliflar: lobbidagi ＋ tugmasi; qabul qiluvchida 6 soniyada bir tekshiriladi va o'ng yuqorida chiqadi (2 daqiqa amal qiladi).
+- Chat: `live_chat_send`, xabarlar `live_state` bilan keladi.

@@ -74,7 +74,7 @@ const T = {
   noAcc: "Hisobingiz yo'qmi?|Нет аккаунта?|No account yet?", regNow: "Ro'yxatdan o'ting|Зарегистрируйтесь|Sign up now",
   haveAcc: "Hisobingiz bormi?|Уже есть аккаунт?|Already have an account?", showPw: "Parolni ko'rsatish|Показать пароль|Show password",
   profile: "Profil|Профиль|Profile", profileSub: "Prefiks, bio, Telegram va rasm|Префикс, био, Telegram и фото|Prefix, bio, Telegram and photo",
-  hTime: "Vaqt|Время|Time", tTime: "o'qish vaqti|время учёбы|study time",
+  hTime: "Vaqt|Время|Time", tTime: "testlarda|в тестах|in tests", tSite: "saytda|на сайте|on the site",
   durHM: "{h} soat {m} daq|{h} ч {m} мин|{h}h {m}m", durM: "{m} daq|{m} мин|{m}m",
   online: "onlayn|в сети|online", agoM: "{n} daq oldin|{n} мин назад|{n}m ago", agoH: "{n} soat oldin|{n} ч назад|{n}h ago", agoD: "{n} kun oldin|{n} дн. назад|{n}d ago",
   viewProfile: "Profilni ko'rish|Открыть профиль|View profile", editProfile: "Profilni ko'rish va tahrirlash|Открыть и редактировать|View and edit profile",
@@ -124,6 +124,47 @@ const T = {
   hDate: "Sana|Дата|Date", hRes: "Natija|Результат|Result", view: "ko'rish|смотреть|view"
 };
 Object.assign(T, {
+  liveT: "Jonli o'yin|Живая битва|Live battle", liveSub: "Do'stlar bilan bir vaqtda bellashing|Соревнуйтесь с друзьями в реальном времени|Compete with friends in real time", liveCardTag: "Kahoot uslubida|В стиле Kahoot|Kahoot style",
+  liveIntro: "Do'stlarni chaqiring: hammaga bir xil savol va bir xil variantlar beriladi. To'g'ri va tez javob ko'proq ball oladi — har savolga 1000 ballgacha.|Пригласите друзей: всем достаются одинаковые вопросы и варианты. Правильный и быстрый ответ получает больше очков — до 1000 за вопрос.|Invite friends: everyone gets the same questions and the same options. Correct and fast answers score more — up to 1000 points per question.",
+  liveNew: "Yangi xona ochish|Открыть новую комнату|Open a new room", liveJoinT: "Kod bilan qo'shilish|Войти по коду|Join with a code", liveJoinSub: "Do'stingiz ochgan xonaning 6 xonali kodini kiriting.|Введите 6-значный код комнаты друга.|Enter the 6-digit code of a room your friend opened.",
+  liveJoin: "Qo'shilish|Войти|Join", liveCode6: "Kod 6 ta raqamdan iborat.|Код состоит из 6 цифр.|The code has 6 digits.",
+  liveS1: "Xona oching|Откройте комнату|Open a room", liveS1d: "Test turi, lektionlar, savollar soni va har savol vaqtini tanlaysiz.|Выберите тип теста, уроки, число вопросов и время на вопрос.|Choose the test type, lessons, number of questions and time per question.",
+  liveS2: "Do'stlarni chaqiring|Пригласите друзей|Invite friends", liveS2d: "Onlayn foydalanuvchilar ro'yxatidan ＋ bilan taklif yuboring yoki kodni ulashing.|Отправьте приглашение кнопкой ＋ из списка онлайн или поделитесь кодом.|Send invites with ＋ from the online list, or share the code.",
+  liveS3: "Bellashing!|Соревнуйтесь!|Compete!", liveS3d: "Darhol to'g'ri javob — 1000 ball, vaqt o'tgan sari kamayadi (oxirida 500). Noto'g'ri — 0.|Мгновенный верный ответ — 1000, со временем меньше (в конце 500). Неверный — 0.|Instant correct answer — 1000, falling as time passes (500 at the end). Wrong — 0.",
+  liveLobby: "Lobbi|Лобби|Lobby", liveRoomOf: "{n} ochgan xona|Комната {n}|{n}'s room", liveStart: "Boshlash|Начать|Start", liveClose: "Xonani yopish|Закрыть комнату|Close room", liveLeave: "Chiqish|Выйти|Leave",
+  liveCloseQ: "Xona hamma uchun yopilsinmi?|Закрыть комнату для всех?|Close the room for everyone?", liveCodeL: "Xona kodi|Код комнаты|Room code", liveCodeSub: "Shu kodni bilgan har kim xonaga qo'shila oladi.|Любой, кто знает код, может войти.|Anyone with this code can join the room.",
+  liveSettings: "O'yin sozlamalari|Настройки игры|Game settings", liveOnlyHost: "Sozlamalarni faqat xonani ochgan odam o'zgartiradi.|Настройки меняет только создатель комнаты.|Only the room's host can change the settings.",
+  liveType: "Test turi|Тип теста|Test type", liveTy_mix: "🎲 Aralash|🎲 Смешанный|🎲 Mixed", liveTy_vocab: "📚 Wortschatz|📚 Wortschatz|📚 Vocabulary", liveTy_grammar: "✍️ Grammatik|✍️ Grammatik|✍️ Grammar", liveTy_lesen: "📖 Lesen|📖 Lesen|📖 Reading",
+  liveUnits: "Lektionlar|Уроки|Lessons", liveN: "Savollar soni|Количество вопросов|Number of questions", liveTime: "Har savolga vaqt|Время на вопрос|Time per question",
+  livePts: "Ball: darhol to'g'ri javob — 1000, oxirgi soniyada — 500, noto'g'ri — 0.|Очки: мгновенный верный ответ — 1000, в последнюю секунду — 500, неверный — 0.|Points: instant correct answer — 1000, at the last second — 500, wrong — 0.",
+  livePlayers: "O'yinchilar|Игроки|Players", liveNeed2: "Boshlash uchun kamida 2 o'yinchi kerak — do'stlaringizni chaqiring.|Нужно минимум 2 игрока — пригласите друзей.|You need at least 2 players — invite your friends.",
+  liveOnline: "Onlayn foydalanuvchilar|Пользователи онлайн|Online users", liveOnlineSub: "＋ ni bosing — taklif darhol yetib boradi.|Нажмите ＋ — приглашение придёт сразу.|Press ＋ — the invite arrives instantly.",
+  liveNoOnline: "Hozir boshqa onlayn foydalanuvchi yo'q.|Сейчас других пользователей онлайн нет.|No other users online right now.", liveInvite: "Taklif qilish|Пригласить|Invite", liveSent: "yuborildi|отправлено|sent",
+  liveSentTo: "{n} ga taklif yuborildi|Приглашение отправлено: {n}|Invite sent to {n}", liveInvited: "sizni jonli o'yinga taklif qildi|приглашает вас в живую битву|invited you to a live battle",
+  liveAccept: "Qo'shilish|Принять|Join", liveDecline: "Rad etish|Отклонить|Decline", liveQs: "savol|вопр.|questions", liveSec: "soniya|сек|sec",
+  liveQ: "Savol {i}/{n}|Вопрос {i}/{n}|Question {i}/{n}", liveGetReady: "Tayyorlaning!|Приготовьтесь!|Get ready!", liveSending: "Yuborilmoqda…|Отправка…|Sending…", liveGot: "✔ Javob qabul qilindi|✔ Ответ принят|✔ Answer received",
+  liveWait: "Boshqalar kutilmoqda… ({a}/{n} javob berdi)|Ждём остальных… (ответили {a}/{n})|Waiting for others… ({a}/{n} answered)", liveNoAns: "Vaqt tugadi — javob berilmadi|Время вышло — ответа нет|Time's up — no answer",
+  liveTop: "Hozirgi natijalar|Текущие результаты|Current scores", liveDone: "O'yin tugadi!|Игра окончена!|Game over!", livePlace: "Sizning o'rningiz: {n} / {m}|Ваше место: {n} / {m}|Your place: {n} / {m}",
+  liveAgain: "Yana o'ynash|Ещё раз|Play again", liveWaitHost: "Xona egasi yangi o'yin boshlashi mumkin.|Создатель комнаты может начать новую игру.|The host can start a new game.",
+  liveClosed: "Xona yopilgan.|Комната закрыта.|This room is closed.", liveChat: "Xona chati|Чат комнаты|Room chat", liveChatEmpty: "Hali xabar yo'q — birinchi bo'lib yozing!|Сообщений пока нет — напишите первым!|No messages yet — be the first!",
+  liveNoQ: "Tanlangan lektionlarda savol topilmadi. Boshqa lektion yoki turni tanlang.|В выбранных уроках нет вопросов. Выберите другие.|No questions found for these lessons. Pick other lessons or another type.",
+  findTr: "Tarjimasini toping|Найдите перевод|Find the translation",
+  e_noLive: "Jonli o'yin hali yoqilmagan (live.sql ishga tushirilmagan).|Живая битва ещё не включена (не запущен live.sql).|Live battle is not enabled yet (live.sql not run).",
+  e_live_no_room: "Bunday faol xona topilmadi.|Активная комната не найдена.|No active room with this code.", e_live_started: "O'yin allaqachon boshlangan.|Игра уже началась.|The game has already started.",
+  e_live_full: "Xona to'la (30 o'yinchi).|Комната заполнена (30 игроков).|The room is full (30 players).", e_live_not_host: "Buni faqat xona egasi qila oladi.|Это может только создатель комнаты.|Only the host can do this.",
+  e_live_need2: "Kamida 2 o'yinchi kerak.|Нужно минимум 2 игрока.|At least 2 players are needed.", e_live_too_late: "Vaqt tugadi.|Время вышло.|Time's up.", e_live_answered: "Javob allaqachon berilgan.|Ответ уже дан.|Already answered.",
+  e_live_not_in_room: "Siz bu xonada emassiz.|Вы не в этой комнате.|You're not in this room.", e_live_bad_questions: "Savollarni tuzishda xato.|Ошибка в вопросах.|Question error.",
+  lesen: "O'qish|Чтение|Reading", lesenSub: "{b} · {n} ta matn, lug'at va mashqlar|{b} · текстов: {n}, слова и упражнения|{b} · {n} texts, words and exercises",
+  lLessonsSub: "Lektionni tanlang: avval matnni o'qing, keyin lug'atni o'rganing va mashq qiling.|Выберите урок: сначала прочитайте текст, затем выучите слова и выполните упражнения.|Pick a lesson: read the text first, then learn the words and practise.",
+  words: "so'z|слов|words", lText: "Matn|Текст|Text", lListen: "Tinglash|Слушать|Listen", lTapHint: "Belgilangan so'zni bosing — tarjimasi chiqadi.|Нажмите на выделенное слово — появится перевод.|Tap a highlighted word to see its translation.",
+  lWords: "Lug'at|Словарь|Words", lPractice: "Lug'atni mashq qilish|Тренировка слов|Practise the words", lPracticeSub: "Shu matndagi so'zlar bo'yicha test. Natija saqlanadi.|Тест по словам этого текста. Результат сохраняется.|A test on the words from this text. Your result is saved.",
+  lCloze: "Matndagi bo'shliqlar|Пропуски в тексте|Gaps in the text", lClozeSub: "Gapdagi bo'sh joyga mos so'zni tanlang.|Выберите слово, которое подходит в пропуск.|Choose the word that fits the gap.",
+  soonSub: "Tez orada qo'shiladi|Скоро появится|Coming soon",
+  stkDays: "kunlik seriya|дней подряд|day streak", stkToday: "Bugun: {m}/5 daq|Сегодня: {m}/5 мин|Today: {m}/5 min", stkDone: "Bugungi kun hisoblandi ✔|Сегодня засчитано ✔|Today counts ✔",
+  stkHint: "Seriyani davom ettirish uchun har kuni saytda kamida 5 daqiqa bo'ling.|Чтобы серия продолжалась, проводите на сайте не меньше 5 минут в день.|Spend at least 5 minutes on the site every day to keep your streak.",
+  stkWeek: "Haftalik seriya|Недель подряд|Week streak", stkMonth: "Oylik seriya|Месяцев подряд|Month streak", stkBest: "Eng uzun seriya|Лучшая серия|Best streak",
+  stkWk: "hafta|нед.|wk", stkMo: "oy|мес.|mo", stkD: "kun|дн.|d", stkRule: "hafta: 3+ faol kun · oy: 10+ faol kun|неделя: 3+ активных дня · месяц: 10+ активных дней|week: 3+ active days · month: 10+ active days",
+  wdays: "Du,Se,Ch,Pa,Ju,Sh,Ya|Пн,Вт,Ср,Чт,Пт,Сб,Вс|Mo,Tu,We,Th,Fr,Sa,Su",
   creating: "Akkaunt ochilmoqda…|Создаём аккаунт…|Creating your account…", signingIn: "Kirilmoqda…|Входим…|Signing in…",
   slowNet: "Internet sekinroq. Iltimos, sahifani yopmang, kuting…|Интернет медленный. Пожалуйста, не закрывайте страницу…|Slow connection. Please keep this page open…",
   durHMs: "{h} s {m} daq|{h}ч {m}м|{h}h {m}m", durMs: "{m} daq|{m} мин|{m} min",
@@ -186,7 +227,7 @@ const DB = {
       ME = u ? (u.user_metadata?.username || u.email.split('@')[0]) : null;
       if (ME) { const r = await SB.from('profiles').select('*').eq('id', UID).maybeSingle(); PROF = r.data || null;
         if (PROF?.blocked) { await SB.auth.signOut(); ME = null; UID = null; PROF = null; BLOCKED = true; return }
-        if (PROF?.username) ME = PROF.username; ADMIN = PROF?.role == 'admin'; SB.rpc('touch_active').then(() => {}) }
+        if (PROF?.username) ME = PROF.username; ADMIN = PROF?.role == 'admin'; heartbeat() }
     } else ME = localStorage.getItem('mz_me');
     if (ME) await DB.load();
   },
@@ -220,7 +261,28 @@ const DB = {
   }
 };
 const mine = () => ATT;
-setInterval(() => { if (SB && ME && !document.hidden) SB.rpc('touch_active').then(() => {}) }, 120000);
+// ---- saytdagi faol vaqt: sahifa ko'rinib turgan va oxirgi 5 daqiqada harakat bo'lgan soniyalar sanaladi ----
+let ACTV = null, ACC = 0, LASTIN = Date.now(), HBOK = true;
+['pointerdown', 'keydown', 'scroll', 'touchstart', 'wheel', 'mousemove'].forEach(e => addEventListener(e, () => { LASTIN = Date.now() }, { passive: true }));
+setInterval(() => { if (SB && ME && !document.hidden && Date.now() - LASTIN < 300000) ACC++ }, 1000);
+async function heartbeat() {
+  if (!SB || !ME) return; const n = ACC; ACC = 0;
+  if (HBOK) { const r = await SB.rpc('heartbeat', { p_sec: n }); if (!r.error) { ACTV = r.data; const el = $('#stk'); if (el) el.outerHTML = streakHtml(); const st = $('#siteT'); if (st && ACTV) { st.hidden = false; st.querySelector('b').textContent = dur(ACTV.site_seconds) } return }
+    if (/heartbeat/.test(r.error.message || '')) HBOK = false; else { ACC += n; return } }
+  SB.rpc('touch_active').then(() => {});   // activity.sql hali ishga tushirilmagan bo'lsa
+}
+setInterval(heartbeat, 60000);
+document.addEventListener('visibilitychange', () => { if (document.hidden && ACC > 5) heartbeat() });
+const wdn = () => t('wdays').split(',');
+function streakHtml() {
+  const a = ACTV; if (!a) return '<div id="stk"></div>';
+  const m = Math.min(5, Math.floor((a.today_sec || 0) / 60)), done = a.today_sec >= 300, wd = wdn(), today = (new Date().getDay() + 6) % 7;
+  return `<div class="card stk" id="stk"><div class="stk-main"><span class="stk-fire${a.streak ? ' on' : ''}" aria-hidden="true">🔥</span><div><b class="stk-n">${a.streak}</b> <span>${t('stkDays')}</span>
+    <div class="stk-today">${done ? `<span class="ok">${t('stkDone')}</span>` : `<span>${t('stkToday', { m })}</span><div class="bar"><i style="width:${m * 20}%"></i></div>`}</div></div></div>
+  <div class="stk-week">${(a.week || []).map((on, i) => `<span class="wd${on ? ' on' : ''}${i == today ? ' td' : ''}"><i>${on ? '✓' : ''}</i>${wd[i]}</span>`).join('')}</div>
+  <div class="stk-x"><span>📅 ${t('stkWeek')}: <b>${a.week_streak}</b> ${t('stkWk')}</span><span>🗓️ ${t('stkMonth')}: <b>${a.month_streak}</b> ${t('stkMo')}</span><span>🏅 ${t('stkBest')}: <b>${a.best}</b> ${t('stkD')}</span></div>
+  <small class="mute">${done ? '' : t('stkHint') + ' · '}${t('stkRule')}</small></div>`;
+}
 
 /* ---------- yordamchilar ---------- */
 const norm = s => s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/ё/g,'е').replace(/[’'`.?!]/g,'').replace(/\s+/g,' ').trim();
@@ -266,7 +328,7 @@ function summary(att) {
   return { tests: att.length, q: n, acc: n ? Math.round(100 * ok / n) : 0, mastered: m, mistakes: x };
 }
 const resBadge = a => { const p = pct(a); return `<span class="rb ${p >= 80 ? 'g' : p >= 50 ? 'y' : 'r'}">${a.correct}/${a.total} · ${p}%</span>` };
-const typeOf = a => a.mode == 'grammar' ? t('typeGram') : t('typeVocab');
+const typeOf = a => a.mode == 'grammar' ? t('typeGram') : a.mode == 'lesen' ? '📖 Lesen' : a.mode == 'live' ? '🎮 ' + t('liveT') : t('typeVocab');
 const histRows = att => att.slice(0, 15).map(a => `<tr><td>${fmt(a.created)}</td><td>${typeOf(a)} · ${esc(a.units)}</td><td>${resBadge(a)}</td><td><a href="#/result/${a.id}">${t('view')}</a></td></tr>`).join('');
 
 /* ---------- ko'rinishlar ---------- */
@@ -372,7 +434,7 @@ function titlesOf(name, kind) {
 const durC = s => { s = Math.round(s || 0); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? t('durHMs', { h, m }) : t('durMs', { m }) };
 function leaderboardHtml(rows, kind) {
   const tab = (k, lbl) => `<button type="button" class="pill${k == kind ? ' on' : ''}" data-lb="${k}">${lbl}</button>`;
-  return `<div class="card lb"><h2>${t('leader')}</h2><div class="row lbtabs">${tab('all', '🔥 ' + t('lbAll'))}${tab('vocab', '📚 ' + t('lbVocab'))}${tab('grammar', '✍️ ' + t('lbGram'))}</div><p class="mute" style="margin:6px 0 8px;font-size:.9rem">${t('leaderSub')}</p>
+  return `<div class="card lb" data-garland="card"><h2>${t('leader')}</h2><div class="row lbtabs">${tab('all', '🔥 ' + t('lbAll'))}${tab('vocab', '📚 ' + t('lbVocab'))}${tab('grammar', '✍️ ' + t('lbGram'))}</div><p class="mute" style="margin:6px 0 8px;font-size:.9rem">${t('leaderSub')}</p>
   ${rows.length ? `<div style="overflow-x:auto"><table><tr><th>#</th><th>${t('cUser')}</th><th>${t('cTests')}</th><th>${t('cQ')}</th><th>${t('hTime')}</th></tr>
   ${rows.map((x, i) => { const tl = titlesOf(x.username, kind); return `<tr class="lbr${i == 0 ? ' top1' : ''}" tabindex="0" data-u="${esc(x.username)}"><td>${i < 3 ? `<span class="medal" aria-label="${i + 1}">${MED[i]}</span>` : `<span class="rank">${i + 1}</span>`}</td><td>${onDot(x.last_active)}${nameHtml(x)}${tl ? ` <span class="stk" title="${t('titles')}">${tl}</span>` : ''}</td><td><b>${x.tests}</b></td><td>${x.questions}</td><td class="nw">${durC(x.seconds)}</td></tr>` }).join('')}</table></div>` : `<p class="mute">${t('lbEmpty')}</p>`}</div>`;
 }
@@ -394,9 +456,9 @@ function bindLeaderboard(box) {
 function home() {
   const sm = summary(mine()), m = mistakeIds().length, pc = Math.round(100 * sm.mastered / WORDS.length);
   app.innerHTML = `<h1>${t('hello')}, ${esc(ME)}!</h1><p class="mute">${t('sub')}</p>
-  <div class="tiles">${tile(sm.tests, t('tTests'))}${tile(sm.acc + '%', t('tAcc'))}${tile(sm.mastered + '/' + WORDS.length, t('tMastered'))}${tile(dur(totalSec(mine())), t('tTime'))}</div>
+  <div class="tiles">${tile(sm.tests, t('tTests'))}${tile(sm.acc + '%', t('tAcc'))}${tile(sm.mastered + '/' + WORDS.length, t('tMastered'))}${tile(dur(totalSec(mine())), '⏱️ ' + t('tTime'))}<div class="tile" id="siteT"${ACTV ? '' : ' hidden'}><b>${ACTV ? dur(ACTV.site_seconds) : ''}</b><span>🌐 ${t('tSite')}</span></div></div>${streakHtml()}
   <div class="cards">${card('Wortschatz', t('vocab'), t('vocabSub', { n: WORDS.length, b: BOOKS.filter(b => !b.soon).map(b => b.level).join(', ') }), '#/vocab', `<div class="bar" style="margin-top:8px"><i style="width:${pc}%"></i></div><small class="mute">${sm.mastered}/${WORDS.length} ${t('tMastered')}</small>`)}
-  ${gramCard()}${card('Fehler', t('mistCard'), t('mistSub', { n: m }), '#/mistakes')}${card('Ergebnisse', t('results'), t('nTests', { n: sm.tests }), '#/results')}${ADMIN ? card('Verwaltung', t('admin'), 'Foydalanuvchilar, bloklash, parollar', '#/admin') : ''}</div><div id="lb"></div>`;
+  ${gramCard()}${lesenCard()}${liveCard()}${card('Fehler', t('mistCard'), t('mistSub', { n: m }), '#/mistakes')}${card('Ergebnisse', t('results'), t('nTests', { n: sm.tests }), '#/results')}${ADMIN ? card('Verwaltung', t('admin'), 'Foydalanuvchilar, bloklash, parollar', '#/admin') : ''}</div><div id="lb"></div>`;
   Object.keys(LBC).forEach(k => delete LBC[k]); if (SB) loadLeaderboard(LBK);
 }
 function setup(err) {
@@ -454,16 +516,16 @@ function quiz() {
 async function next() {
   if (!QZ?.done) return; QZ.i++; if (QZ.i < QZ.qs.length) return quiz();
   $('#next').disabled = true; $('#fb').textContent = t('saving');
-  const o = QZ.o, a = o.kind == 'grammar' ? { units: `${BMAP[o.book].level} · L${o.u}`, mode: 'grammar', direction: o.book } : { units: BMAP[o.book].level + ': ' + [...o.units].sort((x, y) => x - y).join(','), mode: o.mode, direction: o.lang + ':' + o.dir };
+  const o = QZ.o, a = o.kind == 'grammar' ? { units: `${BMAP[o.book].level} · L${o.u}`, mode: 'grammar', direction: o.book } : o.kind == 'lesen' ? { units: `${lbName(o.book)} · L${o.u}`, mode: 'lesen', direction: o.book } : { units: BMAP[o.book].level + ': ' + [...o.units].sort((x, y) => x - y).join(','), mode: o.mode, direction: o.lang + ':' + o.dir };
   Object.assign(a, { total: QZ.res.length, correct: QZ.res.filter(r => r.ok).length, answers: QZ.res, duration: Math.round((QZ.ms || 0) / 1000) });
   QZ = null; try { const s = await withBusy(DB.save(a)); LBC.all = LBC.vocab = LBC.grammar = null; location.hash = '#/result/' + s.id } catch (e) { $('#fb').textContent = t('saveErr') + e.message }
 }
 function result(id) {
   const a = [...ATT, ...(ADM?.attempts || [])].find(x => String(x.id) == id); if (!a) return location.hash = '#/';
-  const row = (x, c) => { if (x.d == 'g') return `<tr><td lang="de">${esc(x.q)}</td>${c ? `<td class="bad">${esc(x.g) || '—'}</td>` : ''}<td class="${c ? 'ok' : ''}">${esc(x.a)}</td></tr>`; const w = WMAP[x.id] || {}, [f, to] = (x.d || 'uz-de').split('-'); return `<tr><td>${w.e || ''} ${esc(w[f])}</td>${c ? `<td class="bad">${esc(x.g) || '—'}</td>` : ''}<td class="${c ? 'ok' : ''}">${esc(w[to])}</td></tr>` };
-  const gm = a.mode == 'grammar' && (a.units || '').match(/L(\d+)/), again = gm ? `#/grammar/${a.direction}/${gm[1]}` : '#/vocab';
+  const row = (x, c) => { if (x.d == 'g') return `<tr><td lang="de">${esc(x.q)}</td>${c ? `<td class="bad">${esc(x.g) || '—'}</td>` : ''}<td class="${c ? 'ok' : ''}">${esc(x.a)}</td></tr>`; const w = WMAP[x.id] || LWMAP[x.id] || {}, [f, to] = (x.d || 'uz-de').split('-'); return `<tr><td>${w.e || ''} ${esc(w[f])}</td>${c ? `<td class="bad">${esc(x.g) || '—'}</td>` : ''}<td class="${c ? 'ok' : ''}">${esc(w[to])}</td></tr>` };
+  const gm = a.mode == 'grammar' && (a.units || '').match(/L(\d+)/), lm = a.mode == 'lesen' && (a.units || '').match(/L(\d+)$/), again = gm ? `#/grammar/${a.direction}/${gm[1]}` : lm ? `#/lesen/${a.direction}/${lm[1]}` : '#/vocab';
   const wr = a.answers.filter(x => !x.ok), rt = a.answers.filter(x => x.ok);
-  app.innerHTML = `<h1>${t('result')}: ${a.correct} / ${a.total} (${pct(a)}%)</h1><p><a class="btn" href="${again}">${t('newTest')}</a> ${wr.length && !gm ? `<a class="btn alt" href="#/mistakes">${t('reviewM')}</a>` : ''}</p>
+  app.innerHTML = `<h1>${t('result')}: ${a.correct} / ${a.total} (${pct(a)}%)</h1><p><a class="btn" href="${again}">${t('newTest')}</a> ${wr.length && !gm && !lm ? `<a class="btn alt" href="#/mistakes">${t('reviewM')}</a>` : ''}</p>
   ${wr.length ? `<div class="card"><h2 class="bad">${t('mistakes')} (${wr.length})</h2><table><tr><th>${t('qCol')}</th><th>${t('yourA')}</th><th>${t('corrA')}</th></tr>${wr.map(x => row(x, 1)).join('')}</table></div>` : `<div class="card">${t('allRight')}</div>`}
   ${rt.length ? `<div class="card"><h2 class="ok">${t('correctA')} (${rt.length})</h2><table>${rt.map(x => row(x, 0)).join('')}</table></div>` : ''}`;
 }
@@ -553,6 +615,279 @@ function startGrammarTest(b, l) {
   QZ = { qs: shuffle([...mc, ...fl]), o: { kind: 'grammar', book: b, u: l.u }, i: 0, res: [], done: false }; location.hash = '#/quiz';
 }
 
+/* ---------- LESEN (o'qish) ---------- */
+const LB = window.LESEN_BOOKS || [], LBM = Object.fromEntries(LB.map(b => [b.id, b])), LLS = b => (window.LESEN || {})[b] || [];
+const lbName = b => LBM[b] ? `${LBM[b].name} ${LBM[b].level}` : b;
+// lesen so'zlari: id = "L<kitob>:<u>:<k>", WMAP ga qo'shilmaydi (Wortschatz statistikasi aralashmasin)
+const LWMAP = {};
+const lWords = (b, u) => { const l = LLS(b).find(x => x.u == u); return (l?.words || []).map((s, k) => { const [de, uz, ru, en] = s.split('|'), id = `L${b}:${u}:${k}`; return LWMAP[id] || (LWMAP[id] = { id, u, de, uz, ru, en, e: '' }) }) };
+LB.forEach(b => LLS(b.id).forEach(l => lWords(b.id, l.u)));
+const lAtt = (att, b) => att.filter(a => a.mode == 'lesen' && a.direction == b);
+const lBest = (att, b, u) => { const xs = lAtt(att, b).filter(a => (a.units || '').match(/L(\d+)$/)?.[1] == u); return xs.length ? Math.max(...xs.map(pct)) : null };
+// so'z shakllari: matnda so'zni topish uchun (taxminiy: artikl, ko'plik va fe'l qo'shimchalari)
+function lForms(de) {
+  const out = { forms: new Set(), pre: [], ph: [] };
+  for (let alt of de.split(' / ')) {
+    alt = alt.replace(/\(.*?\)/g, '').split(',')[0].trim().replace(/^(der\/das|der\/die|der|die|das)\s+/i, '').replace(/[?!.]/g, '').trim(); if (!alt) continue;
+    const lo = alt.toLowerCase();
+    if (/\s/.test(lo)) { const tk = lo.split(/\s+/).filter(x => x && x != '...'); if (tk.length > 1 && !lo.includes('...')) out.ph.push(tk); else if (tk.length) out.forms.add(tk[0]); continue }
+    if (lo.endsWith('-')) { out.pre.push([lo.slice(0, -1), /^[A-ZÄÖÜ]/.test(alt) ? 9 : 3]); continue }
+    out.forms.add(lo); if (lo.length < 3) continue;
+    ['e', 'en', 'er', 'es', 'em', 'n', 's'].forEach(x => out.forms.add(lo + x));
+    if (/en$/.test(lo)) { const st = lo.slice(0, -2); ['e', 'st', 't', 'est', 'et', 'te'].forEach(x => out.forms.add(st + x)); out.forms.add('ge' + st + 't') }
+    else if (/n$/.test(lo)) { const st = lo.slice(0, -1); ['e', 'st', 't'].forEach(x => out.forms.add(st + x)) }
+  }
+  return out;
+}
+function lIndex(ws) {
+  const one = new Map(), pre = [], ph = [];
+  ws.forEach(w => { const f = lForms(w.de); f.forms.forEach(x => { if (!one.has(x)) one.set(x, w) }); f.pre.forEach(([p, n]) => pre.push([p, n, w])); f.ph.forEach(tk => ph.push([tk, w])) });
+  ph.sort((a, b) => b[0].length - a[0].length); return { one, pre, ph };
+}
+function lTextHtml(text, ws) {
+  const ix = lIndex(ws);
+  return text.split(/\n\n+/).map(par => {
+    const tk = par.match(/[A-Za-zÄÖÜäöüß]+(?:-[A-Za-zÄÖÜäöüß]+)*|[^A-Za-zÄÖÜäöüß]+/g) || [], isW = s => /^[A-Za-zÄÖÜäöüß]/.test(s); let h = '';
+    for (let i = 0; i < tk.length; i++) {
+      const s = tk[i]; if (!isW(s)) { h += esc(s); continue }
+      let hit = null;
+      for (const [p, w] of ix.ph) { let j = i, ok = true, end = i; for (const x of p) { while (j < tk.length && !isW(tk[j])) j++; if (j >= tk.length || tk[j].toLowerCase() != x) { ok = false; break } end = j; j++ } if (ok) { hit = [w, end]; break } }
+      if (hit) { h += `<span class="lw" tabindex="0" data-w="${hit[0].id}">${esc(tk.slice(i, hit[1] + 1).join(''))}</span>`; i = hit[1]; continue }
+      const lo = s.toLowerCase(); let w = ix.one.get(lo); if (!w) { const p = ix.pre.find(([p, n]) => lo.startsWith(p) && lo.length <= p.length + n); if (p) w = p[2] }
+      h += w ? `<span class="lw" tabindex="0" data-w="${w.id}">${esc(s)}</span>` : esc(s);
+    }
+    return `<p>${h}</p>`;
+  }).join('');
+}
+const sayDe = s => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(s); u.lang = 'de-DE'; u.rate = .92; speechSynthesis.speak(u) } catch { } };
+function lesenCard() {
+  const b = LB.find(x => !x.soon && LLS(x.id).length); if (!b) return '';
+  const ls = LLS(b.id), done = ls.filter(l => (lBest(mine(), b.id, l.u) ?? 0) >= 80).length;
+  return card('Lesen', t('lesen'), t('lesenSub', { b: lbName(b.id), n: ls.length }), '#/lesen', `<div class="bar" style="margin-top:8px"><i style="width:${Math.round(100 * done / ls.length)}%"></i></div><small class="mute">${t('gPassed', { n: done, m: ls.length })}</small>`);
+}
+function lesenBooks() {
+  app.innerHTML = `<h1>Lesen</h1><p class="mute">${t('booksSub')}</p><div class="cards">${LB.map(b => {
+    const ls = LLS(b.id);
+    if (b.soon || !ls.length) return `<div class="hc soon" aria-disabled="true"><span class="tag" style="position:absolute;top:14px;right:16px">${t('soon')}</span><div class="de" lang="de">${esc(b.name)} ${esc(b.level)}</div><b>Lesen</b><span class="mute">${t('soonSub')}</span></div>`;
+    const done = ls.filter(l => (lBest(mine(), b.id, l.u) ?? 0) >= 80).length;
+    return `<a class="hc" href="#/lesen/${b.id}"><span class="arr" aria-hidden="true">→</span><div class="de" lang="de">${esc(b.name)} ${esc(b.level)}</div><b>Lesen</b><span class="mute">Lektion ${ls[0].u}–${ls[ls.length - 1].u} · ${ls.reduce((n, l) => n + l.words.length, 0)} ${t('words')}</span><div class="bar" style="margin-top:8px"><i style="width:${Math.round(100 * done / ls.length)}%"></i></div><small class="mute">${t('gPassed', { n: done, m: ls.length })}</small></a>`;
+  }).join('')}</div>`;
+}
+function lesenLessons(b) {
+  app.innerHTML = `<h1>${lbName(b)} · Lesen</h1><p class="mute">${t('lLessonsSub')}</p><div class="cards">${LLS(b).map(l => {
+    const best = lBest(mine(), b, l.u), first = l.text.split(/[.!?]/)[0];
+    return `<a class="hc" href="#/lesen/${b}/${l.u}"><span class="arr" aria-hidden="true">→</span><div class="de" lang="de">Lektion ${l.u}</div><b lang="de">${esc(l.title)}</b><span class="mute" lang="de">„${esc(cut(first, 60))}…“ · ${l.words.length} ${t('words')}</span>
+    ${best == null ? `<small class="mute" style="margin-top:8px">${t('gNot')}</small>` : `<div class="bar" style="margin-top:8px"><i style="width:${best}%"></i></div><small class="${best >= 80 ? 'ok' : 'mute'}">${t('gBest', { p: best })}</small>`}</a>`;
+  }).join('')}</div>`;
+}
+const LS_ = { dir: 'a', mode: 'choice', cnt: 20 };
+function lesenLesson(b, u) {
+  const ls = LLS(b), i = ls.findIndex(l => l.u == u), l = ls[i]; if (!l) return lesenLessons(b);
+  const ws = lWords(b, u), best = lBest(mine(), b, u), L = LANG.toUpperCase();
+  const P2 = (lbl, on, k, v) => `<button type="button" class="pill${on ? ' on' : ''}" data-k="${k}" data-v="${v}">${lbl}</button>`;
+  // bo'shliqli gaplar: lug'at so'zi uchraydigan gaplardan 8 tasi
+  const ix = lIndex(ws), sents = l.text.replace(/\n+/g, ' ').match(/[^.!?]+[.!?]/g) || [], cloze = [];
+  for (const s of shuffle(sents.slice())) { if (cloze.length >= 8) break; const tk = s.match(/[A-Za-zÄÖÜäöüß]+(?:-[A-Za-zÄÖÜäöüß]+)*/g) || [];
+    const cand = shuffle(tk.filter(x => x.length > 3 && ix.one.get(x.toLowerCase()))); if (!cand.length) continue; const ans = cand[0], w = ix.one.get(ans.toLowerCase());
+    const wrong = shuffle(ws.filter(x => x.id != w.id && !/\s/.test(x.de)).map(x => x.de.split(',')[0].replace(/^(der|die|das)\s+/, '').split(' / ')[0].trim()).filter(x => x && x.toLowerCase() != ans.toLowerCase() && !x.endsWith('-'))).slice(0, 3);
+    cloze.push({ q: s.trim().replace(new RegExp(`(^|[^A-Za-zÄÖÜäöüß])${ans}(?![A-Za-zÄÖÜäöüß])`), `$1___`), a: ans, o: shuffle([ans, ...wrong]), w }) }
+  app.innerHTML = `<p class="mute" style="margin:0">${lbName(b)} · Lesen</p><h1>Lektion ${l.u}</h1><p class="mute" lang="de" style="margin-top:0">${esc(l.title)}</p>
+  <div class="card ltext"><div class="row" style="justify-content:space-between;gap:8px;align-items:center"><h2 style="margin:0">📖 ${t('lText')}</h2><span class="row" style="gap:6px"><button type="button" class="pill sm" id="lSay">🔊 ${t('lListen')}</button><button type="button" class="pill sm" id="lFs" title="A+">A⁺</button><button type="button" class="pill sm" id="lHl" aria-pressed="true">🖍️</button></span></div>
+  <p class="mute" style="font-size:.86rem;margin:6px 0 4px">${t('lTapHint')}</p><div class="lbody" lang="de" id="lBody">${lTextHtml(l.text, ws)}</div></div>
+  <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">📚 ${t('lWords')} <span class="mute" style="font-weight:500">(${ws.length})</span></h2><span class="row" style="gap:6px">${LANGS.map(x => `<button type="button" class="pill sm${x == LANG ? ' on' : ''}" data-wl="${x}">${x.toUpperCase()}</button>`).join('')}</span></div>
+  <div class="lwl" id="lWl">${ws.map(w => `<div class="lwr"><b lang="de">${esc(w.de)}</b><span data-tr>${esc(w[LANG])}</span><button type="button" class="linkish" data-say="${esc(w.de.split(',')[0])}" aria-label="${t('lListen')}">🔊</button></div>`).join('')}</div></div>
+  <h2 class="gsec">${t('gExercises')}</h2>
+  <div class="card" id="lQz"><h2>A · ${t('lPractice')}</h2><p class="mute" style="margin-top:-6px;font-size:.9rem">${t('lPracticeSub')}</p>
+  <div class="row">${P2('DE → ' + L, LS_.dir == 'a', 'dir', 'a')}${P2(L + ' → DE', LS_.dir == 'b', 'dir', 'b')}${P2('DE ⇄ ' + L, LS_.dir == 'mix', 'dir', 'mix')}</div>
+  <div class="row">${P2('🔘 ' + t('mChoice'), LS_.mode == 'choice', 'mode', 'choice')}${P2('⌨️ ' + t('mType'), LS_.mode == 'type', 'mode', 'type')}</div>
+  <div class="row">${[10, 20, 30].map(n => P2(n, LS_.cnt == n, 'cnt', n)).join('')}${P2(t('all'), LS_.cnt == 0, 'cnt', 0)}</div>
+  ${best != null ? `<p class="${best >= 80 ? 'ok' : 'mute'}" style="margin:8px 0">${t('gBest', { p: best })}</p>` : ''}<p style="margin:10px 0 0"><button type="button" id="lStart">▶ ${t('start')}</button></p></div>
+  ${cloze.length ? `<div class="card" id="lCz"><h2>B · ${t('lCloze')}</h2><p class="mute" style="margin-top:-6px;font-size:.9rem">${t('lClozeSub')}</p>${cloze.map((c, k) => `<div class="gq" data-k="${k}"><p lang="de"><span class="gn">${k + 1}.</span> ${esc(c.q).replace('___', '<span class="gap">___</span>')}</p><div class="row">${c.o.map(o => `<button type="button" class="pill" data-o="${esc(o)}" lang="de">${esc(o)}</button>`).join('')}</div></div>`).join('')}
+  <p class="row" style="justify-content:space-between;margin-top:14px"><b id="czScore"></b><button type="button" class="alt" id="czReset">${t('gReset')}</button></p></div>` : ''}
+  <p class="row" style="justify-content:space-between">${i > 0 ? `<a class="btn alt" href="#/lesen/${b}/${ls[i - 1].u}">${t('gPrev', { n: ls[i - 1].u })}</a>` : '<span></span>'}${i < ls.length - 1 ? `<a class="btn alt" href="#/lesen/${b}/${ls[i + 1].u}">${t('gNext', { n: ls[i + 1].u })}</a>` : ''}</p>`;
+  // so'zni bosganda tarjima
+  const pop = () => { let p = $('#lwPop'); if (!p) { p = document.createElement('div'); p.id = 'lwPop'; p.setAttribute('role', 'tooltip'); document.body.appendChild(p) } return p };
+  const show = el => { const w = LWMAP[el.dataset.w]; if (!w) return; const p = pop(), r = el.getBoundingClientRect();
+    p.innerHTML = `<b lang="de">${esc(w.de)}</b><div>${esc(w[LANG])}</div><small class="mute">${LANGS.filter(x => x != LANG).map(x => `${x.toUpperCase()}: ${esc(w[x])}`).join(' · ')}</small><button type="button" class="linkish" id="lwSay">🔊</button>`;
+    p.hidden = false; const pw = Math.min(300, innerWidth - 16); p.style.width = pw + 'px'; p.style.left = Math.max(8, Math.min(r.left + r.width / 2 - pw / 2, innerWidth - pw - 8)) + 'px';
+    const below = r.bottom + 8 + p.offsetHeight < innerHeight; p.style.top = (below ? r.bottom + 8 : r.top - p.offsetHeight - 8) + 'px';
+    $('#lwSay').onclick = e => { e.stopPropagation(); sayDe(w.de.split(',')[0]) }; document.querySelectorAll('.lw.act').forEach(x => x.classList.remove('act')); el.classList.add('act') };
+  const hide = () => { const p = $('#lwPop'); if (p) p.hidden = true; document.querySelectorAll('.lw.act').forEach(x => x.classList.remove('act')) };
+  $('#lBody').onclick = e => { const el = e.target.closest('.lw'); if (el) { e.stopPropagation(); show(el) } };
+  $('#lBody').onkeydown = e => { if ((e.key == 'Enter' || e.key == ' ') && e.target.matches('.lw')) { e.preventDefault(); show(e.target) } };
+  app.onclick = e => { if (!e.target.closest('#lwPop') && !e.target.closest('.lw')) hide() }; addEventListener('scroll', hide, { passive: true, once: true }); addEventListener('hashchange', hide, { once: true });
+  $('#lSay').onclick = () => { if (speechSynthesis.speaking) { speechSynthesis.cancel(); return } sayDe(l.text.replace(/\n+/g, ' ')) };
+  $('#lFs').onclick = () => $('#lBody').classList.toggle('big');
+  $('#lHl').onclick = () => { const on = $('#lBody').classList.toggle('nohl'); $('#lHl').setAttribute('aria-pressed', String(!on)) };
+  document.querySelectorAll('[data-wl]').forEach(x => x.onclick = () => { document.querySelectorAll('[data-wl]').forEach(y => y.classList.toggle('on', y == x)); document.querySelectorAll('#lWl [data-tr]').forEach((s, k) => s.textContent = ws[k][x.dataset.wl]) });
+  $('#lWl').onclick = e => { const s = e.target.closest('[data-say]'); if (s) sayDe(s.dataset.say) };
+  $('#lQz').onclick = e => { const x = e.target.closest('[data-k]'); if (!x) return; LS_[x.dataset.k] = x.dataset.k == 'cnt' ? +x.dataset.v : x.dataset.v; x.parentNode.querySelectorAll('[data-k]').forEach(y => y.classList.toggle('on', y == x)) };
+  $('#lStart').onclick = () => startLesenQuiz(b, u);
+  if ($('#lCz')) {
+    const done = {}, sc = () => { const v = Object.values(done); $('#czScore').textContent = v.length ? t('gScore', { n: v.filter(Boolean).length, m: cloze.length }) : '' };
+    $('#lCz').onclick = e => { const bt = e.target.closest('[data-o]'); if (!bt) return; const box = bt.closest('.gq'), k = +box.dataset.k; if (k in done) return; const ok = bt.dataset.o == cloze[k].a; done[k] = ok;
+      box.querySelectorAll('[data-o]').forEach(x => { x.disabled = true; if (x.dataset.o == cloze[k].a) x.classList.add('ok-b') }); if (!ok) bt.classList.add('bad-b');
+      box.querySelector('.gap').textContent = cloze[k].a; box.querySelector('.gap').classList.add(ok ? 'ok' : 'bad'); sc() };
+    $('#czReset').onclick = () => lesenLesson(b, u);
+  }
+}
+function startLesenQuiz(b, u) {
+  const all = lWords(b, u), L = LANG; let ws = shuffle(all.slice()); if (LS_.cnt) ws = ws.slice(0, LS_.cnt);
+  const qs = ws.map(w => {
+    const d = LS_.dir == 'a' ? 'de-' + L : LS_.dir == 'b' ? L + '-de' : (Math.random() < .5 ? 'de-' + L : L + '-de'), [f, to] = d.split('-'), a = w[to];
+    const it = { id: w.id, dir: d, q: w[f], a, acc: accepts(a, to), emoji: '' };
+    if (LS_.mode == 'choice') { const wr = []; for (const x of shuffle(all.slice())) { const tx = x[to]; if (x.id != w.id && tx != a && !wr.includes(tx)) wr.push(tx); if (wr.length >= 5) break } it.opts = shuffle([...wr, a]) }
+    return it;
+  });
+  QZ = { qs, o: { kind: 'lesen', book: b, u, mode: LS_.mode, lang: L, dir: LS_.dir }, i: 0, res: [], done: false }; location.hash = '#/quiz';
+}
+
+/* ---------- JONLI O'YIN (Live battle) ---------- */
+let LIVEOK = true, LV = null;
+const LCOL = [['#e21b3c', '▲'], ['#1368ce', '◆'], ['#c98a00', '●'], ['#26890c', '■']];
+const ltx = x => x == null ? '' : typeof x == 'string' ? x : (x[LANG] || x.uz || '');
+const liveErr = e => { const m = String(e?.message || e || ''); if (/live_|function .*live|schema cache/.test(m) && /not find|does not exist|schema cache/i.test(m)) { LIVEOK = false; return t('e_noLive') } const k = (m.match(/live_[a-z0-9_]+/) || [])[0]; return k && T['e_' + k] ? t('e_' + k) : errMsg(e) };
+function liveCard() { return SB ? card('Duell', t('liveT'), t('liveSub'), '#/live', `<small class="mute" style="margin-top:8px">🎮 ${t('liveCardTag')}</small>`) : '' }
+function liveHome() {
+  if (!SB) return app.innerHTML = `<div class="card">${t('localOnly')}</div>`;
+  app.innerHTML = `<h1>🎮 ${t('liveT')} <span class="mute" style="font-weight:500">· Live battle</span></h1><p class="mute">${t('liveIntro')}</p>
+  <p><button type="button" id="lvNew" class="big">🎮 ${t('liveNew')}</button></p>
+  <div class="card lv-join"><div><h2 style="margin:0">🔑 ${t('liveJoinT')}</h2><p class="mute" style="margin:4px 0 0;font-size:.9rem">${t('liveJoinSub')}</p></div>
+  <form id="lvJ" class="row" style="gap:8px;flex-wrap:nowrap"><input type="text" id="lvCode" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="123456" class="lv-code-in"><button>${t('liveJoin')}</button></form><p id="lvE" class="bad" style="grid-column:1/-1;margin:0;min-height:1em"></p></div>
+  <div class="cards lv-steps">${[['1', t('liveS1'), t('liveS1d')], ['2', t('liveS2'), t('liveS2d')], ['3', t('liveS3'), t('liveS3d')]].map(([n, a, b]) => `<div class="card" style="margin:0"><span class="gnum">${n}</span><h2>${a}</h2><p class="mute" style="margin:0">${b}</p></div>`).join('')}</div>`;
+  $('#lvNew').onclick = async () => { const r = await withBusy(SB.rpc('live_create', { p_settings: LS('mz_live', { type: 'mix', n: 10, time: 20, units: [] }) })); if (r.error) return $('#lvE').textContent = liveErr(r.error); location.hash = '#/live/' + r.data };
+  $('#lvCode').oninput = e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6) };
+  $('#lvJ').onsubmit = async e => { e.preventDefault(); const c = $('#lvCode').value; if (!/^\d{6}$/.test(c)) return $('#lvE').textContent = t('liveCode6');
+    const r = await withBusy(SB.rpc('live_join', { p_code: c })); if (r.error) return $('#lvE').textContent = liveErr(r.error); location.hash = '#/live/' + r.data };
+}
+// savollar: boshlovchi tuzadi (hamma uchun bir xil savol va variantlar)
+function liveQuestions(s) {
+  const U = new Set(s.units || []), inU = u => !U.size || U.has(+u), src = [];
+  const vb = BOOKS.find(b => !b.soon)?.id, lb = LB.find(b => !b.soon)?.id, gb = BOOKS.find(b => !b.soon && gLessons(b.id).length)?.id;
+  if ((s.type == 'vocab' || s.type == 'mix') && vb) { const ws = bookWords(vb).filter(w => inU(w.u)); ws.forEach(w => src.push({ k: 'v', w, pool: ws.length >= 4 ? ws : bookWords(vb) })) }
+  if ((s.type == 'lesen' || s.type == 'mix') && lb) { LLS(lb).filter(l => inU(l.u)).forEach(l => { const ws = lWords(lb, l.u); ws.forEach(w => src.push({ k: 'v', w, pool: ws })) }) }
+  if ((s.type == 'grammar' || s.type == 'mix') && gb) gLessons(gb).filter(l => inU(l.u)).forEach(l => l.mc.forEach(m => src.push({ k: 'g', m })));
+  const qs = [], ans = [];
+  for (const it of shuffle(src).slice(0, s.n)) {
+    if (it.k == 'g') { const o = shuffle(it.m[1].map((x, j) => [x, j])).slice(0, 4); if (!o.some(x => x[1] == it.m[2])) o[0] = [it.m[1][it.m[2]], it.m[2]]; const oo = shuffle(o); qs.push({ k: 'g', p: it.m[0], o: oo.map(x => x[0]) }); ans.push(oo.findIndex(x => x[1] == it.m[2])); continue }
+    const w = it.w, de2x = Math.random() < .5, key = x => de2x ? x.uz : x.de, wr = [];
+    for (const x of shuffle(it.pool.slice())) { if (x.id != w.id && key(x) != key(w) && !wr.some(y => key(y) == key(x))) wr.push(x); if (wr.length >= 3) break }
+    const all = shuffle([w, ...wr]), tr = x => ({ uz: x.uz, ru: x.ru, en: x.en });
+    qs.push({ k: de2x ? 'd' : 'x', p: de2x ? w.de : tr(w), o: all.map(x => de2x ? tr(x) : x.de), e: w.e || '' }); ans.push(all.indexOf(w));
+  }
+  return { qs, ans };
+}
+function liveRoom(code) {
+  if (!SB) return app.innerHTML = `<div class="card">${t('localOnly')}</div>`;
+  if (!/^\d{6}$/.test(code)) return location.hash = '#/live';
+  const h0 = location.hash; LV = { code, st: null, off: 0, after: 0, chat: [], key: '', answering: false, joined: false, unseen: 0, sent: {}, chatOpen: innerWidth > 980 };
+  app.innerHTML = `<div class="lv-wrap${LV.chatOpen ? ' chat-on' : ''}" id="lvW"><div class="lv-main" id="lvM"><p class="mute">…</p></div>
+  <aside class="lv-chat card" id="lvC" aria-label="${t('liveChat')}"><div class="ch-h" style="justify-content:space-between"><b>💬 ${t('liveChat')}</b><button type="button" class="tr-x" id="lvCx" aria-label="${t('trClose')}">✕</button></div>
+  <div class="ch-l" id="lvCl"><p class="mute ch-empty" style="font-size:.88rem">${t('liveChatEmpty')}</p></div><form class="ch-f" id="lvCf"><textarea id="lvCt" rows="1" maxlength="500" placeholder="${t('msgPh')}"></textarea><button aria-label="${t('msgSend')}">➤</button></form></aside>
+  <button type="button" class="lv-chat-fab" id="lvCb" aria-label="${t('liveChat')}">💬<span class="nbadge" id="lvCn" hidden></span></button></div>`;
+  const W = $('#lvW'), M = $('#lvM'), setChat = on => { LV.chatOpen = on; W.classList.toggle('chat-on', on); if (on) { LV.unseen = 0; $('#lvCn').hidden = true; const l = $('#lvCl'); l.scrollTop = l.scrollHeight } };
+  $('#lvCb').onclick = () => setChat(!LV.chatOpen); $('#lvCx').onclick = () => setChat(false);
+  const ct = $('#lvCt'); ct.onkeydown = e => { if (e.key == 'Enter' && !e.shiftKey) { e.preventDefault(); $('#lvCf').requestSubmit() } };
+  $('#lvCf').onsubmit = async e => { e.preventDefault(); const b = ct.value.trim(); if (!b) return; ct.value = ''; const r = await SB.rpc('live_chat_send', { p_code: code, p_body: b }); if (r.error) { ct.value = b; return toast(liveErr(r.error)) } tick() };
+  const now = () => Date.now() + LV.off;
+  const players = (s, mini) => `<div class="lv-pl">${s.players.map((p, i) => `<div class="lv-p${p.me ? ' me' : ''}"><span class="mav">${esc(p.name[0].toUpperCase())}</span><span class="nm">${nameHtml({ username: p.name, prefix: p.prefix, prefix_color: p.prefix_color })}${p.host ? ' 👑' : ''}${p.me ? ` <small class="mute">(${t('msgYou').toLowerCase()})</small>` : ''}</span>${s.status == 'lobby' ? `<span class="dot${p.online ? ' on' : ''}"></span>` : `<span class="sc">${mini && p.last != null ? `<small class="${p.last ? 'ok' : 'mute'}">+${p.last}</small> ` : ''}<b>${p.score}</b></span>`}</div>`).join('')}</div>`;
+  const setLbl = s => { const x = s.settings; return `${t('liveTy_' + x.type)} · ${x.units.length ? 'L' + x.units.join(', ') : t('all')} · ${x.n} ${t('liveQs')} · ${x.time} ${t('liveSec')}` };
+  function lobby(s) {
+    const x = s.settings, host = s.is_host, P = (lbl, on, k, v) => `<button type="button" class="pill${on ? ' on' : ''}" data-k="${k}" data-v="${v}"${host ? '' : ' disabled'}>${lbl}</button>`, n2 = s.players.length;
+    M.innerHTML = `<div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px"><div><h1 style="margin:0">🎮 ${t('liveLobby')}</h1><p class="mute" style="margin:2px 0 0">${t('liveRoomOf', { n: esc(s.host) })}</p></div>
+    <span class="row" style="gap:8px">${host ? `<button type="button" id="lvStart"${n2 < 2 ? ' disabled' : ''}>▶ ${t('liveStart')}</button><button type="button" class="alt" id="lvClose">${t('liveClose')}</button>` : `<button type="button" class="alt" id="lvLeave">${t('liveLeave')}</button>`}</span></div>
+    <div class="lv-codebox"><span>${t('liveCodeL')}</span><b>${s.code.slice(0, 3)} ${s.code.slice(3)}</b><button type="button" class="pill sm" id="lvCopy">📋 ${t('trCopy')}</button><small class="mute">${t('liveCodeSub')}</small></div>
+    <p id="lvMsg" class="bad" style="margin:4px 0;min-height:1em"></p>
+    <div class="lv-grid"><div class="card" id="lvSet"><h2>⚙️ ${t('liveSettings')}</h2>${host ? '' : `<p class="mute" style="margin-top:-6px;font-size:.85rem">${t('liveOnlyHost')}</p>`}
+      <h3>${t('liveType')}</h3><div class="row">${['mix', 'vocab', 'grammar', 'lesen'].map(k => P(t('liveTy_' + k), x.type == k, 'type', k)).join('')}</div>
+      <h3>${t('liveUnits')}</h3><div class="row">${Array.from({ length: 12 }, (_, i) => P(i + 1, x.units.includes(i + 1), 'unit', i + 1)).join('')}${P(t('all'), !x.units.length, 'unit', 0)}</div>
+      <h3>${t('liveN')}</h3><div class="row">${[5, 10, 15, 20, 30].map(v => P(v, x.n == v, 'n', v)).join('')}</div>
+      <h3>${t('liveTime')}</h3><div class="row">${[5, 10, 15, 20, 30, 60].map(v => P(v + 's', x.time == v, 'time', v)).join('')}</div>
+      <p class="mute" style="font-size:.82rem;margin:10px 0 0">${t('livePts')}</p></div>
+    <div class="card"><h2>👥 ${t('livePlayers')} (${n2})</h2>${players(s)}${n2 < 2 ? `<p class="mute" style="font-size:.86rem">${t('liveNeed2')}</p>` : ''}</div>
+    <div class="card"><h2>🟢 ${t('liveOnline')}</h2><p class="mute" style="margin-top:-6px;font-size:.85rem">${t('liveOnlineSub')}</p><div id="lvOn">${onlineHtml(s)}</div>
+      <form id="lvInv" class="row" style="gap:6px;flex-wrap:nowrap;margin-top:8px"><input type="text" id="lvInvU" placeholder="${t('msgTo')}" autocapitalize="off" style="margin:0"><button class="alt" style="white-space:nowrap">＋</button></form></div></div>`;
+    $('#lvCopy').onclick = async () => { try { await navigator.clipboard.writeText(s.code); $('#lvCopy').textContent = '✔ ' + t('trCopied').replace(' ✔', '') } catch { } };
+    if (host) {
+      $('#lvSet').onclick = async e => { const b = e.target.closest('[data-k]'); if (!b) return; const ns = { ...x, units: x.units.slice() }, v = +b.dataset.v || b.dataset.v;
+        if (b.dataset.k == 'unit') { if (!v) ns.units = []; else ns.units = ns.units.includes(v) ? ns.units.filter(u => u != v) : [...ns.units, v].sort((a, b) => a - b) } else ns[b.dataset.k] = v;
+        localStorage.setItem('mz_live', JSON.stringify(ns)); const r = await SB.rpc('live_settings', { p_code: code, p_settings: ns }); if (r.error) $('#lvMsg').textContent = liveErr(r.error); LV.key = ''; tick() };
+      $('#lvStart').onclick = async () => { const q = liveQuestions(x); if (q.qs.length < 1) return $('#lvMsg').textContent = t('liveNoQ');
+        const r = await withBusy(SB.rpc('live_start', { p_code: code, p_questions: q.qs, p_answers: q.ans })); if (r.error) return $('#lvMsg').textContent = liveErr(r.error); LV.key = ''; tick() };
+      $('#lvClose').onclick = async () => { if (!confirm(t('liveCloseQ'))) return; await withBusy(SB.rpc('live_leave', { p_code: code })); location.hash = '#/live' };
+    } else $('#lvLeave').onclick = async () => { await withBusy(SB.rpc('live_leave', { p_code: code })); location.hash = '#/live' };
+    bindInv();
+  }
+  const onlineHtml = s => (s.online || []).length ? (s.online || []).map(u => `<div class="lv-p"><span class="mav">${esc(u.name[0].toUpperCase())}</span><span class="nm">${nameHtml({ username: u.name, prefix: u.prefix, prefix_color: u.prefix_color })}</span>${LV.sent[u.name] && Date.now() - LV.sent[u.name] < 120000 ? `<small class="ok">✓ ${t('liveSent')}</small>` : `<button type="button" class="pill sm" data-inv="${esc(u.name)}" aria-label="${t('liveInvite')} ${esc(u.name)}">＋</button>`}</div>`).join('') : `<p class="mute" style="font-size:.9rem">${t('liveNoOnline')}</p>`;
+  const invite = async name => { const r = await SB.rpc('live_invite', { p_code: code, p_username: name }); if (r.error) return $('#lvMsg') && ($('#lvMsg').textContent = liveErr(r.error)); LV.sent[name] = Date.now(); if ($('#lvOn') && LV.st) $('#lvOn').innerHTML = onlineHtml(LV.st); toast('✓ ' + t('liveSentTo', { n: name }), 'ok') };
+  function bindInv() { $('#lvOn').onclick = e => { const b = e.target.closest('[data-inv]'); if (b) { b.disabled = true; invite(b.dataset.inv) } };
+    $('#lvInv').onsubmit = e => { e.preventDefault(); const u = $('#lvInvU').value.trim().toLowerCase().replace(/^@/, ''); if (u) { invite(u); $('#lvInvU').value = '' } } }
+  function game(s) {
+    const q = s.question, qn = s.q_index + 1, my = s.players.find(p => p.me), T0 = new Date(s.q_start).getTime(), tm = s.settings.time;
+    if (!q) { M.innerHTML = `<div class="lv-count"><small class="mute">${t('liveQ', { i: qn, n: s.n })}</small><b id="lvCd">3</b><span>${t('liveGetReady')}</span></div>`; return }
+    const rev = s.correct != null, picked = s.my_choice, hint = q.k == 'g' ? t('gHint') : q.k == 'd' ? t('findTr') : t('findDe');
+    M.innerHTML = `<div class="lv-top"><span class="tag">${t('liveQ', { i: qn, n: s.n })}</span><span class="lv-score">⭐ <b>${my?.score ?? 0}</b></span></div>
+    <div class="lv-timer"><i id="lvBar"></i></div><div class="lv-q card"><div class="lv-qt" lang="${q.k == 'x' ? '' : 'de'}">${q.e ? `<span style="font-size:2rem">${q.e}</span><br>` : ''}${q.k == 'g' ? esc(q.p).replace('___', '<span class="gap">___</span>') : esc(ltx(q.p))}</div><div class="mute" style="font-size:.9rem">${hint}</div><b class="lv-sec" id="lvSec"></b></div>
+    <div class="lv-opts" id="lvO">${q.o.map((o, j) => `<button type="button" data-j="${j}" style="--c:${LCOL[j][0]}" class="${rev ? (j == s.correct ? 'right' : j == picked ? 'wrong' : 'dim') : picked != null ? (j == picked ? 'pick' : 'dim') : ''}"${picked != null || rev ? ' disabled' : ''}><i aria-hidden="true">${LCOL[j][1]}</i><span lang="${q.k == 'd' ? '' : 'de'}">${esc(ltx(o))}</span></button>`).join('')}</div>
+    <div id="lvFb" class="lv-fb">${rev ? (picked == null ? `<span class="mute">${t('liveNoAns')}</span>` : s.my_points ? `<span class="ok">✔ +${s.my_points}</span>` : `<span class="bad">✘ 0</span>`) : picked != null ? `<span class="mute">${t('liveWait', { a: s.players.filter(p => p.answered).length, n: s.players.length })}</span>` : ''}</div>
+    ${rev ? `<div class="card"><h2>🏆 ${t('liveTop')}</h2>${players({ ...s, players: s.players.slice(0, 6) }, 1)}</div>` : ''}`;
+    if (rev && navigator.vibrate && picked != null) try { navigator.vibrate(s.my_points ? 30 : [40, 60, 40]) } catch { }
+    if (!rev && picked == null) $('#lvO').onclick = async e => { const b = e.target.closest('[data-j]'); if (!b || LV.answering) return; LV.answering = true;
+      document.querySelectorAll('#lvO button').forEach(x => { x.disabled = true; x.classList.add(x == b ? 'pick' : 'dim') }); $('#lvFb').innerHTML = `<span class="mute">${t('liveSending')}</span>`;
+      const r = await SB.rpc('live_answer', { p_code: code, p_q: s.q_index, p_choice: +b.dataset.j }); LV.answering = false;
+      if (r.error) $('#lvFb').innerHTML = `<span class="bad">${esc(liveErr(r.error))}</span>`; else { LV.st.my_choice = +b.dataset.j; $('#lvFb').innerHTML = `<span class="mute">${t('liveGot')}</span>` } tick() };
+    const anim = () => { if (!$('#lvBar') || LV.st !== s) return; const left = Math.max(0, (T0 + tm * 1000 - now()) / 1000), p = rev ? 0 : left / tm;
+      $('#lvBar').style.width = (p * 100) + '%'; $('#lvBar').classList.toggle('low', p < .25); $('#lvSec').textContent = rev ? '' : Math.ceil(left); if (!rev && left > 0) requestAnimationFrame(anim) };
+    anim();
+  }
+  function done(s) {
+    const pd = s.players.slice(0, 3), me = s.players.findIndex(p => p.me) + 1;
+    M.innerHTML = `<h1 style="text-align:center">🏁 ${t('liveDone')}</h1><div class="lv-podium">${[1, 0, 2].map(i => pd[i] ? `<div class="pd p${i + 1}"><span class="mav">${esc(pd[i].name[0].toUpperCase())}</span><b>${esc(pd[i].name)}</b><span>${pd[i].score}</span><div class="st">${MED[i]}</div></div>` : '').join('')}</div>
+    <p style="text-align:center" class="mute">${t('livePlace', { n: me, m: s.players.length })}</p><div class="card">${players(s)}</div>
+    <p class="row" style="justify-content:center;gap:8px">${s.is_host ? `<button type="button" id="lvAgain">🔁 ${t('liveAgain')}</button>` : `<span class="mute">${t('liveWaitHost')}</span>`}<button type="button" class="alt" id="lvOut">${t('liveLeave')}</button></p>`;
+    if ($('#lvAgain')) $('#lvAgain').onclick = async () => { const r = await withBusy(SB.rpc('live_restart', { p_code: code })); if (r.error) return toast(liveErr(r.error)); LV.key = ''; tick() };
+    $('#lvOut').onclick = async () => { if (s.is_host && !confirm(t('liveCloseQ'))) return; await withBusy(SB.rpc('live_leave', { p_code: code })); location.hash = '#/live' };
+  }
+  function chat(s) {
+    if (!s.chat?.length) return; const l = $('#lvCl'), near = l.scrollHeight - l.scrollTop - l.clientHeight < 60; if (!LV.chat.length) l.innerHTML = '';
+    for (const c of s.chat) { if (c.id <= LV.after) continue; LV.after = c.id; LV.chat.push(c);
+      l.insertAdjacentHTML('beforeend', `<div class="bb${c.me ? ' me' : ''}"><div class="bt">${esc(c.body)}</div><small>${c.me ? '' : esc(c.name) + ' · '}${when(c.at)}</small></div>`); if (!c.me && !LV.chatOpen) LV.unseen++ }
+    if (near || s.chat.some(c => c.me)) l.scrollTop = l.scrollHeight; if (LV.unseen && !LV.chatOpen) { $('#lvCn').hidden = false; $('#lvCn').textContent = LV.unseen }
+  }
+  let busyTick = false, timer = null;
+  async function tick(first) {
+    if (location.hash != h0 || busyTick) return; busyTick = true; clearTimeout(timer);
+    let r = await (first ? withBusy(SB.rpc('live_state', { p_code: code, p_chat_after: LV.after })) : SB.rpc('live_state', { p_code: code, p_chat_after: LV.after })); busyTick = false;
+    if (location.hash != h0) return;
+    if (r.error && /live_not_in_room/.test(r.error.message) && !LV.joined) { LV.joined = true; const j = await SB.rpc('live_join', { p_code: code }); if (j.error) return M.innerHTML = `<div class="card"><p class="bad">${esc(liveErr(j.error))}</p><a class="btn" href="#/live">← ${t('liveT')}</a></div>`; return tick() }
+    if (r.error) { if (!LIVEOK || /not_in_room/.test(r.error.message)) return M.innerHTML = `<div class="card"><p class="bad">${esc(liveErr(r.error))}</p><a class="btn" href="#/live">← ${t('liveT')}</a></div>`; timer = setTimeout(tick, 3000); return }
+    const s = r.data; if (s.status == 'closed') return M.innerHTML = `<div class="card"><h2>${t('liveClosed')}</h2><a class="btn" href="#/live">← ${t('liveT')}</a></div>`;
+    LV.off = new Date(s.now).getTime() - Date.now(); LV.st = s; chat(s);
+    const ph = s.status == 'playing' ? (s.question ? (s.correct != null ? 'r' : s.my_choice != null ? 'a' : 'q') : 'c') : s.status;
+    const key = [s.status, s.q_index, ph, JSON.stringify(s.settings), s.status == 'lobby' ? s.players.map(p => p.name + p.online).join() : '', s.status != 'playing' || ph == 'r' ? s.players.map(p => p.score).join() : ''].join('|');
+    if (key != LV.key) { LV.key = key; s.status == 'lobby' ? lobby(s) : s.status == 'playing' ? game(s) : done(s) }
+    else if (s.status == 'lobby' && $('#lvOn')) { $('#lvOn').innerHTML = onlineHtml(s) }
+    else if (ph == 'a' && $('#lvFb')) $('#lvFb').innerHTML = `<span class="mute">${t('liveWait', { a: s.players.filter(p => p.answered).length, n: s.players.length })}</span>`;
+    if (ph == 'c') { const el = $('#lvCd'); if (el) el.textContent = Math.max(1, Math.ceil((new Date(s.q_start).getTime() - now()) / 1000)) }
+    const wait = s.status == 'playing' ? (ph == 'c' ? 400 : 900) : s.status == 'lobby' ? 2000 : 3000;
+    timer = setTimeout(tick, wait);
+  }
+  tick(true);
+}
+// takliflar: har qanday sahifada o'ng yuqorida chiqadi
+const INVSEEN = new Set();
+function toast(html, cls = 'bad', ms = 3500) { let b = $('#toasts'); if (!b) { b = document.createElement('div'); b.id = 'toasts'; b.setAttribute('aria-live', 'polite'); document.body.appendChild(b) }
+  const d = document.createElement('div'); d.className = 'toast ' + cls; d.innerHTML = html; b.appendChild(d); if (ms) setTimeout(() => d.remove(), ms); return d }
+async function pollInvites() {
+  if (!SB || !ME || !LIVEOK || document.hidden) return; const r = await SB.rpc('live_my_invites'); if (r.error) { if (/not find|does not exist|schema cache/i.test(r.error.message)) LIVEOK = false; return }
+  for (const x of r.data || []) { if (INVSEEN.has(x.id) || location.hash == '#/live/' + x.code) continue; INVSEEN.add(x.id);
+    const s = x.settings || {}, d = toast(`<div>🎮 <b>${esc(x.from_name)}</b> ${t('liveInvited')}</div><small class="mute">${t('liveTy_' + (s.type || 'mix'))} · ${s.n} ${t('liveQs')} · ${s.time} ${t('liveSec')}</small><div class="row" style="gap:6px;margin-top:8px"><button type="button" data-a="1">✔ ${t('liveAccept')}</button><button type="button" class="alt" data-a="0">✕ ${t('liveDecline')}</button></div>`, 'inv', 0);
+    const exp = setTimeout(() => d.remove(), Math.max(5000, 120000 - (Date.now() - new Date(x.created_at).getTime())));
+    d.onclick = async e => { const b = e.target.closest('[data-a]'); if (!b) return; clearTimeout(exp); d.remove(); const a = b.dataset.a == '1'; const rr = await (a ? withBusy(SB.rpc('live_respond', { p_id: x.id, p_accept: true })) : SB.rpc('live_respond', { p_id: x.id, p_accept: false }));
+      if (rr.error) return toast(liveErr(rr.error)); if (a) location.hash = '#/live/' + rr.data } }
+}
+setInterval(pollInvites, 6000);
+
 /* ---------- profil ---------- */
 const SW = ['#3f6593', '#2f7d6b', '#a8557a', '#b8352f', '#d4a017', '#7a5cc4', '#1b2333', '#e07b39'];
 async function resizeImg(file) {
@@ -566,14 +901,14 @@ function avatarHtml(p) {
 async function profile(name, goPw) {
   if (!SB) return app.innerHTML = `<div class="card">${t('localOnly')}</div>`;
   app.innerHTML = '<p class="mute">…</p>';
-  const r = await withBusy(SB.rpc('get_profile', { p_username: decodeURIComponent(name || ME) })), p = r.data;
+  const nm = decodeURIComponent(name || ME), [r, ra] = await withBusy(Promise.all([SB.rpc('get_profile', { p_username: nm }), SB.rpc('activity_of', { p_username: nm })])), p = r.data, av = ra.error ? null : ra.data;
   if (r.error || !p) return app.innerHTML = `<div class="card">${t('notFound')}</div>`;
   const own = p.id == UID, acc = p.questions ? Math.round(100 * p.correct / p.questions) : 0;
   let h = `<div class="card prof-head">${avatarHtml(p)}<div style="min-width:0;flex:1"><h1 style="margin:0">${nameHtml(p)}${p.blocked ? `<span class="tag" style="background:var(--bad)">${t('bannedLabel')}</span>` : ''}</h1>
   <div class="mute" style="font-size:.9rem">${t('since')}: ${fmtD(p.created)} · ${t('lastSeen')}: ${ago(p.last_active)}</div>
   ${p.bio ? `<p style="margin:.6em 0 0;white-space:pre-wrap">${esc(p.bio)}</p>` : ''}
   ${tgOk(p.telegram) || !own ? `<p class="row" style="margin:.7em 0 0;gap:8px">${tgOk(p.telegram) ? `<a class="btn alt" href="${esc(p.telegram)}" target="_blank" rel="noopener">✈️ Telegram</a>` : ''}${!own && ME ? `<a class="btn" href="#/msg/u/${encodeURIComponent(p.username)}">${t('msgWrite')}</a>` : ''}</p>` : ''}</div></div>
-  <div class="tiles">${tile(p.tests, t('tTests'))}${tile(acc + '%', t('tAcc'))}${tile(p.questions, t('cQ'))}${tile(dur(p.seconds), t('tTime'))}</div>`;
+  <div class="tiles">${tile(p.tests, t('tTests'))}${tile(acc + '%', t('tAcc'))}${tile(p.questions, t('cQ'))}${tile(dur(p.seconds), '⏱️ ' + t('tTime'))}${av ? tile(dur(av.site_seconds), '🌐 ' + t('tSite')) + tile('🔥 ' + av.streak, t('stkDays')) + tile(av.best, t('stkBest')) : ''}</div>`;
   if (own) h += `<div class="card"><h2>${t('myEdit')}</h2>
   <div class="row" style="gap:8px"><label class="btn alt" style="margin:0">${t('upload')}<input type="file" id="avIn" accept="image/jpeg,image/png,image/webp" hidden></label>${p.avatar_v ? `<button class="alt" id="avDel">${t('remove')}</button>` : ''}<span id="avMsg"></span></div>
   <p class="mute" style="font-size:.85rem;margin:.4em 0 1em">${t('photoNote')}</p>
@@ -682,11 +1017,12 @@ function unitBars(att, book) {
   }).join('');
 }
 const mmss = s => { s = Math.round(s || 0); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` };
-const kindOf = a => a.mode == 'grammar' ? 'Grammatika testi' : `${a.mode == 'type' ? 'Yozma' : 'Variantli'} · ${esc((a.direction || '').split(':')[0].toUpperCase())}`;
+const kindOf = a => a.mode == 'grammar' ? 'Grammatika testi' : a.mode == 'lesen' ? 'Lesen · lug\'at' : `${a.mode == 'type' ? 'Yozma' : 'Variantli'} · ${esc((a.direction || '').split(':')[0].toUpperCase())}`;
 async function adminUser(id) {
   if (!ADMIN) return location.hash = '#/';
   if (!ADM) try { await withBusy(loadAdm()) } catch (e) { return location.hash = '#/admin' }
   const p = ADM.profiles.find(x => x.id == id); if (!p) return location.hash = '#/admin';
+  const ra = await withBusy(SB.rpc('activity_of', { p_username: p.username })), av = ra.error ? null : ra.data;
   const att = ADM.attempts.filter(a => a.user_id == id), va = att.filter(a => a.mode != 'grammar'), ga = att.filter(a => a.mode == 'grammar');
   const sm = summary(att), vs = summary(va), gs = summary(ga), st = stats(va), own = p.id == UID;
   const missed = Object.entries(st).filter(([, v]) => v.w > 0).sort((a, b) => b[1].w - a[1].w || a[1].r - b[1].r).slice(0, 15);
@@ -699,7 +1035,7 @@ async function adminUser(id) {
   <div id="pwBox" hidden style="margin-top:12px"><p class="mute" style="margin:0 0 6px;font-size:.9rem">Eski parolni hech kim ko'ra olmaydi. Yangi parol qo'ying va foydalanuvchiga yuboring — u keyin profilida o'z parolini qo'yadi.</p>
   <div class="row" style="gap:8px;flex-wrap:nowrap"><input type="text" id="xPwIn" placeholder="Yangi parol (kamida 6 belgi)" style="margin:0"><button type="button" class="alt" id="xGen" style="white-space:nowrap">🎲</button><button type="button" id="xPwSet" style="white-space:nowrap">Qo'yish</button></div></div>
   <p id="xMsg" style="margin:.6em 0 0"></p></div>
-  <div class="tiles">${tile(sm.tests, 'test')}${tile(sm.acc + '%', 'umumiy aniqlik')}${tile(sm.q, 'javoblar')}${tile(vs.mastered + '/' + WORDS.length, "so'z o'zlashtirilgan")}${tile(dur(totalSec(att)), 'vaqt')}${tile(gl.filter(x => x.best >= 80).length + '/' + BOOKS.reduce((n, b) => n + gLessons(b.id).length, 0), 'grammatika o\'tildi')}</div>
+  <div class="tiles">${tile(sm.tests, 'test')}${tile(sm.acc + '%', 'umumiy aniqlik')}${tile(sm.q, 'javoblar')}${tile(vs.mastered + '/' + WORDS.length, "so'z o'zlashtirilgan")}${tile(dur(totalSec(att)), '⏱️ testlarda')}${av ? tile(dur(av.site_seconds), '🌐 saytda') + tile('🔥 ' + av.streak + ' kun', 'seriya (eng uzun: ' + av.best + ')') + tile(av.month_days, "shu oy faol kunlar") : ''}${tile(gl.filter(x => x.best >= 80).length + '/' + BOOKS.reduce((n, b) => n + gLessons(b.id).length, 0), 'grammatika o\'tildi')}</div>
   <div class="grid2c"><div class="card"><h2>Wortschatz</h2><p><b>${vs.mastered}</b> o'zlashtirilgan · aniqlik <b>${vs.acc}%</b> · ${vs.q} javob · ${vs.tests} test</p>
   ${mist.length ? `<p class="mute" style="margin:0">Xatolar ro'yxatida: ${mist.length}</p><div class="chips">${mist.slice(0, 12).map(w => `<span class="chip2" lang="de">${esc(w.de)}</span>`).join('')}</div>` : '<p class="mute">Xato yo\'q.</p>'}</div>
   <div class="card"><h2>Grammatik</h2><p><b>${gs.tests}</b> test · o'rtacha <b>${gs.acc}%</b></p>${gl.length ? `<div class="chips">${gl.map(x => `<span class="chip2">${BMAP[x.b].level} · L${x.u}: ${x.best}%</span>`).join('')}</div>` : '<p class="mute">Hali grammatika testi yo\'q.</p>'}</div></div>
@@ -888,14 +1224,17 @@ async function adminChat(a, b) {
   $('#chL').onclick = async e => { const d = e.target.closest('[data-del]'); if (!d || !confirm("Bu xabar butunlay o'chirilsinmi?")) return; const x = await withBusy(SB.rpc('admin_delete_message', { p_id: +d.dataset.del })); if (x.error) return alert(errMsg(x.error)); d.closest('.bb').remove() };
 }
 function route() {
-  const [, r, p, q, q2] = (location.hash || '#/').split('/'); app.onclick = null; clearInterval(MSGT); closeModal(); $('#main').classList.toggle('wide', !ME); nav(); window.scrollTo(0, 0);
+  const [, r, p, q, q2] = (location.hash || '#/').split('/'); app.onclick = null; clearInterval(MSGT); closeModal(); $('#main').classList.toggle('wide', !ME || (r == 'live' && !!p)); nav(); window.scrollTo(0, 0);
   if (!ME) { crumb(null); return authView(r == 'register') }
   const par = { vocab: p ? (q == 'm' ? '#/vocab/' + p : '#/vocab') : '#/', words: '#/vocab/' + (p || S.book), grammar: q ? '#/grammar/' + p : p ? '#/grammar' : '#/',
-    quiz: QZ?.o.kind == 'grammar' ? `#/grammar/${QZ.o.book}/${QZ.o.u}` : '#/vocab/' + S.book, result: '#/results', results: '#/', mistakes: '#/', me: '#/', u: '#/', msg: p ? '#/msg' : '#/', admin: p == 'user' || p == 'msgs' ? '#/admin' : p == 'chat' ? '#/admin/msgs' : '#/' };
+    lesen: q ? '#/lesen/' + p : p ? '#/lesen' : '#/', live: p ? '#/live' : '#/',
+    quiz: QZ?.o.kind == 'grammar' ? `#/grammar/${QZ.o.book}/${QZ.o.u}` : QZ?.o.kind == 'lesen' ? `#/lesen/${QZ.o.book}/${QZ.o.u}` : '#/vocab/' + S.book, result: '#/results', results: '#/', mistakes: '#/', me: '#/', u: '#/', msg: p ? '#/msg' : '#/', admin: p == 'user' || p == 'msgs' ? '#/admin' : p == 'chat' ? '#/admin/msgs' : '#/' };
   crumb(par[r] || null);
   const pickBook = (id, m) => { if (!BMAP[id] || BMAP[id].soon) return false; if (S.book != id) { S.book = id; S.units = new Set([unitsOf(id)[0]]) } S.onlyM = !!m; if (m) S.units = new Set(unitsOf(id)); return true };
   if (r == 'quiz') quiz(); else if (r == 'vocab') { if (p == 'm') location.hash = '#/vocab/' + BOOKS[0].id + '/m'; else if (p && pickBook(p, q == 'm')) setup(); else books() }
   else if (r == 'words') { pickBook(p || S.book) ? words() : books() } else if (r == 'results') results(); else if (r == 'result') result(p); else if (r == 'mistakes') mistakes();
+  else if (r == 'lesen') { const ok = p && LBM[p] && !LBM[p].soon && LLS(p).length; if (ok && q) lesenLesson(p, +q); else if (ok) lesenLessons(p); else lesenBooks() }
+  else if (r == 'live') (p ? liveRoom(p) : liveHome());
   else if (r == 'grammar') { const ok = p && BMAP[p] && !BMAP[p].soon && gLessons(p).length; if (ok && q) grammarLesson(p, +q); else if (ok) grammarLessons(p); else grammarBooks() }
   else if (r == 'admin') (p == 'user' ? adminUser(q) : p == 'msgs' ? adminMsgs(q) : p == 'chat' ? adminChat(q, q2) : admin());
   else if (r == 'msg') (p == 's' ? msgThread('support') : p == 'u' && q ? msgThread('dm', q) : p == 'a' && q && ADMIN ? msgThread('inbox', q) : msgInbox()); else if (r == 'u') profile(p); else if (r == 'me') profile(ME, p == 'pw'); else home();
