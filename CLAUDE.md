@@ -27,6 +27,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 | `lesen.js` | `window.LESEN_BOOKS`, `window.LESEN` — o'qish matnlari va ularning lug'ati (uz/ru/en), kitoblar bo'yicha |
 | `activity.sql` | Saytdagi vaqt (`heartbeat`), kunlik/haftalik/oylik seriya (`activity_of`). `messages.sql` dan keyin |
 | `live.sql` | Jonli o'yin: xonalar, takliflar, ball, chat. `activity.sql` dan keyin |
+| `reyting.sql` | Reytingga Lesen qo'shadi (`leaderboard(p_kind)`: all / vocab / grammar / lesen). `live.sql` dan keyin |
 
 ## Qoidalar
 1. **`vocab.js`: yangi so'zlarni faqat OXIRIGA qo'shing, mavjud `id`larni hech qachon o'zgartirmang yoki qayta ishlatmang.** Natijalar so'zlarga `id` orqali bog'langan.
@@ -126,3 +127,15 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Ball: `1000 - 500 * o'tgan_vaqt / savol_vaqti`, noto'g'ri — 0. Kamida 2 o'yinchi, ko'pi bilan 30.
 - Takliflar: lobbidagi ＋ tugmasi; qabul qiluvchida 6 soniyada bir tekshiriladi va o'ng yuqorida chiqadi (2 daqiqa amal qiladi).
 - Chat: `live_chat_send`, xabarlar `live_state` bilan keladi.
+
+## Reyting (reyting.sql)
+- Tablar: 🔥 Umumiy, 📚 Wortschatz, ✍️ Grammatik, 📖 Lesen. Wortschatz tabiga grammatika va lesen testlari kirmaydi.
+- Titullar: har reytingning top-3 i o'sha stikerni oladi; umumiy tabda hammasi ko'rinadi (`LBKS`, `titlesOf`).
+- Reyting 60 soniya keshlanadi (`LBT`): bosh sahifaga har kirishda 4 ta so'rov yuborilmaydi. Test saqlanganda kesh tozalanadi.
+
+## Tezlik (2026-12-08)
+- Kartochkalarda `backdrop-filter` YO'Q (eng og'ir joy edi): ular deyarli to'liq rangli (`--card` .97) va `contain: paint`. Blur faqat nav va yuklanish oynasida.
+- Qor canvasi: piksel zichligi 1, ~30 kadr/soniya, zarrachalar soni ekran o'lchamiga qarab (ko'pi 60). Sekin qurilmada avtomatik kamayadi, juda sekinida o'chadi (`judge`).
+- Girlyanda: `filter: drop-shadow` yo'q, porlash `radialGradient` bilan; animatsiya faqat `opacity`, `steps()`.
+- Fon qatlami `contain: strict` + `translateZ(0)`: scroll paytida qayta chizilmaydi.
+- Yangi effekt qo'shganda: animatsiyada `filter`, `backdrop-filter` va `box-shadow` ni o'zgartirmang; faqat `transform` va `opacity`.

@@ -108,7 +108,7 @@ const T = {
   gTest: "C · Test|C · Тест|C · Test", gTestTxt: "10 ta aralash savol: tanlash va yozish. Natija saqlanadi va Grammatika reytingiga qo'shiladi.|10 смешанных вопросов: выбор и ввод. Результат сохранится и попадёт в рейтинг по грамматике.|10 mixed questions: choose and type. Your result is saved and counts for the Grammar leaderboard.",
   gStart: "Testni boshlash →|Начать тест →|Start test →", gCheck: "Tekshirish|Проверить|Check", gReset: "Qaytadan|Заново|Try again", gScore: "{n}/{m} to'g'ri|Верно: {n}/{m}|{n}/{m} correct",
   gHint: "To'g'ri shaklni tanlang yoki yozing|Выберите или введите правильную форму|Choose or type the correct form", gPrev: "← Lektion {n}|← Lektion {n}|← Lektion {n}", gNext: "Lektion {n} →|Lektion {n} →|Lektion {n} →",
-  lbAll: "Umumiy|Общий|Overall", lbVocab: "Wortschatz|Wortschatz|Wortschatz", lbGram: "Grammatik|Grammatik|Grammatik", lbEmpty: "Hali natija yo'q.|Пока нет результатов.|No results yet.",
+  lbAll: "Umumiy|Общий|Overall", lbVocab: "Wortschatz|Wortschatz|Wortschatz", lbGram: "Grammatik|Grammatik|Grammatik", lbLesen: "Lesen|Lesen|Lesen", lbEmpty: "Hali natija yo'q.|Пока нет результатов.|No results yet.",
   typeVocab: "Lug'at|Словарь|Vocabulary", typeGram: "Grammatika|Грамматика|Grammar", hType: "Bo'lim|Раздел|Section",
   booksSub: "Darslikni tanlang|Выберите учебник|Choose a textbook", soon: "Tez orada|Скоро|Coming soon", backBooks: "← Darsliklar|← Учебники|← Textbooks",
   lessonsN: "Lektion {a}–{b} · {w} so'z|Lektion {a}–{b} · {w} слов|Lektion {a}–{b} · {w} words",
@@ -423,25 +423,26 @@ function authView(reg) {
   };
 }
 const card = (de, ttl, sub, href, extra = '') => `<a class="hc" href="${href}"><span class="arr" aria-hidden="true">→</span><div class="de" lang="de">${de}</div><b>${ttl}</b><span class="mute">${sub}</span>${extra}</a>`;
-const MED = ['🥇', '🥈', '🥉'], STK = { all: '🔥', vocab: '📚', grammar: '✍️' }, LBC = {};
+const MED = ['🥇', '🥈', '🥉'], STK = { all: '🔥', vocab: '📚', grammar: '✍️', lesen: '📖' }, LBC = {}, LBKS = ['all', 'vocab', 'grammar', 'lesen'];
+let LBT = 0;   // reyting keshi: 60 soniyada bir yangilanadi (har bosh sahifaga kirishda 4 ta so'rov yubormaslik uchun)
 let LBK = 'all';
 const onDot = d => `<span class="dot${d && Date.now() - new Date(d) < 180000 ? ' on' : ''}" aria-hidden="true"></span>`;
 // titullar: kim qaysi reytingda top-3 da turgan bo'lsa, o'sha stiker. Umumiy tabda hammasi ko'rinadi.
 function titlesOf(name, kind) {
-  const ks = kind == 'all' ? ['all', 'vocab', 'grammar'] : [kind];
+  const ks = kind == 'all' ? LBKS : [kind];
   return ks.filter(k => (LBC[k] || []).slice(0, 3).some(x => x.username == name && +x.tests > 0)).map(k => STK[k]).join('');
 }
 const durC = s => { s = Math.round(s || 0); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? t('durHMs', { h, m }) : t('durMs', { m }) };
 function leaderboardHtml(rows, kind) {
   const tab = (k, lbl) => `<button type="button" class="pill${k == kind ? ' on' : ''}" data-lb="${k}">${lbl}</button>`;
-  return `<div class="card lb" data-garland="card"><h2>${t('leader')}</h2><div class="row lbtabs">${tab('all', '🔥 ' + t('lbAll'))}${tab('vocab', '📚 ' + t('lbVocab'))}${tab('grammar', '✍️ ' + t('lbGram'))}</div><p class="mute" style="margin:6px 0 8px;font-size:.9rem">${t('leaderSub')}</p>
+  return `<div class="card lb" data-garland="card"><h2>${t('leader')}</h2><div class="row lbtabs">${tab('all', '🔥 ' + t('lbAll'))}${tab('vocab', '📚 ' + t('lbVocab'))}${tab('grammar', '✍️ ' + t('lbGram'))}${tab('lesen', '📖 ' + t('lbLesen'))}</div><p class="mute" style="margin:6px 0 8px;font-size:.9rem">${t('leaderSub')}</p>
   ${rows.length ? `<div style="overflow-x:auto"><table><tr><th>#</th><th>${t('cUser')}</th><th>${t('cTests')}</th><th>${t('cQ')}</th><th>${t('hTime')}</th></tr>
   ${rows.map((x, i) => { const tl = titlesOf(x.username, kind); return `<tr class="lbr${i == 0 ? ' top1' : ''}" tabindex="0" data-u="${esc(x.username)}"><td>${i < 3 ? `<span class="medal" aria-label="${i + 1}">${MED[i]}</span>` : `<span class="rank">${i + 1}</span>`}</td><td>${onDot(x.last_active)}${nameHtml(x)}${tl ? ` <span class="stk" title="${t('titles')}">${tl}</span>` : ''}</td><td><b>${x.tests}</b></td><td>${x.questions}</td><td class="nw">${durC(x.seconds)}</td></tr>` }).join('')}</table></div>` : `<p class="mute">${t('lbEmpty')}</p>`}</div>`;
 }
 async function loadLeaderboard(kind) {
   const box = $('#lb'); if (!box || !SB) return; LBK = kind;
   // titullar uchun uchala reyting kerak: yetishmaganlarini birga olamiz
-  const need = ['all', 'vocab', 'grammar'].filter(k => !LBC[k]);
+  const need = LBKS.filter(k => !LBC[k]); if (need.length) LBT = Date.now();
   if (need.length) { const rs = await Promise.all(need.map(k => SB.rpc('leaderboard', { p_kind: k }))); rs.forEach((r, i) => { if (!r.error) LBC[need[i]] = r.data || [] }) }
   if (!LBC[kind] || !$('#lb')) return; box.innerHTML = leaderboardHtml(LBC[kind], kind); bindLeaderboard(box);
 }
@@ -459,7 +460,7 @@ function home() {
   <div class="tiles">${tile(sm.tests, t('tTests'))}${tile(sm.acc + '%', t('tAcc'))}${tile(sm.mastered + '/' + WORDS.length, t('tMastered'))}${tile(dur(totalSec(mine())), '⏱️ ' + t('tTime'))}<div class="tile" id="siteT"${ACTV ? '' : ' hidden'}><b>${ACTV ? dur(ACTV.site_seconds) : ''}</b><span>🌐 ${t('tSite')}</span></div></div>${streakHtml()}
   <div class="cards">${card('Wortschatz', t('vocab'), t('vocabSub', { n: WORDS.length, b: BOOKS.filter(b => !b.soon).map(b => b.level).join(', ') }), '#/vocab', `<div class="bar" style="margin-top:8px"><i style="width:${pc}%"></i></div><small class="mute">${sm.mastered}/${WORDS.length} ${t('tMastered')}</small>`)}
   ${gramCard()}${lesenCard()}${liveCard()}${card('Fehler', t('mistCard'), t('mistSub', { n: m }), '#/mistakes')}${card('Ergebnisse', t('results'), t('nTests', { n: sm.tests }), '#/results')}${ADMIN ? card('Verwaltung', t('admin'), 'Foydalanuvchilar, bloklash, parollar', '#/admin') : ''}</div><div id="lb"></div>`;
-  Object.keys(LBC).forEach(k => delete LBC[k]); if (SB) loadLeaderboard(LBK);
+  if (Date.now() - LBT > 60000) Object.keys(LBC).forEach(k => delete LBC[k]); if (SB) loadLeaderboard(LBK);
 }
 function setup(err) {
   const ws = bookWords(S.book).filter(w => S.units.has(w.u)).length, L = S.lang.toUpperCase();
@@ -518,7 +519,7 @@ async function next() {
   $('#next').disabled = true; $('#fb').textContent = t('saving');
   const o = QZ.o, a = o.kind == 'grammar' ? { units: `${BMAP[o.book].level} · L${o.u}`, mode: 'grammar', direction: o.book } : o.kind == 'lesen' ? { units: `${lbName(o.book)} · L${o.u}`, mode: 'lesen', direction: o.book } : { units: BMAP[o.book].level + ': ' + [...o.units].sort((x, y) => x - y).join(','), mode: o.mode, direction: o.lang + ':' + o.dir };
   Object.assign(a, { total: QZ.res.length, correct: QZ.res.filter(r => r.ok).length, answers: QZ.res, duration: Math.round((QZ.ms || 0) / 1000) });
-  QZ = null; try { const s = await withBusy(DB.save(a)); LBC.all = LBC.vocab = LBC.grammar = null; location.hash = '#/result/' + s.id } catch (e) { $('#fb').textContent = t('saveErr') + e.message }
+  QZ = null; try { const s = await withBusy(DB.save(a)); Object.keys(LBC).forEach(k => delete LBC[k]); location.hash = '#/result/' + s.id } catch (e) { $('#fb').textContent = t('saveErr') + e.message }
 }
 function result(id) {
   const a = [...ATT, ...(ADM?.attempts || [])].find(x => String(x.id) == id); if (!a) return location.hash = '#/';

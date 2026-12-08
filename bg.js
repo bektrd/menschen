@@ -28,7 +28,7 @@
 
   // ---------- DOM ----------
   const host = document.createElement('div'); host.id = 'bgScene'; host.setAttribute('aria-hidden', 'true');
-  host.style.cssText = 'position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none';
+  host.style.cssText = 'position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict;transform:translateZ(0)';
   const abs = 'position:absolute;';
   const starCv = document.createElement('canvas'); starCv.style.cssText = abs + 'inset:0;width:100%;height:100%';
   const orb = document.createElement('div'); orb.style.cssText = abs + 'right:-9vmin;top:-12vmin;width:48vmin;height:48vmin;border-radius:50%';
@@ -43,7 +43,7 @@
   host.append(starCv, orb, mid, left, right, flag, veil); document.body.prepend(host);
   // zarrachalar (qor) — kontent ustida, lekin bosishlarga xalaqit bermaydi
   const cv = document.createElement('canvas'); cv.id = 'fxFront'; cv.setAttribute('aria-hidden', 'true');
-  cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:25;pointer-events:none';
+  cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:25;pointer-events:none;transform:translateZ(0)';
   document.body.appendChild(cv);
 
   const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e };
@@ -89,14 +89,14 @@
   // ---------- ekran o'lchamiga moslash ----------
   const P = [];
   function layout() {
-    const W = innerWidth, H = innerHeight, d = Math.min(devicePixelRatio || 1, 2);
+    const W = innerWidth, H = innerHeight, d = 1;
     const sw = Math.min(Math.max(150, H * .3) * 560 / 300, W * .62), sh = sw * 300 / 560;
     [left, right].forEach(s => { s.style.width = sw.toFixed(0) + 'px'; s.style.height = sh.toFixed(0) + 'px' });
-    cv.width = starCv.width = W * d; cv.height = starCv.height = H * d;
+    cv.width = starCv.width = W; cv.height = starCv.height = H;
     const sc = starCv.getContext('2d'); sc.clearRect(0, 0, starCv.width, starCv.height);
     if (BASE[theme].stars) { let s = 3; const r = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646 }; sc.fillStyle = '#e8edf7';
       for (let i = 0; i < Math.round(W * H / 9000); i++) { sc.globalAlpha = .25 + r() * .6; sc.beginPath(); sc.arc(r() * W * d, r() * H * .62 * d, (r() * .9 + .35) * d, 0, 6.28); sc.fill() } sc.globalAlpha = 1 }
-    const n = Math.round(Math.min(90, Math.max(28, W * H / 19000))); while (P.length < n) P.push(mk()); P.length = n;
+    const n = Math.round(Math.min(60, Math.max(22, W * H / 26000)) * LITE); while (P.length < n) P.push(mk()); P.length = n;
   }
 
   // ---------- zarrachalar ----------
@@ -104,12 +104,21 @@
   function mk() { const z = Math.random(); return { x: Math.random(), y: Math.random(), z, r: .5 + z * 2.2, s: .00025 + z * .0011, w: Math.random() * 6.28, a: Math.random() * 6.28, big: z > .78, ph: Math.random() * 6.28 } }
   function crystal(x, y, r, rot) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); for (let k = 0; k < 6; k++) { ctx.rotate(Math.PI / 3); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, r); ctx.moveTo(0, r * .5); ctx.lineTo(r * .28, r * .72); ctx.moveTo(0, r * .5); ctx.lineTo(-r * .28, r * .72); ctx.stroke() } ctx.restore() }
   function leaf(x, y, r, rot) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.beginPath(); ctx.moveTo(0, -r); ctx.quadraticCurveTo(r * .9, 0, 0, r); ctx.quadraticCurveTo(-r * .9, 0, 0, -r); ctx.fill(); ctx.restore() }
-  let t = 0, last = 0;
+  // ---------- yengil rejim: sekin qurilmada zarrachalar kamayadi, juda sekinida o'chadi ----------
+  let LITE = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 ? .6 : 1;
+  const FR = []; let judged = false;
+  function judge(ms) { if (judged) return; FR.push(ms); if (FR.length < 90) return; judged = true;
+    const avg = FR.slice(10).reduce((a, b) => a + b, 0) / (FR.length - 10);
+    if (avg > 70) { fx = false; put('mz_fx', '0'); document.documentElement.classList.add('nofx'); ctx.clearRect(0, 0, cv.width, cv.height) }
+    else if (avg > 45) { LITE = Math.min(LITE, .5); layout() } }
+  let t = 0, last = 0, drawn = 0, cleared = false;
   function tick(ts) {
     requestAnimationFrame(tick);
-    const dt = Math.min(3, last ? (ts - last) / 16.67 : 1); last = ts;   // har kadrda, vaqtga bog'liq — silliq harakat
-    const W = cv.width, H = cv.height; ctx.clearRect(0, 0, W, H); if (!fx || document.hidden) return;
-    t += .0025 * dt; const col = pal().col, d = Math.min(devicePixelRatio || 1, 2), wind = Math.sin(t) * .00022, dk = theme == 'dark';
+    if (!fx || document.hidden) { if (!cleared) { ctx.clearRect(0, 0, cv.width, cv.height); cleared = true } last = 0; return }
+    if (last && ts - drawn < 31) return;   // ~30 kadr/soniya yetarli: CPU ikki barobar kam ishlaydi
+    const dt = Math.min(3, last ? (ts - last) / 16.67 : 1); if (last) judge(ts - last); last = ts; drawn = ts; cleared = false;
+    const W = cv.width, H = cv.height; ctx.clearRect(0, 0, W, H);
+    t += .0025 * dt; const col = pal().col, d = 1, wind = Math.sin(t) * .00022, dk = theme == 'dark';
     P.forEach(f => {
       if (kind == 'glow') {
         f.w += .006 * dt; f.x += Math.sin(f.w + f.ph) * .00025 * dt; f.y -= f.s * .16 * dt; if (f.y < -.03) { f.y = 1.03; f.x = Math.random() }
@@ -135,8 +144,9 @@
     const n = Math.max(2, Math.round(w / step)), seg = w / n, h = sag + 22; let d = 'M0 2', bulbs = '';
     for (let i = 0; i < n; i++) { const x0 = i * seg; d += ` Q${(x0 + seg / 2).toFixed(1)} ${2 + sag * 2} ${(x0 + seg).toFixed(1)} 2`;
       for (let k = 1; k <= 3; k++) { const u = k / 4, x = x0 + seg * u, y = 2 + sag * 2 * 2 * u * (1 - u) * .98, c = BULB[(i * 3 + k) % BULB.length], dl = ((i * 3 + k) * .37 % 2.2).toFixed(2);
-        bulbs += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="-2" y="0" width="4" height="4" rx="1" fill="#55607f"/><ellipse class="gb" style="animation-delay:-${dl}s;--c:${c}" cx="0" cy="9" rx="4" ry="6" fill="${c}"/></g>` } }
-    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${d}" fill="none" stroke="${theme == 'dark' ? '#3a4675' : '#8a93b5'}" stroke-width="1.4"/>${bulbs}</svg>`;
+        bulbs += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="-2" y="0" width="4" height="4" rx="1" fill="#55607f"/><g class="gb" style="animation-delay:-${dl}s"><circle cx="0" cy="9" r="11" fill="url(#gg${(i * 3 + k) % BULB.length})"/><ellipse cx="0" cy="9" rx="4" ry="6" fill="${c}"/></g></g>` } }
+    const defs = BULB.map((c, j) => `<radialGradient id="gg${j}"><stop offset="0" stop-color="${c}" stop-opacity=".55"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('');
+    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><defs>${defs}</defs><path d="${d}" fill="none" stroke="${theme == 'dark' ? '#3a4675' : '#8a93b5'}" stroke-width="1.4"/>${bulbs}</svg>`;
   }
   function garlands() {
     document.querySelectorAll('.garland').forEach(g => g.remove()); document.documentElement.classList.toggle('garl', GAR); if (!GAR) return;
@@ -146,14 +156,15 @@
   const gst = document.createElement('style');
   gst.textContent = `.garland{position:absolute;left:0;right:0;top:100%;height:0;pointer-events:none;z-index:3;overflow:visible}.garland svg{display:block;margin-top:-3px}
   [data-garland=nav]>.garland{margin-top:-1px}[data-garland=card]{position:relative}[data-garland=card]>.garland{top:-9px;left:14px;right:14px}
-  .gb{animation:gblink 2.4s ease-in-out infinite;filter:drop-shadow(0 0 3px var(--c)) drop-shadow(0 0 7px var(--c))}
-  @keyframes gblink{0%,100%{opacity:1}45%{opacity:.25;filter:none}60%{opacity:.9}}
+  .gb{animation:gblink 2.4s steps(6,end) infinite}
+  @keyframes gblink{0%,100%{opacity:1}45%{opacity:.3}60%{opacity:.9}}
   @media(prefers-reduced-motion:reduce){.gb{animation:none}}
   html.nofx .gb{animation:none}`;
   document.head.appendChild(gst);
   // sahifa almashganda yangi joylarga ham girlyanda osiladi
   let gT = null; const gObs = new MutationObserver(() => { clearTimeout(gT); gT = setTimeout(() => { if (GAR && [...document.querySelectorAll('[data-garland]')].some(h => !h.querySelector(':scope > .garland'))) garlands() }, 60) });
   gObs.observe(document.body, { childList: true, subtree: true });
+  // ekran burilganda / o'lcham o'zgarganda qayta chizish
   let rT = null; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(garlands, 150) });
   addEventListener('resize', layout);
   document.documentElement.classList.toggle('nofx', !fx); build(); requestAnimationFrame(tick);
