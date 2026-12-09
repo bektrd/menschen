@@ -478,7 +478,7 @@ function setup(err) {
 function words() {
   const ws = bookWords(S.book).filter(w => S.units.has(w.u));
   app.innerHTML = `${tabs('words')}<h1>${bookName(S.book)} · ${t('words').replace(/^\S+ /, '')}</h1><div class="card"><h2>${t('s2')}</h2>${langPills()}<h2>${t('s1')}</h2>${unitPills()}</div>
-  <div class="card"><table>${ws.map(w => `<tr><td class="mute">L${w.u}</td><td>${w.e}</td><td><b>${esc(w.de)}</b></td><td>${esc(w[S.lang])}</td></tr>`).join('')}</table></div>`;
+  <div class="card"><div class="tw"><table>${ws.map(w => `<tr><td class="mute">L${w.u}</td><td>${w.e}</td><td><b>${esc(w.de)}</b></td><td>${esc(w[S.lang])}</td></tr>`).join('')}</table></div></div>`;
   bindPick(() => words(), () => { });
 }
 function startQuiz(o) {
@@ -527,19 +527,19 @@ function result(id) {
   const gm = a.mode == 'grammar' && (a.units || '').match(/L(\d+)/), lm = a.mode == 'lesen' && (a.units || '').match(/L(\d+)$/), again = gm ? `#/grammar/${a.direction}/${gm[1]}` : lm ? `#/lesen/${a.direction}/${lm[1]}` : '#/vocab';
   const wr = a.answers.filter(x => !x.ok), rt = a.answers.filter(x => x.ok);
   app.innerHTML = `<h1>${t('result')}: ${a.correct} / ${a.total} (${pct(a)}%)</h1><p><a class="btn" href="${again}">${t('newTest')}</a> ${wr.length && !gm && !lm ? `<a class="btn alt" href="#/mistakes">${t('reviewM')}</a>` : ''}</p>
-  ${wr.length ? `<div class="card"><h2 class="bad">${t('mistakes')} (${wr.length})</h2><table><tr><th>${t('qCol')}</th><th>${t('yourA')}</th><th>${t('corrA')}</th></tr>${wr.map(x => row(x, 1)).join('')}</table></div>` : `<div class="card">${t('allRight')}</div>`}
-  ${rt.length ? `<div class="card"><h2 class="ok">${t('correctA')} (${rt.length})</h2><table>${rt.map(x => row(x, 0)).join('')}</table></div>` : ''}`;
+  ${wr.length ? `<div class="card"><h2 class="bad">${t('mistakes')} (${wr.length})</h2><div class="tw"><table><tr><th>${t('qCol')}</th><th>${t('yourA')}</th><th>${t('corrA')}</th></tr>${wr.map(x => row(x, 1)).join('')}</table></div></div>` : `<div class="card">${t('allRight')}</div>`}
+  ${rt.length ? `<div class="card"><h2 class="ok">${t('correctA')} (${rt.length})</h2><div class="tw"><table>${rt.map(x => row(x, 0)).join('')}</table></div></div>` : ''}`;
 }
 function mistakes() {
   const ids = new Set(mistakeIds()), parts = BOOKS.filter(b => !b.soon).map(b => {
     const ws = bookWords(b.id).filter(w => ids.has(w.id)).sort((x, y) => x.u - y.u); if (!ws.length) return '';
-    return `<div class="card"><h2>${bookName(b.id)}</h2><table>${ws.map(w => `<tr><td>L${w.u}</td><td>${w.e} ${esc(w.de)}</td><td>${esc(w[LANG])}</td></tr>`).join('')}</table><p><a class="btn" href="#/vocab/${b.id}/m">${t('practiceOnly')}</a></p></div>`;
+    return `<div class="card"><h2>${bookName(b.id)}</h2><div class="tw"><table>${ws.map(w => `<tr><td>L${w.u}</td><td>${w.e} ${esc(w.de)}</td><td>${esc(w[LANG])}</td></tr>`).join('')}</table></div><p><a class="btn" href="#/vocab/${b.id}/m">${t('practiceOnly')}</a></p></div>`;
   }).join('');
   app.innerHTML = `<h1>${t('mistCard')}</h1>` + (parts || `<div class="card">${t('noMist')}</div>`);
 }
 function results() {
-  app.innerHTML = `<h1>${t('results')}</h1>${BOOKS.filter(b => !b.soon).map(b => `<div class="card"><h2>${bookName(b.id)} — ${t('unitProg')}</h2><table>${UHf()}${unitRows(mine(), b.id)}</table></div>`).join('')}
-  ${mine().length ? `<div class="card"><h2>${t('recent')}</h2><table><tr><th>${t('hDate')}</th><th>${t('hType')}</th><th>${t('hRes')}</th><th></th></tr>${histRows(mine())}</table></div>` : ''}`;
+  app.innerHTML = `<h1>${t('results')}</h1>${BOOKS.filter(b => !b.soon).map(b => `<div class="card"><h2>${bookName(b.id)} — ${t('unitProg')}</h2><div class="tw"><table>${UHf()}${unitRows(mine(), b.id)}</table></div></div>`).join('')}
+  ${mine().length ? `<div class="card"><h2>${t('recent')}</h2><div class="tw"><table><tr><th>${t('hDate')}</th><th>${t('hType')}</th><th>${t('hRes')}</th><th></th></tr>${histRows(mine())}</table></div></div>` : ''}`;
 }
 function books() {
   const s = stats(mine());
