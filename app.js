@@ -124,7 +124,8 @@ const T = {
   hDate: "Sana|Дата|Date", hRes: "Natija|Результат|Result", view: "ko'rish|смотреть|view"
 };
 Object.assign(T, {
-  liveT: "Arena|Arena|Arena", liveOnlineN: "{n} kishi onlayn|{n} онлайн|{n} online", liveInRoom: "Siz Arena xonasidasiz ({c})|Вы в комнате Arena ({c})|You're in an Arena room ({c})", liveBack: "Qaytish|Вернуться|Go back",
+  liveT: "Arena|Arena|Arena", liveOnlineN: "{n} kishi onlayn|{n} онлайн|{n} online", liveShare: "Telegram'da ulashish|Поделиться в Telegram|Share on Telegram",
+  liveShareTxt: "🎮 Arena'da bellashamizmi? Xona kodi: {c}|🎮 Сразимся в Arena? Код комнаты: {c}|🎮 Join my Arena battle! Room code: {c}", liveInRoom: "Siz Arena xonasidasiz ({c})|Вы в комнате Arena ({c})|You're in an Arena room ({c})", liveBack: "Qaytish|Вернуться|Go back",
   liveOnlineInfo: "Hozir saytda yana {n} kishi bor, {m} tasini taklif qila olasiz. ＋ ni bosing — taklif darhol yetib boradi.|Сейчас на сайте ещё {n} чел., пригласить можно {m}. Нажмите ＋ — приглашение придёт сразу.|{n} other people are on the site now; you can invite {m}. Press ＋ — the invite arrives instantly.", liveSub: "Do'stlar bilan bir vaqtda bellashing|Соревнуйтесь с друзьями в реальном времени|Compete with friends in real time", liveCardTag: "Kahoot uslubida|В стиле Kahoot|Kahoot style",
   liveIntro: "Do'stlarni chaqiring: hammaga bir xil savol va bir xil variantlar beriladi. To'g'ri va tez javob ko'proq ball oladi — har savolga 1000 ballgacha.|Пригласите друзей: всем достаются одинаковые вопросы и варианты. Правильный и быстрый ответ получает больше очков — до 1000 за вопрос.|Invite friends: everyone gets the same questions and the same options. Correct and fast answers score more — up to 1000 points per question.",
   liveNew: "Yangi xona ochish|Открыть новую комнату|Open a new room", liveJoinT: "Kod bilan qo'shilish|Войти по коду|Join with a code", liveJoinSub: "Do'stingiz ochgan xonaning 6 xonali kodini kiriting.|Введите 6-значный код комнаты друга.|Enter the 6-digit code of a room your friend opened.",
@@ -355,7 +356,7 @@ function nav() {
   const m = $('#umMenu'); m.hidden = true;
   m.innerHTML = ME ? `<a role="menuitem" href="#/me">👤 ${t('myProfile')}</a>${SB ? `<a role="menuitem" href="#/msg">✉️ ${t('msgs')}${nb}</a>` : ''}<a role="menuitem" href="#/results">📊 ${t('results')}</a><a role="menuitem" href="#/me/pw">🔑 ${t('pwTitle')}</a>${ADMIN ? `<a role="menuitem" href="#/admin">⚙️ ${t('admin')}</a>` : ''}<button type="button" role="menuitem" id="umRep">🐞 ${t('rpMenu')}</button><button type="button" role="menuitem" id="out">🚪 ${t('logout')}</button>` : '';
   $('#nav').querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { LANG = b.dataset.lang; S.lang = LANG; localStorage.setItem('mz_lang', LANG); route(); TR.redraw() });
-  if (window.BG) { $('#tgTheme').onclick = () => { BG.toggleTheme(); nav() }; $('#tgFx').onclick = () => { BG.toggleFx(); nav() } }
+  if (window.BG) { $('#tgTheme').onclick = () => { BG.toggleTheme(); try { localStorage.setItem('mz_theme_set', '1') } catch { } tgColors(); nav() }; $('#tgFx').onclick = () => { BG.toggleFx(); nav() } }
   if (ME) {
     const b = $('#umBtn'), close = () => { m.hidden = true; b.setAttribute('aria-expanded', 'false') };
     // menyu body ichida, tugma ostida joylashadi va ekrandan chiqib ketmaydi
@@ -383,10 +384,41 @@ function busy(on, txt, now) {
   else el.hidden = true;
 }
 const withBusy = async (p, txt) => { busy(1, txt); try { return await p } finally { busy(0) } };
+/* ---------- TELEGRAM MINI APP ---------- */
+// Sayt Telegram ichida ochilganda: to'liq ekran, Telegram "Orqaga" tugmasi, mavzu ranglari, titrash, havolalar.
+// Oddiy brauzerda TG = null va bu qism hech narsa qilmaydi.
+const TG = (() => { const w = window.Telegram && window.Telegram.WebApp; return w && w.initData ? w : null })();
+const TG_APP = window.TG_APP_URL || '';
+const tgV = v => { try { return TG.isVersionAtLeast(v) } catch { return false } };
+function tgColors() { if (!TG) return; const c = window.BG && BG.theme == 'dark' ? '#16171d' : '#f6f3ee'; try { if (tgV('6.1')) { TG.setHeaderColor(c); TG.setBackgroundColor(c) } if (tgV('7.10') && TG.setBottomBarColor) TG.setBottomBarColor(c) } catch { } }
+const hap = k => { try { if (!TG) { if (k != 'tap' && navigator.vibrate) navigator.vibrate(k == 'ok' ? 30 : [40, 60, 40]); return } const H = TG.HapticFeedback; k == 'ok' ? H.notificationOccurred('success') : k == 'bad' ? H.notificationOccurred('error') : k == 'warn' ? H.notificationOccurred('warning') : H.impactOccurred('light') } catch { } };
+const ask = msg => TG && tgV('6.2') ? new Promise(r => { try { TG.showConfirm(msg, ok => r(!!ok)) } catch { r(confirm(msg)) } }) : Promise.resolve(confirm(msg));
+if (TG) {
+  document.documentElement.classList.add('tg');
+  try { TG.ready(); TG.expand(); if (tgV('7.7')) TG.disableVerticalSwipes() } catch { }
+  // Telegram manzilga o'z ma'lumotini qo'shadi (#tgWebAppData=...) — routerimiz uchun tozalaymiz
+  if (/tgWebApp/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search + '#/');
+  // havola orqali Arena xonasiga: t.me/<bot>/<app>?startapp=123456
+  const sp = (TG.initDataUnsafe && TG.initDataUnsafe.start_param) || '';
+  try { if (/^\d{6}$/.test(sp) && !sessionStorage.getItem('mz_sp')) { sessionStorage.setItem('mz_sp', sp); sessionStorage.setItem('mz_next', '#/live/' + sp) } } catch { }
+  try { TG.BackButton.onClick(() => { const a = $('#crumb a'); a ? a.click() : history.back() }) } catch { }
+  try { TG.onEvent('themeChanged', () => { if (!localStorage.getItem('mz_theme_set') && window.BG && TG.colorScheme != BG.theme) { BG.toggleTheme(); nav() } tgColors() }) } catch { }
+  if (window.BG && !localStorage.getItem('mz_theme_set') && TG.colorScheme && TG.colorScheme != BG.theme) BG.toggleTheme();
+  tgColors();
+  // tashqi havolalar Telegram ichida to'g'ri ochilsin
+  document.addEventListener('click', e => { const a = e.target.closest('a[href]'); if (!a) return; const h = a.getAttribute('href');
+    if (/^https:\/\/t\.me\//.test(h)) { e.preventDefault(); try { TG.openTelegramLink(h) } catch { location.href = h } }
+    else if (/^https?:/.test(h) && a.target == '_blank') { e.preventDefault(); try { TG.openLink(h) } catch { open(h) } } }, true);
+}
+function tgBack() { if (!TG) return; try { $('#crumb a') ? TG.BackButton.show() : TG.BackButton.hide() } catch { } }
+const shareLink = c => TG_APP ? `${TG_APP}?startapp=${c}` : `${location.origin}${location.pathname}#/live/${c}`;
+function shareRoom(c) { const u = `https://t.me/share/url?url=${encodeURIComponent(shareLink(c))}&text=${encodeURIComponent(t('liveShareTxt', { c: c.slice(0, 3) + ' ' + c.slice(3) }))}`;
+  if (TG) { try { TG.openTelegramLink(u); return } catch { } } open(u, '_blank', 'noopener') }
+
 function crumb(href) {
   const c = $('#crumb'); if (!c) return; if (!href) return c.innerHTML = '';
   c.innerHTML = `<a class="back" href="${href}"><span aria-hidden="true">←</span> ${t('back')}</a>`;
-  c.firstChild.onclick = e => { if (location.hash == '#/quiz' && QZ && QZ.i > 0 && !confirm(t('leaveQuiz'))) { e.preventDefault(); return } if (location.hash == '#/quiz') QZ = null };
+  c.firstChild.onclick = e => { if (location.hash == '#/quiz' && QZ && QZ.i > 0) { e.preventDefault(); ask(t('leaveQuiz')).then(ok => { if (ok) { QZ = null; location.hash = href } }); return } if (location.hash == '#/quiz') QZ = null };
 }
 const bindEyes = () => document.querySelectorAll('[data-eye]').forEach(b => b.onclick = () => { const i = document.getElementById(b.dataset.eye), show = i.type == 'password'; i.type = show ? 'text' : 'password'; b.setAttribute('aria-pressed', show) });
 const ICO = {
@@ -417,7 +449,7 @@ function authView(reg) {
     if (p.length < 6) return $('#err').textContent = t('pwShort');
     if (reg && p != $('#p2').value) return $('#err').textContent = t('pwMismatch');
     const go = $('#f .go'); go.disabled = true; $('#err').textContent = ''; busy(1, reg ? t('creating') : t('signingIn'), true);
-    try { await (reg ? DB.signUp(u, p) : DB.signIn(u, p)); await DB.init(); busy(0); location.hash = '#/'; route(); pollUnread() } catch (x) { busy(0); go.disabled = false;
+    try { await (reg ? DB.signUp(u, p) : DB.signIn(u, p)); await DB.init(); busy(0); let nx = '#/'; try { nx = sessionStorage.getItem('mz_next') || '#/'; sessionStorage.removeItem('mz_next') } catch { } history.replaceState(null, '', location.pathname + location.search + nx); route(); pollUnread() } catch (x) { busy(0); go.disabled = false;
       if (x.message == t('regDone')) { REGDONE = u; location.hash = '#/login'; return }   // kirish sahifasi xabarni ko'rsatadi
       $('#err').textContent = x.message }
   };
@@ -504,7 +536,7 @@ function quiz() {
   <p id="fb" style="min-height:2em;font-size:1.1rem"></p><button id="next" style="display:none">${t('next')}</button></div>`;
   QZ.done = false; QZ.ts = Date.now();
   const answer = (g, ok, btn) => {
-    if (QZ.done) return; QZ.done = true; QZ.res.push(q.dir == 'g' ? { id: q.id, d: 'g', g, ok, q: q.q, a: q.a } : { id: q.id, d: q.dir, g, ok }); QZ.ms = (QZ.ms || 0) + Math.min(Date.now() - QZ.ts, 120000);
+    if (QZ.done) return; QZ.done = true; hap(ok ? 'ok' : 'bad'); QZ.res.push(q.dir == 'g' ? { id: q.id, d: 'g', g, ok, q: q.q, a: q.a } : { id: q.id, d: q.dir, g, ok }); QZ.ms = (QZ.ms || 0) + Math.min(Date.now() - QZ.ts, 120000);
     if (q.opts) document.querySelectorAll('#opts button').forEach(b => { b.disabled = true; if (b.textContent == q.a) { b.style.background = 'var(--ok)'; b.style.color = '#fff' } });
     if (btn && !ok) { btn.style.background = 'var(--bad)'; btn.style.color = '#fff' }
     $('#fb').className = ok ? 'ok' : 'bad'; $('#fb').textContent = ok ? t('right') : t('wrongA') + q.a;
@@ -824,12 +856,13 @@ function liveRoom(code) {
   function lobby(s) {
     M.innerHTML = `<div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px"><div><h1 style="margin:0">🎮 Arena · ${t('liveLobby')}</h1><p class="mute" style="margin:2px 0 0" id="lvHost"></p></div>
     <span class="row" style="gap:8px" id="lvBtns"></span></div>
-    <div class="lv-codebox"><span>${t('liveCodeL')}</span><b>${s.code.slice(0, 3)} ${s.code.slice(3)}</b><button type="button" class="pill sm" id="lvCopy">📋 ${t('trCopy')}</button><small class="mute">${t('liveCodeSub')}</small></div>
+    <div class="lv-codebox"><span>${t('liveCodeL')}</span><b>${s.code.slice(0, 3)} ${s.code.slice(3)}</b><button type="button" class="pill sm" id="lvCopy">📋 ${t('trCopy')}</button><button type="button" class="pill sm tgshare" id="lvShare">✈️ ${t('liveShare')}</button><small class="mute">${t('liveCodeSub')}</small></div>
     <p id="lvMsg" class="bad" style="margin:4px 0;min-height:1em"></p>
     <div class="lv-grid"><div class="card" id="lvSetC"><h2>⚙️ ${t('liveSettings')}</h2><p class="mute" id="lvSetNote" style="margin-top:-6px;font-size:.85rem"></p><div id="lvSet"></div><p class="mute" style="font-size:.82rem;margin:10px 0 0">${t('livePts')}</p></div>
     <div class="card"><h2>👥 ${t('livePlayers')} (<span id="lvPn"></span>)</h2><div id="lvPl"></div><p class="mute" id="lvNeed" style="font-size:.86rem"></p></div>
     <div class="card"><h2>🟢 ${t('liveOnline')}</h2><p class="mute" style="margin-top:-6px;font-size:.85rem" id="lvOnInfo"></p><div id="lvOn"></div>
       <form id="lvInv" class="row" style="gap:6px;flex-wrap:nowrap;margin-top:8px"><input type="text" id="lvInvU" placeholder="${t('msgTo')}" autocapitalize="off" style="margin:0"><button class="alt" style="white-space:nowrap">＋</button></form></div></div>`;
+    $('#lvShare').onclick = () => shareRoom(s.code);
     $('#lvCopy').onclick = async () => { try { await navigator.clipboard.writeText(s.code); $('#lvCopy').textContent = t('trCopied') } catch { } };
     $('#lvSet').onclick = async e => { const b = e.target.closest('[data-k]'); if (!b || b.disabled || !LV.st?.is_host) return;
       const x = LV.set || LV.st.settings, ns = { ...x, units: x.units.slice() }, v = +b.dataset.v || b.dataset.v;
@@ -842,7 +875,7 @@ function liveRoom(code) {
     $('#lvBtns').onclick = async e => { const b = e.target.closest('button'); if (!b) return;
       if (b.id == 'lvStart') { const x = LV.set || LV.st.settings, q = liveQuestions(x); if (q.qs.length < 1) return $('#lvMsg').textContent = t('liveNoQ');
         b.disabled = true; const r = await withBusy(SB.rpc('live_start', { p_code: code, p_questions: q.qs, p_answers: q.ans })); if (r.error) { b.disabled = false; return $('#lvMsg').textContent = liveErr(r.error) } ping(); tick() }
-      if (b.id == 'lvClose') { if (!confirm(t('liveCloseQ'))) return; await withBusy(SB.rpc('live_close', { p_code: code })); ping(); roomSet(''); location.hash = '#/live' }
+      if (b.id == 'lvClose') { if (!(await ask(t('liveCloseQ')))) return; await withBusy(SB.rpc('live_close', { p_code: code })); ping(); roomSet(''); location.hash = '#/live' }
       if (b.id == 'lvLeave') { await withBusy(SB.rpc('live_leave', { p_code: code })); ping(); roomSet(''); location.hash = '#/live' } };
     lobbyUpd(s);
   }
@@ -874,7 +907,7 @@ function liveRoom(code) {
     <div class="lv-opts" id="lvO">${q.o.map((o, j) => `<button type="button" data-j="${j}" style="--c:${LCOL[j][0]}" class="${rev ? (j == s.correct ? 'right' : j == picked ? 'wrong' : 'dim') : picked != null ? (j == picked ? 'pick' : 'dim') : ''}"${picked != null || rev ? ' disabled' : ''}><i aria-hidden="true">${LCOL[j][1]}</i><span lang="${q.k == 'd' ? '' : 'de'}">${esc(ltx(o))}</span></button>`).join('')}</div>
     <div id="lvFb" class="lv-fb">${rev ? (picked == null ? `<span class="mute">${t('liveNoAns')}</span>` : s.my_points ? `<span class="ok">✔ +${s.my_points}</span>` : `<span class="bad">✘ 0</span>`) : picked != null ? `<span class="mute">${t('liveWait', { a: s.players.filter(p => p.answered).length, n: s.players.length })}</span>` : ''}</div>
     ${rev ? `<div class="card"><h2>🏆 ${t('liveTop')}</h2>${players({ ...s, players: s.players.slice(0, 6) }, 1)}</div>` : ''}`;
-    if (rev && navigator.vibrate && picked != null) try { navigator.vibrate(s.my_points ? 30 : [40, 60, 40]) } catch { }
+    if (rev && picked != null) hap(s.my_points ? 'ok' : 'bad');
     if (!rev && picked == null) $('#lvO').onclick = async e => { const b = e.target.closest('[data-j]'); if (!b || LV.answering) return; LV.answering = true;
       document.querySelectorAll('#lvO button').forEach(x => { x.disabled = true; x.classList.add(x == b ? 'pick' : 'dim') }); $('#lvFb').innerHTML = `<span class="mute">${t('liveSending')}</span>`;
       const r = await SB.rpc('live_answer', { p_code: code, p_q: s.q_index, p_choice: +b.dataset.j }); LV.answering = false;
@@ -937,7 +970,7 @@ async function pollInvites() {
   if (r.error) { if (/not find|does not exist|schema cache/i.test(r.error.message)) LIVEOK = false; return }
   for (const x of r.data || []) { if (INVSEEN.has(x.id) || location.hash == '#/live/' + x.code) continue; INVSEEN.add(x.id);
     const s = x.settings || {}, d = toast(`<div>🎮 <b>${esc(x.from_name)}</b> ${t('liveInvited')}</div><small class="mute">${t('liveTy_' + (s.type || 'mix'))} · ${s.n} ${t('liveQs')} · ${s.time} ${t('liveSec')}</small><div class="row" style="gap:6px;margin-top:8px"><button type="button" data-a="1">✔ ${t('liveAccept')}</button><button type="button" class="alt" data-a="0">✕ ${t('liveDecline')}</button></div>`, 'inv', 0);
-    try { navigator.vibrate?.(60) } catch { }
+    hap('warn');
     const exp = setTimeout(() => d.remove(), Math.max(5000, 120000 - (Date.now() - new Date(x.created_at).getTime())));
     d.onclick = async e => { const b = e.target.closest('[data-a]'); if (!b) return; clearTimeout(exp); d.remove(); const a = b.dataset.a == '1'; const rr = await (a ? withBusy(SB.rpc('live_respond', { p_id: x.id, p_accept: true })) : SB.rpc('live_respond', { p_id: x.id, p_accept: false }));
       if (rr.error) return toast(liveErr(rr.error)); if (a) { rtPing('arena-' + rr.data); location.hash = '#/live/' + rr.data } } }
@@ -1104,16 +1137,16 @@ async function adminUser(id) {
   const say = (txt, ok) => { const e = $('#xMsg'); e.textContent = txt; e.className = ok ? 'ok' : 'bad' };
   const act = async (fn, okMsg) => { const r = await withBusy(fn()); if (r?.error) return say('Xato: ' + r.error.message); ADM = null; await adminUser(id); if (okMsg) say(okMsg, 1) };
   if ($('#xRole')) $('#xRole').onclick = () => act(() => SB.rpc('admin_set_role', { p_id: id, p_role: p.role == 'admin' ? 'user' : 'admin' }), 'Rol o\'zgartirildi ✔');
-  if ($('#xBlk')) $('#xBlk').onclick = () => { if (confirm(p.blocked ? `${p.username} blokdan chiqarilsinmi?` : `${p.username} bloklansinmi? U saytga kira olmaydi.`)) act(() => SB.rpc('admin_set_blocked', { p_id: id, p_blocked: !p.blocked }), p.blocked ? 'Blokdan chiqarildi ✔' : 'Bloklandi ✔') };
+  if ($('#xBlk')) $('#xBlk').onclick = async () => { if (await ask(p.blocked ? `${p.username} blokdan chiqarilsinmi?` : `${p.username} bloklansinmi? U saytga kira olmaydi.`)) act(() => SB.rpc('admin_set_blocked', { p_id: id, p_blocked: !p.blocked }), p.blocked ? 'Blokdan chiqarildi ✔' : 'Bloklandi ✔') };
   $('#xPw').onclick = () => { $('#pwBox').hidden = !$('#pwBox').hidden; if (!$('#pwBox').hidden) $('#xPwIn').focus() };
   $('#xGen').onclick = () => { const a = 'abcdefghjkmnpqrstuvwxyz23456789'; $('#xPwIn').value = Array.from(crypto.getRandomValues(new Uint32Array(8)), n => a[n % a.length]).join('') };
   $('#xPwSet').onclick = async () => {
     const pw = $('#xPwIn').value.trim(); if (pw.length < 6) return say('Parol kamida 6 belgi bo\'lsin.');
     const r = await withBusy(SB.rpc('admin_set_password', { p_id: id, p_password: pw })); r.error ? say('Xato: ' + r.error.message) : say(`✔ Yangi parol qo'yildi. Foydalanuvchiga yuboring — login: ${p.username}, parol: ${pw}`, 1);
   };
-  $('#xRst').onclick = () => { if (confirm(p.username + ' ning barcha natijalari o\'chiriladi. Davom etasizmi?')) act(() => SB.from('attempts').delete().eq('user_id', id), 'Natijalar o\'chirildi ✔') };
+  $('#xRst').onclick = async () => { if (await ask(p.username + ' ning barcha natijalari o\'chiriladi. Davom etasizmi?')) act(() => SB.from('attempts').delete().eq('user_id', id), 'Natijalar o\'chirildi ✔') };
   if ($('#xDel')) $('#xDel').onclick = async () => {
-    if (!confirm(`${p.username} akkaunti butunlay o'chiriladi: profil, natijalar va kirish. Bu amalni qaytarib bo'lmaydi. Davom etasizmi?`)) return;
+    if (!(await ask(`${p.username} akkaunti butunlay o'chiriladi: profil, natijalar va kirish. Bu amalni qaytarib bo'lmaydi. Davom etasizmi?`))) return;
     const r = await withBusy(SB.rpc('admin_delete_user', { p_id: id })); if (r.error) return say('Xato: ' + r.error.message); ADM = null; location.hash = '#/admin';
   };
 }
@@ -1280,12 +1313,12 @@ async function adminChat(a, b) {
   app.innerHTML = `<div class="card chat"><div class="ch-h"><h2 style="margin:0">${b ? esc(names.join(' ↔ ')) : `🛟 ${esc(uA)} ↔ Admin`}</h2></div>
   <p class="mute" style="font-size:.85rem;margin:0 0 8px">Faqat ko'rish rejimi. Xabarni o'chirish uchun 🗑 tugmasini bosing.${!b && uA ? ` <a href="#/msg/a/${encodeURIComponent(uA)}">Javob yozish →</a>` : ''}</p>
   <div class="ch-l" id="chL" style="max-height:none">${xs.length ? xs.map(x => `<div class="bb${x.sender_id == a ? '' : ' me'}" data-id="${x.id}"><div class="bt">${esc(x.body)}</div><small>${esc(x.sender_name || '—')} · ${fmt(x.created_at)}${x.read_at ? ' · ✓✓' : ''} <button type="button" class="linkish del" data-del="${x.id}" title="O'chirish">🗑</button></small></div>`).join('') : `<p class="mute">${t('msgNone')}</p>`}</div></div>`;
-  $('#chL').onclick = async e => { const d = e.target.closest('[data-del]'); if (!d || !confirm("Bu xabar butunlay o'chirilsinmi?")) return; const x = await withBusy(SB.rpc('admin_delete_message', { p_id: +d.dataset.del })); if (x.error) return alert(errMsg(x.error)); d.closest('.bb').remove() };
+  $('#chL').onclick = async e => { const d = e.target.closest('[data-del]'); if (!d || !(await ask("Bu xabar butunlay o'chirilsinmi?"))) return; const x = await withBusy(SB.rpc('admin_delete_message', { p_id: +d.dataset.del })); if (x.error) return alert(errMsg(x.error)); d.closest('.bb').remove() };
 }
 function route() {
   const [, r, p, q, q2] = (location.hash || '#/').split('/'); app.onclick = null; clearInterval(MSGT); closeModal(); $('#main').classList.toggle('wide', !ME || (r == 'live' && !!p)); nav(); window.scrollTo(0, 0);
-  invListen(); if (!ME) { crumb(null); return authView(r == 'register') }
-  setTimeout(roomBar, 0);
+  invListen(); if (!ME) { crumb(null); tgBack(); try { if (r && r != 'login' && r != 'register') sessionStorage.setItem('mz_next', location.hash) } catch { } return authView(r == 'register') }
+  setTimeout(() => { roomBar(); tgBack() }, 0);
   const par = { vocab: p ? (q == 'm' ? '#/vocab/' + p : '#/vocab') : '#/', words: '#/vocab/' + (p || S.book), grammar: q ? '#/grammar/' + p : p ? '#/grammar' : '#/',
     lesen: q ? '#/lesen/' + p : p ? '#/lesen' : '#/', live: p ? '#/live' : '#/',
     quiz: QZ?.o.kind == 'grammar' ? `#/grammar/${QZ.o.book}/${QZ.o.u}` : QZ?.o.kind == 'lesen' ? `#/lesen/${QZ.o.book}/${QZ.o.u}` : '#/vocab/' + S.book, result: '#/results', results: '#/', mistakes: '#/', me: '#/', u: '#/', msg: p ? '#/msg' : '#/', admin: p == 'user' || p == 'msgs' ? '#/admin' : p == 'chat' ? '#/admin/msgs' : '#/' };
@@ -1300,4 +1333,4 @@ function route() {
   else if (r == 'msg') (p == 's' ? msgThread('support') : p == 'u' && q ? msgThread('dm', q) : p == 'a' && q && ADMIN ? msgThread('inbox', q) : msgInbox()); else if (r == 'u') profile(p); else if (r == 'me') profile(ME, p == 'pw'); else home();
 }
 window.addEventListener('hashchange', route);
-TR.init(); busy(1); DB.init().then(() => { busy(0); route(); pollUnread() }).catch(e => { busy(0); throw e }).catch(e => app.innerHTML = '<div class="card bad">Xato: ' + esc(e.message) + '</div>');
+TR.init(); busy(1); DB.init().then(() => { busy(0); try { const nx = ME && sessionStorage.getItem('mz_next'); if (nx) { sessionStorage.removeItem('mz_next'); history.replaceState(null, '', location.pathname + location.search + nx) } } catch { } route(); pollUnread() }).catch(e => { busy(0); throw e }).catch(e => app.innerHTML = '<div class="card bad">Xato: ' + esc(e.message) + '</div>');

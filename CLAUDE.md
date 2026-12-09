@@ -141,3 +141,12 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Hech bir elementda `backdrop-filter` yo'q (faqat yuklanish oynasida). Kartochkalar deyarli to'liq rangli va `contain: paint`; reyting kartochkasi `content-visibility: auto`.
 - Qor canvasi: piksel zichligi 1, ~30 kadr/s (scroll paytida ~20), ko'pi bilan 45 zarracha. Sekin qurilmada avtomatik kamayadi, juda sekinida o'chadi (`judge`).
 - Yangi effekt qo'shganda: animatsiyada `filter`, `backdrop-filter`, `box-shadow` va `width` ni o'zgartirmang — faqat `transform` va `opacity`.
+
+## Telegram Mini App
+- Bot BotFather'da ochilgan, Mini App manzili: https://bektrd.github.io/menschen/ (server kerak emas, bot xabarlarga javob bermaydi).
+- `telegram-web-app.js` faqat Telegram ichida yuklanadi (`index.html` boshidagi shart: `#tgWebAppData`, `TelegramWebviewProxy`, `__telegram__initParams`). Oddiy brauzerda yuklanmaydi.
+- `TG` (app.js) — Telegram ichida `Telegram.WebApp`, aks holda `null`. Hamma Telegram kodi `if (TG)` bilan o'ralgan.
+- Telegram ichida: `ready()`, `expand()`, `disableVerticalSwipes()`; tepa/fon rangi mavzuga mos (`tgColors`); bizning "← Orqaga" yashirin, o'rniga Telegram BackButton (`tgBack`, u `#crumb a` ni bosadi); `confirm` o'rniga `ask()` (Telegram `showConfirm`); `hap()` — titrash; `t.me` havolalari `openTelegramLink` bilan.
+- Mavzu: foydalanuvchi ☀️/🌙 ni o'zi bosmaguncha (`mz_theme_set`) Telegram mavzusiga ergashadi.
+- Arena havolasi: `config.js` da `window.TG_APP_URL = "https://t.me/<bot>/<app>"` bo'lsa, ulashish havolasi `...?startapp=<kod>`; Telegram'da ochilganda `start_param` orqali xonaga olib boradi. Bo'lmasa sayt havolasi `#/live/<kod>`.
+- Kirish talab qiladigan sahifaga kirilmagan holda kelinsa, manzil `sessionStorage.mz_next` ga saqlanadi va kirgandan keyin o'sha yerga qaytariladi.
