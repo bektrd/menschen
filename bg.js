@@ -1,9 +1,10 @@
-// diePerspektive — jonli fon: to'q ko'k / oq osmon, xira nemis shaharlari siluetlari, bayroq to'lqini,
-// oldingi qatlamda fasl zarrachalari (qor) va qishda yonib-o'chadigan girlyandalar.
-// Sinab ko'rish uchun manzilga qo'shing: ?season=spring | summer | autumn | winter
+// diePerspektive — orqa fon: butun ekranni qoplaydigan, xiralashgan Alp manzarasi (tog'lar, qal'a, archa o'rmoni, ko'l),
+// kechasi oy va yulduzlar, kunduzi yumshoq quyosh. Ustida fasl zarrachalari (qishda qor).
+// TEZLIK: manzara bir marta SVG-rasm qilib yasaladi va fon rasmi sifatida qo'yiladi — brauzer uni qayta chizmaydi.
+// Faqat qor canvasi jonli (~30 kadr/s, kam zarracha). Sinab ko'rish: ?season=spring | summer | autumn | winter
 (function () {
   'use strict';
-  const NS = 'http://www.w3.org/2000/svg', LS = window.localStorage, q = new URLSearchParams(location.search);
+  const LS = window.localStorage, q = new URLSearchParams(location.search);
   const get = (k, d) => { try { return LS.getItem(k) ?? d } catch { return d } }, put = (k, v) => { try { LS.setItem(k, v) } catch { } };
   const mo = new Date().getMonth() + 1;
   const SEASON = ['winter', 'spring', 'summer', 'autumn'].includes(q.get('season')) ? q.get('season')
@@ -12,166 +13,178 @@
   let theme = get('mz_theme', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   let fx = get('mz_fx', reduce ? '0' : '1') == '1';
 
-  const BASE = {
-    // palitra: Navy #0F1B3D · White #FFFFFF · Hot pink #FF3D8B
-    light: { top: '#e6e9f5', bot: '#f6f7fc', orb: 'rgba(255,255,255,.75)', glow: 'rgba(255,61,139,.10)', sil: ['#d9ddec', '#c6cce3'], flag: ['#2a3560', '#d0364f', '#e6b84a'], flagA: .55, stars: 0 },
-    dark: { top: '#081028', bot: '#0F1B3D', orb: 'rgba(255,255,255,.05)', glow: 'rgba(255,61,139,.12)', sil: ['#142150', '#1a295e'], flag: ['#050a1c', '#b8304d', '#c99b3c'], flagA: .5, stars: 1 }
+  // ---------- ranglar (MIRAI uslubi: kechasi to'q ko'mir, kunduzi iliq krem, aksent — nemis qizili) ----------
+  const C = {
+    dark: {
+      acc: '#e0524a', sky: ['#0c0d12', '#14151c', '#1d1f29'], stars: 1, moon: '#ece3cf', halo: 'rgba(236,227,207,.13)',
+      far: '#24262f', farSnow: '#3a3d49', mid: '#1b1c25', midSnow: '#2e303b', hill: '#15161d', castle: '#111218', win: '#f2a54a',
+      lake: ['#1a1c25', '#12131a'], fir1: '#181922', fir2: '#101117', mist: 'rgba(190,196,215,.07)', vig: 'rgba(5,5,8,.55)'
+    },
+    light: {
+      acc: '#d4443c', sky: ['#f1ece4', '#f6f3ee', '#efe8de'], stars: 0, moon: '#f3a08b', halo: 'rgba(243,160,139,.22)',
+      far: '#dfd8cc', farSnow: '#f5f2ec', mid: '#d0c8ba', midSnow: '#ebe6dc', hill: '#c6beb0', castle: '#b5ad9f', win: '#8d8577',
+      lake: ['#e8e2d8', '#ddd6ca'], fir1: '#c3c2b2', fir2: '#b0ae9d', mist: 'rgba(255,255,255,.55)', vig: 'rgba(120,105,85,.10)'
+    }
   };
   const SEAS = {
-    winter: { icon: '❄️', p: 'snow', dark: { col: '235,240,255', acc: '#FF3D8B' }, light: { col: '120,136,190', acc: '#e02a78' } },
-    spring: { icon: '🌸', p: 'petal', dark: { col: '255,150,196', acc: '#FF3D8B' }, light: { col: '236,110,160', acc: '#e02a78' } },
-    summer: { icon: '✨', p: 'glow', dark: { col: '255,214,120', acc: '#FF3D8B' }, light: { col: '255,190,90', acc: '#e02a78' } },
-    autumn: { icon: '🍂', p: 'leaf', dark: { col: '232,150,84', acc: '#FF3D8B' }, light: { col: '206,112,50', acc: '#e02a78' } }
+    winter: { icon: '❄️', p: 'snow', dark: '238,240,248', light: '150,155,170' },
+    spring: { icon: '🌸', p: 'petal', dark: '240,160,190', light: '226,120,150' },
+    summer: { icon: '✨', p: 'glow', dark: '255,214,120', light: '230,170,80' },
+    autumn: { icon: '🍂', p: 'leaf', dark: '214,140,80', light: '196,112,50' }
   };
-  const pal = () => Object.assign({}, BASE[theme], SEAS[SEASON][theme]);
-  const hexA = (h, a) => `rgba(${parseInt(h.slice(1, 3), 16)},${parseInt(h.slice(3, 5), 16)},${parseInt(h.slice(5, 7), 16)},${a})`;
+
+  // ---------- manzara (SVG matni) ----------
+  function rnd(seed) { let s = seed; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646 } }
+  const f1 = n => Math.round(n * 10) / 10;
+  // tog' tizmasi: tepaliklar ro'yxati -> yo'l (path) va qor qalpoqlari
+  function ridge(W, base, top, step, R, jag) {
+    const pts = [[-60, base - (base - top) * .3]]; let x = -60, up = true;
+    while (x < W + 60) {
+      const big = R() < .35;   // ba'zi cho'qqilar baland va o'tkir
+      x += step * (.45 + R() * .7);
+      const y = up ? top + (base - top) * (big ? R() * .18 : .2 + R() * .35) : top + (base - top) * (.5 + R() * .3);
+      if (jag) { const px = pts[pts.length - 1]; for (let k = 1; k < 3; k++) { const u = k / 3; pts.push([px[0] + (x - px[0]) * u, px[1] + (y - px[1]) * u + (R() - .5) * (base - top) * .08]) } }
+      pts.push([x, y]); up = !up;
+    }
+    pts.push([W + 60, base]);
+    return pts;
+  }
+  const pathOf = (pts, close) => 'M' + pts.map(p => f1(p[0]) + ' ' + f1(p[1])).join(' L') + (close ? ` L${f1(pts[pts.length - 1][0])} 1000 L${f1(pts[0][0])} 1000Z` : '');
+  function snowCaps(pts, depth) {
+    let d = ''; for (let i = 1; i < pts.length - 1; i++) { const [x, y] = pts[i], [xl, yl] = pts[i - 1], [xr, yr] = pts[i + 1];
+      if (y > yl || y > yr) continue; const h = Math.min(depth, (yl - y) * .9, (yr - y) * .9); if (h < 12) continue;
+      const lx = x + (xl - x) * h / (yl - y), rx = x + (xr - x) * h / (yr - y), m1 = x + (lx - x) * .5, m2 = x + (rx - x) * .55;
+      d += `M${f1(x)} ${f1(y)} L${f1(rx)} ${f1(y + h)} L${f1(m2)} ${f1(y + h * .72)} L${f1(x + (rx - x) * .2)} ${f1(y + h * .95)} L${f1(m1)} ${f1(y + h * .7)} L${f1(lx)} ${f1(y + h)}Z` }
+    return d;
+  }
+  function firs(x0, x1, base, hMin, hMax, n, R) {
+    let d = ''; for (let i = 0; i < n; i++) { const x = x0 + (x1 - x0) * R(), h = hMin + (hMax - hMin) * R(), w = h * (.34 + R() * .08), b = base + R() * 22;
+      for (let k = 0; k < 3; k++) { const ty = b - h + k * h * .24, by = b - h * (.52 - k * .2), ww = w * (.5 + k * .27);
+        d += `M${f1(x)} ${f1(ty)} L${f1(x + ww)} ${f1(by)} L${f1(x - ww)} ${f1(by)}Z` }
+      d += `M${f1(x - w * .07)} ${f1(b - h * .1)} h${f1(w * .14)} v${f1(h * .12)} h${f1(-w * .14)}Z` }
+    return d;
+  }
+  // ertak qal'asi (asl dizayn): asosiy bino, minoralar, konus tomlar, devorlar
+  function castle(cx, base, s, c) {
+    const P = [], W = [];
+    const tower = (x, w, h, roof) => { P.push(`M${f1(x - w / 2)} ${f1(base)} V${f1(base - h)} H${f1(x + w / 2)} V${f1(base)}Z`);
+      P.push(`M${f1(x - w / 2 - w * .12)} ${f1(base - h)} L${f1(x)} ${f1(base - h - roof)} L${f1(x + w / 2 + w * .12)} ${f1(base - h)}Z`);
+      P.push(`M${f1(x - .8)} ${f1(base - h - roof - 14 * s)} h1.6 v${f1(14 * s)} h-1.6Z`);
+      for (let k = 1; k <= Math.floor(h / (26 * s)); k++) W.push([x, base - h + k * 24 * s - 8 * s, w * .16, 7 * s]) };
+    P.push(`M${f1(cx - 120 * s)} ${f1(base)} V${f1(base - 46 * s)} ${Array.from({ length: 12 }, (_, i) => `h${f1(10 * s)} v${i % 2 ? 6 * s : -6 * s}`).join(' ')} H${f1(cx + 120 * s)} V${f1(base)}Z`);
+    P.push(`M${f1(cx - 56 * s)} ${f1(base)} V${f1(base - 118 * s)} L${f1(cx - 30 * s)} ${f1(base - 150 * s)} L${f1(cx + 8 * s)} ${f1(base - 150 * s)} L${f1(cx + 40 * s)} ${f1(base - 118 * s)} V${f1(base)}Z`);
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) W.push([cx - 34 * s + i * 25 * s, base - 104 * s + j * 26 * s, 6 * s, 10 * s]);
+    tower(cx - 6 * s, 30 * s, 190 * s, 70 * s); tower(cx - 78 * s, 24 * s, 120 * s, 48 * s); tower(cx + 62 * s, 26 * s, 140 * s, 54 * s);
+    tower(cx + 104 * s, 18 * s, 84 * s, 34 * s); tower(cx - 112 * s, 16 * s, 76 * s, 30 * s); tower(cx + 26 * s, 16 * s, 160 * s, 44 * s);
+    const Rw = rnd(3), win = W.filter(() => Rw() < (theme == 'dark' ? .45 : .8)).map(([x, y, w, h]) => `<rect x="${f1(x - w * .4)}" y="${f1(y)}" width="${f1(w * .8)}" height="${f1(h * .85)}" rx="${f1(w * .4)}"/>`).join('');
+    const rock = `M${f1(cx - 150 * s)} ${f1(base + 40 * s)} L${f1(cx - 128 * s)} ${f1(base)} H${f1(cx + 132 * s)} L${f1(cx + 160 * s)} ${f1(base + 46 * s)}Z`;
+    return `<path d="${P.join('')}${rock}" fill="${c.castle}"/><g fill="${c.win}" fill-opacity="${theme == 'dark' ? .8 : .7}">${win}</g>`;
+  }
+  function scene(aspect) {
+    const c = C[theme], W = Math.round(1000 * Math.min(2.2, Math.max(.45, aspect))), R = rnd(11), port = aspect < .85;
+    const mx = port ? W * .72 : W * .8, my = port ? 170 : 175, cx = port ? W * .62 : W * .7, cBase = port ? 640 : 655, cs = port ? .72 : .95;
+    let stars = '';
+    if (c.stars) { const S = rnd(5); for (let i = 0; i < Math.round(W * .11); i++) { const x = S() * W, y = S() * 560, r = S() < .9 ? .7 + S() * .8 : 1.4 + S(); stars += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill-opacity="${f1(.25 + S() * .6)}"/>` } }
+    const far = ridge(W, 620, 300, 120, R, true), mid = ridge(W, 700, 450, 150, R, true), near = ridge(W, 760, 560, 210, R, false);
+    const hillL = `M-40 1000 L-40 ${f1(680)} C${f1(W * .12)} 640 ${f1(W * .3)} 700 ${f1(W * .46)} 790 C${f1(W * .5)} 812 ${f1(W * .5)} 830 ${f1(W * .46)} 1000Z`;
+    const hillC = `M${f1(cx - 260 * cs)} 800 C${f1(cx - 170 * cs)} ${f1(cBase + 10)} ${f1(cx - 80 * cs)} ${f1(cBase - 6)} ${f1(cx)} ${f1(cBase - 4)} C${f1(cx + 90 * cs)} ${f1(cBase)} ${f1(cx + 190 * cs)} ${f1(cBase + 30)} ${f1(cx + 300 * cs)} 800Z`;
+    const lakeY = 800;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.sky[0]}"/><stop offset=".55" stop-color="${c.sky[1]}"/><stop offset="1" stop-color="${c.sky[2]}"/></linearGradient>
+<radialGradient id="ha"><stop offset="0" stop-color="${c.halo}"/><stop offset="1" stop-color="${c.halo}" stop-opacity="0"/></radialGradient>
+<linearGradient id="lk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.lake[0]}" stop-opacity="0"/><stop offset=".18" stop-color="${c.lake[0]}"/><stop offset="1" stop-color="${c.lake[1]}"/></linearGradient>
+<radialGradient id="vg" cx=".5" cy=".42" r=".75"><stop offset=".55" stop-color="${c.vig}" stop-opacity="0"/><stop offset="1" stop-color="${c.vig}"/></radialGradient>
+<radialGradient id="ms"><stop offset="0" stop-color="${c.mist}"/><stop offset="1" stop-color="${c.mist}" stop-opacity="0"/></radialGradient>
+<filter id="b1" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.6"/></filter>
+<filter id="b2" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.6"/></filter>
+<filter id="b3" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="4"/></filter>
+<filter id="b9" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<rect width="${W}" height="1000" fill="url(#sk)"/>
+${stars ? `<g fill="#f2f0ea">${stars}</g>` : ''}
+<circle cx="${f1(mx)}" cy="${my}" r="300" fill="url(#ha)"/>
+<g filter="url(#b1)"><circle cx="${f1(mx)}" cy="${my}" r="${port ? 58 : 72}" fill="${c.moon}" fill-opacity="${theme == 'dark' ? .95 : .8}"/>${theme == 'dark' ? `<circle cx="${f1(mx - 20)}" cy="${my - 14}" r="13" fill="#000" fill-opacity=".05"/><circle cx="${f1(mx + 22)}" cy="${my + 18}" r="9" fill="#000" fill-opacity=".05"/>` : ''}</g>
+<ellipse cx="${f1(W * .28)}" cy="300" rx="${f1(W * .3)}" ry="40" fill="url(#ms)" filter="url(#b9)"/>
+<g filter="url(#b3)"><path d="${pathOf(far, 1)}" fill="${c.far}"/><path d="${snowCaps(far, 110)}" fill="${c.farSnow}"/></g>
+<ellipse cx="${f1(W * .55)}" cy="610" rx="${f1(W * .6)}" ry="60" fill="url(#ms)" filter="url(#b9)"/>
+<g filter="url(#b2)"><path d="${pathOf(mid, 1)}" fill="${c.mid}"/><path d="${snowCaps(mid, 80)}" fill="${c.midSnow}" fill-opacity=".85"/></g>
+<g filter="url(#b2)" opacity=".9"><path d="${pathOf(near, 1)}" fill="${c.hill}"/></g>
+<g filter="url(#b1)"><path d="${hillC}" fill="${c.hill}"/>${castle(cx, cBase, cs, c)}</g>
+${theme == 'dark' ? `<circle cx="${f1(cx)}" cy="${f1(cBase - 70 * cs)}" r="${f1(120 * cs)}" fill="${c.moon}" fill-opacity=".035" filter="url(#b9)"/>` : ''}
+<rect x="0" y="${lakeY - 40}" width="${W}" height="${1000 - lakeY + 40}" fill="url(#lk)"/>
+<g filter="url(#b3)" opacity=".5">${Array.from({ length: 5 }, (_, i) => `<rect x="${f1(mx - 40 + i * 6 - (i % 2) * 16)}" y="${lakeY + 14 + i * 22}" width="${f1(70 - i * 9)}" height="3" rx="1.5" fill="${c.moon}" fill-opacity="${f1((theme == 'dark' ? .35 : .4) - i * .05)}"/>`).join('')}</g>
+<ellipse cx="${f1(W * .5)}" cy="${lakeY - 30}" rx="${f1(W * .7)}" ry="40" fill="url(#ms)" filter="url(#b9)"/>
+<g filter="url(#b2)"><path d="${hillL}" fill="${c.fir1}"/><path d="${firs(-30, W * .36, 700, 70, 150, Math.round(W * .03), R)}" fill="${c.fir1}"/>
+<path d="${firs(W * .78, W + 30, 760, 60, 130, Math.round(W * .02), R)}" fill="${c.fir1}"/></g>
+<g filter="url(#b3)"><path d="M-40 1000 L-40 870 C${f1(W * .2)} 840 ${f1(W * .45)} 900 ${f1(W * .6)} 920 C${f1(W * .8)} 940 ${f1(W)} 880 ${f1(W + 40)} 870 L${f1(W + 40)} 1000Z" fill="${c.fir2}"/>
+<path d="${firs(-30, W * .22, 930, 150, 260, Math.round(W * .012), R)}" fill="${c.fir2}"/><path d="${firs(W * .86, W + 30, 930, 140, 240, Math.round(W * .01), R)}" fill="${c.fir2}"/></g>
+<rect width="${W}" height="1000" fill="url(#vg)"/>
+</svg>`;
+  }
 
   // ---------- DOM ----------
   const host = document.createElement('div'); host.id = 'bgScene'; host.setAttribute('aria-hidden', 'true');
-  host.style.cssText = 'position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict;transform:translateZ(0)';
-  const abs = 'position:absolute;';
-  const starCv = document.createElement('canvas'); starCv.style.cssText = abs + 'inset:0;width:100%;height:100%';
-  const orb = document.createElement('div'); orb.style.cssText = abs + 'right:-9vmin;top:-12vmin;width:48vmin;height:48vmin;border-radius:50%';
-  const mkSvg = (vb, css, par = 'xMidYMax meet') => { const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', vb); s.setAttribute('preserveAspectRatio', par); s.style.cssText = abs + css; return s };
-  const mid = mkSvg('0 0 1200 70', 'left:0;right:0;bottom:0;width:100%;height:9vh', 'none');
-  const left = mkSvg('0 0 560 300', 'left:0;bottom:0', 'xMinYMax meet');
-  const right = mkSvg('0 0 560 300', 'right:0;bottom:0', 'xMaxYMax meet');
-  const flag = mkSvg('0 0 600 220', 'right:0;bottom:0;width:clamp(200px,38vw,560px);height:auto', 'xMaxYMax meet');
-  // orqa fon xiralashtiriladi: kartochkalar undan aniq ajralib turadi
-  [mid, left, right, flag].forEach(s => s.style.filter = 'blur(2.5px)'); orb.style.filter = 'blur(24px)'; starCv.style.filter = 'blur(.4px)';
-  const veil = document.createElement('div'); veil.style.cssText = abs + 'inset:0';
-  host.append(starCv, orb, mid, left, right, flag, veil); document.body.prepend(host);
-  // zarrachalar (qor) — kontent ustida, lekin bosishlarga xalaqit bermaydi
+  host.style.cssText = 'position:fixed;inset:0;z-index:-1;pointer-events:none;contain:strict;transform:translateZ(0);background:center/cover no-repeat';
+  document.body.prepend(host);
   const cv = document.createElement('canvas'); cv.id = 'fxFront'; cv.setAttribute('aria-hidden', 'true');
   cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:25;pointer-events:none;transform:translateZ(0)';
   document.body.appendChild(cv);
-
-  const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e };
-  const rects = (p, list) => list.forEach(([x, y, w, h]) => el('rect', { x, y, width: w, height: h }, p));
-  const paths = (p, list) => list.forEach(d => el('path', { d }, p));
-
-  function build() {
-    const c = pal(); [mid, left, right, flag].forEach(s => s.textContent = '');
-    let seed = 7; const R = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646 };
-    // o'rta: past uylar qatori
-    const mg = el('g', { fill: c.sil[0] }, mid); let x = 0;
-    while (x < 1200) { const w = 26 + R() * 40, h = 18 + R() * 34; el('rect', { x: x.toFixed(1), y: (70 - h).toFixed(1), width: w.toFixed(1), height: h.toFixed(1) }, mg); if (R() < .5) el('path', { d: `M${x.toFixed(1)} ${70 - h} l${w / 2} -10 l${w / 2} 10Z` }, mg); x += w + 2 }
-    // chap: Brandenburg darvozasi va Berlin TV minorasi
-    const lb = el('g', { fill: c.sil[0] }, left), lf = el('g', { fill: c.sil[1] }, left);
-    rects(lb, [[330, 236, 40, 64], [374, 214, 34, 86], [482, 222, 30, 78], [516, 244, 44, 56], [0, 250, 24, 50]]);
-    paths(lb, ['M370 236 l20 -14 20 14Z', 'M512 244 l24 -16 24 16Z']);
-    rects(lf, [[20, 222, 46, 78], [334, 222, 46, 78], [60, 176, 280, 22], [80, 152, 240, 24], [150, 138, 100, 14], [0, 296, 560, 4], [198, 96, 4, 30]]);
-    [74, 116, 158, 228, 270, 312].forEach(x => rects(lf, [[x, 198, 14, 100], [x - 3, 198, 20, 5]]));
-    paths(lf, ['M14 222 L43 208 L72 222Z', 'M328 222 L357 208 L386 222Z', 'M200 102 l-12 -9 12 4 12 -4Z',
-      'M166 138 v-9 l6 -2 3 -8 h5 l2 -5 h4 v6 l7 3 h8 l4 -9 h4 v8 l7 2 h8 l2 -6 h4 v6 l5 8 h4 v8Z']);
-    paths(lf, ['M444 128 L456 128 L461 300 L439 300Z']); rects(lf, [[448.5, 8, 3, 72], [446, 78, 8, 22], [436, 109, 28, 4], [428, 286, 44, 14]]);
-    el('circle', { cx: 450, cy: 112, r: 17 }, lf);
-    // o'ng: Berlin sobori gumbazi, uylar va Köln sobori
-    const rb = el('g', { fill: c.sil[0] }, right), rf = el('g', { fill: c.sil[1] }, right);
-    rects(rb, [[0, 240, 40, 60], [200, 226, 34, 74], [238, 244, 28, 56], [270, 232, 32, 68]]);
-    paths(rb, ['M200 226 l17 -14 17 14Z', 'M270 232 l16 -12 16 12Z']);
-    rects(rf, [[40, 210, 160, 90], [85, 176, 70, 34], [116, 112, 8, 18], [119, 88, 2, 18], [44, 190, 22, 20], [174, 190, 22, 20], [300, 200, 150, 100], [440, 100, 38, 200], [492, 100, 38, 200], [478, 150, 14, 150]]);
-    paths(rf, ['M80 178 Q120 96 160 178Z', 'M44 190 Q55 172 66 190Z', 'M174 190 Q185 172 196 190Z', 'M300 200 L375 172 L450 200Z',
-      'M436 102 L459 6 L482 102Z', 'M488 102 L511 6 L534 102Z', 'M300 200 l6 -14 6 14Z', 'M336 190 l6 -14 6 14Z', 'M372 186 l6 -14 6 14Z', 'M408 190 l6 -14 6 14Z']);
-    el('circle', { cx: 120, cy: 110, r: 6 }, rf); rects(rf, [[0, 296, 560, 4]]);
-    // bayroq to'lqini (o'ng pastki burchak)
-    const fg = el('g', { fill: 'none', 'stroke-width': 31, opacity: c.flagA }, flag);
-    c.flag.forEach((col, k) => el('path', { d: `M-20 ${236 + k * 30} C 230 ${232 + k * 29} 430 ${150 + k * 27} 640 ${32 + k * 31}`, stroke: col }, fg));
-    // ranglar
-    host.style.background = `radial-gradient(ellipse 45% 38% at 0% 42%, ${c.glow}, transparent 70%), radial-gradient(ellipse 40% 34% at 100% 68%, ${c.glow}, transparent 70%), linear-gradient(180deg, ${c.top} 0%, ${c.bot} 72%)`; orb.style.background = c.orb;
-    veil.style.background = theme == 'dark' ? 'radial-gradient(ellipse 70% 60% at 50% 35%, rgba(15,27,61,.0), rgba(8,14,36,.35))' : 'radial-gradient(ellipse 70% 60% at 50% 35%, rgba(255,255,255,.0), rgba(230,234,246,.35))';
-    garlands();
-    const root = document.documentElement; root.dataset.theme = theme;
-    root.style.setProperty('--acc', c.acc); root.style.setProperty('--glow', hexA(c.acc, .45)); root.style.background = c.bot;
-    layout();
+  let lastKey = '';
+  function paint(force) {
+    const a = innerWidth / Math.max(1, innerHeight), bucket = a < .62 ? .5 : a < .85 ? .75 : a < 1.25 ? 1 : a < 1.7 ? 1.5 : a < 2.05 ? 1.85 : 2.2, key = theme + bucket;
+    if (key == lastKey && !force) return; lastKey = key;
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.style.setProperty('--acc', C[theme].acc);
+    document.documentElement.style.background = C[theme].sky[1];
+    host.style.backgroundImage = `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(scene(bucket))}")`;
   }
 
-  // ---------- ekran o'lchamiga moslash ----------
-  const P = [];
-  function layout() {
-    const W = innerWidth, H = innerHeight, d = 1;
-    const sw = Math.min(Math.max(150, H * .3) * 560 / 300, W * .62), sh = sw * 300 / 560;
-    [left, right].forEach(s => { s.style.width = sw.toFixed(0) + 'px'; s.style.height = sh.toFixed(0) + 'px' });
-    cv.width = starCv.width = W; cv.height = starCv.height = H;
-    const sc = starCv.getContext('2d'); sc.clearRect(0, 0, starCv.width, starCv.height);
-    if (BASE[theme].stars) { let s = 3; const r = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646 }; sc.fillStyle = '#e8edf7';
-      for (let i = 0; i < Math.round(W * H / 9000); i++) { sc.globalAlpha = .25 + r() * .6; sc.beginPath(); sc.arc(r() * W * d, r() * H * .62 * d, (r() * .9 + .35) * d, 0, 6.28); sc.fill() } sc.globalAlpha = 1 }
-    const n = Math.round(Math.min(60, Math.max(22, W * H / 26000)) * LITE); while (P.length < n) P.push(mk()); P.length = n;
-  }
-
-  // ---------- zarrachalar ----------
-  const ctx = cv.getContext('2d'), kind = SEAS[SEASON].p;
-  function mk() { const z = Math.random(); return { x: Math.random(), y: Math.random(), z, r: .5 + z * 2.2, s: .00025 + z * .0011, w: Math.random() * 6.28, a: Math.random() * 6.28, big: z > .78, ph: Math.random() * 6.28 } }
-  function crystal(x, y, r, rot) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); for (let k = 0; k < 6; k++) { ctx.rotate(Math.PI / 3); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, r); ctx.moveTo(0, r * .5); ctx.lineTo(r * .28, r * .72); ctx.moveTo(0, r * .5); ctx.lineTo(-r * .28, r * .72); ctx.stroke() } ctx.restore() }
-  function leaf(x, y, r, rot) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.beginPath(); ctx.moveTo(0, -r); ctx.quadraticCurveTo(r * .9, 0, 0, r); ctx.quadraticCurveTo(-r * .9, 0, 0, -r); ctx.fill(); ctx.restore() }
-  // ---------- yengil rejim: sekin qurilmada zarrachalar kamayadi, juda sekinida o'chadi ----------
+  // ---------- zarrachalar (qor) ----------
+  const ctx = cv.getContext('2d'), kind = SEAS[SEASON].p; let P = [];
   let LITE = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 ? .6 : 1;
+  function mk() { const z = Math.random(); return { x: Math.random(), y: Math.random(), z, r: .6 + z * 2, s: .00025 + z * .001, w: Math.random() * 6.28, a: Math.random() * 6.28, big: z > .8, ph: Math.random() * 6.28 } }
+  function layout() {
+    cv.width = innerWidth; cv.height = innerHeight;
+    const n = Math.round(Math.min(45, Math.max(18, innerWidth * innerHeight / 32000)) * LITE); while (P.length < n) P.push(mk()); P.length = n;
+  }
+  function crystal(x, y, r, rot) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.beginPath(); for (let k = 0; k < 6; k++) { ctx.rotate(Math.PI / 3); ctx.moveTo(0, 0); ctx.lineTo(0, r); ctx.moveTo(0, r * .5); ctx.lineTo(r * .28, r * .72); ctx.moveTo(0, r * .5); ctx.lineTo(-r * .28, r * .72) } ctx.stroke(); ctx.restore() }
+  function leaf(x, y, r, rot) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.beginPath(); ctx.moveTo(0, -r); ctx.quadraticCurveTo(r * .9, 0, 0, r); ctx.quadraticCurveTo(-r * .9, 0, 0, -r); ctx.fill(); ctx.restore() }
+  // sekin qurilmada zarrachalar kamayadi, juda sekinida o'chadi
   const FR = []; let judged = false;
   function judge(ms) { if (judged) return; FR.push(ms); if (FR.length < 90) return; judged = true;
     const avg = FR.slice(10).reduce((a, b) => a + b, 0) / (FR.length - 10);
-    if (avg > 70) { fx = false; put('mz_fx', '0'); document.documentElement.classList.add('nofx'); ctx.clearRect(0, 0, cv.width, cv.height) }
-    else if (avg > 45) { LITE = Math.min(LITE, .5); layout() } }
-  let t = 0, last = 0, drawn = 0, cleared = false;
+    if (avg > 70) { fx = false; put('mz_fx', '0'); ctx.clearRect(0, 0, cv.width, cv.height) } else if (avg > 45) { LITE = Math.min(LITE, .5); layout() } }
+  let t = 0, last = 0, drawn = 0, cleared = false, scrolling = 0;
+  addEventListener('scroll', () => { scrolling = performance.now() }, { passive: true });
   function tick(ts) {
     requestAnimationFrame(tick);
     if (!fx || document.hidden) { if (!cleared) { ctx.clearRect(0, 0, cv.width, cv.height); cleared = true } last = 0; return }
-    if (last && ts - drawn < 31) return;   // ~30 kadr/soniya yetarli: CPU ikki barobar kam ishlaydi
+    // ~30 kadr/s; sahifa aylantirilayotganda ~20 kadr/s — scroll silliq bo'lishi uchun
+    if (last && ts - drawn < (ts - scrolling < 200 ? 48 : 31)) return;
     const dt = Math.min(3, last ? (ts - last) / 16.67 : 1); if (last) judge(ts - last); last = ts; drawn = ts; cleared = false;
     const W = cv.width, H = cv.height; ctx.clearRect(0, 0, W, H);
-    t += .0025 * dt; const col = pal().col, d = 1, wind = Math.sin(t) * .00022, dk = theme == 'dark';
-    P.forEach(f => {
+    t += .0025 * dt; const col = SEAS[SEASON][theme], wind = Math.sin(t) * .00022, dk = theme == 'dark';
+    for (const f of P) {
       if (kind == 'glow') {
         f.w += .006 * dt; f.x += Math.sin(f.w + f.ph) * .00025 * dt; f.y -= f.s * .16 * dt; if (f.y < -.03) { f.y = 1.03; f.x = Math.random() }
-        const al = dk ? .2 + .45 * Math.abs(Math.sin(t * 6 + f.ph)) : .3 + f.z * .3;
-        ctx.fillStyle = `rgba(${col},${al.toFixed(2)})`; ctx.beginPath(); ctx.arc(f.x * W, f.y * H, (dk ? 1.3 + f.z * 1.3 : .9 + f.z) * d, 0, 6.28); ctx.fill(); return;
+        ctx.fillStyle = `rgba(${col},${(dk ? .2 + .45 * Math.abs(Math.sin(t * 6 + f.ph)) : .3 + f.z * .3).toFixed(2)})`; ctx.beginPath(); ctx.arc(f.x * W, f.y * H, 1 + f.z * 1.3, 0, 6.28); ctx.fill(); continue;
       }
-      const sp = kind == 'snow' ? .55 : .45;
-      f.y += f.s * sp * dt; f.w += (.006 + f.z * .006) * dt; f.a += (kind == 'snow' ? .002 + f.z * .003 : .012 + f.z * .012) * dt;
+      f.y += f.s * (kind == 'snow' ? .55 : .45) * dt; f.w += (.006 + f.z * .006) * dt; f.a += (kind == 'snow' ? .002 + f.z * .003 : .012 + f.z * .012) * dt;
       f.x += (wind * (.4 + f.z) + Math.sin(f.w) * (kind == 'snow' ? .00022 : .0005)) * dt;
       if (f.y > 1.03) { f.y = -.04; f.x = Math.random() } if (f.x > 1.03) f.x = -.03; if (f.x < -.03) f.x = 1.03;
-      const x = f.x * W, y = f.y * H, al = (dk ? .28 + f.z * .5 : .22 + f.z * .45);
-      ctx.strokeStyle = ctx.fillStyle = `rgba(${col},${al.toFixed(2)})`; ctx.lineWidth = (.7 + f.z * .6) * d;
-      if (kind == 'snow') { if (f.big) crystal(x, y, (3.2 + f.z * 3.6) * d, f.a); else { ctx.beginPath(); ctx.arc(x, y, f.r * d, 0, 6.28); ctx.fill() } }
-      else if (kind == 'petal') { ctx.save(); ctx.translate(x, y); ctx.rotate(f.a); ctx.scale(1, .55 + .45 * Math.sin(f.a * 1.7)); ctx.beginPath(); ctx.ellipse(0, 0, (2.4 + f.z * 3) * d, (1.5 + f.z * 1.6) * d, 0, 0, 6.28); ctx.fill(); ctx.restore() }
-      else leaf(x, y, (3 + f.z * 4) * d, f.a);
-    });
+      const x = f.x * W, y = f.y * H; ctx.strokeStyle = ctx.fillStyle = `rgba(${col},${(dk ? .3 + f.z * .45 : .28 + f.z * .4).toFixed(2)})`; ctx.lineWidth = .7 + f.z * .6;
+      if (kind == 'snow') { if (f.big) crystal(x, y, 3.2 + f.z * 3.4, f.a); else { ctx.beginPath(); ctx.arc(x, y, f.r, 0, 6.28); ctx.fill() } }
+      else if (kind == 'petal') { ctx.save(); ctx.translate(x, y); ctx.rotate(f.a); ctx.scale(1, .55 + .45 * Math.sin(f.a * 1.7)); ctx.beginPath(); ctx.ellipse(0, 0, 2.4 + f.z * 3, 1.5 + f.z * 1.6, 0, 0, 6.28); ctx.fill(); ctx.restore() }
+      else leaf(x, y, 3 + f.z * 4, f.a);
+    }
   }
-
-  // ---------- girlyandalar (faqat qishda, 1-dekabr – 15-yanvar; animatsiya o'chirilsa ham statik qoladi) ----------
-  const GAR = SEASON == 'winter' && (mo == 12 || (mo == 1 && new Date().getDate() <= 15) || q.get('season') == 'winter');
-  const BULB = ['#FF3D8B', '#ffd166', '#7ee0ff', '#ffffff', '#b28dff'];
-  function garlandSvg(w, sag = 12, step = 110) {
-    const n = Math.max(2, Math.round(w / step)), seg = w / n, h = sag + 22; let d = 'M0 2', bulbs = '';
-    for (let i = 0; i < n; i++) { const x0 = i * seg; d += ` Q${(x0 + seg / 2).toFixed(1)} ${2 + sag * 2} ${(x0 + seg).toFixed(1)} 2`;
-      for (let k = 1; k <= 3; k++) { const u = k / 4, x = x0 + seg * u, y = 2 + sag * 2 * 2 * u * (1 - u) * .98, c = BULB[(i * 3 + k) % BULB.length], dl = ((i * 3 + k) * .37 % 2.2).toFixed(2);
-        bulbs += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="-2" y="0" width="4" height="4" rx="1" fill="#55607f"/><g class="gb" style="animation-delay:-${dl}s"><circle cx="0" cy="9" r="11" fill="url(#gg${(i * 3 + k) % BULB.length})"/><ellipse cx="0" cy="9" rx="4" ry="6" fill="${c}"/></g></g>` } }
-    const defs = BULB.map((c, j) => `<radialGradient id="gg${j}"><stop offset="0" stop-color="${c}" stop-opacity=".55"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('');
-    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><defs>${defs}</defs><path d="${d}" fill="none" stroke="${theme == 'dark' ? '#3a4675' : '#8a93b5'}" stroke-width="1.4"/>${bulbs}</svg>`;
-  }
-  function garlands() {
-    document.querySelectorAll('.garland').forEach(g => g.remove()); document.documentElement.classList.toggle('garl', GAR); if (!GAR) return;
-    document.querySelectorAll('[data-garland]').forEach(host => { const g = document.createElement('div'); g.className = 'garland'; g.setAttribute('aria-hidden', 'true');
-      g.innerHTML = garlandSvg(Math.max(120, host.clientWidth), host.dataset.garland == 'nav' ? 6 : 7, host.dataset.garland == 'nav' ? 130 : 100); host.appendChild(g) });
-  }
-  const gst = document.createElement('style');
-  gst.textContent = `.garland{position:absolute;left:0;right:0;top:100%;height:0;pointer-events:none;z-index:3;overflow:visible}.garland svg{display:block;margin-top:-3px}
-  [data-garland=nav]>.garland{margin-top:-1px}[data-garland=card]{position:relative}[data-garland=card]>.garland{top:-9px;left:14px;right:14px}
-  .gb{animation:gblink 2.4s steps(6,end) infinite}
-  @keyframes gblink{0%,100%{opacity:1}45%{opacity:.3}60%{opacity:.9}}
-  @media(prefers-reduced-motion:reduce){.gb{animation:none}}
-  html.nofx .gb{animation:none}`;
-  document.head.appendChild(gst);
-  // sahifa almashganda yangi joylarga ham girlyanda osiladi
-  let gT = null; const gObs = new MutationObserver(() => { clearTimeout(gT); gT = setTimeout(() => { if (GAR && [...document.querySelectorAll('[data-garland]')].some(h => !h.querySelector(':scope > .garland'))) garlands() }, 60) });
-  gObs.observe(document.body, { childList: true, subtree: true });
-  // ekran burilganda / o'lcham o'zgarganda qayta chizish
-  let rT = null; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(garlands, 150) });
-  addEventListener('resize', layout);
-  document.documentElement.classList.toggle('nofx', !fx); build(); requestAnimationFrame(tick);
+  let rT = null; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { layout(); paint() }, 200) });
+  paint(true); layout(); requestAnimationFrame(tick);
 
   window.BG = {
     get theme() { return theme }, get fx() { return fx }, season: SEASON, icon: SEAS[SEASON].icon,
-    toggleTheme() { theme = theme == 'dark' ? 'light' : 'dark'; put('mz_theme', theme); build() },
-    toggleFx() { fx = !fx; put('mz_fx', fx ? '1' : '0'); document.documentElement.classList.toggle('nofx', !fx) }, garlands
+    toggleTheme() { theme = theme == 'dark' ? 'light' : 'dark'; put('mz_theme', theme); paint(true) },
+    toggleFx() { fx = !fx; put('mz_fx', fx ? '1' : '0') }
   };
 })();

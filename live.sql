@@ -3,6 +3,8 @@
 -- Jadvallarga to'g'ridan-to'g'ri kirish yopiq, hamma ish funksiyalar orqali.
 -- To'g'ri javoblar alohida ustunda saqlanadi va o'yinchilarga faqat savol vaqti tugagach ko'rsatiladi.
 -- Ball: to'g'ri javob darhol berilsa 1000, vaqt o'tgan sari kamayib, oxirgi soniyada 500. Noto'g'ri — 0.
+-- Xona egasi chiqib ketsa yoki 45 soniya javob bermasa, egalik keyingi o'yinchiga o'tadi — xona yopilmaydi.
+-- Xona faqat egasi "Xonani yopish" ni bossa yoki hamma chiqib ketsa yopiladi.
 
 create table if not exists public.live_rooms(
   id bigserial primary key,
@@ -109,12 +111,34 @@ end $$;
 
 create or replace function public.live_leave(p_code text)
 returns void language plpgsql security definer set search_path = public as $$
-declare me uuid := auth.uid(); r live_rooms := _live_room(p_code);
+declare me uuid := auth.uid(); r live_rooms := _live_room(p_code); nh uuid;
 begin
   if r.id is null then return; end if;
   update live_players set left_room = true where room_id = r.id and user_id = me;
-  if r.host = me then update live_rooms set status = 'closed', updated_at = now() where id = r.id; end if;
+  if r.host = me then
+    select user_id into nh from live_players where room_id = r.id and not left_room order by last_seen > now() - interval '20 seconds' desc, joined_at limit 1;
+    if nh is null then update live_rooms set status = 'closed', updated_at = now() where id = r.id;
+    else update live_rooms set host = nh, updated_at = now() where id = r.id; end if;
+  elsif not exists (select 1 from live_players where room_id = r.id and not left_room) then
+    update live_rooms set status = 'closed', updated_at = now() where id = r.id;
+  end if;
 end $$;
+
+-- faqat egasi xonani hamma uchun yopadi
+create or replace function public.live_close(p_code text)
+returns void language plpgsql security definer set search_path = public as $$
+declare r live_rooms := _live_room(p_code);
+begin
+  if r.id is null then return; end if;
+  if r.host <> auth.uid() then raise exception 'live_not_host'; end if;
+  update live_rooms set status = 'closed', updated_at = now() where id = r.id;
+end $$;
+
+-- hozir saytda nechta odam bor (oxirgi 3 daqiqada faol)
+create or replace function public.live_online_count()
+returns int language sql stable security definer set search_path = public as $$
+  select count(*)::int from profiles where last_active > now() - interval '3 minutes' and not blocked;
+$$;
 
 create or replace function public.live_settings(p_code text, p_settings jsonb)
 returns void language plpgsql security definer set search_path = public as $$
@@ -182,6 +206,11 @@ begin
   if not exists (select 1 from live_players where room_id = r.id and user_id = me and not left_room) then raise exception 'live_not_in_room'; end if;
   update live_players set last_seen = now() where room_id = r.id and user_id = me;
   update profiles set last_active = now() where id = me;
+  -- egasi 45 soniyadan beri yo'q bo'lsa, egalik faol o'yinchiga o'tadi (o'yin to'xtab qolmasin)
+  if not exists (select 1 from live_players where room_id = r.id and user_id = r.host and not left_room and last_seen > now() - interval '45 seconds') then
+    update live_rooms set host = (select user_id from live_players where room_id = r.id and not left_room order by last_seen desc limit 1), updated_at = now()
+      where id = r.id returning host into r.host;
+  end if;
   tm := coalesce((r.settings->>'time')::int, 20); n := coalesce(jsonb_array_length(r.questions), 0);
   if r.status = 'playing' then
     select count(*) into act from live_players where room_id = r.id and not left_room and last_seen > now() - interval '20 seconds';
@@ -204,6 +233,7 @@ begin
   return json_build_object(
     'id', r.id, 'code', r.code, 'status', r.status, 'settings', r.settings, 'is_host', r.host = me,
     'host', (select username from profiles where id = r.host),
+    'online_n', (select count(*) from profiles p where p.last_active > now() - interval '3 minutes' and not p.blocked),
     'now', now(), 'q_index', r.q_index, 'n', n, 'q_start', r.q_start, 'q_reveal', r.q_reveal,
     'question', cur, 'correct', rev, 'my_choice', myc, 'my_points', case when r.q_reveal is not null or r.status <> 'playing' then myp end,
     'players', (select coalesce(json_agg(json_build_object('name', p.username, 'prefix', p.prefix, 'prefix_color', p.prefix_color, 'score', lp.score, 'host', lp.user_id = r.host,
@@ -264,6 +294,8 @@ begin
 end $$;
 
 revoke all on function public._live_room(text), public._live_check_settings(jsonb) from public, anon, authenticated;
+revoke all on function public.live_close(text), public.live_online_count() from public, anon;
+grant execute on function public.live_close(text), public.live_online_count() to authenticated;
 revoke all on function public.live_create(jsonb), public.live_join(text), public.live_leave(text), public.live_settings(text, jsonb), public.live_start(text, jsonb, int[]),
   public.live_restart(text), public.live_answer(text, int, int), public.live_state(text, bigint), public.live_invite(text, text), public.live_my_invites(),
   public.live_respond(bigint, boolean), public.live_chat_send(text, text) from public, anon;

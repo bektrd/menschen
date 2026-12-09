@@ -124,7 +124,8 @@ const T = {
   hDate: "Sana|Дата|Date", hRes: "Natija|Результат|Result", view: "ko'rish|смотреть|view"
 };
 Object.assign(T, {
-  liveT: "Jonli o'yin|Живая битва|Live battle", liveSub: "Do'stlar bilan bir vaqtda bellashing|Соревнуйтесь с друзьями в реальном времени|Compete with friends in real time", liveCardTag: "Kahoot uslubida|В стиле Kahoot|Kahoot style",
+  liveT: "Arena|Arena|Arena", liveOnlineN: "{n} kishi onlayn|{n} онлайн|{n} online", liveInRoom: "Siz Arena xonasidasiz ({c})|Вы в комнате Arena ({c})|You're in an Arena room ({c})", liveBack: "Qaytish|Вернуться|Go back",
+  liveOnlineInfo: "Hozir saytda yana {n} kishi bor, {m} tasini taklif qila olasiz. ＋ ni bosing — taklif darhol yetib boradi.|Сейчас на сайте ещё {n} чел., пригласить можно {m}. Нажмите ＋ — приглашение придёт сразу.|{n} other people are on the site now; you can invite {m}. Press ＋ — the invite arrives instantly.", liveSub: "Do'stlar bilan bir vaqtda bellashing|Соревнуйтесь с друзьями в реальном времени|Compete with friends in real time", liveCardTag: "Kahoot uslubida|В стиле Kahoot|Kahoot style",
   liveIntro: "Do'stlarni chaqiring: hammaga bir xil savol va bir xil variantlar beriladi. To'g'ri va tez javob ko'proq ball oladi — har savolga 1000 ballgacha.|Пригласите друзей: всем достаются одинаковые вопросы и варианты. Правильный и быстрый ответ получает больше очков — до 1000 за вопрос.|Invite friends: everyone gets the same questions and the same options. Correct and fast answers score more — up to 1000 points per question.",
   liveNew: "Yangi xona ochish|Открыть новую комнату|Open a new room", liveJoinT: "Kod bilan qo'shilish|Войти по коду|Join with a code", liveJoinSub: "Do'stingiz ochgan xonaning 6 xonali kodini kiriting.|Введите 6-значный код комнаты друга.|Enter the 6-digit code of a room your friend opened.",
   liveJoin: "Qo'shilish|Войти|Join", liveCode6: "Kod 6 ta raqamdan iborat.|Код состоит из 6 цифр.|The code has 6 digits.",
@@ -280,8 +281,7 @@ function streakHtml() {
   return `<div class="card stk" id="stk"><div class="stk-main"><span class="stk-fire${a.streak ? ' on' : ''}" aria-hidden="true">🔥</span><div><b class="stk-n">${a.streak}</b> <span>${t('stkDays')}</span>
     <div class="stk-today">${done ? `<span class="ok">${t('stkDone')}</span>` : `<span>${t('stkToday', { m })}</span><div class="bar"><i style="width:${m * 20}%"></i></div>`}</div></div></div>
   <div class="stk-week">${(a.week || []).map((on, i) => `<span class="wd${on ? ' on' : ''}${i == today ? ' td' : ''}"><i>${on ? '✓' : ''}</i>${wd[i]}</span>`).join('')}</div>
-  <div class="stk-x"><span>📅 ${t('stkWeek')}: <b>${a.week_streak}</b> ${t('stkWk')}</span><span>🗓️ ${t('stkMonth')}: <b>${a.month_streak}</b> ${t('stkMo')}</span><span>🏅 ${t('stkBest')}: <b>${a.best}</b> ${t('stkD')}</span></div>
-  <small class="mute">${done ? '' : t('stkHint') + ' · '}${t('stkRule')}</small></div>`;
+  <div class="stk-x"><span>🏅 ${t('stkBest')}: <b>${a.best}</b> ${t('stkD')}</span>${done ? '' : `<small class="mute">${t('stkHint')}</small>`}</div></div>`;
 }
 
 /* ---------- yordamchilar ---------- */
@@ -435,7 +435,7 @@ function titlesOf(name, kind) {
 const durC = s => { s = Math.round(s || 0); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? t('durHMs', { h, m }) : t('durMs', { m }) };
 function leaderboardHtml(rows, kind) {
   const tab = (k, lbl) => `<button type="button" class="pill${k == kind ? ' on' : ''}" data-lb="${k}">${lbl}</button>`;
-  return `<div class="card lb" data-garland="card"><h2>${t('leader')}</h2><div class="row lbtabs">${tab('all', '🔥 ' + t('lbAll'))}${tab('vocab', '📚 ' + t('lbVocab'))}${tab('grammar', '✍️ ' + t('lbGram'))}${tab('lesen', '📖 ' + t('lbLesen'))}</div><p class="mute" style="margin:6px 0 8px;font-size:.9rem">${t('leaderSub')}</p>
+  return `<div class="card lb"><h2>${t('leader')}</h2><div class="row lbtabs">${tab('all', '🔥 ' + t('lbAll'))}${tab('vocab', '📚 ' + t('lbVocab'))}${tab('grammar', '✍️ ' + t('lbGram'))}${tab('lesen', '📖 ' + t('lbLesen'))}</div><p class="mute" style="margin:6px 0 8px;font-size:.9rem">${t('leaderSub')}</p>
   ${rows.length ? `<div style="overflow-x:auto"><table><tr><th>#</th><th>${t('cUser')}</th><th>${t('cTests')}</th><th>${t('cQ')}</th><th>${t('hTime')}</th></tr>
   ${rows.map((x, i) => { const tl = titlesOf(x.username, kind); return `<tr class="lbr${i == 0 ? ' top1' : ''}" tabindex="0" data-u="${esc(x.username)}"><td>${i < 3 ? `<span class="medal" aria-label="${i + 1}">${MED[i]}</span>` : `<span class="rank">${i + 1}</span>`}</td><td>${onDot(x.last_active)}${nameHtml(x)}${tl ? ` <span class="stk" title="${t('titles')}">${tl}</span>` : ''}</td><td><b>${x.tests}</b></td><td>${x.questions}</td><td class="nw">${durC(x.seconds)}</td></tr>` }).join('')}</table></div>` : `<p class="mute">${t('lbEmpty')}</p>`}</div>`;
 }
@@ -748,10 +748,9 @@ let LIVEOK = true, LV = null;
 const LCOL = [['#e21b3c', '▲'], ['#1368ce', '◆'], ['#c98a00', '●'], ['#26890c', '■']];
 const ltx = x => x == null ? '' : typeof x == 'string' ? x : (x[LANG] || x.uz || '');
 const liveErr = e => { const m = String(e?.message || e || ''); if (/live_|function .*live|schema cache/.test(m) && /not find|does not exist|schema cache/i.test(m)) { LIVEOK = false; return t('e_noLive') } const k = (m.match(/live_[a-z0-9_]+/) || [])[0]; return k && T['e_' + k] ? t('e_' + k) : errMsg(e) };
-function liveCard() { return SB ? card('Duell', t('liveT'), t('liveSub'), '#/live', `<small class="mute" style="margin-top:8px">🎮 ${t('liveCardTag')}</small>`) : '' }
 function liveHome() {
   if (!SB) return app.innerHTML = `<div class="card">${t('localOnly')}</div>`;
-  app.innerHTML = `<h1>🎮 ${t('liveT')} <span class="mute" style="font-weight:500">· Live battle</span></h1><p class="mute">${t('liveIntro')}</p>
+  app.innerHTML = `<h1>🎮 Arena <span class="mute" style="font-weight:500">· Live battle</span></h1><p class="mute">${t('liveIntro')}</p>
   <p><button type="button" id="lvNew" class="big">🎮 ${t('liveNew')}</button></p>
   <div class="card lv-join"><div><h2 style="margin:0">🔑 ${t('liveJoinT')}</h2><p class="mute" style="margin:4px 0 0;font-size:.9rem">${t('liveJoinSub')}</p></div>
   <form id="lvJ" class="row" style="gap:8px;flex-wrap:nowrap"><input type="text" id="lvCode" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="123456" class="lv-code-in"><button>${t('liveJoin')}</button></form><p id="lvE" class="bad" style="grid-column:1/-1;margin:0;min-height:1em"></p></div>
@@ -778,10 +777,32 @@ function liveQuestions(s) {
   }
   return { qs, ans };
 }
+// ---- realtime "turtki": tezkor yangilanish uchun (ishlamasa ham sayt oddiy so'rovlar bilan ishlayveradi) ----
+// Xabar ichidagi ma'lumotga ishonilmaydi: u faqat "hozir tekshir" degan signal.
+const RT = {};
+function rtOn(name, fn) {
+  try { if (!SB?.channel) return; rtOff(name); const c = SB.channel(name, { config: { broadcast: { self: false } } }); c.on('broadcast', { event: 'n' }, () => { try { fn() } catch { } }); c.subscribe(); RT[name] = c } catch { }
+}
+function rtOff(name) { try { if (RT[name]) { SB.removeChannel(RT[name]); delete RT[name] } } catch { } }
+function rtPing(name) {
+  try { if (!SB?.channel) return; if (RT[name]) { RT[name].send({ type: 'broadcast', event: 'n', payload: {} }); return }
+    const c = SB.channel(name); let done = false; c.subscribe(st => { if (st == 'SUBSCRIBED' && !done) { done = true; c.send({ type: 'broadcast', event: 'n', payload: {} }); setTimeout(() => { try { SB.removeChannel(c) } catch { } }, 1500) } });
+    setTimeout(() => { if (!done) try { SB.removeChannel(c) } catch { } }, 6000) } catch { }
+}
+let ONLINE_N = null, ONLINE_T = 0;
+async function onlineCount() { if (!SB || !LIVEOK) return null; if (Date.now() - ONLINE_T < 30000) return ONLINE_N; ONLINE_T = Date.now(); const r = await SB.rpc('live_online_count'); if (!r.error) ONLINE_N = r.data; return ONLINE_N }
+function liveCard() {
+  if (!SB) return ''; setTimeout(async () => { const n = await onlineCount(), el = $('#lvOnN'); if (el && n != null) el.textContent = t('liveOnlineN', { n }) }, 0);
+  return card('Arena', 'Live battle', t('liveSub'), '#/live', `<small class="ok" style="margin-top:8px;font-weight:600"><span class="dot-on"></span> <span id="lvOnN">${ONLINE_N != null ? t('liveOnlineN', { n: ONLINE_N }) : '…'}</span></small>`);
+}
+const roomGet = () => { try { return sessionStorage.getItem('mz_room') || '' } catch { return '' } }, roomSet = c => { try { c ? sessionStorage.setItem('mz_room', c) : sessionStorage.removeItem('mz_room') } catch { } };
+function roomBar() { const c = roomGet(), b = $('#roomBar'); if (b) b.remove(); if (!c || !ME || location.hash == '#/live/' + c) return;
+  const d = document.createElement('a'); d.id = 'roomBar'; d.href = '#/live/' + c; d.innerHTML = `🎮 ${t('liveInRoom', { c: c.slice(0, 3) + ' ' + c.slice(3) })} <b>${t('liveBack')} →</b>`; $('#main').prepend(d) }
 function liveRoom(code) {
   if (!SB) return app.innerHTML = `<div class="card">${t('localOnly')}</div>`;
   if (!/^\d{6}$/.test(code)) return location.hash = '#/live';
-  const h0 = location.hash; LV = { code, st: null, off: 0, after: 0, chat: [], key: '', answering: false, joined: false, unseen: 0, sent: {}, chatOpen: innerWidth > 980 };
+  const h0 = location.hash; LV = { code, st: null, off: null, rtt: 1e9, after: 0, chat: [], key: '', answering: false, joined: false, unseen: 0, sent: {}, chatOpen: innerWidth > 980, tok: 0, pend: 0, set: null };
+  roomSet(code);
   app.innerHTML = `<div class="lv-wrap${LV.chatOpen ? ' chat-on' : ''}" id="lvW"><div class="lv-main" id="lvM"><p class="mute">…</p></div>
   <aside class="lv-chat card" id="lvC" aria-label="${t('liveChat')}"><div class="ch-h" style="justify-content:space-between"><b>💬 ${t('liveChat')}</b><button type="button" class="tr-x" id="lvCx" aria-label="${t('trClose')}">✕</button></div>
   <div class="ch-l" id="lvCl"><p class="mute ch-empty" style="font-size:.88rem">${t('liveChatEmpty')}</p></div><form class="ch-f" id="lvCf"><textarea id="lvCt" rows="1" maxlength="500" placeholder="${t('msgPh')}"></textarea><button aria-label="${t('msgSend')}">➤</button></form></aside>
@@ -789,43 +810,64 @@ function liveRoom(code) {
   const W = $('#lvW'), M = $('#lvM'), setChat = on => { LV.chatOpen = on; W.classList.toggle('chat-on', on); if (on) { LV.unseen = 0; $('#lvCn').hidden = true; const l = $('#lvCl'); l.scrollTop = l.scrollHeight } };
   $('#lvCb').onclick = () => setChat(!LV.chatOpen); $('#lvCx').onclick = () => setChat(false);
   const ct = $('#lvCt'); ct.onkeydown = e => { if (e.key == 'Enter' && !e.shiftKey) { e.preventDefault(); $('#lvCf').requestSubmit() } };
-  $('#lvCf').onsubmit = async e => { e.preventDefault(); const b = ct.value.trim(); if (!b) return; ct.value = ''; const r = await SB.rpc('live_chat_send', { p_code: code, p_body: b }); if (r.error) { ct.value = b; return toast(liveErr(r.error)) } tick() };
-  const now = () => Date.now() + LV.off;
-  const players = (s, mini) => `<div class="lv-pl">${s.players.map((p, i) => `<div class="lv-p${p.me ? ' me' : ''}"><span class="mav">${esc(p.name[0].toUpperCase())}</span><span class="nm">${nameHtml({ username: p.name, prefix: p.prefix, prefix_color: p.prefix_color })}${p.host ? ' 👑' : ''}${p.me ? ` <small class="mute">(${t('msgYou').toLowerCase()})</small>` : ''}</span>${s.status == 'lobby' ? `<span class="dot${p.online ? ' on' : ''}"></span>` : `<span class="sc">${mini && p.last != null ? `<small class="${p.last ? 'ok' : 'mute'}">+${p.last}</small> ` : ''}<b>${p.score}</b></span>`}</div>`).join('')}</div>`;
-  const setLbl = s => { const x = s.settings; return `${t('liveTy_' + x.type)} · ${x.units.length ? 'L' + x.units.join(', ') : t('all')} · ${x.n} ${t('liveQs')} · ${x.time} ${t('liveSec')}` };
-  function lobby(s) {
-    const x = s.settings, host = s.is_host, P = (lbl, on, k, v) => `<button type="button" class="pill${on ? ' on' : ''}" data-k="${k}" data-v="${v}"${host ? '' : ' disabled'}>${lbl}</button>`, n2 = s.players.length;
-    M.innerHTML = `<div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px"><div><h1 style="margin:0">🎮 ${t('liveLobby')}</h1><p class="mute" style="margin:2px 0 0">${t('liveRoomOf', { n: esc(s.host) })}</p></div>
-    <span class="row" style="gap:8px">${host ? `<button type="button" id="lvStart"${n2 < 2 ? ' disabled' : ''}>▶ ${t('liveStart')}</button><button type="button" class="alt" id="lvClose">${t('liveClose')}</button>` : `<button type="button" class="alt" id="lvLeave">${t('liveLeave')}</button>`}</span></div>
-    <div class="lv-codebox"><span>${t('liveCodeL')}</span><b>${s.code.slice(0, 3)} ${s.code.slice(3)}</b><button type="button" class="pill sm" id="lvCopy">📋 ${t('trCopy')}</button><small class="mute">${t('liveCodeSub')}</small></div>
-    <p id="lvMsg" class="bad" style="margin:4px 0;min-height:1em"></p>
-    <div class="lv-grid"><div class="card" id="lvSet"><h2>⚙️ ${t('liveSettings')}</h2>${host ? '' : `<p class="mute" style="margin-top:-6px;font-size:.85rem">${t('liveOnlyHost')}</p>`}
-      <h3>${t('liveType')}</h3><div class="row">${['mix', 'vocab', 'grammar', 'lesen'].map(k => P(t('liveTy_' + k), x.type == k, 'type', k)).join('')}</div>
+  const ping = () => rtPing('arena-' + code);
+  $('#lvCf').onsubmit = async e => { e.preventDefault(); const b = ct.value.trim(); if (!b) return; ct.value = ''; const r = await SB.rpc('live_chat_send', { p_code: code, p_body: b }); if (r.error) { ct.value = b; return toast(liveErr(r.error)) } ping(); tick() };
+  const now = () => Date.now() + (LV.off || 0);
+  const pl = p => `<div class="lv-p${p.me ? ' me' : ''}"><span class="mav">${esc(p.name[0].toUpperCase())}</span><span class="nm">${nameHtml({ username: p.name, prefix: p.prefix, prefix_color: p.prefix_color })}${p.host ? ' 👑' : ''}${p.me ? ` <small class="mute">(${t('msgYou').toLowerCase()})</small>` : ''}</span>`;
+  const players = (s, mini) => `<div class="lv-pl">${s.players.map(p => `${pl(p)}${s.status == 'lobby' ? `<span class="dot${p.online ? ' on' : ''}"></span>` : `<span class="sc">${mini && p.last != null ? `<small class="${p.last ? 'ok' : 'mute'}">+${p.last}</small> ` : ''}<b>${p.score}</b></span>`}</div>`).join('')}</div>`;
+  // ---- lobbi: bir marta chiziladi, keyin faqat kerakli qismlari yangilanadi (telefonda bosish yo'qolmasin) ----
+  const setHtml = (x, host) => { const P = (lbl, on, k, v) => `<button type="button" class="pill${on ? ' on' : ''}" data-k="${k}" data-v="${v}"${host ? '' : ' disabled'}>${lbl}</button>`;
+    return `<h3>${t('liveType')}</h3><div class="row">${['mix', 'vocab', 'grammar', 'lesen'].map(k => P(t('liveTy_' + k), x.type == k, 'type', k)).join('')}</div>
       <h3>${t('liveUnits')}</h3><div class="row">${Array.from({ length: 12 }, (_, i) => P(i + 1, x.units.includes(i + 1), 'unit', i + 1)).join('')}${P(t('all'), !x.units.length, 'unit', 0)}</div>
       <h3>${t('liveN')}</h3><div class="row">${[5, 10, 15, 20, 30].map(v => P(v, x.n == v, 'n', v)).join('')}</div>
-      <h3>${t('liveTime')}</h3><div class="row">${[5, 10, 15, 20, 30, 60].map(v => P(v + 's', x.time == v, 'time', v)).join('')}</div>
-      <p class="mute" style="font-size:.82rem;margin:10px 0 0">${t('livePts')}</p></div>
-    <div class="card"><h2>👥 ${t('livePlayers')} (${n2})</h2>${players(s)}${n2 < 2 ? `<p class="mute" style="font-size:.86rem">${t('liveNeed2')}</p>` : ''}</div>
-    <div class="card"><h2>🟢 ${t('liveOnline')}</h2><p class="mute" style="margin-top:-6px;font-size:.85rem">${t('liveOnlineSub')}</p><div id="lvOn">${onlineHtml(s)}</div>
+      <h3>${t('liveTime')}</h3><div class="row">${[5, 10, 15, 20, 30, 60].map(v => P(v + 's', x.time == v, 'time', v)).join('')}</div>` };
+  function lobby(s) {
+    M.innerHTML = `<div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px"><div><h1 style="margin:0">🎮 Arena · ${t('liveLobby')}</h1><p class="mute" style="margin:2px 0 0" id="lvHost"></p></div>
+    <span class="row" style="gap:8px" id="lvBtns"></span></div>
+    <div class="lv-codebox"><span>${t('liveCodeL')}</span><b>${s.code.slice(0, 3)} ${s.code.slice(3)}</b><button type="button" class="pill sm" id="lvCopy">📋 ${t('trCopy')}</button><small class="mute">${t('liveCodeSub')}</small></div>
+    <p id="lvMsg" class="bad" style="margin:4px 0;min-height:1em"></p>
+    <div class="lv-grid"><div class="card" id="lvSetC"><h2>⚙️ ${t('liveSettings')}</h2><p class="mute" id="lvSetNote" style="margin-top:-6px;font-size:.85rem"></p><div id="lvSet"></div><p class="mute" style="font-size:.82rem;margin:10px 0 0">${t('livePts')}</p></div>
+    <div class="card"><h2>👥 ${t('livePlayers')} (<span id="lvPn"></span>)</h2><div id="lvPl"></div><p class="mute" id="lvNeed" style="font-size:.86rem"></p></div>
+    <div class="card"><h2>🟢 ${t('liveOnline')}</h2><p class="mute" style="margin-top:-6px;font-size:.85rem" id="lvOnInfo"></p><div id="lvOn"></div>
       <form id="lvInv" class="row" style="gap:6px;flex-wrap:nowrap;margin-top:8px"><input type="text" id="lvInvU" placeholder="${t('msgTo')}" autocapitalize="off" style="margin:0"><button class="alt" style="white-space:nowrap">＋</button></form></div></div>`;
-    $('#lvCopy').onclick = async () => { try { await navigator.clipboard.writeText(s.code); $('#lvCopy').textContent = '✔ ' + t('trCopied').replace(' ✔', '') } catch { } };
-    if (host) {
-      $('#lvSet').onclick = async e => { const b = e.target.closest('[data-k]'); if (!b) return; const ns = { ...x, units: x.units.slice() }, v = +b.dataset.v || b.dataset.v;
-        if (b.dataset.k == 'unit') { if (!v) ns.units = []; else ns.units = ns.units.includes(v) ? ns.units.filter(u => u != v) : [...ns.units, v].sort((a, b) => a - b) } else ns[b.dataset.k] = v;
-        localStorage.setItem('mz_live', JSON.stringify(ns)); const r = await SB.rpc('live_settings', { p_code: code, p_settings: ns }); if (r.error) $('#lvMsg').textContent = liveErr(r.error); LV.key = ''; tick() };
-      $('#lvStart').onclick = async () => { const q = liveQuestions(x); if (q.qs.length < 1) return $('#lvMsg').textContent = t('liveNoQ');
-        const r = await withBusy(SB.rpc('live_start', { p_code: code, p_questions: q.qs, p_answers: q.ans })); if (r.error) return $('#lvMsg').textContent = liveErr(r.error); LV.key = ''; tick() };
-      $('#lvClose').onclick = async () => { if (!confirm(t('liveCloseQ'))) return; await withBusy(SB.rpc('live_leave', { p_code: code })); location.hash = '#/live' };
-    } else $('#lvLeave').onclick = async () => { await withBusy(SB.rpc('live_leave', { p_code: code })); location.hash = '#/live' };
-    bindInv();
+    $('#lvCopy').onclick = async () => { try { await navigator.clipboard.writeText(s.code); $('#lvCopy').textContent = t('trCopied') } catch { } };
+    $('#lvSet').onclick = async e => { const b = e.target.closest('[data-k]'); if (!b || b.disabled || !LV.st?.is_host) return;
+      const x = LV.set || LV.st.settings, ns = { ...x, units: x.units.slice() }, v = +b.dataset.v || b.dataset.v;
+      if (b.dataset.k == 'unit') { if (!v) ns.units = []; else ns.units = ns.units.includes(v) ? ns.units.filter(u => u != v) : [...ns.units, v].sort((a, b) => a - b) } else ns[b.dataset.k] = v;
+      LV.set = ns; LV.pend = Date.now(); $('#lvSet').innerHTML = setHtml(ns, true);   // darhol ko'rinadi
+      localStorage.setItem('mz_live', JSON.stringify(ns)); const r = await SB.rpc('live_settings', { p_code: code, p_settings: ns });
+      if (r.error) { $('#lvMsg').textContent = liveErr(r.error); LV.set = null } else { LV.pend = Date.now(); ping() } };
+    $('#lvOn').onclick = e => { const b = e.target.closest('[data-inv]'); if (b) { b.disabled = true; invite(b.dataset.inv) } };
+    $('#lvInv').onsubmit = e => { e.preventDefault(); const u = $('#lvInvU').value.trim().toLowerCase().replace(/^@/, ''); if (u) { invite(u); $('#lvInvU').value = '' } };
+    $('#lvBtns').onclick = async e => { const b = e.target.closest('button'); if (!b) return;
+      if (b.id == 'lvStart') { const x = LV.set || LV.st.settings, q = liveQuestions(x); if (q.qs.length < 1) return $('#lvMsg').textContent = t('liveNoQ');
+        b.disabled = true; const r = await withBusy(SB.rpc('live_start', { p_code: code, p_questions: q.qs, p_answers: q.ans })); if (r.error) { b.disabled = false; return $('#lvMsg').textContent = liveErr(r.error) } ping(); tick() }
+      if (b.id == 'lvClose') { if (!confirm(t('liveCloseQ'))) return; await withBusy(SB.rpc('live_close', { p_code: code })); ping(); roomSet(''); location.hash = '#/live' }
+      if (b.id == 'lvLeave') { await withBusy(SB.rpc('live_leave', { p_code: code })); ping(); roomSet(''); location.hash = '#/live' } };
+    lobbyUpd(s);
+  }
+  function lobbyUpd(s) {
+    const host = s.is_host, n2 = s.players.length;
+    // server sozlamalari faqat biz hozir o'zgartirmayotgan bo'lsak qo'yiladi
+    if (LV.set && (Date.now() - LV.pend > 4000 || JSON.stringify(LV.set) == JSON.stringify(s.settings))) LV.set = null;
+    const x = LV.set || s.settings, sk = JSON.stringify(x) + host;
+    if ($('#lvSet').dataset.k != sk) { $('#lvSet').innerHTML = setHtml(x, host); $('#lvSet').dataset.k = sk }
+    $('#lvSetNote').textContent = host ? '' : t('liveOnlyHost'); $('#lvHost').textContent = t('liveRoomOf', { n: s.host });
+    const bk = host + '|' + n2; if ($('#lvBtns').dataset.k != bk) { $('#lvBtns').dataset.k = bk;
+      $('#lvBtns').innerHTML = (host ? `<button type="button" id="lvStart"${n2 < 2 ? ' disabled' : ''}>▶ ${t('liveStart')}</button><button type="button" class="alt" id="lvClose">${t('liveClose')}</button>` : '') + `<button type="button" class="alt" id="lvLeave">${t('liveLeave')}</button>` }
+    $('#lvPn').textContent = n2; const ph = s.players.map(p => `${pl(p)}<span class="dot${p.online ? ' on' : ''}"></span></div>`).join('');
+    if ($('#lvPl').dataset.h != ph) { $('#lvPl').innerHTML = `<div class="lv-pl">${ph}</div>`; $('#lvPl').dataset.h = ph }
+    $('#lvNeed').textContent = n2 < 2 ? t('liveNeed2') : '';
+    const on = s.online || []; $('#lvOnInfo').textContent = t('liveOnlineInfo', { n: Math.max(0, (s.online_n || 1) - 1), m: on.length });
+    const oh = onlineHtml(s); if ($('#lvOn').dataset.h != oh) { $('#lvOn').innerHTML = oh; $('#lvOn').dataset.h = oh }
   }
   const onlineHtml = s => (s.online || []).length ? (s.online || []).map(u => `<div class="lv-p"><span class="mav">${esc(u.name[0].toUpperCase())}</span><span class="nm">${nameHtml({ username: u.name, prefix: u.prefix, prefix_color: u.prefix_color })}</span>${LV.sent[u.name] && Date.now() - LV.sent[u.name] < 120000 ? `<small class="ok">✓ ${t('liveSent')}</small>` : `<button type="button" class="pill sm" data-inv="${esc(u.name)}" aria-label="${t('liveInvite')} ${esc(u.name)}">＋</button>`}</div>`).join('') : `<p class="mute" style="font-size:.9rem">${t('liveNoOnline')}</p>`;
-  const invite = async name => { const r = await SB.rpc('live_invite', { p_code: code, p_username: name }); if (r.error) return $('#lvMsg') && ($('#lvMsg').textContent = liveErr(r.error)); LV.sent[name] = Date.now(); if ($('#lvOn') && LV.st) $('#lvOn').innerHTML = onlineHtml(LV.st); toast('✓ ' + t('liveSentTo', { n: name }), 'ok') };
-  function bindInv() { $('#lvOn').onclick = e => { const b = e.target.closest('[data-inv]'); if (b) { b.disabled = true; invite(b.dataset.inv) } };
-    $('#lvInv').onsubmit = e => { e.preventDefault(); const u = $('#lvInvU').value.trim().toLowerCase().replace(/^@/, ''); if (u) { invite(u); $('#lvInvU').value = '' } } }
+  const invite = async name => { const r = await SB.rpc('live_invite', { p_code: code, p_username: name }); if (r.error) return $('#lvMsg') && ($('#lvMsg').textContent = liveErr(r.error)); LV.sent[name] = Date.now(); rtPing('inv-' + name); if ($('#lvOn') && LV.st) { $('#lvOn').dataset.h = ''; lobbyUpd(LV.st) } toast('✓ ' + t('liveSentTo', { n: name }), 'ok') };
+  // ---- o'yin: taymer va sanoq har kadrda (rAF) server soatiga qarab chiziladi ----
   function game(s) {
-    const q = s.question, qn = s.q_index + 1, my = s.players.find(p => p.me), T0 = new Date(s.q_start).getTime(), tm = s.settings.time;
-    if (!q) { M.innerHTML = `<div class="lv-count"><small class="mute">${t('liveQ', { i: qn, n: s.n })}</small><b id="lvCd">3</b><span>${t('liveGetReady')}</span></div>`; return }
+    const q = s.question, qn = s.q_index + 1, my = s.players.find(p => p.me), T0 = new Date(s.q_start).getTime(), tm = s.settings.time, tok = ++LV.tok;
+    if (!q) { M.innerHTML = `<div class="lv-count"><small class="mute">${t('liveQ', { i: qn, n: s.n })}</small><b id="lvCd"></b><span>${t('liveGetReady')}</span></div>`;
+      const cd = () => { if (LV.tok != tok || !$('#lvCd')) return; const left = (T0 - now()) / 1000; $('#lvCd').textContent = Math.max(1, Math.ceil(left)); if (left > 0) requestAnimationFrame(cd); else tick() }; cd(); return }
     const rev = s.correct != null, picked = s.my_choice, hint = q.k == 'g' ? t('gHint') : q.k == 'd' ? t('findTr') : t('findDe');
     M.innerHTML = `<div class="lv-top"><span class="tag">${t('liveQ', { i: qn, n: s.n })}</span><span class="lv-score">⭐ <b>${my?.score ?? 0}</b></span></div>
     <div class="lv-timer"><i id="lvBar"></i></div><div class="lv-q card"><div class="lv-qt" lang="${q.k == 'x' ? '' : 'de'}">${q.e ? `<span style="font-size:2rem">${q.e}</span><br>` : ''}${q.k == 'g' ? esc(q.p).replace('___', '<span class="gap">___</span>') : esc(ltx(q.p))}</div><div class="mute" style="font-size:.9rem">${hint}</div><b class="lv-sec" id="lvSec"></b></div>
@@ -836,9 +878,11 @@ function liveRoom(code) {
     if (!rev && picked == null) $('#lvO').onclick = async e => { const b = e.target.closest('[data-j]'); if (!b || LV.answering) return; LV.answering = true;
       document.querySelectorAll('#lvO button').forEach(x => { x.disabled = true; x.classList.add(x == b ? 'pick' : 'dim') }); $('#lvFb').innerHTML = `<span class="mute">${t('liveSending')}</span>`;
       const r = await SB.rpc('live_answer', { p_code: code, p_q: s.q_index, p_choice: +b.dataset.j }); LV.answering = false;
-      if (r.error) $('#lvFb').innerHTML = `<span class="bad">${esc(liveErr(r.error))}</span>`; else { LV.st.my_choice = +b.dataset.j; $('#lvFb').innerHTML = `<span class="mute">${t('liveGot')}</span>` } tick() };
-    const anim = () => { if (!$('#lvBar') || LV.st !== s) return; const left = Math.max(0, (T0 + tm * 1000 - now()) / 1000), p = rev ? 0 : left / tm;
-      $('#lvBar').style.width = (p * 100) + '%'; $('#lvBar').classList.toggle('low', p < .25); $('#lvSec').textContent = rev ? '' : Math.ceil(left); if (!rev && left > 0) requestAnimationFrame(anim) };
+      if (r.error) $('#lvFb').innerHTML = `<span class="bad">${esc(liveErr(r.error))}</span>`; else { if (LV.st) LV.st.my_choice = +b.dataset.j; $('#lvFb').innerHTML = `<span class="mute">${t('liveGot')}</span>` } ping(); tick() };
+    const bar = $('#lvBar'), sec = $('#lvSec'); let lastS = -1;
+    const anim = () => { if (LV.tok != tok || !bar.isConnected) return; const left = Math.max(0, (T0 + tm * 1000 - now()) / 1000), p = rev ? 0 : left / tm;
+      bar.style.transform = `scaleX(${p.toFixed(4)})`; const sc = rev ? '' : Math.ceil(left); if (sc !== lastS) { sec.textContent = sc; bar.classList.toggle('low', p < .25); lastS = sc }
+      if (!rev && left > 0) requestAnimationFrame(anim); else if (!rev) tick() };
     anim();
   }
   function done(s) {
@@ -846,8 +890,8 @@ function liveRoom(code) {
     M.innerHTML = `<h1 style="text-align:center">🏁 ${t('liveDone')}</h1><div class="lv-podium">${[1, 0, 2].map(i => pd[i] ? `<div class="pd p${i + 1}"><span class="mav">${esc(pd[i].name[0].toUpperCase())}</span><b>${esc(pd[i].name)}</b><span>${pd[i].score}</span><div class="st">${MED[i]}</div></div>` : '').join('')}</div>
     <p style="text-align:center" class="mute">${t('livePlace', { n: me, m: s.players.length })}</p><div class="card">${players(s)}</div>
     <p class="row" style="justify-content:center;gap:8px">${s.is_host ? `<button type="button" id="lvAgain">🔁 ${t('liveAgain')}</button>` : `<span class="mute">${t('liveWaitHost')}</span>`}<button type="button" class="alt" id="lvOut">${t('liveLeave')}</button></p>`;
-    if ($('#lvAgain')) $('#lvAgain').onclick = async () => { const r = await withBusy(SB.rpc('live_restart', { p_code: code })); if (r.error) return toast(liveErr(r.error)); LV.key = ''; tick() };
-    $('#lvOut').onclick = async () => { if (s.is_host && !confirm(t('liveCloseQ'))) return; await withBusy(SB.rpc('live_leave', { p_code: code })); location.hash = '#/live' };
+    if ($('#lvAgain')) $('#lvAgain').onclick = async () => { const r = await withBusy(SB.rpc('live_restart', { p_code: code })); if (r.error) return toast(liveErr(r.error)); ping(); LV.key = ''; tick() };
+    $('#lvOut').onclick = async () => { await withBusy(SB.rpc('live_leave', { p_code: code })); ping(); roomSet(''); location.hash = '#/live' };
   }
   function chat(s) {
     if (!s.chat?.length) return; const l = $('#lvCl'), near = l.scrollHeight - l.scrollTop - l.clientHeight < 60; if (!LV.chat.length) l.innerHTML = '';
@@ -855,39 +899,53 @@ function liveRoom(code) {
       l.insertAdjacentHTML('beforeend', `<div class="bb${c.me ? ' me' : ''}"><div class="bt">${esc(c.body)}</div><small>${c.me ? '' : esc(c.name) + ' · '}${when(c.at)}</small></div>`); if (!c.me && !LV.chatOpen) LV.unseen++ }
     if (near || s.chat.some(c => c.me)) l.scrollTop = l.scrollHeight; if (LV.unseen && !LV.chatOpen) { $('#lvCn').hidden = false; $('#lvCn').textContent = LV.unseen }
   }
-  let busyTick = false, timer = null;
+  const closed = msg => { roomSet(''); rtOff('arena-' + code); M.innerHTML = `<div class="card"><h2>${msg}</h2><a class="btn" href="#/live">← Arena</a></div>` };
+  let busyTick = false, again = false, timer = null;
   async function tick(first) {
-    if (location.hash != h0 || busyTick) return; busyTick = true; clearTimeout(timer);
-    let r = await (first ? withBusy(SB.rpc('live_state', { p_code: code, p_chat_after: LV.after })) : SB.rpc('live_state', { p_code: code, p_chat_after: LV.after })); busyTick = false;
-    if (location.hash != h0) return;
-    if (r.error && /live_not_in_room/.test(r.error.message) && !LV.joined) { LV.joined = true; const j = await SB.rpc('live_join', { p_code: code }); if (j.error) return M.innerHTML = `<div class="card"><p class="bad">${esc(liveErr(j.error))}</p><a class="btn" href="#/live">← ${t('liveT')}</a></div>`; return tick() }
-    if (r.error) { if (!LIVEOK || /not_in_room/.test(r.error.message)) return M.innerHTML = `<div class="card"><p class="bad">${esc(liveErr(r.error))}</p><a class="btn" href="#/live">← ${t('liveT')}</a></div>`; timer = setTimeout(tick, 3000); return }
-    const s = r.data; if (s.status == 'closed') return M.innerHTML = `<div class="card"><h2>${t('liveClosed')}</h2><a class="btn" href="#/live">← ${t('liveT')}</a></div>`;
-    LV.off = new Date(s.now).getTime() - Date.now(); LV.st = s; chat(s);
+    if (location.hash != h0) return rtOff('arena-' + code);
+    if (busyTick) { again = true; return } busyTick = true; clearTimeout(timer);
+    const t0 = Date.now(), req = SB.rpc('live_state', { p_code: code, p_chat_after: LV.after });
+    const r = await (first ? withBusy(req) : req), t1 = Date.now(); busyTick = false;
+    if (location.hash != h0) return rtOff('arena-' + code);
+    if (r.error && /live_not_in_room/.test(r.error.message) && !LV.joined) { LV.joined = true; const j = await SB.rpc('live_join', { p_code: code }); if (j.error) return closed(esc(liveErr(j.error))); return tick() }
+    if (r.error) { if (!LIVEOK || /not_in_room/.test(r.error.message)) return closed(esc(liveErr(r.error))); timer = setTimeout(tick, 2500); return }
+    const s = r.data; if (s.status == 'closed') return closed(t('liveClosed'));
+    // soat farqi: eng tez javobdagi o'lchov olinadi (taymer sakramasligi uchun)
+    const rtt = t1 - t0, off = new Date(s.now).getTime() + rtt / 2 - t1; if (LV.off == null || rtt < LV.rtt * 1.3) { LV.off = LV.off == null ? off : (LV.off * .6 + off * .4); LV.rtt = Math.min(LV.rtt, rtt) }
+    LV.st = s; chat(s);
     const ph = s.status == 'playing' ? (s.question ? (s.correct != null ? 'r' : s.my_choice != null ? 'a' : 'q') : 'c') : s.status;
-    const key = [s.status, s.q_index, ph, JSON.stringify(s.settings), s.status == 'lobby' ? s.players.map(p => p.name + p.online).join() : '', s.status != 'playing' || ph == 'r' ? s.players.map(p => p.score).join() : ''].join('|');
+    const key = [s.status, s.q_index, ph, s.status == 'done' ? s.players.map(p => p.score).join() : '', s.status == 'lobby' ? s.is_host : ''].join('|');
     if (key != LV.key) { LV.key = key; s.status == 'lobby' ? lobby(s) : s.status == 'playing' ? game(s) : done(s) }
-    else if (s.status == 'lobby' && $('#lvOn')) { $('#lvOn').innerHTML = onlineHtml(s) }
+    else if (s.status == 'lobby') lobbyUpd(s);
     else if (ph == 'a' && $('#lvFb')) $('#lvFb').innerHTML = `<span class="mute">${t('liveWait', { a: s.players.filter(p => p.answered).length, n: s.players.length })}</span>`;
-    if (ph == 'c') { const el = $('#lvCd'); if (el) el.textContent = Math.max(1, Math.ceil((new Date(s.q_start).getTime() - now()) / 1000)) }
-    const wait = s.status == 'playing' ? (ph == 'c' ? 400 : 900) : s.status == 'lobby' ? 2000 : 3000;
+    // keyingi tekshiruv: bosqich almashadigan aniq vaqtga yoki odatiy oraliqqa
+    let wait = s.status == 'playing' ? 1200 : s.status == 'lobby' ? 2500 : 4000;
+    if (s.status == 'playing') { const T0 = new Date(s.q_start).getTime(), nx = ph == 'c' ? T0 : ph == 'r' ? new Date(s.q_reveal).getTime() + 5000 : T0 + s.settings.time * 1000; wait = Math.max(150, Math.min(wait, nx - now() + 120)) }
+    if (again) { again = false; wait = 50 }
     timer = setTimeout(tick, wait);
   }
+  rtOn('arena-' + code, () => { clearTimeout(timer); timer = setTimeout(tick, 30) });
   tick(true);
 }
 // takliflar: har qanday sahifada o'ng yuqorida chiqadi
 const INVSEEN = new Set();
 function toast(html, cls = 'bad', ms = 3500) { let b = $('#toasts'); if (!b) { b = document.createElement('div'); b.id = 'toasts'; b.setAttribute('aria-live', 'polite'); document.body.appendChild(b) }
   const d = document.createElement('div'); d.className = 'toast ' + cls; d.innerHTML = html; b.appendChild(d); if (ms) setTimeout(() => d.remove(), ms); return d }
+let INVBUSY = false;
 async function pollInvites() {
-  if (!SB || !ME || !LIVEOK || document.hidden) return; const r = await SB.rpc('live_my_invites'); if (r.error) { if (/not find|does not exist|schema cache/i.test(r.error.message)) LIVEOK = false; return }
+  if (!SB || !ME || !LIVEOK || INVBUSY) return; INVBUSY = true; const r = await SB.rpc('live_my_invites'); INVBUSY = false;
+  if (r.error) { if (/not find|does not exist|schema cache/i.test(r.error.message)) LIVEOK = false; return }
   for (const x of r.data || []) { if (INVSEEN.has(x.id) || location.hash == '#/live/' + x.code) continue; INVSEEN.add(x.id);
     const s = x.settings || {}, d = toast(`<div>🎮 <b>${esc(x.from_name)}</b> ${t('liveInvited')}</div><small class="mute">${t('liveTy_' + (s.type || 'mix'))} · ${s.n} ${t('liveQs')} · ${s.time} ${t('liveSec')}</small><div class="row" style="gap:6px;margin-top:8px"><button type="button" data-a="1">✔ ${t('liveAccept')}</button><button type="button" class="alt" data-a="0">✕ ${t('liveDecline')}</button></div>`, 'inv', 0);
+    try { navigator.vibrate?.(60) } catch { }
     const exp = setTimeout(() => d.remove(), Math.max(5000, 120000 - (Date.now() - new Date(x.created_at).getTime())));
     d.onclick = async e => { const b = e.target.closest('[data-a]'); if (!b) return; clearTimeout(exp); d.remove(); const a = b.dataset.a == '1'; const rr = await (a ? withBusy(SB.rpc('live_respond', { p_id: x.id, p_accept: true })) : SB.rpc('live_respond', { p_id: x.id, p_accept: false }));
-      if (rr.error) return toast(liveErr(rr.error)); if (a) location.hash = '#/live/' + rr.data } }
+      if (rr.error) return toast(liveErr(rr.error)); if (a) { rtPing('arena-' + rr.data); location.hash = '#/live/' + rr.data } } }
 }
-setInterval(pollInvites, 6000);
+// har 5 soniyada (sahifa yashirin bo'lsa 20 soniyada) + realtime signal kelganda darhol
+let INVN = 0; setInterval(() => { INVN++; if (!document.hidden || INVN % 4 == 0) pollInvites() }, 5000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) pollInvites() });
+let INVCH = ''; function invListen() { const n = ME ? 'inv-' + ME : ''; if (n == INVCH) return; if (INVCH) rtOff(INVCH); INVCH = n; if (n) rtOn(n, () => pollInvites()) }
 
 /* ---------- profil ---------- */
 const SW = ['#3f6593', '#2f7d6b', '#a8557a', '#b8352f', '#d4a017', '#7a5cc4', '#1b2333', '#e07b39'];
@@ -1226,7 +1284,8 @@ async function adminChat(a, b) {
 }
 function route() {
   const [, r, p, q, q2] = (location.hash || '#/').split('/'); app.onclick = null; clearInterval(MSGT); closeModal(); $('#main').classList.toggle('wide', !ME || (r == 'live' && !!p)); nav(); window.scrollTo(0, 0);
-  if (!ME) { crumb(null); return authView(r == 'register') }
+  invListen(); if (!ME) { crumb(null); return authView(r == 'register') }
+  setTimeout(roomBar, 0);
   const par = { vocab: p ? (q == 'm' ? '#/vocab/' + p : '#/vocab') : '#/', words: '#/vocab/' + (p || S.book), grammar: q ? '#/grammar/' + p : p ? '#/grammar' : '#/',
     lesen: q ? '#/lesen/' + p : p ? '#/lesen' : '#/', live: p ? '#/live' : '#/',
     quiz: QZ?.o.kind == 'grammar' ? `#/grammar/${QZ.o.book}/${QZ.o.u}` : QZ?.o.kind == 'lesen' ? `#/lesen/${QZ.o.book}/${QZ.o.u}` : '#/vocab/' + S.book, result: '#/results', results: '#/', mistakes: '#/', me: '#/', u: '#/', msg: p ? '#/msg' : '#/', admin: p == 'user' || p == 'msgs' ? '#/admin' : p == 'chat' ? '#/admin/msgs' : '#/' };

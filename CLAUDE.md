@@ -14,7 +14,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 |---|---|
 | `index.html` | Asosiy CSS (sokin, muted ranglar, dark mode), skriptlarni ulaydi. supabase-js UMD versiyasi aniq pin qilingan |
 | `app.js` | Butun ilova: hash-router (`#/`, `#/vocab`, `#/vocab/m`, `#/words`, `#/quiz`, `#/result/<id>`, `#/results`, `#/mistakes`, `#/me`, `#/u/<username>`, `#/admin`, `#/admin/user/<id>`) |
-| `bg.js` | Jonli fon (xiralashtirilgan osmon va shahar siluetlari), kontent ustidagi qor (`#fxFront`, bosishlarga xalaqit bermaydi), qishda girlyandalar (`[data-garland]`), kun/tun tugmasi; `window.BG`. Sinash: `?season=spring\|summer\|autumn\|winter` |
+| `bg.js` | Butun ekranni qoplaydigan xira Alp manzarasi (tog'lar, qal'a, archa, ko'l; kechasi oy, kunduzi quyosh) — bir marta SVG-rasm qilib yasaladi va fon rasmi bo'ladi. Ustida qor canvasi (`#fxFront`). Kun/tun tugmasi; `window.BG`. Sinash: `?season=spring\|summer\|autumn\|winter` |
 | `assets/` | Rasmlar: `logo.png` (diePerspektive logotipi, nav va favicon), `hero.jpg` (login sahifasidagi rasm) |
 | `vocab.js` | `window.VOCAB = [{id,u,de,uz,ru,en,e}]` — u=dars (1–12), e=emoji |
 | `grammar.js` | `window.GRAMMAR` — lektionlar bo'yicha grammatika qoidalari va mashqlar (pastda "Grammatika" bo'limi) |
@@ -101,16 +101,16 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Foydalanuvchilarga xabarlarni admin ko'ra olishi ochiq yozilgan (`msgPriv`). Buni olib tashlamang.
 - Suhbat ochiq turganda 8 soniyada, o'qilmaganlar soni 45 soniyada yangilanadi.
 
-## Dizayn (2026-12-08)
-- Palitra: Navy `#0F1B3D` · White `#FFFFFF` · Hot pink `#FF3D8B` (yorug' rejimda matn uchun `#e02a78`). CSS o'zgaruvchilari `index.html` boshida, fasl rangi `bg.js` SEAS da.
-- Shriftlar: matn — DM Sans, sarlavha va tugmalar — Plus Jakarta Sans, nemischa kartochka sarlavhalari — Noto Serif.
-- Kartochkalar deyarli to'liq rangli fon + blur + soya: orqa fondan aniq ajralib turadi. Orqa fon `filter: blur()` bilan xiralashtirilgan.
-- Girlyandalar: `data-garland="nav"` (nav ostida) va `data-garland="card"` (reyting kartochkasi tepasida). 1-dekabr – 15-yanvar oralig'ida, qish faslida chiqadi. Animatsiya o'chirilsa (❄️ tugma yoki reduced motion) yonib-o'chmaydi.
+## Dizayn (2026-12-09, MIRAI uslubi)
+- Ranglar: kechasi fon `#16171d`, kartochka `#1f2029`, aksent `#e0524a`; kunduzi fon `#f6f3ee`, kartochka `#ffffff`, aksent `#d4443c`. CSS o'zgaruvchilari `index.html` boshida, `--acc` ni `bg.js` ham qo'yadi.
+- Shriftlar: matn — DM Sans, sarlavha va tugmalar — Plus Jakarta Sans, nemischa kartochka sarlavhalari — Noto Serif (aksent rangda).
+- Nav ostida aksent rangli chiziq. Girlyandalar olib tashlangan.
+- Fon manzarasi (`scene()` bg.js da) ekran nisbatiga qarab 6 xil kenglikda chiziladi (telefon tik holatda qal'a markazga yaqin). Mavzu almashganda yoki nisbat guruhi o'zgarganda qayta yasaladi.
 
 ## Seriya va vaqt (activity.sql)
 - Brauzer har soniyada faol vaqtni sanaydi (sahifa ko'rinib turgan va oxirgi 5 daqiqada harakat bo'lgan bo'lsa) va har 60 soniyada `heartbeat(p_sec)` yuboradi. Server oldingi heartbeat'dan beri haqiqatan o'tgan vaqtdan (pastga yaxlitlangan, ko'pi bilan 120 s) ortig'ini qabul qilmaydi, shuning uchun tez-tez chaqirish yoki bir nechta tab vaqtni ko'paytirmaydi.
 - Kun Toshkent vaqti bilan. Faol kun = kamida 300 soniya. Hafta seriyasi: har haftada 3+ faol kun. Oy seriyasi: har oyda 10+ faol kun.
-- Bosh sahifada: "⏱️ testlarda" (testlar davomiyligi) va "🌐 saytda" (heartbeat) alohida; seriya kartochkasi `#stk`.
+- Bosh sahifada: "⏱️ testlarda" (testlar davomiyligi) va "🌐 saytda" (heartbeat) alohida; seriya kartochkasi `#stk` (kunlik seriya, hafta kunlari, eng uzun seriya). Haftalik/oylik seriya ko'rsatilmaydi (SQL da hisoblanadi, lekin sayt ishlatmaydi).
 - `activity.sql` ishga tushirilmagan bo'lsa, sayt eski `touch_active` ga qaytadi.
 
 ## Lesen (lesen.js)
@@ -120,22 +120,24 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Lesen so'zlari `LWMAP` da (id `L<kitob>:<u>:<k>`), `WMAP` ga qo'shilmaydi — Wortschatz statistikasi aralashmaydi.
 - Yangi kitob: `LESEN_BOOKS` ga qo'shing va `LESEN['<id>'] = [...]`. So'z qatori: `"nemischa|o'zbekcha|ruscha|inglizcha"`.
 
-## Jonli o'yin (live.sql)
+## Arena · Live battle (live.sql)
+- Nomi: "Arena" (katta sarlavha), ostida "Live battle". Kartochkada nechta odam onlayn (`live_online_count`, 30 s kesh).
 - Yo'llar: `#/live` (xona ochish / kod bilan qo'shilish), `#/live/<6 xonali kod>` (lobbi, o'yin, natija). Havola orqali kirgan foydalanuvchi avtomatik qo'shiladi.
-- Savollarni boshlovchining brauzeri tuzadi (`liveQuestions`), to'g'ri javob indekslari alohida `answers` ustunida saqlanadi va faqat savol vaqti tugagach (`q_reveal`) qaytariladi.
-- Bosqichlarni `live_state` o'zi suradi: vaqt tugasa yoki hamma javob bersa — natija 5 soniya, keyin keyingi savol. Boshlovchiga bog'liq emas.
+- Xona egasi chiqib ketsa (`live_leave`) yoki 45 soniya javob bermasa (`live_state`), egalik boshqa faol o'yinchiga o'tadi. Xona faqat egasi "Xonani yopish" (`live_close`) ni bossa yoki hamma chiqsa yopiladi.
+- Xonadan boshqa sahifaga o'tilsa, tepada "🎮 Siz Arena xonasidasiz — Qaytish" paneli chiqadi (`roomBar`, sessionStorage `mz_room`).
+- Lobbi bir marta chiziladi, keyin faqat qismlari yangilanadi (`lobbyUpd`) — telefonda bosish yo'qolmaydi. Sozlama bosilganda darhol ko'rinadi (`LV.set`), server javobi kelguncha eski holat ustidan yozilmaydi.
+- Savollarni egasining brauzeri tuzadi (`liveQuestions`), to'g'ri javoblar `answers` ustunida va faqat savol vaqti tugagach (`q_reveal`) qaytariladi. Bosqichlarni `live_state` o'zi suradi.
+- Taymer va sanoq `requestAnimationFrame` da, server soatiga moslab (eng tez javobdagi o'lchov, `LV.off`). Keyingi tekshiruv bosqich almashadigan aniq vaqtga rejalashtiriladi.
+- Tezkor signal: Supabase Realtime broadcast kanallari `arena-<kod>` va `inv-<login>` (`rtOn`, `rtPing`). Signal faqat "hozir tekshir" degani, ichidagi ma'lumotga ishonilmaydi. Realtime ishlamasa ham hammasi oddiy so'rovlar bilan ishlaydi (takliflar 5 s da bir).
 - Ball: `1000 - 500 * o'tgan_vaqt / savol_vaqti`, noto'g'ri — 0. Kamida 2 o'yinchi, ko'pi bilan 30.
-- Takliflar: lobbidagi ＋ tugmasi; qabul qiluvchida 6 soniyada bir tekshiriladi va o'ng yuqorida chiqadi (2 daqiqa amal qiladi).
-- Chat: `live_chat_send`, xabarlar `live_state` bilan keladi.
 
 ## Reyting (reyting.sql)
 - Tablar: 🔥 Umumiy, 📚 Wortschatz, ✍️ Grammatik, 📖 Lesen. Wortschatz tabiga grammatika va lesen testlari kirmaydi.
 - Titullar: har reytingning top-3 i o'sha stikerni oladi; umumiy tabda hammasi ko'rinadi (`LBKS`, `titlesOf`).
 - Reyting 60 soniya keshlanadi (`LBT`): bosh sahifaga har kirishda 4 ta so'rov yuborilmaydi. Test saqlanganda kesh tozalanadi.
 
-## Tezlik (2026-12-08)
-- Kartochkalarda `backdrop-filter` YO'Q (eng og'ir joy edi): ular deyarli to'liq rangli (`--card` .97) va `contain: paint`. Blur faqat nav va yuklanish oynasida.
-- Qor canvasi: piksel zichligi 1, ~30 kadr/soniya, zarrachalar soni ekran o'lchamiga qarab (ko'pi 60). Sekin qurilmada avtomatik kamayadi, juda sekinida o'chadi (`judge`).
-- Girlyanda: `filter: drop-shadow` yo'q, porlash `radialGradient` bilan; animatsiya faqat `opacity`, `steps()`.
-- Fon qatlami `contain: strict` + `translateZ(0)`: scroll paytida qayta chizilmaydi.
-- Yangi effekt qo'shganda: animatsiyada `filter`, `backdrop-filter` va `box-shadow` ni o'zgartirmang; faqat `transform` va `opacity`.
+## Tezlik (2026-12-09)
+- Fon manzarasi statik rasm: bir marta yasaladi, keyin brauzer qayta chizmaydi (`contain: strict`, `translateZ(0)`).
+- Hech bir elementda `backdrop-filter` yo'q (faqat yuklanish oynasida). Kartochkalar deyarli to'liq rangli va `contain: paint`; reyting kartochkasi `content-visibility: auto`.
+- Qor canvasi: piksel zichligi 1, ~30 kadr/s (scroll paytida ~20), ko'pi bilan 45 zarracha. Sekin qurilmada avtomatik kamayadi, juda sekinida o'chadi (`judge`).
+- Yangi effekt qo'shganda: animatsiyada `filter`, `backdrop-filter`, `box-shadow` va `width` ni o'zgartirmang — faqat `transform` va `opacity`.
