@@ -33,9 +33,9 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 1. **`vocab.js`: yangi so'zlarni faqat OXIRIGA qo'shing, mavjud `id`larni hech qachon o'zgartirmang yoki qayta ishlatmang.** Natijalar so'zlarga `id` orqali bog'langan.
 2. **3 til (uz/ru/en):** UI matnlari `app.js` dagi `T` obyektida, format `"uzbekcha|русский|english"`. Yangi matn qo'shsangiz, uchala tilda yozing. Dars mavzulari `TT` da.
 3. **Hech qachon** `service_role`/`secret` kalitini saytga yoki repoga qo'ymang. Admin huquqlari bazadagi RLS va `is_admin()` funksiyasi bilan tekshiriladi.
-4. Baza sxemasini o'zgartirish kerak bo'lsa: SQL'ni alohida `.sql` faylga yozing va Bekzodga Supabase → SQL Editor'da ishga tushirishni ayting (bu yerdan bazaga ulanish yo'q).
+4. Baza sxemasini o'zgartirish kerak bo'lsa: SQL'ni alohida `.sql` faylga yozing va (Supabase ulangan bo'lsa) o'zingiz migratsiya qilib qo'llang; ulanish bo'lmasa Bekzodga SQL Editor'da ishga tushirishni ayting.
 5. Tashqi skriptlar faqat aniq versiya bilan (`@2.119.2` kabi), kamida 2 hafta oldin chiqqan versiya.
-6. `push` qilishdan oldin: `node --check app.js` va o'zgarishni brauzerda tekshiring (`python -m http.server` → http://localhost:8000). Keyin Bekzodga nima o'zgarganini aytib, `push` uchun ruxsat so'rang.
+6. `push` qilishdan oldin: `node --check app.js` va o'zgarishni brauzerda tekshiring (`python -m http.server` → http://localhost:8000). Bekzod ishni boshidan oxirigacha (tahrir, deploy, push) Claude o'zi qilishini xohlaydi — tekshirib, push qiling va nima o'zgarganini qisqa ayting.
 
 ## Baza (Supabase)
 - `attempts(id, user_id, username, created, units, mode, direction, total, correct, answers jsonb)` — `answers`: `[{id, d:'uz-de'|'de-ru'|..., g, ok}]`
