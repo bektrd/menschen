@@ -158,7 +158,7 @@ Object.assign(T, {
   e_live_not_in_room: "Siz bu xonada emassiz.|Вы не в этой комнате.|You're not in this room.", e_live_bad_questions: "Savollarni tuzishda xato.|Ошибка в вопросах.|Question error.",
   lesen: "O'qish|Чтение|Reading", lesenSub: "{b} · {n} ta matn, lug'at va mashqlar|{b} · текстов: {n}, слова и упражнения|{b} · {n} texts, words and exercises",
   lLessonsSub: "Lektionni tanlang: avval matnni o'qing, keyin lug'atni o'rganing va mashq qiling.|Выберите урок: сначала прочитайте текст, затем выучите слова и выполните упражнения.|Pick a lesson: read the text first, then learn the words and practise.",
-  words: "so'z|слов|words", lText: "Matn|Текст|Text", lListen: "Tinglash|Слушать|Listen", lTapHint: "Belgilangan so'zni bosing — tarjimasi chiqadi.|Нажмите на выделенное слово — появится перевод.|Tap a highlighted word to see its translation.",
+  wordsN: "so'z|слов|words", lText: "Matn|Текст|Text", lListen: "Tinglash|Слушать|Listen", lTapHint: "Belgilangan so'zni bosing — tarjimasi chiqadi.|Нажмите на выделенное слово — появится перевод.|Tap a highlighted word to see its translation.",
   lWords: "Lug'at|Словарь|Words", lPractice: "Lug'atni mashq qilish|Тренировка слов|Practise the words", lPracticeSub: "Shu matndagi so'zlar bo'yicha test. Natija saqlanadi.|Тест по словам этого текста. Результат сохраняется.|A test on the words from this text. Your result is saved.",
   lCloze: "Matndagi bo'shliqlar|Пропуски в тексте|Gaps in the text", lClozeSub: "Gapdagi bo'sh joyga mos so'zni tanlang.|Выберите слово, которое подходит в пропуск.|Choose the word that fits the gap.",
   soonSub: "Tez orada qo'shiladi|Скоро появится|Coming soon",
@@ -576,11 +576,13 @@ const CATM = new Map(); Object.entries(CATS).forEach(([c, s]) => s.split(',').fo
 const isNoun = de => /^\(?(der|die|das)\)?(\/(der|die|das))?\s/i.test(String(de).trim());
 const headOf = de => String(de).replace(/^\(?(der|die|das)\)?(\/(der|die|das))?\s+/i, '').replace(/\(.*?\)/g, '').split(/,| \/ /)[0].replace(/[.?!]|\.\.\./g, '').replace(/\s+/g, ' ').trim().toLowerCase();
 const posOf = de => { if (isNoun(de)) return 'n'; const h = headOf(de); return /\s/.test(h) ? 'p' : /^[a-zäöü]/.test(String(de).trim()) && /(en|ern|eln|n)$/.test(h) ? 'v' : 'o' };
-const catOf = w => w._c || (w._c = CATM.get((isNoun(w.de) ? '' : '~') + headOf(w.de)) || 'pos:' + posOf(w.de));
+const catOf = w => w._c || (w._c = w.c || CATM.get((isNoun(w.de) ? '' : '~') + headOf(w.de)) || 'pos:' + posOf(w.de));
 // noto'g'ri variantlar: avval shu mavzudan, keyin shu so'z turkumidan, oxirida istalgan. pools — afzal ro'yxatdan kengrog'iga qarab.
 function pickWrong(w, pools, n, key) {
-  const c = catOf(w), p = posOf(w.de), out = [], seen = new Set([key(w)]);
-  const add = list => { for (const x of shuffle(list.slice())) { if (out.length >= n) return; const k = key(x); if (x.id == w.id || !k || seen.has(k)) continue; seen.add(k); out.push(x) } };
+  const c = catOf(w), p = posOf(w.de), out = [], seen = new Set([norm(String(key(w)))]);
+  // sinonim, bir xil so'z yoki bir xil tarjima variant bo'lib chiqmasin (ikki to'g'ri javob bo'lmasin)
+  const hw = headOf(w.de), tr = ['uz', 'ru', 'en'].map(l => norm(String(w[l] || ''))), twin = x => (w.g && x.g == w.g) || headOf(x.de) == hw || ['uz', 'ru', 'en'].some((l, i) => tr[i] && norm(String(x[l] || '')) == tr[i]);
+  const add = list => { for (const x of shuffle(list.slice())) { if (out.length >= n) return; const k = key(x); if (x.id == w.id || !k || seen.has(norm(String(k))) || twin(x)) continue; seen.add(norm(String(k))); out.push(x) } };
   for (const pl of pools) add(pl.filter(x => catOf(x) == c));
   for (const pl of pools) add(pl.filter(x => posOf(x.de) == p));
   for (const pl of pools) add(pl);
@@ -777,13 +779,13 @@ function lesenBooks() {
     const ls = LLS(b.id);
     if (b.soon || !ls.length) return `<div class="hc soon" aria-disabled="true"><span class="tag" style="position:absolute;top:14px;right:16px">${t('soon')}</span><div class="de" lang="de">${esc(b.name)} ${esc(b.level)}</div><b>Lesen</b><span class="mute">${t('soonSub')}</span></div>`;
     const done = ls.filter(l => (lBest(mine(), b.id, l.u) ?? 0) >= 80).length;
-    return `<a class="hc" href="#/lesen/${b.id}"><span class="arr" aria-hidden="true">→</span><div class="de" lang="de">${esc(b.name)} ${esc(b.level)}</div><b>Lesen</b><span class="mute">Lektion ${ls[0].u}–${ls[ls.length - 1].u} · ${ls.reduce((n, l) => n + l.words.length, 0)} ${t('words')}</span><div class="bar" style="margin-top:8px"><i style="width:${Math.round(100 * done / ls.length)}%"></i></div><small class="mute">${t('gPassed', { n: done, m: ls.length })}</small></a>`;
+    return `<a class="hc" href="#/lesen/${b.id}"><span class="arr" aria-hidden="true">→</span><div class="de" lang="de">${esc(b.name)} ${esc(b.level)}</div><b>Lesen</b><span class="mute">Lektion ${ls[0].u}–${ls[ls.length - 1].u} · ${ls.reduce((n, l) => n + l.words.length, 0)} ${t('wordsN')}</span><div class="bar" style="margin-top:8px"><i style="width:${Math.round(100 * done / ls.length)}%"></i></div><small class="mute">${t('gPassed', { n: done, m: ls.length })}</small></a>`;
   }).join('')}</div>`;
 }
 function lesenLessons(b) {
   app.innerHTML = `<h1>${lbName(b)} · Lesen</h1><p class="mute">${t('lLessonsSub')}</p><div class="cards">${LLS(b).map(l => {
     const best = lBest(mine(), b, l.u), first = l.text.split(/[.!?]/)[0];
-    return `<a class="hc" href="#/lesen/${b}/${l.u}"><span class="arr" aria-hidden="true">→</span><div class="de" lang="de">Lektion ${l.u}</div><b lang="de">${esc(l.title)}</b><span class="mute" lang="de">„${esc(cut(first, 60))}…“ · ${l.words.length} ${t('words')}</span>
+    return `<a class="hc" href="#/lesen/${b}/${l.u}"><span class="arr" aria-hidden="true">→</span><div class="de" lang="de">Lektion ${l.u}</div><b lang="de">${esc(l.title)}</b><span class="mute" lang="de">„${esc(cut(first, 60))}…“ · ${l.words.length} ${t('wordsN')}</span>
     ${best == null ? `<small class="mute" style="margin-top:8px">${t('gNot')}</small>` : `<div class="bar" style="margin-top:8px"><i style="width:${best}%"></i></div><small class="${best >= 80 ? 'ok' : 'mute'}">${t('gBest', { p: best })}</small>`}</a>`;
   }).join('')}</div>`;
 }

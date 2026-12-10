@@ -674,3 +674,657 @@ window.GRAMMAR['a1.1'] = [
   ]
 }
 ];
+// ---------- Menschen A1.2 (Lektion 13–24). Tushuntirish va mashqlar mustaqil yozilgan. ----------
+window.GRAMMAR['a1.2'] = [
+{
+  u: 13, name: 'Lokale Präpositionen + Dativ (Wo?)',
+  points: [
+    {
+      t: { uz: "Wo? — joy predloglari va Dativ", ru: 'Wo? — предлоги места и дательный падеж', en: 'Wo? — place prepositions with the dative' },
+      x: {
+        uz: "Narsa <b>qayerda turganini</b> aytganda (<b>Wo?</b>) <b>an, auf, hinter, in, neben, über, unter, vor, zwischen</b> predloglaridan keyin ot <b>Dativ</b>da keladi.<br>Artikl o'zgaradi: <b>der → dem</b>, <b>das → dem</b>, <b>die → der</b>, ko'plikda <b>die → den</b> va otning oxiriga <b>-n</b> qo'shiladi (die Häuser → den Häuser<b>n</b>).<br>Qisqa shakllar: <b>in dem = im</b>, <b>an dem = am</b>.",
+        ru: 'Когда говорим, <b>где находится</b> предмет (<b>Wo?</b>), после предлогов <b>an, auf, hinter, in, neben, über, unter, vor, zwischen</b> существительное стоит в <b>дательном падеже (Dativ)</b>.<br>Артикль меняется: <b>der → dem</b>, <b>das → dem</b>, <b>die → der</b>, во множественном <b>die → den</b>, а к существительному добавляется <b>-n</b> (die Häuser → den Häuser<b>n</b>).<br>Слияния: <b>in dem = im</b>, <b>an dem = am</b>.',
+        en: 'To say <b>where</b> something is (<b>Wo?</b>), the nouns after <b>an, auf, hinter, in, neben, über, unter, vor, zwischen</b> take the <b>dative</b>.<br>The article changes: <b>der → dem</b>, <b>das → dem</b>, <b>die → der</b>, plural <b>die → den</b> and the noun adds <b>-n</b> (die Häuser → den Häuser<b>n</b>).<br>Short forms: <b>in dem = im</b>, <b>an dem = am</b>.'
+      },
+      tbl: { h: ['', 'Nominativ', 'Dativ (bestimmt)', 'Dativ (unbestimmt)'], r: [['der Bahnhof', 'der / ein', 'neben <b>dem</b> Bahnhof', 'neben <b>einem</b> Bahnhof'], ['das Hotel', 'das / ein', 'neben <b>dem</b> Hotel', 'neben <b>einem</b> Hotel'], ['die Post', 'die / eine', 'neben <b>der</b> Post', 'neben <b>einer</b> Post'], ['die Häuser (Pl.)', 'die / –', 'neben <b>den</b> Häuser<b>n</b>', 'neben Häuser<b>n</b>']] },
+      ex: [
+        ['Das Hotel ist zwischen dem Bahnhof und dem Dom.', "Mehmonxona vokzal bilan sobor orasida.", 'Гостиница между вокзалом и собором.', 'The hotel is between the station and the cathedral.'],
+        ['Die Bank ist neben der Post.', "Bank pochtaning yonida.", 'Банк рядом с почтой.', 'The bank is next to the post office.'],
+        ['Wir wohnen im Zentrum.', "Biz markazda yashaymiz.", 'Мы живём в центре.', 'We live in the centre.']
+      ],
+      tip: { uz: "<b>an</b> — tegib turgan joy (an der Wand — devorda, an der Ampel — svetofor oldida), <b>neben</b> — shunchaki yonida. <b>auf</b> — ustida (stol ustida), <b>über</b> — tepasida, tegmasdan (chiroq stol tepasida).", ru: '<b>an</b> — вплотную, у края (an der Wand — на стене, an der Ampel — у светофора), <b>neben</b> — просто рядом. <b>auf</b> — на поверхности, <b>über</b> — над, не касаясь.', en: '<b>an</b> = at/touching a side (an der Wand, an der Ampel), <b>neben</b> = simply next to. <b>auf</b> = on top, touching; <b>über</b> = above, not touching.' }
+    },
+    {
+      t: { uz: "Yo'l ko'rsatish", ru: 'Как объяснить дорогу', en: 'Giving directions' },
+      x: {
+        uz: "Yo'l tushuntirganda ko'pincha <b>Sie</b> bilan oddiy gap ishlatiladi: <b>Sie fahren geradeaus.</b> Ajraladigan fe'llarda old qo'shimcha oxiriga ketadi: <b>Sie biegen</b> an der Ampel links <b>ab</b>.<br>Yo'nalish: <b>nach links / nach rechts</b> (chapga / o'ngga), <b>geradeaus</b> (to'g'riga), <b>die erste / zweite Straße links</b>.",
+        ru: 'Объясняя дорогу, часто используют обычное предложение с <b>Sie</b>: <b>Sie fahren geradeaus.</b> У отделяемых глаголов приставка уходит в конец: <b>Sie biegen</b> an der Ampel links <b>ab</b>.<br>Направление: <b>nach links / nach rechts</b>, <b>geradeaus</b>, <b>die erste / zweite Straße links</b>.',
+        en: 'Directions are often given as plain sentences with <b>Sie</b>: <b>Sie fahren geradeaus.</b> Separable verbs send the prefix to the end: <b>Sie biegen</b> an der Ampel links <b>ab</b>.<br>Direction words: <b>nach links / nach rechts</b>, <b>geradeaus</b>, <b>die erste / zweite Straße links</b>.'
+      },
+      ex: [
+        ['Sie fahren zwei Kilometer geradeaus und dann nach rechts.', "Ikki kilometr to'g'riga yurasiz, keyin o'ngga burilasiz.", 'Вы едете два километра прямо, потом направо.', 'Drive two kilometres straight on, then turn right.'],
+        ['Vor dem Restaurant biegen Sie links ab.', "Restoran oldida chapga burilasiz.", 'Перед рестораном поверните налево.', 'Turn left in front of the restaurant.'],
+        ['Tut mir leid, ich bin auch fremd hier.', "Kechirasiz, men ham bu yerlik emasman.", 'Извините, я тоже не местный.', "Sorry, I'm not from here either."]
+      ]
+    }
+  ],
+  mc: [
+    ['Das Hotel ist neben ___ Bahnhof.', ['dem', 'das', 'der', 'den'], 0],
+    ['Die Bank ist zwischen ___ Post und dem Café.', ['der', 'die', 'den', 'dem'], 0],
+    ['Die Kinder spielen ___ Park.', ['ins', 'am', 'im', 'in'], 2],
+    ['Das Auto steht hinter ___ Häusern.', ['dem', 'der', 'den', 'die'], 2],
+    ['___ der Ampel fahren Sie nach rechts.', ['In', 'Über', 'Auf', 'An'], 3],
+    ['Die Lampe hängt ___ dem Tisch.', ['über', 'auf', 'zwischen', 'an'], 0],
+    ['Die Katze schläft unter ___ Bett.', ['das', 'der', 'dem', 'den'], 2],
+    ['Der Supermarkt ist neben ___ Bank.', ['einer', 'einen', 'eine', 'einem'], 0],
+    ['An der Ampel biegen Sie links ___.', ['um', 'an', 'ab', 'weiter'], 2],
+    ['Wo ist hier die Post? – Tut mir leid, ich bin auch ___ hier.', ['falsch', 'weit', 'neu', 'fremd'], 3]
+  ],
+  fill: [
+    ['Das Café ist neben ___ Kino. (das)', 'dem'],
+    ['Ich warte vor ___ Bank. (die)', 'der'],
+    ['Wir treffen uns ___ Bahnhof. (an + dem)', 'am'],
+    ['Meine Wohnung ist ___ Zentrum. (in + dem)', 'im'],
+    ['Der Schlüssel liegt unter ___ Büchern. (die, Pl.)', 'den'],
+    ['Die Post ist hinter ___ Supermarkt. (ein)', 'einem'],
+    ['Sie ___ an der Ampel rechts ab. (abbiegen)', 'biegen'],
+    ['Das Restaurant ist in der ___ vom Bahnhof. (= nicht weit)', 'Nähe']
+  ]
+},
+{
+  u: 14, name: 'Possessivartikel sein / ihr · Genitiv bei Namen',
+  points: [
+    {
+      t: { uz: "sein va ihr — «uning»", ru: 'sein и ihr — «его» и «её»', en: 'sein and ihr — "his/its" and "her"' },
+      x: {
+        uz: "O'zbek tilida «uning» bitta, nemis tilida esa egasiga qarab ikkita: egasi <b>er</b> yoki <b>es</b> bo'lsa — <b>sein</b>, egasi <b>sie</b> (ayol) bo'lsa — <b>ihr</b>.<br>Qo'shimchasi esa <b>narsaga</b> qarab, xuddi <b>mein</b> kabi o'zgaradi: Nominativ: sein / sein / sein<b>e</b> / sein<b>e</b> (Pl.); Akkusativ'da faqat erkak jinsi o'zgaradi: sein<b>en</b> Garten.",
+        ru: 'В немецком выбор зависит от <b>владельца</b>: если владелец <b>er</b> или <b>es</b> — <b>sein</b>, если <b>sie</b> (она) — <b>ihr</b>.<br>Окончание зависит от <b>предмета</b> и меняется как у <b>mein</b>: Nominativ: sein / sein / sein<b>e</b> / sein<b>e</b> (Pl.); в Akkusativ меняется только мужской род: sein<b>en</b> Garten.',
+        en: 'German chooses by the <b>owner</b>: owner <b>er</b> or <b>es</b> → <b>sein</b>; owner <b>sie</b> (she) → <b>ihr</b>.<br>The ending depends on the <b>thing owned</b>, just like <b>mein</b>: nominative sein / sein / sein<b>e</b> / sein<b>e</b> (pl.); in the accusative only the masculine changes: sein<b>en</b> Garten.'
+      },
+      tbl: { h: ['', 'der Garten', 'das Haus', 'die Garage', 'die Blumen (Pl.)'], r: [['Nominativ (er)', '<b>sein</b> Garten', '<b>sein</b> Haus', '<b>seine</b> Garage', '<b>seine</b> Blumen'], ['Akkusativ (er)', '<b>seinen</b> Garten', '<b>sein</b> Haus', '<b>seine</b> Garage', '<b>seine</b> Blumen'], ['Nominativ (sie)', '<b>ihr</b> Garten', '<b>ihr</b> Haus', '<b>ihre</b> Garage', '<b>ihre</b> Blumen'], ['Akkusativ (sie)', '<b>ihren</b> Garten', '<b>ihr</b> Haus', '<b>ihre</b> Garage', '<b>ihre</b> Blumen']] },
+      ex: [
+        ['Das ist Otto. Sein Haus ist sehr groß.', "Bu Otto. Uning uyi juda katta.", 'Это Отто. Его дом очень большой.', 'This is Otto. His house is very big.'],
+        ['Vanilla wohnt hier. Ich mag ihren Garten.', "Vanilla shu yerda yashaydi. Uning bog'i menga yoqadi.", 'Ванилла живёт здесь. Мне нравится её сад.', 'Vanilla lives here. I like her garden.'],
+        ['Otto hat keine Frau. Seine Kinder wohnen in Berlin.', "Ottoning xotini yo'q. Uning bolalari Berlinda yashaydi.", 'У Отто нет жены. Его дети живут в Берлине.', "Otto has no wife. His children live in Berlin."]
+      ],
+      tip: { uz: "Avval <b>kimniki</b> ekanini so'rang (er → sein, sie → ihr), keyin <b>narsa</b>ning jinsi va kelishigiga qarab qo'shimcha qo'ying.", ru: 'Сначала спросите, <b>чьё</b> (er → sein, sie → ihr), потом ставьте окончание по роду и падежу <b>предмета</b>.', en: 'First ask <b>whose</b> (er → sein, sie → ihr), then add the ending for the gender and case of the <b>thing</b>.' }
+    },
+    {
+      t: { uz: "Ismdan keyin -s: Ottos Haus", ru: 'Имя + -s: Ottos Haus', en: 'Names + -s: Ottos Haus' },
+      x: {
+        uz: "Kimgadir tegishli ekanini ism bilan aytish mumkin: ismga <b>-s</b> qo'shiladi va u otdan <b>oldin</b> turadi. Apostrof (') qo'yilmaydi!<br><b>Ottos Haus</b> = das Haus von Otto. Artikl ham tushib qoladi.<br>Ism <b>-s, -ß, -x, -z</b> bilan tugasa, faqat apostrof qo'yiladi: <b>Hans' Auto</b>.",
+        ru: 'Принадлежность можно выразить именем: к имени добавляют <b>-s</b>, и оно стоит <b>перед</b> существительным. Апостроф не ставится!<br><b>Ottos Haus</b> = das Haus von Otto. Артикль при этом исчезает.<br>Если имя оканчивается на <b>-s, -ß, -x, -z</b>, ставится только апостроф: <b>Hans\' Auto</b>.',
+        en: 'Possession can be shown with a name: add <b>-s</b> and put it <b>before</b> the noun — with no apostrophe!<br><b>Ottos Haus</b> = das Haus von Otto. The article disappears.<br>Names ending in <b>-s, -ß, -x, -z</b> only get an apostrophe: <b>Hans\' Auto</b>.'
+      },
+      ex: [
+        ['Wie findest du Ottos Haus?', "Ottoning uyi senga qanday?", 'Как тебе дом Отто?', "How do you like Otto's house?"],
+        ['Marias Wohnung hat einen Balkon.', "Mariyaning kvartirasida balkon bor.", 'В квартире Марии есть балкон.', "Maria's flat has a balcony."]
+      ]
+    }
+  ],
+  mc: [
+    ['Das ist Otto. ___ Haus ist groß.', ['Seinen', 'Ihr', 'Seine', 'Sein'], 3],
+    ['Das ist Vanilla. Ich mag ___ Garten.', ['ihren', 'seinen', 'ihre', 'ihr'], 0],
+    ['Herr Braun sucht ___ Schlüssel. (der Schlüssel)', ['sein', 'ihren', 'seinen', 'seine'], 2],
+    ['Maria und ___ Bruder wohnen in Glückstadt.', ['ihre', 'sein', 'ihr', 'ihren'], 2],
+    ['Wie findest du ___ Wohnung?', ['Annas', 'Anna\'s', 'die Annas', 'Annas\''], 0],
+    ['Tom hat eine Schwester. ___ Schwester heißt Lea.', ['Seinen', 'Ihre', 'Sein', 'Seine'], 3],
+    ['Die Mutter zeigt ___ Kinderzimmer. (das Kinderzimmer)', ['ihr', 'ihre', 'ihren', 'sein'], 0],
+    ['Das Kind sucht ___ Ball. (der Ball, das Kind = es)', ['seinen', 'seine', 'ihren', 'sein'], 0],
+    ['Ich finde ___ toll. (das Auto von Hans)', ['Hans\'s Auto', 'Hansens', 'Hanss Auto', 'Hans\' Auto'], 3],
+    ['Frau Weiß sucht eine Wohnung. ___ Wohnung ist zu klein.', ['Ihr', 'Seine', 'Ihren', 'Ihre'], 3]
+  ],
+  fill: [
+    ['Das ist Herr Klein. ___ Frau ist Ärztin.', 'Seine'],
+    ['Das ist Frau Klein. Ich mag ___ Balkon.', 'ihren'],
+    ['Otto hat ein Auto. ___ Auto ist rot.', 'Sein'],
+    ['Lisa sucht ___ Brille. (ihr)', 'ihre'],
+    ['Paul ruft ___ Eltern an. (sein)', 'seine'],
+    ['Martin liebt ___ Garten. (sein)', 'seinen'],
+    ['das Haus von Otto = ___ Haus', 'Ottos'],
+    ['der Garten von Vanilla = ___ Garten', 'Vanillas']
+  ]
+},
+{
+  u: 15, name: 'Verben mit Dativ · Personalpronomen im Dativ',
+  points: [
+    {
+      t: { uz: "Dativ talab qiladigan fe'llar", ru: 'Глаголы с дательным падежом', en: 'Verbs that take the dative' },
+      x: {
+        uz: "Ba'zi fe'llardan keyin odam <b>Dativ</b>da turadi: <b>gefallen</b> (yoqmoq), <b>gehören</b> (tegishli bo'lmoq), <b>helfen</b> (yordam bermoq), <b>danken</b> (rahmat aytmoq), <b>schmecken</b> (ta'mi yoqmoq), <b>fehlen</b> (yetishmaslik).<br>Diqqat: <b>gefallen</b>da ega — <b>narsa</b>, odam esa Dativ'da: <b>Die Stadt gefällt mir.</b> (Shahar menga yoqadi.) Narsa ko'plikda bo'lsa, fe'l ham ko'plikda: Die Schuhe <b>gefallen</b> mir.",
+        ru: 'После некоторых глаголов лицо стоит в <b>дательном падеже</b>: <b>gefallen</b> (нравиться), <b>gehören</b> (принадлежать), <b>helfen</b> (помогать), <b>danken</b> (благодарить), <b>schmecken</b> (нравиться на вкус), <b>fehlen</b> (не хватать).<br>Внимание: у <b>gefallen</b> подлежащее — <b>предмет</b>, а человек — в Dativ: <b>Die Stadt gefällt mir.</b> Если предметов много, глагол во множественном: Die Schuhe <b>gefallen</b> mir.',
+        en: 'Some verbs put the person in the <b>dative</b>: <b>gefallen</b> (to please), <b>gehören</b> (to belong), <b>helfen</b> (to help), <b>danken</b> (to thank), <b>schmecken</b> (to taste good), <b>fehlen</b> (to be missing).<br>Note: with <b>gefallen</b> the <b>thing</b> is the subject and the person is dative: <b>Die Stadt gefällt mir.</b> Plural things need a plural verb: Die Schuhe <b>gefallen</b> mir.'
+      },
+      ex: [
+        ['Giesing gefällt mir sehr gut.', "Giesing menga juda yoqadi.", 'Гизинг мне очень нравится.', 'I like Giesing a lot.'],
+        ['Der Stadtteil gehört uns allen.', "Bu mahalla hammamizga tegishli.", 'Этот район принадлежит всем нам.', 'The district belongs to all of us.'],
+        ['Kannst du mir helfen?', "Menga yordam bera olasanmi?", 'Ты можешь мне помочь?', 'Can you help me?']
+      ],
+      tip: { uz: "<b>helfen</b> va <b>danken</b> o'zbek tilida tushum kelishigiga o'xshab tuyulishi mumkin, lekin nemis tilida doim Dativ: Ich helfe <b>dir</b> (dich emas!).", ru: 'После <b>helfen</b> и <b>danken</b> всегда Dativ: Ich helfe <b>dir</b> (не dich!).', en: '<b>helfen</b> and <b>danken</b> always take the dative: Ich helfe <b>dir</b> (not dich!).' }
+    },
+    {
+      t: { uz: "Kishilik olmoshlari Dativ'da", ru: 'Личные местоимения в дательном падеже', en: 'Personal pronouns in the dative' },
+      x: {
+        uz: "Dativ olmoshlarini yodlab oling. <b>ihm</b> ham <b>er</b>, ham <b>es</b> uchun; <b>ihr</b> esa «unga (ayolga)» degani — «ihr» (sizlar) bilan adashtirmang. Hurmat shakli <b>Ihnen</b> doim katta harf bilan yoziladi.",
+        ru: 'Выучите местоимения в Dativ. <b>ihm</b> — и для <b>er</b>, и для <b>es</b>; <b>ihr</b> — «ей» (не путайте с ihr «вы»). Вежливая форма <b>Ihnen</b> пишется с большой буквы.',
+        en: 'Learn the dative pronouns. <b>ihm</b> is for both <b>er</b> and <b>es</b>; <b>ihr</b> means "(to) her" — don\'t mix it up with ihr "you (pl.)". Polite <b>Ihnen</b> is always capitalised.'
+      },
+      tbl: { h: ['Nominativ', 'ich', 'du', 'er / es', 'sie', 'wir', 'ihr', 'sie / Sie'], r: [['Dativ', '<b>mir</b>', '<b>dir</b>', '<b>ihm</b>', '<b>ihr</b>', '<b>uns</b>', '<b>euch</b>', '<b>ihnen / Ihnen</b>']] },
+      ex: [
+        ['Wie gefällt Ihnen Berlin, Frau Lang?', "Berlin sizga qanday yoqyapti, Lang xonim?", 'Как вам Берлин, госпожа Ланг?', 'How do you like Berlin, Ms Lang?'],
+        ['Das Fahrrad gehört ihm.', "Velosiped uniki (unga tegishli).", 'Велосипед принадлежит ему.', 'The bike belongs to him.']
+      ]
+    }
+  ],
+  mc: [
+    ['Kannst du ___ helfen? Ich finde den Weg nicht.', ['mein', 'mir', 'ich', 'mich'], 1],
+    ['Das Buch ist von Peter. Es gehört ___.', ['ihn', 'er', 'ihr', 'ihm'], 3],
+    ['Wie gefällt ___ die Stadt, Frau Lang?', ['Ihr', 'Sie', 'ihnen', 'Ihnen'], 3],
+    ['Liebe Freunde, wir danken ___ für die Hilfe!', ['dich', 'ihr', 'euch', 'uns'], 2],
+    ['Die Schuhe ___ mir sehr gut.', ['gefalle', 'gefällt', 'gefallen', 'gefallt'], 2],
+    ['Gehört die Tasche Anna? – Ja, sie gehört ___.', ['ihnen', 'ihm', 'sie', 'ihr'], 3],
+    ['Wir essen Kuchen. Er schmeckt ___ sehr gut.', ['ihn', 'wir', 'unser', 'uns'], 3],
+    ['Hilfst du ___ Vater?', ['dein', 'deinem', 'deine', 'deinen'], 1],
+    ['Die Kinder suchen den Ball. Ich helfe ___.', ['Ihnen', 'ihr', 'sie', 'ihnen'], 3],
+    ['Mir ___ das Meer, aber dir gefallen die Berge.', ['gefallen', 'gefällst', 'gefällt', 'gefalle'], 2]
+  ],
+  fill: [
+    ['Das Viertel gefällt ___ sehr. (ich)', 'mir'],
+    ['Kannst du ___ helfen? (wir)', 'uns'],
+    ['Ich danke ___ für das Geschenk. (du)', 'dir'],
+    ['Gehört die Jacke ___? (Sie, höflich)', 'Ihnen'],
+    ['Ich rufe Lisa an und danke ___. (sie, Sg.)', 'ihr'],
+    ['Der Film ___ mir nicht. (gefallen)', 'gefällt'],
+    ['Die Bilder ___ meinem Bruder. (gehören)', 'gehören'],
+    ['Wie geht es ___? – Gut, danke. (du)', 'dir']
+  ]
+},
+{
+  u: 16, name: 'Temporale Präpositionen vor, nach, in, für',
+  points: [
+    {
+      t: { uz: "Wann? — vor, nach, in (+ Dativ)", ru: 'Wann? — vor, nach, in (+ Dativ)', en: 'Wann? — vor, nach, in (+ dative)' },
+      x: {
+        uz: "<b>Qachon?</b> savoliga javob beradi va Dativ talab qiladi:<br><b>vor</b> — ...dan oldin; o'tgan zamonda «... oldin»: vor <b>einer</b> Woche (bir hafta oldin).<br><b>nach</b> — ...dan keyin: nach <b>dem</b> Essen.<br><b>in</b> — kelajakdagi vaqt, «... dan keyin»: in <b>einer</b> Stunde (bir soatdan keyin).",
+        ru: 'Отвечают на вопрос <b>Когда?</b> и требуют Dativ:<br><b>vor</b> — перед; в прошлом «... назад»: vor <b>einer</b> Woche (неделю назад).<br><b>nach</b> — после: nach <b>dem</b> Essen.<br><b>in</b> — момент в будущем, «через ...»: in <b>einer</b> Stunde (через час).',
+        en: 'They answer <b>When?</b> and take the dative:<br><b>vor</b> — before; with the past "... ago": vor <b>einer</b> Woche (a week ago).<br><b>nach</b> — after: nach <b>dem</b> Essen.<br><b>in</b> — a point in the future, "in ... time": in <b>einer</b> Stunde (in an hour).'
+      },
+      tbl: { h: ['', 'der Monat', 'das Jahr', 'die Stunde', 'die Wochen (Pl.)'], r: [['vor / nach / in', '<b>einem</b> Monat', '<b>einem</b> Jahr', '<b>einer</b> Stunde', 'zwei Woche<b>n</b>'], ['vor / nach', '<b>dem</b> Kurs', '<b>dem</b> Essen', '<b>der</b> Uni', '<b>den</b> Sitzungen']] },
+      ex: [
+        ['Der Techniker kommt in einer halben Stunde.', "Usta yarim soatdan keyin keladi.", 'Техник придёт через полчаса.', 'The technician is coming in half an hour.'],
+        ['Vor dem Tanzkurs können wir essen.', "Raqs kursidan oldin ovqatlanishimiz mumkin.", 'Перед курсом танцев мы можем поесть.', 'We can eat before the dance class.'],
+        ['Ich habe vor einer Woche angerufen.', "Men bir hafta oldin qo'ng'iroq qildim.", 'Я звонил неделю назад.', 'I called a week ago.']
+      ]
+    },
+    {
+      t: { uz: "(Für) wie lange? — für (+ Akkusativ)", ru: '(Für) wie lange? — für (+ Akkusativ)', en: '(Für) wie lange? — für (+ accusative)' },
+      x: {
+        uz: "<b>für</b> qancha <b>davom etishini</b> bildiradi va <b>Akkusativ</b> talab qiladi: für <b>einen</b> Tag, für <b>eine</b> Woche, für zwei Wochen.<br>Farqiga e'tibor bering: <b>in</b> zwei Wochen — ikki haftadan keyin (boshlanish vaqti); <b>für</b> zwei Wochen — ikki hafta davomida.",
+        ru: '<b>für</b> выражает <b>длительность</b> и требует <b>Akkusativ</b>: für <b>einen</b> Tag, für <b>eine</b> Woche, für zwei Wochen.<br>Сравните: <b>in</b> zwei Wochen — через две недели (момент); <b>für</b> zwei Wochen — на две недели (длительность).',
+        en: '<b>für</b> expresses <b>duration</b> and takes the <b>accusative</b>: für <b>einen</b> Tag, für <b>eine</b> Woche, für zwei Wochen.<br>Compare: <b>in</b> zwei Wochen — in two weeks\' time (a point); <b>für</b> zwei Wochen — for two weeks (a length of time).'
+      },
+      ex: [
+        ['Ab Montag bin ich für eine Woche im Urlaub.', "Dushanbadan bir haftaga ta'tilga chiqaman.", 'С понедельника я на неделю в отпуске.', "From Monday I'm on holiday for a week."],
+        ['Sie fährt für einen Monat nach Spanien.', "U bir oyga Ispaniyaga ketadi.", 'Она едет в Испанию на месяц.', 'She is going to Spain for a month.']
+      ],
+      tip: { uz: "Savol bering: <b>Qachon?</b> → vor / nach / in + Dativ. <b>Qancha vaqtga?</b> → für + Akkusativ.", ru: 'Спросите себя: <b>Когда?</b> → vor / nach / in + Dativ. <b>На сколько?</b> → für + Akkusativ.', en: 'Ask yourself: <b>When?</b> → vor / nach / in + dative. <b>For how long?</b> → für + accusative.' }
+    }
+  ],
+  mc: [
+    ['Ich komme ___ einer Stunde zurück.', ['vor', 'für', 'in', 'seit'], 2],
+    ['Erst essen wir, dann trinken wir Kaffee. ___ dem Essen gibt es Kaffee.', ['Für', 'Nach', 'Vor', 'In'], 1],
+    ['Ich fahre ___ zwei Wochen nach Italien. (Dauer: 14 Tage)', ['nach', 'in', 'vor', 'für'], 3],
+    ['Frau Wallner hat ___ einer Woche angerufen. (Vergangenheit)', ['in', 'nach', 'vor', 'für'], 2],
+    ['Wir treffen uns vor ___ Kurs.', ['der', 'dem', 'den', 'das'], 1],
+    ['Er macht für ___ Monat Urlaub.', ['einen', 'einer', 'einem', 'ein'], 0],
+    ['Nach ___ Sitzung gehe ich nach Hause.', ['dem', 'die', 'den', 'der'], 3],
+    ['Der Techniker kommt in ___ halben Stunde.', ['einem', 'einen', 'einer', 'eine'], 2],
+    ['Können wir den Termin ___? Ich habe heute keine Zeit.', ['bekommen', 'vereinbaren', 'reparieren', 'verschieben'], 3],
+    ['Tut mir leid, ich komme zu spät. – Ach, das macht doch ___!', ['nicht', 'kein', 'keine', 'nichts'], 3]
+  ],
+  fill: [
+    ['Wir gehen nach ___ Unterricht ins Café. (der)', 'dem'],
+    ['Ich komme in ___ Woche zurück. (eine)', 'einer'],
+    ['Er bleibt für ___ Tag in Wien. (ein)', 'einen'],
+    ['Vor ___ Prüfung habe ich Angst. (die)', 'der'],
+    ['___ zwei Tagen war ich krank. (= zwei Tage zurück)', 'Vor'],
+    ['Der Bus kommt ___ fünf Minuten. (Zukunft)', 'in'],
+    ['Wir fahren ___ eine Woche nach Paris. (Dauer)', 'für'],
+    ['Nach ___ Sitzungen bin ich immer müde. (die, Pl.)', 'den']
+  ]
+},
+{
+  u: 17, name: 'Modalverb wollen · werden · mit / ohne',
+  points: [
+    {
+      t: { uz: "wollen — qat'iy xohish va reja", ru: 'wollen — твёрдое желание и план', en: 'wollen — firm wishes and plans' },
+      x: {
+        uz: "<b>wollen</b> — modal fe'l: «xohlamoq, niyat qilmoq». <b>möchten</b>ga qaraganda kuchliroq, qat'iy reja ma'nosida. Birlikda o'zak <b>will-</b> bo'ladi va <b>ich</b> bilan <b>er/sie</b> shakli bir xil: ich <b>will</b>, er <b>will</b>.<br>Gapda modal fe'l 2-o'rinda, asosiy fe'l <b>infinitiv</b>da oxirida: Ich <b>will</b> Sängerin <b>werden</b>.<br><b>werden</b> (bo'lmoq, aylanmoq) ham noto'g'ri: du <b>wirst</b>, er <b>wird</b>.",
+        ru: '<b>wollen</b> — модальный глагол «хотеть, собираться». Сильнее, чем <b>möchten</b>: это твёрдое намерение. В единственном числе основа <b>will-</b>, формы <b>ich</b> и <b>er/sie</b> совпадают: ich <b>will</b>, er <b>will</b>.<br>Модальный глагол на 2-м месте, смысловой — в <b>инфинитиве</b> в конце: Ich <b>will</b> Sängerin <b>werden</b>.<br><b>werden</b> (становиться) тоже неправильный: du <b>wirst</b>, er <b>wird</b>.',
+        en: '<b>wollen</b> is a modal verb: "to want, to intend". It is stronger than <b>möchten</b> — a firm plan. In the singular the stem is <b>will-</b>, and <b>ich</b> and <b>er/sie</b> look the same: ich <b>will</b>, er <b>will</b>.<br>The modal is in position 2, the main verb goes to the end as an <b>infinitive</b>: Ich <b>will</b> Sängerin <b>werden</b>.<br><b>werden</b> (to become) is irregular too: du <b>wirst</b>, er <b>wird</b>.'
+      },
+      tbl: { h: ['', 'wollen', 'werden'], r: [['ich', '<b>will</b>', 'werde'], ['du', '<b>willst</b>', '<b>wirst</b>'], ['er / sie / es', '<b>will</b>', '<b>wird</b>'], ['wir', 'wollen', 'werden'], ['ihr', 'wollt', 'werdet'], ['sie / Sie', 'wollen', 'werden']] },
+      ex: [
+        ['Ich will unbedingt noch den Führerschein machen.', "Men albatta haydovchilik guvohnomasini olmoqchiman.", 'Я обязательно хочу получить права.', 'I definitely want to get my driving licence.'],
+        ['Was willst du werden? – Ich will Arzt werden.', "Kim bo'lmoqchisan? – Shifokor bo'lmoqchiman.", 'Кем ты хочешь стать? – Я хочу стать врачом.', 'What do you want to be? – I want to be a doctor.'],
+        ['Ich will auf keinen Fall im Ausland leben.', "Men hech qachon chet elda yashashni xohlamayman.", 'Я ни в коем случае не хочу жить за границей.', 'I definitely do not want to live abroad.']
+      ],
+      tip: { uz: "Adashtirmang: <b>ich will</b> — «xohlayman» (ingliz tilidagi «I will» emas!). Kelajak uchun nemis tilida odatda hozirgi zamon ishlatiladi.", ru: 'Не путайте: <b>ich will</b> — «я хочу», а не английское «I will».', en: 'Careful: <b>ich will</b> means "I want", not English "I will".' }
+    },
+    {
+      t: { uz: "mit (+ Dativ) va ohne (+ Akkusativ)", ru: 'mit (+ Dativ) и ohne (+ Akkusativ)', en: 'mit (+ dative) and ohne (+ accusative)' },
+      x: {
+        uz: "<b>mit</b> (bilan) doim <b>Dativ</b>: mit <b>dem</b> Handy, mit <b>der</b> Gitarre, mit <b>meinen</b> Freunde<b>n</b>.<br><b>ohne</b> (-siz) doim <b>Akkusativ</b>: ohne <b>den</b> Pass, ohne <b>das</b> Handy, ohne <b>meine</b> Gitarre.<br>Artiklsiz ham ishlatiladi: Kaffee <b>ohne Zucker</b>, Tee <b>mit Milch</b>.",
+        ru: '<b>mit</b> (с) всегда с <b>Dativ</b>: mit <b>dem</b> Handy, mit <b>der</b> Gitarre, mit <b>meinen</b> Freunde<b>n</b>.<br><b>ohne</b> (без) всегда с <b>Akkusativ</b>: ohne <b>den</b> Pass, ohne <b>das</b> Handy, ohne <b>meine</b> Gitarre.<br>Бывает и без артикля: Kaffee <b>ohne Zucker</b>, Tee <b>mit Milch</b>.',
+        en: '<b>mit</b> (with) always takes the <b>dative</b>: mit <b>dem</b> Handy, mit <b>der</b> Gitarre, mit <b>meinen</b> Freunde<b>n</b>.<br><b>ohne</b> (without) always takes the <b>accusative</b>: ohne <b>den</b> Pass, ohne <b>das</b> Handy, ohne <b>meine</b> Gitarre.<br>Often without an article: Kaffee <b>ohne Zucker</b>, Tee <b>mit Milch</b>.'
+      },
+      tbl: { h: ['', 'der Koffer', 'das Handy', 'die Gitarre', 'die Freunde (Pl.)'], r: [['mit + Dativ', 'mit <b>dem</b> Koffer', 'mit <b>dem</b> Handy', 'mit <b>der</b> Gitarre', 'mit <b>den</b> Freunde<b>n</b>'], ['ohne + Akkusativ', 'ohne <b>den</b> Koffer', 'ohne <b>das</b> Handy', 'ohne <b>die</b> Gitarre', 'ohne <b>die</b> Freunde']] },
+      ex: [
+        ['Ich fahre nie ohne mein Handy in den Urlaub.', "Men hech qachon telefonimsiz ta'tilga ketmayman.", 'Я никогда не езжу в отпуск без телефона.', 'I never go on holiday without my phone.'],
+        ['Cherry geht mit ihrer Starbrille in die Prüfung.', "Cherri imtihonga «yulduz ko'zoynagi» bilan kiradi.", 'Черри идёт на экзамен в своих «звёздных» очках.', 'Cherry goes into the exam with her "star glasses".']
+      ]
+    }
+  ],
+  mc: [
+    ['Ich fahre nie ohne ___ Handy in den Urlaub. (das Handy)', ['meinem', 'meine', 'meinen', 'mein'], 3],
+    ['Sie geht mit ___ Gitarre ins Zimmer. (die Gitarre)', ['ihre', 'ihrer', 'ihren', 'ihrem'], 1],
+    ['Was ___ du später werden?', ['will', 'wollt', 'willst', 'wirst'], 2],
+    ['Wir ___ unbedingt nach Japan reisen.', ['willst', 'wollt', 'wollen', 'will'], 2],
+    ['Ich will Sängerin ___.', ['wird', 'wirst', 'geworden', 'werden'], 3],
+    ['Er trinkt den Kaffee immer ohne ___.', ['dem Zucker', 'Zuckers', 'Zucker', 'einem Zucker'], 2],
+    ['Ihr ___ einen Hund? Das ist eine gute Idee!', ['wollen', 'willst', 'wollt', 'will'], 2],
+    ['Lisa ___ schnell Profi werden.', ['wollt', 'will', 'willst', 'wollen'], 1],
+    ['Kommst du mit ___ Freund? (der Freund)', ['deinem', 'dein', 'deinen', 'deiner'], 0],
+    ['Mein Bruder ___ nächstes Jahr 18.', ['werdet', 'will', 'wird', 'wirst'], 2]
+  ],
+  fill: [
+    ['Ich ___ Liedermacher werden. (wollen)', 'will'],
+    ['___ ihr heute Abend ins Kino gehen? (wollen)', 'Wollt'],
+    ['Sie ___ Ärztin werden. (wollen, sie = eine Frau)', 'will'],
+    ['Du ___ bestimmt ein guter Lehrer! (werden)', 'wirst'],
+    ['Er geht ohne ___ Jacke raus. (seine)', 'seine'],
+    ['Ich fahre mit ___ Bus. (der)', 'dem'],
+    ['Ohne ___ Pass kannst du nicht reisen. (dein, der Pass)', 'deinen'],
+    ['Wir reisen mit ___ Freunden. (unsere, Pl.)', 'unseren']
+  ]
+},
+{
+  u: 18, name: 'Imperativ (Sie) · Modalverb sollen',
+  points: [
+    {
+      t: { uz: "Buyruq mayli: Sie shakli", ru: 'Повелительное наклонение: форма Sie', en: 'The imperative: Sie form' },
+      x: {
+        uz: "Hurmat bilan maslahat yoki iltimos qilganda: <b>fe'l + Sie</b>, fe'l gapning boshida: <b>Trinken Sie</b> viel Wasser! <b>Gehen Sie</b> zum Arzt!<br>Ajraladigan fe'lda old qo'shimcha oxirida: <b>Rufen Sie</b> mich morgen <b>an</b>!<br><b>sein</b> — noto'g'ri: <b>Seien Sie</b> pünktlich!<br><b>doch</b> va <b>mal</b> iltimosni yumshatadi: Nehmen Sie <b>doch mal</b> Heilkräuter!",
+        ru: 'Вежливый совет или просьба: <b>глагол + Sie</b>, глагол в начале: <b>Trinken Sie</b> viel Wasser! <b>Gehen Sie</b> zum Arzt!<br>У отделяемых глаголов приставка в конце: <b>Rufen Sie</b> mich morgen <b>an</b>!<br><b>sein</b> — неправильный: <b>Seien Sie</b> pünktlich!<br><b>doch</b> и <b>mal</b> смягчают просьбу: Nehmen Sie <b>doch mal</b> Heilkräuter!',
+        en: 'For polite advice or requests: <b>verb + Sie</b>, verb first: <b>Trinken Sie</b> viel Wasser! <b>Gehen Sie</b> zum Arzt!<br>Separable verbs put the prefix at the end: <b>Rufen Sie</b> mich morgen <b>an</b>!<br><b>sein</b> is irregular: <b>Seien Sie</b> pünktlich!<br><b>doch</b> and <b>mal</b> make it softer: Nehmen Sie <b>doch mal</b> Heilkräuter!'
+      },
+      ex: [
+        ['Geben Sie ihm doch diesen Tee!', "Unga shu choyni beringchi!", 'Дайте ему этот чай!', 'Why don\'t you give him this tea!'],
+        ['Bleiben Sie heute im Bett!', "Bugun to'shakda yoting!", 'Сегодня оставайтесь в постели!', 'Stay in bed today!']
+      ]
+    },
+    {
+      t: { uz: "sollen — boshqa birovning maslahati yoki topshirig'i", ru: 'sollen — совет или поручение другого человека', en: 'sollen — someone else\'s advice or instruction' },
+      x: {
+        uz: "<b>sollen</b> — «kerak» degani, lekin bu talab <b>boshqa odamdan</b> keladi (shifokor, ota-ona, o'qituvchi): Der Arzt sagt, ich <b>soll</b> viel trinken. (Shifokor ko'p suyuqlik ichishim kerakligini aytdi.)<br>Tuslanishi: ich <b>soll</b>, du <b>sollst</b>, er <b>soll</b> — birlikda <b>ich</b> va <b>er</b> bir xil, qo'shimchasiz.<br>Savolda maslahat so'raladi: <b>Was soll ich tun?</b>",
+        ru: '<b>sollen</b> — «должен», но требование исходит от <b>другого человека</b> (врача, родителей, учителя): Der Arzt sagt, ich <b>soll</b> viel trinken.<br>Спряжение: ich <b>soll</b>, du <b>sollst</b>, er <b>soll</b> — формы <b>ich</b> и <b>er</b> совпадают, без окончания.<br>В вопросе — просьба о совете: <b>Was soll ich tun?</b>',
+        en: '<b>sollen</b> means "should / be supposed to" when the demand comes <b>from someone else</b> (a doctor, parents, a teacher): Der Arzt sagt, ich <b>soll</b> viel trinken.<br>Forms: ich <b>soll</b>, du <b>sollst</b>, er <b>soll</b> — <b>ich</b> and <b>er</b> are identical, no ending.<br>In questions it asks for advice: <b>Was soll ich tun?</b>'
+      },
+      tbl: { h: ['ich', 'du', 'er / sie / es', 'wir', 'ihr', 'sie / Sie'], r: [['<b>soll</b>', '<b>sollst</b>', '<b>soll</b>', 'sollen', 'sollt', 'sollen']] },
+      ex: [
+        ['Schwester Angelika sagt, Herr Brehm soll im Bett bleiben.', "Angelika opa janob Brem to'shakda yotishi kerakligini aytadi.", 'Сестра Ангелика говорит, что господин Брем должен лежать в постели.', 'Sister Angelika says Mr Brehm should stay in bed.'],
+        ['Mein Kopf tut weh. Was soll ich machen?', "Boshim og'riyapti. Nima qilishim kerak?", 'У меня болит голова. Что мне делать?', 'My head hurts. What should I do?']
+      ],
+      tip: { uz: "<b>weh tun</b>: og'riyotgan narsa ega bo'ladi — Mein Kopf <b>tut</b> weh (birlik), meine Füße <b>tun</b> weh (ko'plik).", ru: '<b>weh tun</b>: подлежащее — то, что болит: Mein Kopf <b>tut</b> weh, meine Füße <b>tun</b> weh.', en: '<b>weh tun</b>: the body part is the subject — Mein Kopf <b>tut</b> weh, meine Füße <b>tun</b> weh.' }
+    }
+  ],
+  mc: [
+    ['___ Sie viel Tee!', ['Trinkt', 'Trink', 'Trinken', 'Trinkst'], 2],
+    ['___ Sie bitte pünktlich!', ['Sein', 'Seid', 'Sind', 'Seien'], 3],
+    ['Rufen Sie mich morgen ___!', ['ab', 'an', 'auf', 'mit'], 1],
+    ['Der Arzt sagt, ich ___ im Bett bleiben.', ['sollen', 'sollt', 'sollst', 'soll'], 3],
+    ['Was ___ wir zur Party mitbringen?', ['soll', 'sollen', 'sollt', 'sollst'], 1],
+    ['Du ___ diesen Tee trinken, sagt die Ärztin.', ['soll', 'sollen', 'sollst', 'sollt'], 2],
+    ['Mein Kopf ___ weh.', ['tue', 'tust', 'tut', 'tun'], 2],
+    ['Meine Füße ___ weh.', ['tut', 'tun', 'tue', 'tust'], 1],
+    ['Ich habe Halsschmerzen. Was hilft ___ Halsschmerzen?', ['mit', 'für', 'ohne', 'gegen'], 3],
+    ['___ Sie nicht so viel! Sie brauchen Ruhe.', ['Arbeite', 'Arbeit', 'Arbeitet', 'Arbeiten'], 3]
+  ],
+  fill: [
+    ['___ Sie zum Arzt! (gehen)', 'Gehen'],
+    ['___ Sie das Fenster auf! (aufmachen)', 'Machen'],
+    ['___ Sie bitte ruhig! (sein)', 'Seien'],
+    ['Ihr ___ mehr Sport machen, sagt der Arzt. (sollen)', 'sollt'],
+    ['Ich ___ viel Wasser trinken. (sollen)', 'soll'],
+    ['Herr Brehm ___ im Bett bleiben. (sollen)', 'soll'],
+    ['Mein Bauch tut ___.', 'weh'],
+    ['Ich habe Fieber und ___. Mein Kopf tut weh. (Kopf + Schmerzen)', 'Kopfschmerzen']
+  ]
+},
+{
+  u: 19, name: 'Präteritum war / hatte · Perfekt (nicht trennbare Verben) · un-',
+  points: [
+    {
+      t: { uz: "Präteritum: sein → war, haben → hatte", ru: 'Präteritum: sein → war, haben → hatte', en: 'Simple past: sein → war, haben → hatte' },
+      x: {
+        uz: "<b>sein</b> va <b>haben</b> o'tgan zamonda deyarli doim <b>Präteritum</b>da ishlatiladi (Perfekt emas): Früher <b>war</b> er dick. Er <b>hatte</b> einen Bart.<br>Birlikda <b>ich</b> va <b>er/sie</b> shakli bir xil: ich <b>war</b>, er <b>war</b>; ich <b>hatte</b>, er <b>hatte</b>.",
+        ru: '<b>sein</b> и <b>haben</b> в прошедшем времени почти всегда стоят в <b>Präteritum</b> (а не Perfekt): Früher <b>war</b> er dick. Er <b>hatte</b> einen Bart.<br>Формы <b>ich</b> и <b>er/sie</b> совпадают: ich <b>war</b>, er <b>war</b>; ich <b>hatte</b>, er <b>hatte</b>.',
+        en: 'In the past, <b>sein</b> and <b>haben</b> are almost always used in the <b>simple past</b> (not the perfect): Früher <b>war</b> er dick. Er <b>hatte</b> einen Bart.<br><b>ich</b> and <b>er/sie</b> forms are the same: ich <b>war</b>, er <b>war</b>; ich <b>hatte</b>, er <b>hatte</b>.'
+      },
+      tbl: { h: ['', 'sein', 'haben'], r: [['ich', '<b>war</b>', '<b>hatte</b>'], ['du', 'warst', 'hattest'], ['er / sie / es', '<b>war</b>', '<b>hatte</b>'], ['wir', 'waren', 'hatten'], ['ihr', 'wart', 'hattet'], ['sie / Sie', 'waren', 'hatten']] },
+      ex: [
+        ['Früher hatte Walter keine Brille.', "Ilgari Valterning ko'zoynagi yo'q edi.", 'Раньше у Вальтера не было очков.', "Walter didn't use to wear glasses."],
+        ['Wo wart ihr gestern?', "Kecha qayerda edinglar?", 'Где вы были вчера?', 'Where were you yesterday?']
+      ]
+    },
+    {
+      t: { uz: "Perfekt: be-, er-, ver-, ge-, ent- li fe'llar", ru: 'Perfekt: глаголы с be-, er-, ver-, ge-, ent-', en: 'Perfect: verbs with be-, er-, ver-, ge-, ent-' },
+      x: {
+        uz: "Old qo'shimchasi <b>ajralmaydigan</b> fe'llar (be-, er-, ver-, ge-, ent-, emp-, zer-, miss-) Partizip II da <b>ge-</b> olmaydi:<br>be<b>kommen</b> → hat <b>bekommen</b>, <b>er</b>kennen → hat <b>erkannt</b>, <b>ver</b>gessen → hat <b>vergessen</b>, <b>ge</b>fallen → hat <b>gefallen</b>, <b>ent</b>schuldigen → hat <b>entschuldigt</b>, <b>ge</b>hören → hat <b>gehört</b>.<br>Bu fe'llar urg'uni old qo'shimchaga emas, o'zakka oladi.",
+        ru: 'Глаголы с <b>неотделяемыми</b> приставками (be-, er-, ver-, ge-, ent-, emp-, zer-, miss-) в Partizip II не получают <b>ge-</b>:<br>bekommen → hat <b>bekommen</b>, erkennen → hat <b>erkannt</b>, vergessen → hat <b>vergessen</b>, gefallen → hat <b>gefallen</b>, entschuldigen → hat <b>entschuldigt</b>, gehören → hat <b>gehört</b>.<br>Ударение у них падает на корень, а не на приставку.',
+        en: 'Verbs with <b>inseparable</b> prefixes (be-, er-, ver-, ge-, ent-, emp-, zer-, miss-) take no <b>ge-</b> in the past participle:<br>bekommen → hat <b>bekommen</b>, erkennen → hat <b>erkannt</b>, vergessen → hat <b>vergessen</b>, gefallen → hat <b>gefallen</b>, entschuldigen → hat <b>entschuldigt</b>, gehören → hat <b>gehört</b>.<br>The stress is on the stem, not on the prefix.'
+      },
+      ex: [
+        ['Ich habe dich nicht gleich erkannt.', "Seni darrov tanimadim.", 'Я тебя не сразу узнал.', "I didn't recognise you at first."],
+        ['Mark hat sich tausendmal entschuldigt.', "Mark ming marta uzr so'radi.", 'Марк извинялся тысячу раз.', 'Mark apologised a thousand times.']
+      ]
+    },
+    {
+      t: { uz: "un- — teskari ma'no", ru: 'un- — противоположное значение', en: 'un- — the opposite meaning' },
+      x: {
+        uz: "Ko'p sifatlarga <b>un-</b> qo'shilsa, ma'no teskari bo'ladi: sympathisch → <b>un</b>sympathisch, freundlich → <b>un</b>freundlich, glücklich → <b>un</b>glücklich, interessant → <b>un</b>interessant.",
+        ru: 'Приставка <b>un-</b> даёт противоположное значение: sympathisch → <b>un</b>sympathisch, freundlich → <b>un</b>freundlich, glücklich → <b>un</b>glücklich.',
+        en: 'Adding <b>un-</b> gives the opposite: sympathisch → <b>un</b>sympathisch, freundlich → <b>un</b>freundlich, glücklich → <b>un</b>glücklich.'
+      },
+      tip: { uz: "Har bir sifatga <b>un-</b> qo'shib bo'lmaydi: «ungut» yoki «unschön»ni ishlatmang — gut ning teskarisi <b>schlecht</b>.", ru: 'Не ко всем прилагательным: вместо «ungut» говорят <b>schlecht</b>.', en: 'Not every adjective works: the opposite of gut is <b>schlecht</b>, not "ungut".' }
+    }
+  ],
+  mc: [
+    ['Früher ___ Walter dick.', ['hatte', 'ist', 'waren', 'war'], 3],
+    ['Früher ___ er einen Bart.', ['hatten', 'war', 'hat', 'hatte'], 3],
+    ['Wo ___ ihr gestern?', ['wart', 'waren', 'seid', 'war'], 0],
+    ['Gestern ___ wir keine Zeit.', ['hatten', 'haben', 'waren', 'hattet'], 0],
+    ['Ich habe dich nicht ___.', ['erkennen', 'erkennt', 'geerkannt', 'erkannt'], 3],
+    ['Mark hat das Baby im Café ___.', ['vergesst', 'vergessen', 'vergaßt', 'gevergessen'], 1],
+    ['Das Konzert hat mir sehr gut ___.', ['gegefallen', 'gefallt', 'gefällt', 'gefallen'], 3],
+    ['Er ist nicht nett zu mir. Er ist ___.', ['unfreundlich', 'infreundlich', 'nichtfreundlich', 'freundlos'], 0],
+    ['Die Nachbarn haben sich ___. Die Musik war zu laut.', ['beschwerte', 'gebeschwert', 'beschweren', 'beschwert'], 3],
+    ['___ du gestern auch auf der Party?', ['Wart', 'Bist', 'Hattest', 'Warst'], 3]
+  ],
+  fill: [
+    ['Du ___ früher lange Haare. (haben)', 'hattest'],
+    ['Wir ___ letzte Woche in Wien. (sein)', 'waren'],
+    ['___ du gestern im Kino? (sein)', 'Warst'],
+    ['Ihr ___ damals einen Hund. (haben)', 'hattet'],
+    ['Sie haben vor einem Jahr ein Baby ___. (bekommen)', 'bekommen'],
+    ['Er hat sich bei mir ___. (entschuldigen)', 'entschuldigt'],
+    ['Die Disco hat Mike ___. (gehören)', 'gehört'],
+    ['Sie ist nicht glücklich, sie ist ___.', 'unglücklich']
+  ]
+},
+{
+  u: 20, name: 'Imperativ (du / ihr) · Personalpronomen im Akkusativ',
+  points: [
+    {
+      t: { uz: "Buyruq mayli: du va ihr", ru: 'Повелительное наклонение: du и ihr', en: 'The imperative: du and ihr' },
+      x: {
+        uz: "<b>du</b> uchun: du-shakldan <b>-st</b> va olmoshni olib tashlang: du komm<b>st</b> → <b>Komm!</b>, du mach<b>st</b> → <b>Mach!</b><br>Lekin <b>a → ä</b> o'zgarishi buyruqda bo'lmaydi: du schläfst → <b>Schlaf!</b>, du fährst → <b>Fahr!</b> <b>e → i</b> esa saqlanadi: du vergisst → <b>Vergiss!</b>, du gibst → <b>Gib!</b>, du nimmst → <b>Nimm!</b><br><b>ihr</b> uchun: ihr-shakl, olmoshsiz: ihr kommt → <b>Kommt!</b><br>Noto'g'rilari: <b>Sei! / Seid!</b> va <b>Hab! / Habt!</b> Ajraladigan fe'l: <b>Räum</b> die Spülmaschine <b>aus</b>!",
+        ru: 'Для <b>du</b>: от формы du убираем <b>-st</b> и местоимение: du komm<b>st</b> → <b>Komm!</b>, du mach<b>st</b> → <b>Mach!</b><br>Но <b>a → ä</b> в императиве не бывает: du schläfst → <b>Schlaf!</b>, du fährst → <b>Fahr!</b> А <b>e → i</b> сохраняется: <b>Vergiss!</b>, <b>Gib!</b>, <b>Nimm!</b><br>Для <b>ihr</b>: форма ihr без местоимения: <b>Kommt!</b><br>Неправильные: <b>Sei! / Seid!</b>, <b>Hab! / Habt!</b> Отделяемые: <b>Räum</b> die Spülmaschine <b>aus</b>!',
+        en: 'For <b>du</b>: take the du form and drop <b>-st</b> and the pronoun: du komm<b>st</b> → <b>Komm!</b>, du mach<b>st</b> → <b>Mach!</b><br>But <b>a → ä</b> does not happen: du schläfst → <b>Schlaf!</b>, du fährst → <b>Fahr!</b> <b>e → i</b> stays: <b>Vergiss!</b>, <b>Gib!</b>, <b>Nimm!</b><br>For <b>ihr</b>: the ihr form without the pronoun: <b>Kommt!</b><br>Irregular: <b>Sei! / Seid!</b>, <b>Hab! / Habt!</b> Separable: <b>Räum</b> die Spülmaschine <b>aus</b>!'
+      },
+      tbl: { h: ['Infinitiv', 'du', 'ihr'], r: [['decken', 'Deck!', 'Deckt!'], ['schlafen', '<b>Schlaf!</b>', 'Schlaft!'], ['vergessen', '<b>Vergiss!</b>', 'Vergesst!'], ['ausräumen', 'Räum … aus!', 'Räumt … aus!'], ['sein', '<b>Sei!</b>', '<b>Seid!</b>'], ['haben', '<b>Hab!</b>', 'Habt!']] },
+      ex: [
+        ['Mach doch endlich dein Bett!', "Nihoyat o'rningni yig'ishtirsangchi!", 'Заправь уже наконец свою кровать!', 'Make your bed at last!'],
+        ['Seid nicht so faul!', "Bunchalik dangasa bo'lmanglar!", 'Не будьте такими ленивыми!', "Don't be so lazy!"]
+      ]
+    },
+    {
+      t: { uz: "Kishilik olmoshlari Akkusativ'da", ru: 'Личные местоимения в винительном падеже', en: 'Personal pronouns in the accusative' },
+      x: {
+        uz: "To'ldiruvchi bo'lib kelgan olmoshlar <b>Akkusativ</b>da: Holst du <b>mich</b> ab? Ruf <b>ihn</b> zurück!<br>Faqat <b>ich, du, er, wir, ihr</b> shakli o'zgaradi; <b>es, sie, Sie</b> o'zgarmaydi.<br>Olmosh ot o'rnini bosganda jinsiga qarang: <b>der</b> Müll → <b>ihn</b>, <b>das</b> Bad → <b>es</b>, <b>die</b> Wäsche → <b>sie</b>.",
+        ru: 'Местоимения-дополнения стоят в <b>Akkusativ</b>: Holst du <b>mich</b> ab? Ruf <b>ihn</b> zurück!<br>Меняются только <b>ich, du, er, wir, ihr</b>; <b>es, sie, Sie</b> не меняются.<br>Заменяя существительное, смотрите на род: <b>der</b> Müll → <b>ihn</b>, <b>das</b> Bad → <b>es</b>, <b>die</b> Wäsche → <b>sie</b>.',
+        en: 'Object pronouns are <b>accusative</b>: Holst du <b>mich</b> ab? Ruf <b>ihn</b> zurück!<br>Only <b>ich, du, er, wir, ihr</b> change; <b>es, sie, Sie</b> stay the same.<br>When replacing a noun, check its gender: <b>der</b> Müll → <b>ihn</b>, <b>das</b> Bad → <b>es</b>, <b>die</b> Wäsche → <b>sie</b>.'
+      },
+      tbl: { h: ['Nominativ', 'ich', 'du', 'er', 'es', 'sie', 'wir', 'ihr', 'sie / Sie'], r: [['Akkusativ', '<b>mich</b>', '<b>dich</b>', '<b>ihn</b>', 'es', 'sie', '<b>uns</b>', '<b>euch</b>', 'sie / Sie']] },
+      ex: [
+        ['Das Bad ist schmutzig. Putz es doch bitte!', "Vannaxona iflos. Uni tozalab qo'ysangchi!", 'Ванная грязная. Помой её, пожалуйста!', 'The bathroom is dirty. Please clean it!'],
+        ['Peter hat angerufen. Ruf ihn bitte zurück!', "Peter qo'ng'iroq qildi. Unga qayta qo'ng'iroq qil!", 'Звонил Петер. Перезвони ему!', 'Peter called. Please call him back!']
+      ],
+      tip: { uz: "Dativ bilan adashtirmang: <b>helfen</b> → ich helfe <b>dir</b> (Dativ), lekin <b>besuchen</b> → ich besuche <b>dich</b> (Akkusativ).", ru: 'Не путайте с Dativ: ich helfe <b>dir</b>, но ich besuche <b>dich</b>.', en: 'Don\'t mix with the dative: ich helfe <b>dir</b>, but ich besuche <b>dich</b>.' }
+    }
+  ],
+  mc: [
+    ['___ doch nicht so lange! (du, schlafen)', ['Schlaf', 'Schläf', 'Schläfst', 'Schlaft'], 0],
+    ['___ deine Hausaufgaben nicht!', ['Vergisst', 'Vergess', 'Vergesse', 'Vergiss'], 3],
+    ['Kinder, ___ bitte leise!', ['sei', 'seien', 'seid', 'sind'], 2],
+    ['Line und Melanie, ___ bitte den Tisch!', ['decken', 'deck', 'deckst', 'deckt'], 3],
+    ['Räum bitte die Spülmaschine ___!', ['aus', 'an', 'ab', 'auf'], 0],
+    ['Der Müll ist voll. Bring ___ bitte raus!', ['ihn', 'sie', 'es', 'er'], 0],
+    ['Ich komme um 10 Uhr an. Holst du ___ ab?', ['mich', 'ich', 'mein', 'mir'], 0],
+    ['Wo sind die Schlüssel? Ich finde ___ nicht.', ['ihnen', 'es', 'sie', 'ihn'], 2],
+    ['Das Bad ist schmutzig. Putz ___ bitte!', ['ihn', 'sie', 'ihm', 'es'], 3],
+    ['___ mir bitte das Salz! (du, geben)', ['Geb', 'Gibst', 'Gebt', 'Gib'], 3]
+  ],
+  fill: [
+    ['___ bitte das Fenster zu! (du, machen)', 'Mach|Mache'],
+    ['___ nicht so faul! (ihr, sein)', 'Seid'],
+    ['___ doch nicht so schnell! (du, fahren)', 'Fahr|Fahre'],
+    ['___ deinen Regenschirm mit! (du, nehmen)', 'Nimm'],
+    ['Ruf ___ bitte zurück! (er)', 'ihn'],
+    ['Wir besuchen ___ morgen, Kinder! (ihr)', 'euch'],
+    ['Besuchst du ___ am Wochenende? (wir)', 'uns'],
+    ['Die Wäsche ist nass. Häng ___ bitte auf! (die Wäsche)', 'sie']
+  ]
+},
+{
+  u: 21, name: 'Modalverben dürfen / müssen',
+  points: [
+    {
+      t: { uz: "dürfen — ruxsat, müssen — majburiyat", ru: 'dürfen — разрешение, müssen — обязанность', en: 'dürfen — permission, müssen — obligation' },
+      x: {
+        uz: "<b>dürfen</b> — «mumkin, ruxsat bor»: Hier <b>darf</b> man parken. Inkor shakli — taqiq: Hier <b>darf</b> man <b>nicht</b> rauchen (= verboten).<br><b>müssen</b> — «majbur, shart»: Man <b>muss</b> in der Bibliothek leise sein.<br>Diqqat: <b>nicht müssen</b> taqiq emas, balki «shart emas»: Am Sonntag <b>muss</b> ich <b>nicht</b> arbeiten (ishlamasam ham bo'ladi).<br>Birlikda o'zak o'zgaradi: ich <b>darf</b> / <b>muss</b>, ich va er shakli bir xil.",
+        ru: '<b>dürfen</b> — «можно, разрешено»: Hier <b>darf</b> man parken. С отрицанием — запрет: Hier <b>darf</b> man <b>nicht</b> rauchen (= verboten).<br><b>müssen</b> — «должен, обязан»: Man <b>muss</b> in der Bibliothek leise sein.<br>Внимание: <b>nicht müssen</b> — не запрет, а «не обязательно»: Am Sonntag <b>muss</b> ich <b>nicht</b> arbeiten.<br>В единственном числе меняется корень: ich <b>darf</b> / <b>muss</b>, формы ich и er совпадают.',
+        en: '<b>dürfen</b> = "may, be allowed": Hier <b>darf</b> man parken. Negated it is a ban: Hier <b>darf</b> man <b>nicht</b> rauchen (= verboten).<br><b>müssen</b> = "must, have to": Man <b>muss</b> in der Bibliothek leise sein.<br>Careful: <b>nicht müssen</b> is not a ban but "don\'t have to": Am Sonntag <b>muss</b> ich <b>nicht</b> arbeiten.<br>The singular stem changes: ich <b>darf</b> / <b>muss</b>; ich and er are identical.'
+      },
+      tbl: { h: ['', 'dürfen', 'müssen'], r: [['ich', '<b>darf</b>', '<b>muss</b>'], ['du', '<b>darfst</b>', '<b>musst</b>'], ['er / sie / man', '<b>darf</b>', '<b>muss</b>'], ['wir', 'dürfen', 'müssen'], ['ihr', 'dürft', 'müsst'], ['sie / Sie', 'dürfen', 'müssen']] },
+      ex: [
+        ['Im Flugzeug darf man nicht telefonieren.', "Samolyotda telefonda gaplashish mumkin emas.", 'В самолёте нельзя звонить по телефону.', "You mustn't make phone calls on a plane."],
+        ['Motorradfahrer müssen einen Helm tragen.', "Mototsikl haydovchilari dubulg'a kiyishi shart.", 'Мотоциклисты обязаны носить шлем.', 'Motorcyclists have to wear a helmet.'],
+        ['Im Park müssen Sie das Fahrrad schieben.', "Parkda velosipedni yetaklab yurishingiz kerak.", 'В парке велосипед нужно вести рядом.', 'In the park you have to push your bike.']
+      ],
+      tip: { uz: "<b>man</b> — «har kim, odamlar» (umumiy qoida). Fe'l er/sie kabi tuslanadi: man <b>darf</b>, man <b>muss</b>.", ru: '<b>man</b> — «все, люди» (общее правило); глагол как у er: man <b>darf</b>, man <b>muss</b>.', en: '<b>man</b> = "one, people" (a general rule); the verb is like er: man <b>darf</b>, man <b>muss</b>.' }
+    },
+    {
+      t: { uz: "Modal fe'l bilan gap tuzilishi", ru: 'Порядок слов с модальным глаголом', en: 'Word order with modal verbs' },
+      x: {
+        uz: "Modal fe'l <b>2-o'rinda</b>, asosiy fe'l <b>infinitiv</b>da gap <b>oxirida</b> (gap qavsi): Man <b>darf</b> im Bus nicht <b>essen</b>. Savolda modal fe'l birinchi: <b>Darf</b> ich hier <b>parken</b>?",
+        ru: 'Модальный глагол на <b>2-м месте</b>, смысловой — <b>инфинитив в конце</b> (рамка): Man <b>darf</b> im Bus nicht <b>essen</b>. В вопросе модальный глагол первый: <b>Darf</b> ich hier <b>parken</b>?',
+        en: 'The modal is in <b>position 2</b>, the main verb goes to the <b>end as an infinitive</b> (sentence bracket): Man <b>darf</b> im Bus nicht <b>essen</b>. In questions the modal comes first: <b>Darf</b> ich hier <b>parken</b>?'
+      },
+      ex: [
+        ['Darf ich hier parken? – Nein, das ist verboten.', "Shu yerga mashina qo'ysam bo'ladimi? – Yo'q, bu taqiqlangan.", 'Можно здесь припарковаться? – Нет, это запрещено.', 'May I park here? – No, that is forbidden.']
+      ]
+    }
+  ],
+  mc: [
+    ['Im Flugzeug ___ man nicht telefonieren. (verboten)', ['muss', 'darfst', 'darf', 'dürft'], 2],
+    ['Motorradfahrer ___ einen Helm tragen. (Pflicht)', ['muss', 'müssen', 'dürfen', 'müsst'], 1],
+    ['Ihr ___ hier nicht parken!', ['darfst', 'dürft', 'dürfen', 'darf'], 1],
+    ['Du ___ bei Rot stehen bleiben.', ['musst', 'müsst', 'muss', 'müssen'], 0],
+    ['Morgen ist Sonntag. Ich ___ nicht arbeiten. (Das ist nicht nötig.)', ['soll', 'darf', 'muss', 'will'], 2],
+    ['Auf dem Schild steht „Grillen erlaubt“. Hier ___ man grillen.', ['darf', 'dürfen', 'soll', 'muss'], 0],
+    ['Man darf im Bus nicht ___.', ['esst', 'gegessen', 'isst', 'essen'], 3],
+    ['In der Bibliothek muss man leise ___.', ['ist', 'sind', 'seid', 'sein'], 3],
+    ['___ ich das Fenster aufmachen? – Ja, klar.', ['Muss', 'Dürfen', 'Darfst', 'Darf'], 3],
+    ['Rauchen ist hier ___. Bitte gehen Sie nach draußen.', ['erlaubt', 'in Ordnung', 'verboten', 'gefährlich'], 2]
+  ],
+  fill: [
+    ['Hier ___ man nicht baden. (dürfen)', 'darf'],
+    ['Du ___ den Gurt anlegen. (müssen)', 'musst'],
+    ['Heute ist Feiertag. Wir ___ nicht arbeiten. (müssen)', 'müssen'],
+    ['___ ich hier parken? (dürfen)', 'Darf'],
+    ['Kinder, ihr ___ jetzt schlafen gehen. (müssen)', 'müsst'],
+    ['Er ___ das Fahrrad im Park schieben. (müssen)', 'muss'],
+    ['Man darf hier nicht rauchen. = Rauchen ist hier ___.', 'verboten'],
+    ['Man darf grillen. = Grillen ist ___.', 'erlaubt']
+  ]
+},
+{
+  u: 22, name: 'Komparation · Vergleiche (als / wie)',
+  points: [
+    {
+      t: { uz: "Qiyosiy va orttirma daraja", ru: 'Сравнительная и превосходная степень', en: 'Comparative and superlative' },
+      x: {
+        uz: "<b>Qiyosiy daraja</b>: sifat + <b>-er</b>: schön → schön<b>er</b>, lustig → lustig<b>er</b>.<br><b>Orttirma daraja</b>: <b>am</b> + sifat + <b>-sten</b>: am schön<b>sten</b>. Sifat <b>-d, -t, -s, -ß, -z</b> bilan tugasa: <b>-esten</b> (am ält<b>esten</b>, am kürz<b>esten</b>).<br>Qisqa sifatlarda ko'pincha <b>a/o/u → ä/ö/ü</b>: alt → <b>ä</b>lter, groß → gr<b>ö</b>ßer, jung → j<b>ü</b>nger, kurz → k<b>ü</b>rzer.<br>Noto'g'rilari: <b>gut – besser – am besten</b>, <b>gern – lieber – am liebsten</b>, <b>viel – mehr – am meisten</b>.",
+        ru: '<b>Сравнительная</b>: прилагательное + <b>-er</b>: schön → schön<b>er</b>.<br><b>Превосходная</b>: <b>am</b> + прилагательное + <b>-sten</b>: am schön<b>sten</b>. После <b>-d, -t, -s, -ß, -z</b> — <b>-esten</b> (am ält<b>esten</b>).<br>У коротких часто <b>a/o/u → ä/ö/ü</b>: alt → <b>ä</b>lter, groß → gr<b>ö</b>ßer, jung → j<b>ü</b>nger.<br>Неправильные: <b>gut – besser – am besten</b>, <b>gern – lieber – am liebsten</b>, <b>viel – mehr – am meisten</b>.',
+        en: '<b>Comparative</b>: adjective + <b>-er</b>: schön → schön<b>er</b>.<br><b>Superlative</b>: <b>am</b> + adjective + <b>-sten</b>: am schön<b>sten</b>. After <b>-d, -t, -s, -ß, -z</b> → <b>-esten</b> (am ält<b>esten</b>).<br>Short adjectives often add an umlaut: alt → <b>ä</b>lter, groß → gr<b>ö</b>ßer, jung → j<b>ü</b>nger.<br>Irregular: <b>gut – besser – am besten</b>, <b>gern – lieber – am liebsten</b>, <b>viel – mehr – am meisten</b>.'
+      },
+      tbl: { h: ['Positiv (+)', 'Komparativ (++)', 'Superlativ (+++)'], r: [['schön', 'schön<b>er</b>', 'am schön<b>sten</b>'], ['alt', '<b>ä</b>lt<b>er</b>', 'am <b>ä</b>lt<b>esten</b>'], ['groß', 'gr<b>ö</b>ß<b>er</b>', 'am gr<b>ö</b>ß<b>ten</b>'], ['gut', '<b>besser</b>', 'am <b>besten</b>'], ['gern', '<b>lieber</b>', 'am <b>liebsten</b>'], ['viel', '<b>mehr</b>', 'am <b>meisten</b>']] },
+      ex: [
+        ['Am besten sind seine Schuhe!', "Eng zo'ri — uning tuflisi!", 'Лучше всего его ботинки!', 'His shoes are the best!'],
+        ['Dein T-Shirt ist noch älter als das von Marco.', "Sening futbolkang Markonikidan ham eskiroq.", 'Твоя футболка ещё старее, чем у Марко.', "Your T-shirt is even older than Marco's."]
+      ]
+    },
+    {
+      t: { uz: "Qiyoslash: als va (genau)so … wie", ru: 'Сравнение: als и (genau)so … wie', en: 'Comparisons: als and (genau)so … wie' },
+      x: {
+        uz: "Farq bo'lsa — qiyosiy daraja + <b>als</b>: Beige mag sie <b>lieber als</b> Lila.<br>Bir xil bo'lsa — <b>(genau)so</b> + oddiy sifat + <b>wie</b>: Lila mag sie <b>genauso gern wie</b> Rosa.<br>Ko'p uchraydigan xato: «besser <s>wie</s>» — to'g'risi <b>besser als</b>.",
+        ru: 'Есть разница — сравнительная степень + <b>als</b>: Beige mag sie <b>lieber als</b> Lila.<br>Одинаково — <b>(genau)so</b> + обычная форма + <b>wie</b>: Lila mag sie <b>genauso gern wie</b> Rosa.<br>Частая ошибка: «besser <s>wie</s>» — правильно <b>besser als</b>.',
+        en: 'Different — comparative + <b>als</b>: Beige mag sie <b>lieber als</b> Lila.<br>The same — <b>(genau)so</b> + base form + <b>wie</b>: Lila mag sie <b>genauso gern wie</b> Rosa.<br>Common mistake: "besser <s>wie</s>" — correct is <b>besser als</b>.'
+      },
+      ex: [
+        ['Das Hemd gefällt ihr besser als die Hose.', "Ko'ylak unga shimdan ko'ra ko'proq yoqadi.", 'Рубашка ей нравится больше, чем брюки.', 'She likes the shirt better than the trousers.'],
+        ['Mein Mantel ist so warm wie deine Jacke.', "Mening paltom sening kurtkangdek issiq.", 'Моё пальто такое же тёплое, как твоя куртка.', 'My coat is as warm as your jacket.']
+      ]
+    }
+  ],
+  mc: [
+    ['Das Hemd gefällt mir ___ als die Hose.', ['besser', 'gut', 'am besten', 'guter'], 0],
+    ['Lila mag sie genauso gern ___ Rosa.', ['wenn', 'wie', 'als', 'dann'], 1],
+    ['Beige mag ich lieber ___ Lila.', ['als', 'wie', 'so', 'dann'], 0],
+    ['Am ___ mögen Elena und Maike Golden.', ['liebste', 'liebsten', 'lieber', 'gernsten'], 1],
+    ['Mein T-Shirt ist ___ als deins.', ['am ältesten', 'mehr alt', 'alter', 'älter'], 3],
+    ['Welches Kleid findest du am ___?', ['schönsten', 'schöner', 'schönen', 'schönste'], 0],
+    ['Berlin ist ___ als München.', ['größer', 'großer', 'mehr groß', 'am größten'], 0],
+    ['Er trinkt ___ Kaffee als ich.', ['viel', 'mehrer', 'mehr', 'am meisten'], 2],
+    ['Heute ist das Wetter genauso schlecht ___ gestern.', ['wie', 'als', 'dann', 'so'], 0],
+    ['Von allen Kostümen ist Jasmins Mütze am ___.', ['lustigeren', 'lustiger', 'lustigsten', 'lustigste'], 2]
+  ],
+  fill: [
+    ['Ich trinke ___ Tee als Kaffee. (gern)', 'lieber'],
+    ['Dieser Hut ist ___ als der Hut da. (teuer)', 'teurer'],
+    ['Am ___ gefällt mir der Mantel. (gut)', 'besten'],
+    ['Meine Schwester ist ___ als ich. (jung)', 'jünger'],
+    ['Die Jacke ist ___ als der Mantel. (kurz)', 'kürzer'],
+    ['Wer ist am ___? (klug)', 'klügsten'],
+    ['Der Rock ist genauso schön ___ das Kleid.', 'wie'],
+    ['Im Winter ist es ___ als im Sommer. (kalt)', 'kälter']
+  ]
+},
+{
+  u: 23, name: 'Konjunktion denn · Wortbildung -los',
+  points: [
+    {
+      t: { uz: "denn — chunki", ru: 'denn — потому что', en: 'denn — because' },
+      x: {
+        uz: "<b>denn</b> sababni bildiradi va ikki oddiy gapni bog'laydi. <b>denn</b> gapda «0-o'rin»da turadi, ya'ni undan keyin oddiy tartib: ega + fe'l.<br>Unser Ziel war Südtirol, <b>denn</b> dort <b>ist</b> es im März schon warm.<br><b>denn</b>dan oldin vergul qo'yiladi. <b>denn</b> bilan gap boshlanmaydi — javobda <b>Ja, denn …</b> deyish mumkin.",
+        ru: '<b>denn</b> выражает причину и соединяет два обычных предложения. <b>denn</b> стоит на «нулевом месте», после него обычный порядок: подлежащее + глагол.<br>Unser Ziel war Südtirol, <b>denn</b> dort <b>ist</b> es im März schon warm.<br>Перед <b>denn</b> ставится запятая.',
+        en: '<b>denn</b> gives a reason and links two main clauses. It sits in "position 0", so normal word order follows: subject + verb.<br>Unser Ziel war Südtirol, <b>denn</b> dort <b>ist</b> es im März schon warm.<br>Put a comma before <b>denn</b>.'
+      },
+      ex: [
+        ['Es war perfekt, denn wir hatten ein Traumwetter.', "Hammasi a'lo edi, chunki havo ajoyib edi.", 'Всё было идеально, потому что погода была чудесной.', 'It was perfect because the weather was wonderful.'],
+        ['Ich bleibe zu Hause, denn es regnet.', "Uyda qolaman, chunki yomg'ir yog'yapti.", 'Я остаюсь дома, потому что идёт дождь.', "I'm staying at home because it's raining."]
+      ],
+      tip: { uz: "Keyinchalik <b>weil</b>ni o'rganasiz — u fe'lni gap oxiriga yuboradi. <b>denn</b>da esa fe'l joyida qoladi: denn es <b>regnet</b>.", ru: 'Позже вы выучите <b>weil</b> — он отправляет глагол в конец. После <b>denn</b> глагол остаётся на месте: denn es <b>regnet</b>.', en: 'Later you will learn <b>weil</b>, which sends the verb to the end. After <b>denn</b> the verb stays put: denn es <b>regnet</b>.' }
+    },
+    {
+      t: { uz: "Ot + -los = «...siz»", ru: 'Существительное + -los = «без ...»', en: 'Noun + -los = "without ..."' },
+      x: {
+        uz: "Otga <b>-los</b> qo'shilsa, «...siz» ma'noli sifat hosil bo'ladi: die Wolke<b>n</b> → wolken<b>los</b> (bulutsiz), die Farbe → farb<b>los</b> (rangsiz), die Arbeit → arbeits<b>los</b> (ishsiz).<br>Ob-havo: <b>Es regnet. Es schneit. Es ist sonnig / windig / bewölkt / neblig.</b> Harorat: <b>Es sind 25 Grad.</b> / <b>minus 2 Grad</b>.",
+        ru: 'Суффикс <b>-los</b> образует прилагательное «без ...»: die Wolken → wolken<b>los</b> (безоблачный), die Farbe → farb<b>los</b> (бесцветный), die Arbeit → arbeits<b>los</b> (безработный).<br>Погода: <b>Es regnet. Es schneit. Es ist sonnig / windig / bewölkt / neblig.</b> Температура: <b>Es sind 25 Grad.</b>',
+        en: '<b>-los</b> makes an adjective meaning "without": die Wolken → wolken<b>los</b> (cloudless), die Farbe → farb<b>los</b> (colourless), die Arbeit → arbeits<b>los</b> (unemployed).<br>Weather: <b>Es regnet. Es schneit. Es ist sonnig / windig / bewölkt / neblig.</b> Temperature: <b>Es sind 25 Grad.</b>'
+      },
+      ex: [
+        ['Der Himmel war wolkenlos.', "Osmon bulutsiz edi.", 'Небо было безоблачным.', 'The sky was cloudless.'],
+        ['Heute ist es kühl. Es sind nur acht Grad.', "Bugun salqin. Bor-yo'g'i sakkiz daraja.", 'Сегодня прохладно. Всего восемь градусов.', "It's cool today. Only eight degrees."]
+      ]
+    }
+  ],
+  mc: [
+    ['Wir fahren ans Meer, ___ dort ist es warm.', ['aber', 'weil', 'denn', 'oder'], 2],
+    ['Ich bleibe zu Hause, denn ___.', ['regnet es', 'es regnen', 'es regnet', 'regnet'], 2],
+    ['Der Himmel ist ohne Wolken. Er ist ___.', ['wolkenlos', 'wolkig', 'bewölkt', 'unwolkig'], 0],
+    ['Die Sonne ___.', ['ist sonnig', 'scheint', 'regnet', 'schneit'], 1],
+    ['Es sind minus fünf ___.', ['Grad', 'Grade', 'Graden', 'Grads'], 0],
+    ['Hattest du einen schönen Urlaub? – Ja, ___ das Wetter war super.', ['denn', 'wenn', 'weil', 'dann'], 0],
+    ['Er hat keine Arbeit. Er ist ___.', ['arbeitslos', 'arbeitsfrei', 'ohnearbeit', 'unarbeitend'], 0],
+    ['Heute ist es sehr ___: 35 Grad!', ['kalt', 'neblig', 'heiß', 'kühl'], 2],
+    ['Man sieht nichts. Es ist sehr ___.', ['neblig', 'wolkenlos', 'warm', 'sonnig'], 0],
+    ['Im Winter ist es in Südtirol nicht so warm ___ im Sommer.', ['als', 'denn', 'wie', 'dann'], 2]
+  ],
+  fill: [
+    ['Ich trinke heißen Tee, ___ ich bin krank.', 'denn'],
+    ['ohne Farbe = ___', 'farblos'],
+    ['ohne Wolken = ___', 'wolkenlos'],
+    ['Nimm einen Regenschirm mit! Es ___. (regnen)', 'regnet'],
+    ['In den Bergen ___ es im Winter oft. (schneien)', 'schneit'],
+    ['Es gibt viel Wind. Es ist ___.', 'windig'],
+    ['Die Sonne scheint. Es ist ___.', 'sonnig'],
+    ['Wir bleiben im Hotel, denn heute ___ es ein Gewitter. (geben)', 'gibt']
+  ]
+},
+{
+  u: 24, name: 'Konjunktiv II: würde · Ordinalzahlen (Datum)',
+  points: [
+    {
+      t: { uz: "würde + infinitiv — orzu va xushmuomala taklif", ru: 'würde + инфинитив — мечты и вежливое предложение', en: 'würde + infinitive — wishes and polite offers' },
+      x: {
+        uz: "Orzu yoki istakni yumshoq aytish uchun: <b>würde</b> (2-o'rinda) + <b>infinitiv</b> (oxirida): Ich <b>würde</b> gern jeden Tag <b>feiern</b>. (Har kuni bayram qilishni xohlardim.)<br><b>am liebsten</b> — «eng ko'p xohlaganim»: Ich würde <b>am liebsten</b> nach Indien reisen.<br>Taklifda: Wir <b>würden</b> das gern mit dir feiern. Kommst du?",
+        ru: 'Чтобы мягко выразить мечту или желание: <b>würde</b> (2-е место) + <b>инфинитив</b> (в конце): Ich <b>würde</b> gern jeden Tag <b>feiern</b>.<br><b>am liebsten</b> — «больше всего хотел бы»: Ich würde <b>am liebsten</b> nach Indien reisen.<br>В приглашении: Wir <b>würden</b> das gern mit dir feiern. Kommst du?',
+        en: 'To express a wish softly: <b>würde</b> (position 2) + <b>infinitive</b> (end): Ich <b>würde</b> gern jeden Tag <b>feiern</b>.<br><b>am liebsten</b> — "most of all I would …": Ich würde <b>am liebsten</b> nach Indien reisen.<br>In invitations: Wir <b>würden</b> das gern mit dir feiern. Kommst du?'
+      },
+      tbl: { h: ['ich', 'du', 'er / sie / es', 'wir', 'ihr', 'sie / Sie'], r: [['<b>würde</b>', '<b>würdest</b>', '<b>würde</b>', 'würden', 'würdet', 'würden']] },
+      ex: [
+        ['Ich würde gern jeden Morgen spät aufstehen.', "Har kuni ertalab kech turishni xohlardim.", 'Я бы хотел каждое утро вставать поздно.', 'I would like to get up late every morning.'],
+        ['Was würdest du am liebsten machen?', "Eng ko'p nima qilishni xohlarding?", 'Что бы ты больше всего хотел сделать?', 'What would you most like to do?']
+      ],
+      tip: { uz: "<b>würde</b> (umlaut bilan) — «...gan bo'lardim». <b>wurde</b> (umlautsiz) — butunlay boshqa so'z (o'tgan zamon). Nuqtalarni unutmang!", ru: '<b>würde</b> (с умлаутом) — «бы»; <b>wurde</b> (без умлаута) — другое слово (прошедшее время).', en: '<b>würde</b> (with umlaut) = "would"; <b>wurde</b> (no umlaut) is a different word (past tense).' }
+    },
+    {
+      t: { uz: "Tartib sonlar va sana", ru: 'Порядковые числительные и дата', en: 'Ordinal numbers and dates' },
+      x: {
+        uz: "<b>1–19</b>: son + <b>-te</b>: zwei<b>te</b>, vier<b>te</b>, zehn<b>te</b>. Noto'g'rilari: <b>erste</b>, <b>dritte</b>, <b>siebte</b>, <b>achte</b>.<br><b>20 dan</b>: son + <b>-ste</b>: zwanzig<b>ste</b>, einunddreißig<b>ste</b>.<br><b>Heute ist der …</b> → <b>-te / -ste</b>: Heute ist der acht<b>e</b> Januar.<br><b>Am …</b> (qachon?) → <b>-ten / -sten</b>: <b>Am</b> acht<b>en</b> Januar. Vom acht<b>en</b> bis zum achtzehn<b>ten</b> Januar.<br>Yozuvda son nuqta bilan: <b>der 8. Januar</b>.",
+        ru: '<b>1–19</b>: число + <b>-te</b>: zwei<b>te</b>, vier<b>te</b>. Неправильные: <b>erste</b>, <b>dritte</b>, <b>siebte</b>, <b>achte</b>.<br><b>С 20</b>: число + <b>-ste</b>: zwanzig<b>ste</b>.<br><b>Heute ist der …</b> → <b>-te / -ste</b>: Heute ist der acht<b>e</b> Januar.<br><b>Am …</b> (когда?) → <b>-ten / -sten</b>: <b>Am</b> acht<b>en</b> Januar. Vom acht<b>en</b> bis zum achtzehn<b>ten</b>.<br>На письме — с точкой: <b>der 8. Januar</b>.',
+        en: '<b>1–19</b>: number + <b>-te</b>: zwei<b>te</b>, vier<b>te</b>. Irregular: <b>erste</b>, <b>dritte</b>, <b>siebte</b>, <b>achte</b>.<br><b>From 20</b>: number + <b>-ste</b>: zwanzig<b>ste</b>.<br><b>Heute ist der …</b> → <b>-te / -ste</b>: Heute ist der acht<b>e</b> Januar.<br><b>Am …</b> (when?) → <b>-ten / -sten</b>: <b>Am</b> acht<b>en</b> Januar. Vom acht<b>en</b> bis zum achtzehn<b>ten</b>.<br>Written with a full stop: <b>der 8. Januar</b>.'
+      },
+      tbl: { h: ['', 'Heute ist der …', 'am …'], r: [['1.', '<b>erste</b>', '<b>ersten</b>'], ['3.', '<b>dritte</b>', '<b>dritten</b>'], ['7.', '<b>siebte</b>', '<b>siebten</b>'], ['8.', '<b>achte</b>', '<b>achten</b>'], ['16.', 'sechzehn<b>te</b>', 'sechzehn<b>ten</b>'], ['20.', 'zwanzig<b>ste</b>', 'zwanzig<b>sten</b>'], ['31.', 'einunddreißig<b>ste</b>', 'einunddreißig<b>sten</b>']] },
+      ex: [
+        ['Die Party ist am sechzehnten Oktober.', "Ziyofat o'n oltinchi oktyabrda.", 'Вечеринка шестнадцатого октября.', 'The party is on the sixteenth of October.'],
+        ['Heute ist der erste Mai.', "Bugun birinchi may.", 'Сегодня первое мая.', 'Today is the first of May.']
+      ]
+    }
+  ],
+  mc: [
+    ['Ich ___ gern eine Weltreise machen.', ['würde', 'würdest', 'würden', 'wurde'], 0],
+    ['Was ___ du am liebsten jeden Tag machen?', ['würdet', 'würde', 'würdest', 'wirst'], 2],
+    ['Wir ___ das gern mit dir feiern.', ['würde', 'würdet', 'wurden', 'würden'], 3],
+    ['Heute ist der ___ Mai. (1.)', ['einste', 'ersten', 'erste', 'erster'], 2],
+    ['Die Party ist am ___ Oktober. (16.)', ['sechzehnen', 'sechzehnten', 'sechzehnte', 'sechzehnsten'], 1],
+    ['Mein Geburtstag ist am ___ März. (3.)', ['dritte', 'dreiten', 'dritten', 'drittem'], 2],
+    ['Weihnachten ist am ___ Dezember. (25.)', ['fünfundzwanzigste', 'fünfundzwanzigsten', 'fünfundzwanzigten', 'fünfundzwanzigen'], 1],
+    ['Der Kurs geht vom ersten ___ zum zehnten Juli.', ['in', 'an', 'bis', 'nach'], 2],
+    ['Am ___ würde ich jetzt schlafen.', ['gernsten', 'liebsten', 'besten', 'lieber'], 1],
+    ['Du hast die Prüfung bestanden? Herzlichen ___!', ['Wunsch', 'Gratulieren', 'Glückwunsch', 'Glück'], 2]
+  ],
+  fill: [
+    ['___ ihr gern ans Meer fahren? (würde)', 'Würdet'],
+    ['Sie ___ gern Ärztin werden. (würde, sie = Sg.)', 'würde'],
+    ['Heute ist der ___ Januar. (7.)', 'siebte'],
+    ['Am ___ Juni habe ich Geburtstag. (8.)', 'achten'],
+    ['Silvester ist am ___ Dezember. (31.)', 'einunddreißigsten'],
+    ['Heute ist der ___ Februar. (20.)', 'zwanzigste'],
+    ['Frohe ___! (25. Dezember)', 'Weihnachten'],
+    ['Isabella hat die Prüfung ___. (bestehen, Perfekt)', 'bestanden']
+  ]
+}
+];

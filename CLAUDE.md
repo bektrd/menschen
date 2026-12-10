@@ -53,14 +53,15 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - **Parol tiklash**: email yo'q, shuning uchun "Parolni unutdingizmi?" admin Telegram'iga yo'naltiradi (`site_settings.support_telegram`). Admin `admin_set_password` bilan yangi parol qo'yadi (≥6 belgi); eski parolni hech kim ko'ra olmaydi.
 
 ## Holat va keyingi ishlar
-- Tayyor: 357 so'z (12 dars, uz/ru/en tarjimalar), 3 tilli UI, test sozlamalari, xatolar ustida ishlash, natijalar, reyting, admin panel (rol, belgi, premium muddati, natijalarni o'chirish).
+- Tayyor: A1.1 — 357 so'z (Lektion 1–12), A1.2 — 452 so'z (Lektion 13–24, Arbeitsbuch "Lernwortschatz" + Kursbuch Bildlexikon), ikkala kitob grammatikasi (24 mavzu), 3 tilli UI, test sozlamalari, xatolar ustida ishlash, natijalar, reyting, admin panel (rol, belgi, premium muddati, natijalarni o'chirish).
 - Tarjimalar Claude tomonidan yozilgan, to'liq tekshirilmagan.
-- Keyingi: premium nimani ochishini hal qilish; Arbeitsbuch so'zlarini qo'shish; admin panelini 3 tilga o'tkazish; foydalanuvchini o'chirish (Edge Function kerak).
+- Keyingi: premium nimani ochishini hal qilish; admin panelini 3 tilga o'tkazish; foydalanuvchini o'chirish (Edge Function kerak).
 
 ## Darsliklar (Wortschatz bo'limlari)
 - `vocab.js` boshida `window.BOOKS` ro'yxati bor: `{ id: 'a1.1', name: 'Menschen', level: 'A1.1' }`. `soon: true` bo'lsa, kartochka "Tez orada" bo'lib turadi va ochilmaydi.
 - Yangi darslik qo'shish: `BOOKS` dagi yozuvdan `soon` ni olib tashlang, so'zlarni `VOCAB` oxiriga yangi `id` bilan va `"b": "a1.2"` bilan qo'shing. `b` yo'q so'zlar birinchi darslikka tegishli.
-- Dars mavzulari (`TT`) faqat birinchi darslik uchun. Boshqa darsliklar uchun `BOOKS` yozuviga `topics: { uz: {13: '...'}, ru: {...}, en: {...} }` qo'shing.
+- Dars mavzulari (`TT`) faqat birinchi darslik uchun. Boshqa darsliklar uchun `BOOKS` yozuviga `topics: { uz: {13: '...'}, ru: {...}, en: {...} }` qo'shing (A1.2 da bor).
+- A1.2 (`"b": "a1.2"`, id 358–809): darslar raqami kitobdagidek 13–24. Bir xil ma'noli ikki so'z (masalan `Rezept` — taom va shifokor retsepti) `de` qatorida qavsdagi izoh bilan ajratilgan.
 - Yo'llar: `#/vocab` darsliklar ro'yxati, `#/vocab/<id>` test sozlamalari, `#/vocab/<id>/m` faqat xatolar, `#/words/<id>` so'zlar ro'yxati.
 
 ## Akkaunt qoidalari (account.sql)
@@ -73,7 +74,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 ## Grammatika (grammar.js)
 - `window.GRAMMAR['a1.1'] = [{ u, name, points: [{ t, x, tbl, ex, tip }], mc, fill }]`. Tushuntirish va mashqlar mustaqil yozilgan (kitobdan ko'chirilmagan).
 - `t / x / tip` = `{ uz, ru, en }` (HTML: `<b>`, `<i>`, `<br>`). `ex` = `[nemischa, uz, ru, en]`. `tbl` = `{ h: [...], r: [[...]] }`.
-- `mc`: `[savol_bilan_'___', [variantlar], to'g'ri_indeks]`. `fill`: `[savol, 'javob|muqobil_javob']` (umlaut o'rniga ae/oe/ue ham qabul qilinadi).
+- `mc`: `[savol_bilan_'___', [variantlar], to'g'ri_indeks]`. Mashq sahifasi variantlarni aralashtirmaydi — to'g'ri javobni har xil o'ringa qo'ying (A1.2 da 4 ta variant, o'rtadan yuqori qiyinlik). `fill`: `[savol, 'javob|muqobil_javob']` (umlaut o'rniga ae/oe/ue ham qabul qilinadi).
 - Yangi darslik grammatikasi: `GRAMMAR['a1.2'] = [...]` qo'shing va `BOOKS` dagi `soon` ni olib tashlang.
 - Yo'llar: `#/grammar` darsliklar, `#/grammar/<id>` lektionlar, `#/grammar/<id>/<u>` qoida + mashqlar (A: tanlash, B: to'ldirish, C: test).
 - Test natijasi `attempts` ga `mode: 'grammar'`, `direction: <kitob id>`, `units: 'A1.1 · L6'` bilan saqlanadi; `answers` ichida `{ d: 'g', q, a, g, ok }`.
@@ -155,6 +156,8 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Test variantlari bir mavzudan olinadi: "der Donnerstag" uchun boshqa hafta kunlari, "der Schinken" uchun ovqatlar va hokazo. Wortschatz testi, Lesen testi, Arena va Lesen'dagi bo'shliqli mashqlar shu qoidaga amal qiladi.
 - `CATS`: toifa → so'z bosh shakllari (artiklsiz, kichik harf). Otlar artiklsiz yoziladi, fe'l, sifat va iboralar oldidan `~` qo'yiladi (masalan `~rot`, `~guten tag`).
 - `pickWrong(w, pools, n, key)`: avval shu toifadan, keyin shu so'z turkumidan (ot, fe'l, ibora), oxirida istalgan so'zdan tanlaydi. `pools` — avval tanlangan darslar, keyin butun kitob.
+- So'zda `c` maydoni bo'lsa (A1.2), toifa shu yerdan olinadi, `CATS` ga qaralmaydi. `g` — sinonim guruhi: bir guruhdagi so'zlar (Müll/Abfall, Doktor/Arzt, Frühjahr/Frühling…) bir-biriga variant bo'lib chiqmaydi.
+- `pickWrong` bir xil bosh so'zli yoki biror tilda tarjimasi bir xil (katta-kichik harf, umlautga qaramay) so'zni variantga qo'ymaydi — bitta savolda ikkita to'g'ri javob bo'lmasligi uchun.
 - Yangi so'z qo'shilsa va u hech qaysi toifaga tushmasa, u o'z turkumi (ot yoki fe'l) bo'yicha guruhlanadi. Yaxshiroq natija uchun uni `CATS` dagi mos qatorga ham yozing.
 - Tarjimalar: o'zbekchasida ruscha yoki kam tushuniladigan so'z ishlatmang (masalan "jambon", "vetchina" o'rniga "dudlangan go'sht"). Kerak bo'lsa ruscha so'zni qavsda bering.
 
