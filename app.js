@@ -1168,7 +1168,7 @@ async function admin() {
   <label>"🐞 Xatolik haqida xabar" uchun Telegram manzili <small class="mute">(bo'sh qolsa, yuqoridagisi ishlatiladi)</small><input type="text" id="sRp" placeholder="https://t.me/username yoki @username" value="${esc(stv.report_telegram || '')}"></label>
   <p class="row" style="gap:10px"><button id="sSave">Saqlash</button><span id="sMsg"></span></p></div>
   <div class="card" id="bc"><h2>📣 Bot orqali xabar</h2><p class="mute" style="margin-top:-6px;font-size:.9rem">Mini App'ni ochgan va ruxsat bergan foydalanuvchilarga @bot nomidan xabar yuboriladi. <span id="bcN"></span></p>
-  <label>Bot token <small class="mute">(BotFather → /mybots → bot → API Token). Faqat shu brauzerda, shu oyna yopilguncha turadi — hech qayerga saqlanmaydi.</small><input type="password" id="bcTok" autocomplete="off" placeholder="123456789:AA..." spellcheck="false"></label>
+  <label>Bot token <small class="mute">(BotFather → /mybots → bot → API Token). Faqat shu brauzer oynasida vaqtincha turadi, oyna yopilganda o'chadi. Bazaga va saytga saqlanmaydi.</small><input type="password" id="bcTok" autocomplete="off" placeholder="123456789:AA..." spellcheck="false"></label>
   <label>Xabar matni <small class="mute">(&lt;b&gt;qalin&lt;/b&gt;, &lt;i&gt;qiya&lt;/i&gt; ishlatsa bo'ladi)</small><textarea id="bcTxt" rows="5" maxlength="4000" placeholder="🎉 Bot yangilandi! ..."></textarea></label>
   <p class="row" style="gap:10px"><button type="button" class="alt" id="bcTest">🧪 O'zimga sinash</button><button type="button" id="bcAll">📣 Hammaga yuborish</button></p>
   <div class="bar" id="bcBar" hidden><i style="width:0%"></i></div><p id="bcMsg" style="margin:6px 0 0"></p></div>`;
