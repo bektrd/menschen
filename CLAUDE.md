@@ -169,6 +169,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
   - maxfiy qiymatlar (Supabase Secrets): `TG_BOT_TOKEN`, `TG_WEBHOOK_SECRET`;
   - "Verify JWT" O'CHIRILGAN, chunki Telegram Supabase tokenini yubormaydi; himoya `X-Telegram-Bot-Api-Secret-Token` sarlavhasi bilan.
 - Webhook: `https://api.telegram.org/bot<TOKEN>/setWebhook?url=https://<loyiha>.supabase.co/functions/v1/tg-bot&secret_token=<TG_WEBHOOK_SECRET>&allowed_updates=["message","my_chat_member"]`.
+- Deploy: Supabase'da funksiya `quick-endpoint` nomi bilan deploy qilingan, webhook URL: https://vgejkqblgeolqspevods.supabase.co/functions/v1/quick-endpoint (kod esa repoda `supabase/functions/tg-bot/index.ts` da turadi). Kodni o'zgartirsangiz, Supabase'dagi `quick-endpoint` ga ham qayta deploy qiling.
 - Admin panel → "📣 Bot orqali xabar": bot token faqat admin brauzerida (`sessionStorage`) turadi, saytda va bazada saqlanmaydi. Xabar brauzerdan to'g'ridan-to'g'ri `api.telegram.org/sendMessage` ga, sekundiga ~20 tadan ketadi. HTML (`<b>`, `<i>`) ishlaydi.
 - Botni bloklaganlar (403) ro'yxatda belgilanadi va keyingi yuborishlarda o'tkazib yuboriladi. Qayta /start bossa, avtomatik qaytadi.
 - Ma'lum cheklov: `tg_register` Mini App yuborgan Telegram ID'ni tekshirmaydi. Tuzatish uchun initData imzosini `tg-bot` da tekshirish kerak.
