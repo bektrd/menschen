@@ -14,6 +14,7 @@ create table if not exists public.tg_users(
 );
 alter table public.tg_users enable row level security;
 revoke all on public.tg_users from anon, authenticated;
+grant select, insert, update on public.tg_users to service_role;  -- tg-bot (Edge Function) yozishi uchun
 
 -- Mini App ochilganda: shu Telegram akkaunti sayt akkauntiga bog'lanadi
 create or replace function public.tg_register(p_id bigint, p_username text, p_first text, p_allowed boolean)
