@@ -410,6 +410,15 @@ if (TG) {
     if (/^https:\/\/t\.me\//.test(h)) { e.preventDefault(); try { TG.openTelegramLink(h) } catch { location.href = h } }
     else if (/^https?:/.test(h) && a.target == '_blank') { e.preventDefault(); try { TG.openLink(h) } catch { open(h) } } }, true);
 }
+// bot xabarlari uchun: Mini App'ni ochgan foydalanuvchi ro'yxatga yoziladi (bot yangiliklarini olishi uchun)
+async function tgRegister() {
+  if (!TG || !SB || !ME) return; const u = TG.initDataUnsafe && TG.initDataUnsafe.user; if (!u || !u.id) return;
+  const k = 'mz_tgreg_' + u.id; try { if (Date.now() - (+localStorage.getItem(k) || 0) < 3 * 864e5) return } catch { }
+  const reg = ok => SB.rpc('tg_register', { p_id: u.id, p_username: u.username || '', p_first: u.first_name || '', p_allowed: ok }).then(r => { if (!r.error) try { localStorage.setItem(k, Date.now()) } catch { } });
+  let wa = null; try { wa = localStorage.getItem('mz_tgwa') } catch { }
+  if (wa == null && tgV('6.9')) { try { TG.requestWriteAccess(ok => { try { localStorage.setItem('mz_tgwa', ok ? '1' : '0') } catch { } reg(!!ok) }) } catch { reg(true) } }
+  else reg(wa != '0');
+}
 function tgBack() { if (!TG) return; try { $('#crumb a') ? TG.BackButton.show() : TG.BackButton.hide() } catch { } }
 const shareLink = c => TG_APP ? `${TG_APP}?startapp=${c}` : `${location.origin}${location.pathname}#/live/${c}`;
 function shareRoom(c) { const u = `https://t.me/share/url?url=${encodeURIComponent(shareLink(c))}&text=${encodeURIComponent(t('liveShareTxt', { c: c.slice(0, 3) + ' ' + c.slice(3) }))}`;
@@ -449,7 +458,7 @@ function authView(reg) {
     if (p.length < 6) return $('#err').textContent = t('pwShort');
     if (reg && p != $('#p2').value) return $('#err').textContent = t('pwMismatch');
     const go = $('#f .go'); go.disabled = true; $('#err').textContent = ''; busy(1, reg ? t('creating') : t('signingIn'), true);
-    try { await (reg ? DB.signUp(u, p) : DB.signIn(u, p)); await DB.init(); busy(0); let nx = '#/'; try { nx = sessionStorage.getItem('mz_next') || '#/'; sessionStorage.removeItem('mz_next') } catch { } history.replaceState(null, '', location.pathname + location.search + nx); route(); pollUnread() } catch (x) { busy(0); go.disabled = false;
+    try { await (reg ? DB.signUp(u, p) : DB.signIn(u, p)); await DB.init(); busy(0); let nx = '#/'; try { nx = sessionStorage.getItem('mz_next') || '#/'; sessionStorage.removeItem('mz_next') } catch { } history.replaceState(null, '', location.pathname + location.search + nx); route(); pollUnread(); tgRegister() } catch (x) { busy(0); go.disabled = false;
       if (x.message == t('regDone')) { REGDONE = u; location.hash = '#/login'; return }   // kirish sahifasi xabarni ko'rsatadi
       $('#err').textContent = x.message }
   };
@@ -1157,8 +1166,14 @@ async function admin() {
   ${list.map(p => { const at = g[p.id] || [], sm = summary(at); return `<tr data-n="${esc(p.username)}"><td>${onDot(p.last_active)}<a href="#/admin/user/${p.id}" style="color:var(--ink)">${nameHtml(p)}</a>${p.blocked ? '<span class="tag" style="background:var(--bad)">bloklangan</span>' : ''}</td><td>${ago(p.last_active)}</td><td>${fmtD(p.created)}</td><td>${sm.tests}</td><td>${dur(totalSec(at))}</td><td>${sm.acc}%</td><td>${sm.mistakes}</td><td style="white-space:nowrap"><a href="#/u/${encodeURIComponent(p.username)}">Profil</a> · <a href="#/admin/user/${p.id}">Statistika</a></td></tr>` }).join('')}</table></div></div>
   <div class="card"><h2>Sozlamalar</h2><label>"Parolni unutdingizmi?" tugmasi uchun Telegram manzili<input type="text" id="sTg" placeholder="https://t.me/username yoki @username" value="${esc(stv.support_telegram || '')}"></label>
   <label>"🐞 Xatolik haqida xabar" uchun Telegram manzili <small class="mute">(bo'sh qolsa, yuqoridagisi ishlatiladi)</small><input type="text" id="sRp" placeholder="https://t.me/username yoki @username" value="${esc(stv.report_telegram || '')}"></label>
-  <p class="row" style="gap:10px"><button id="sSave">Saqlash</button><span id="sMsg"></span></p></div>`;
+  <p class="row" style="gap:10px"><button id="sSave">Saqlash</button><span id="sMsg"></span></p></div>
+  <div class="card" id="bc"><h2>📣 Bot orqali xabar</h2><p class="mute" style="margin-top:-6px;font-size:.9rem">Mini App'ni ochgan va ruxsat bergan foydalanuvchilarga @bot nomidan xabar yuboriladi. <span id="bcN"></span></p>
+  <label>Bot token <small class="mute">(BotFather → /mybots → bot → API Token). Faqat shu brauzerda, shu oyna yopilguncha turadi — hech qayerga saqlanmaydi.</small><input type="password" id="bcTok" autocomplete="off" placeholder="123456789:AA..." spellcheck="false"></label>
+  <label>Xabar matni <small class="mute">(&lt;b&gt;qalin&lt;/b&gt;, &lt;i&gt;qiya&lt;/i&gt; ishlatsa bo'ladi)</small><textarea id="bcTxt" rows="5" maxlength="4000" placeholder="🎉 Bot yangilandi! ..."></textarea></label>
+  <p class="row" style="gap:10px"><button type="button" class="alt" id="bcTest">🧪 O'zimga sinash</button><button type="button" id="bcAll">📣 Hammaga yuborish</button></p>
+  <div class="bar" id="bcBar" hidden><i style="width:0%"></i></div><p id="bcMsg" style="margin:6px 0 0"></p></div>`;
   $('#q').oninput = e => { const v = e.target.value.trim().toLowerCase(); document.querySelectorAll('#ut tr[data-n]').forEach(r => r.hidden = v && !r.dataset.n.includes(v)) };
+  bindBroadcast();
   $('#sSave').onclick = async () => {
     const fix = v => { v = v.trim(); return /^@?[A-Za-z0-9_]{5,32}$/.test(v) ? 'https://t.me/' + v.replace('@', '') : v };
     const a = fix($('#sTg').value), b = fix($('#sRp').value), m = $('#sMsg');
@@ -1176,6 +1191,32 @@ function unitBars(att, book) {
 }
 const mmss = s => { s = Math.round(s || 0); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` };
 const kindOf = a => a.mode == 'grammar' ? 'Grammatika testi' : a.mode == 'lesen' ? 'Lesen · lug\'at' : `${a.mode == 'type' ? 'Yozma' : 'Variantli'} · ${esc((a.direction || '').split(':')[0].toUpperCase())}`;
+// --- bot orqali xabar yuborish (token faqat admin brauzerida) ---
+function bindBroadcast() {
+  const tok = $('#bcTok'), txt = $('#bcTxt'), msg = (h, c = '') => { $('#bcMsg').className = c; $('#bcMsg').innerHTML = h };
+  try { tok.value = sessionStorage.getItem('mz_bctok') || '' } catch { } tok.oninput = () => { try { sessionStorage.setItem('mz_bctok', tok.value.trim()) } catch { } };
+  SB.rpc('tg_stats').then(r => { if (!r.error && $('#bcN')) $('#bcN').textContent = `Ro'yxatda: ${r.data.active} kishi` + (r.data.blocked ? ` (${r.data.blocked} tasi botni bloklagan)` : '') + '.'; else if (r.error && $('#bcN')) $('#bcN').textContent = '⚠️ tg.sql hali ishga tushirilmagan.' });
+  const send = async (id, text) => { const body = new URLSearchParams({ chat_id: id, text, parse_mode: 'HTML', disable_web_page_preview: 'true' });
+    try { const r = await fetch(`https://api.telegram.org/bot${tok.value.trim()}/sendMessage`, { method: 'POST', body }); const j = await r.json(); return j.ok ? 'ok' : (j.error_code == 403 ? 'blocked' : j.error_code == 401 || j.error_code == 404 ? 'token' : j.error_code == 400 && /parse/i.test(j.description) ? 'html' : j.error_code == 429 ? 'wait:' + ((j.parameters && j.parameters.retry_after) || 3) : 'err:' + j.description) }
+    catch { return 'net' } };
+  const check = () => { if (!/^\d{6,}:[\w-]{30,}$/.test(tok.value.trim())) { msg("Bot token noto'g'ri ko'rinishda. BotFather'dan to'liq nusxa oling.", 'bad'); return false } if (!txt.value.trim()) { msg('Xabar matnini yozing.', 'bad'); return false } return true };
+  const why = r => r == 'token' ? "Bot token noto'g'ri." : r == 'html' ? "Matndagi HTML belgilarida xato bor (masalan, yopilmagan &lt;b&gt;)." : r == 'net' ? "Telegram'ga ulanib bo'lmadi. Internetni tekshiring." : r == 'blocked' ? 'Siz botni bloklagansiz yoki unga /start bosmagansiz.' : esc(r.replace(/^err:/, ''));
+  $('#bcTest').onclick = async () => { if (!check()) return; const me = await SB.rpc('tg_my_id'); if (me.error || !me.data) return msg("Sizning Telegram akkauntingiz hali ro'yxatda yo'q: telefoningizda botdagi Mini App'ni oching va xabarlarga ruxsat bering.", 'bad');
+    const r = await withBusy(send(me.data, txt.value.trim())); r == 'ok' ? msg('✔ Sinov xabari sizga yuborildi. Telegram\'ni tekshiring.', 'ok') : msg('Xato: ' + why(r), 'bad') };
+  $('#bcAll').onclick = async () => { if (!check()) return; const L = await SB.rpc('tg_targets'); if (L.error) return msg('Xato: ' + esc(L.error.message), 'bad'); const xs = L.data || [];
+    if (!xs.length) return msg("Ro'yxat hali bo'sh.", 'bad'); if (!(await ask(`Xabar ${xs.length} kishiga yuborilsinmi?`))) return;
+    const btn = $('#bcAll'), bar = $('#bcBar'); btn.disabled = $('#bcTest').disabled = true; bar.hidden = false; let ok = 0, fail = 0; const blk = [];
+    for (let i = 0; i < xs.length; i++) {
+      let r = await send(xs[i].tg_id, txt.value.trim());
+      if (r.startsWith('wait:')) { await new Promise(z => setTimeout(z, (+r.slice(5) + 1) * 1000)); r = await send(xs[i].tg_id, txt.value.trim()) }
+      if (r == 'token' || r == 'html') { msg('Xato: ' + why(r) + ` Yuborish to'xtatildi (${ok} ta yuborilgan edi).`, 'bad'); break }
+      r == 'ok' ? ok++ : (fail++, r == 'blocked' && blk.push(xs[i].tg_id));
+      bar.querySelector('i').style.width = Math.round(100 * (i + 1) / xs.length) + '%'; msg(`Yuborilmoqda… ${i + 1} / ${xs.length}`);
+      await new Promise(z => setTimeout(z, 45));   // Telegram cheklovi: sekundiga ~30 ta xabar
+    }
+    if (blk.length) await SB.rpc('tg_mark_blocked', { p_ids: blk });
+    btn.disabled = $('#bcTest').disabled = false; if (!/to'xtatildi/.test($('#bcMsg').textContent)) msg(`✔ Tayyor: ${ok} kishiga yuborildi` + (fail ? `, ${fail} tasiga yetmadi` + (blk.length ? ` (${blk.length} tasi botni bloklagan — ro'yxatdan chiqarildi)` : '') : '') + '.', 'ok') };
+}
 async function adminUser(id) {
   if (!ADMIN) return location.hash = '#/';
   if (!ADM) try { await withBusy(loadAdm()) } catch (e) { return location.hash = '#/admin' }
@@ -1399,4 +1440,4 @@ function route() {
   else if (r == 'msg') (p == 's' ? msgThread('support') : p == 'u' && q ? msgThread('dm', q) : p == 'a' && q && ADMIN ? msgThread('inbox', q) : msgInbox()); else if (r == 'u') profile(p); else if (r == 'me') profile(ME, p == 'pw'); else home();
 }
 window.addEventListener('hashchange', route);
-TR.init(); busy(1); DB.init().then(() => { busy(0); try { const nx = ME && sessionStorage.getItem('mz_next'); if (nx) { sessionStorage.removeItem('mz_next'); history.replaceState(null, '', location.pathname + location.search + nx) } } catch { } route(); pollUnread() }).catch(e => { busy(0); throw e }).catch(e => app.innerHTML = '<div class="card bad">Xato: ' + esc(e.message) + '</div>');
+TR.init(); busy(1); DB.init().then(() => { busy(0); try { const nx = ME && sessionStorage.getItem('mz_next'); if (nx) { sessionStorage.removeItem('mz_next'); history.replaceState(null, '', location.pathname + location.search + nx) } } catch { } route(); pollUnread(); tgRegister() }).catch(e => { busy(0); throw e }).catch(e => app.innerHTML = '<div class="card bad">Xato: ' + esc(e.message) + '</div>');

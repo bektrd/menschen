@@ -157,3 +157,9 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - `pickWrong(w, pools, n, key)`: avval shu toifadan, keyin shu so'z turkumidan (ot, fe'l, ibora), oxirida istalgan so'zdan tanlaydi. `pools` — avval tanlangan darslar, keyin butun kitob.
 - Yangi so'z qo'shilsa va u hech qaysi toifaga tushmasa, u o'z turkumi (ot yoki fe'l) bo'yicha guruhlanadi. Yaxshiroq natija uchun uni `CATS` dagi mos qatorga ham yozing.
 - Tarjimalar: o'zbekchasida ruscha yoki kam tushuniladigan so'z ishlatmang (masalan "jambon", "vetchina" o'rniga "dudlangan go'sht"). Kerak bo'lsa ruscha so'zni qavsda bering.
+
+## Bot orqali xabar (tg.sql)
+- Mini App ochilganda (`tgRegister`) Telegram foydalanuvchisi `tg_users` jadvaliga yoziladi va sayt akkauntiga bog'lanadi. Bir marta Telegram'ning "xabar yuborishga ruxsat" oynasi (`requestWriteAccess`) chiqadi.
+- Admin panel → "📣 Bot orqali xabar": bot token faqat admin brauzerida (`sessionStorage`, oyna yopilguncha) turadi, saytda va bazada SAQLANMAYDI. Xabar brauzerdan to'g'ridan-to'g'ri `api.telegram.org/sendMessage` ga, sekundiga ~20 tadan yuboriladi. HTML (`<b>`, `<i>`) ishlaydi.
+- Botni bloklaganlar (403) `tg_mark_blocked` bilan ro'yxatdan chiqariladi; ular Mini App'ni qayta ochsa, yana qo'shiladi.
+- Bot tokenni hech qachon koddga, config.js ga yoki repoga yozmang.
