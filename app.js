@@ -513,6 +513,72 @@ function words() {
   <div class="card"><div class="tw"><table>${ws.map(w => `<tr><td class="mute">L${w.u}</td><td>${w.e}</td><td><b>${esc(w.de)}</b></td><td>${esc(w[S.lang])}</td></tr>`).join('')}</table></div></div>`;
   bindPick(() => words(), () => { });
 }
+/* ---------- so'z toifalari: variantlar bir mavzudan bo'lsin (masalan, "der Donnerstag" — 4 ta hafta kuni) ----------
+   Kalit — so'zning bosh shakli (artiklsiz, kichik harf). Otlar artiklsiz, qolganlari (fe'l, sifat, ibora) "~" bilan.
+   Ro'yxatda yo'q so'z uchun turkum bo'yicha guruh olinadi: ot, fe'l, ibora yoki boshqa. Yangi so'z qo'shilsa, kerak bo'lsa shu yerga ham yozing. */
+const CATS = {
+  weekday: 'montag,dienstag,mittwoch,donnerstag,freitag,samstag,sonntag',
+  daytime: 'morgen,vormittag,mittag,nachmittag,abend,nacht',
+  month: 'januar,februar,märz,april,mai,juni,juli,august,september,oktober,november,dezember',
+  season: 'frühling,sommer,herbst,winter',
+  timeu: 'jahr,monat,woche,tag,stunde,minute,uhr,tageszeit,jahreszeit,wochenende,zeit,viertel,~halb sechs',
+  number: '~eins,~zwei,~drei,~vier,~fünf,~sechs,~sieben,~acht,~neun,~zehn,~zwanzig,~hundert,million',
+  color: '~rot,~blau,~gelb,~grün,~schwarz,~weiß,~braun,~orange,~grau,~hell-,~dunkel-',
+  family: 'mutter,vater,eltern,bruder,schwester,geschwister,sohn,tochter,großvater,großmutter,großeltern,onkel,tante,enkel,enkelin,oma,opa,mama,papa,ehemann,ehefrau,ehepaar,kind',
+  people: 'herr,frau,mann,dame,freund,kollege,chef,kunde,geschäftspartner,junge,mädchen,deutsche,team',
+  job: 'lehrer,lehrerin,student,schüler,arzt,ingenieur,journalist,schauspieler,kellner,architekt,sekretärin,friseur,verkäufer',
+  country: 'deutschland,österreich,schweiz,frankreich,italien,spanien,polen,indien,~deutschland,~österreich',
+  geo: 'land,hauptstadt,stadt,norden,osten,süden,westen,mitte,~süd-,~nord-',
+  lang: '~deutsch,~englisch,~russisch,~französisch,~spanisch,~italienisch',
+  study: 'sprache,fremdsprache,buchstabe,alphabet,fehler,beispiel,hausaufgabe,deutschkurs,perfekt,kurs,intensivkurs,test,übung,diktat,text,unterricht,schule,grundschule,klasse,mathematik,buch,brief',
+  data: 'familie,beruf,name,vorname,familienname,familienstand,alter,telefonnummer,nummer,zahl,adresse,straße,postleitzahl,geburtsort,wohnort,anmeldung,formular,visitenkarte',
+  status: '~verheiratet,~ledig,~geschieden,~verwitwet,~schwanger,~geboren',
+  furniture: 'tisch,stuhl,schrank,bett,sofa,sessel,teppich,kühlschrank,herd,lampe,fernseher,schreibtisch,badewanne,dusche,regal',
+  room: 'wohnung,zimmer,küche,bad,flur,toilette,balkon,wohnzimmer,haus,garten,garage,apartment,raum,stock,kinderzimmer',
+  adj: '~gut,~groß,~klein,~lang,~schön,~hässlich,~modern,~praktisch,~teuer,~billig,~günstig,~schlecht,~leicht,~schwer,~rund,~eckig,~neu,~schnell,~einfach,~lecker,~fleißig,~langweilig,~interessant,~nett,~lustig,~alt,~hell,~dunkel,~schmal,~breit,~hoch,~richtig,~falsch,~toll,~super,~prima,~müde,~krank,~fertig,~pünktlich,~lieb,~wichtig,~angenehm,~dumm,~international,~privat,~möbliert,~geöffnet,~geschlossen,~total,~ganz',
+  weather: 'wetter,sonne,wolke,regen,schnee,wind,temperatur,grad,wetterbericht,~sonnig,~warm,~windig,~kalt,~bewölkt,~heiß,~regnen,~schneien,~scheinen',
+  money: 'preis,euro,cent,sonderangebot,rechnung,miete,prospekt,~kosten,~bezahlen,~kaufen,~verkaufen',
+  measure: 'kilo,gramm,pfund,liter,meter,zentimeter,quadratmeter,kilometer',
+  thing: 'schlüssel,tasche,brille,flasche,glas,wanduhr,feuerzeug,kugelschreiber,stift,postkarte,briefmarke,regenschirm,tasse,souvenir,handtuch,geschenk,zeitung,speisekarte,dose,würfel,foto',
+  material: 'papier,metall,plastik,holz,material',
+  tech: 'handy,e-mail,telefon,laptop,bildschirm,maus,drucker,radio,fotoapparat,fernsehen,computer,smartphone,internet,tv',
+  place: 'büro,firma,kino,theater,museum,restaurant,disco,hotel,park,laden,supermarkt,bäckerei,geschäft,bibliothek,praxis,kita,kindergarten,schwimmbad',
+  station: 'bahnhof,hauptbahnhof,bahnsteig,gleis,haltestelle,flughafen',
+  transport: 'bus,u-bahn,s-bahn,straßenbahn,taxi,flugzeug,zug,auto,fahrrad',
+  travel: 'gepäck,koffer,reise,dienstreise,weg,ausflug,eintritt',
+  event: 'termin,einladung,absage,konzert,fest,hochzeit,neujahr,party,geburtstag,präsentation',
+  food: 'brot,brötchen,butter,käse,schinken,ei,kartoffel,reis,fisch,fleisch,salat,suppe,pizza,kuchen,schokolade,salz,apfel,orange,banane,mehl,zucker,pfannkuchen,birne,tomate,joghurt,zwiebel,wurst,würstchen,hackfleisch,sahne,obst,gemüse,lebensmittel,pfeffer,hamburger,pommes frites,ketchup,eis',
+  drink: 'milch,kaffee,tee,apfelsaft,saft,wein,bier,mineralwasser,wasser,cola',
+  meal: 'essen,frühstück,mittagessen,abendessen,picknick,lebensmittel,obst,gemüse,speise,portion,getränk',
+  leisure: 'freizeit,hobby,musik,fußball,sport,film,krimi,gitarre,klavier,ski,tennis,lied,grill,spaß,spiel',
+  abstract: 'möbel,problem,idee,farbe,form,hunger,durst,durchsage,tagesablauf,pause,arbeit,kommunikation,anzeige,anruf,entschuldigung',
+  hobby: '~schwimmen,~fußball spielen,~tanzen,~singen,~malen,~fotografieren,~ski fahren,~rad fahren,~schach spielen,~spazieren gehen,~kochen,~backen,~lesen,~wandern,~reiten,~grillen,~sammeln,~fernsehen,~fernsehen',
+  greet: "~hallo,~guten morgen,~guten tag,~guten abend,~gute nacht,~auf wiedersehen,~danke,~bitte,~wie geht's,~tschüs,~auf wiederhören,~vielen dank,~wie bitte,~willkommen,~ja,~nein,~aha,~ach so,~na ja,~doch,~wie spät ist es,~schade",
+  qword: '~wer,~was,~wie,~woher,~wann,~warum,~wie viel,~welch-,~wo',
+  adv: '~nur,~oft,~manchmal,~nie,~heute,~gestern,~morgen,~täglich,~leider,~natürlich,~zu spät,~jetzt,~hier,~dort,~auch,~sehr,~noch,~schon,~erst,~gleich,~früh,~spät,~lange,~immer,~vielleicht,~überall,~zusammen,~endlich,~sofort,~wieder,~gern,~lieber,~ungefähr,~circa,~maximal,~etwas,~ein bisschen,~also,~kurz,~besonder-,~einfach,~genau,~oft',
+  pron: '~ich,~du,~sie,~wir,~ihr,~mein-,~dein-,~ihr-,~ein-,~kein-,~all-,~jed-,~viel-,~nächst-,~lieblings-',
+  prep: '~in,~aus,~bei,~mit,~für,~ab,~um,~am,~vor,~nach,~von bis,~aber,~oder,~nicht,~mal,~plus,~minus',
+  modal: '~können,~mögen,~möchten,~wollen',
+  comm: '~sprechen,~fragen,~antworten,~hören,~schreiben,~reden,~telefonieren,~buchstabieren,~heißen,~lernen,~üben,~denken,~meinen,~chatten',
+  daily: '~aufstehen,~frühstücken,~schlafen,~einkaufen,~aufräumen,~arbeiten,~essen,~trinken,~wohnen,~leben,~wecken,~machen,~kommen,~gehen,~brauchen,~nehmen,~geben,~bringen,~drucken',
+  social: '~einladen,~sich verabreden,~treffen,~feiern,~schenken,~lieben,~lachen,~besichtigen,~schmecken',
+  travelv: '~abfahren,~ankommen,~einsteigen,~aussteigen,~umsteigen,~abholen,~mitbringen,~losgehen,~losfahren,~zurückkommen,~mitkommen,~fahren,~fliegen'
+};
+const CATM = new Map(); Object.entries(CATS).forEach(([c, s]) => s.split(',').forEach(h => { h = h.trim(); if (h && !CATM.has(h)) CATM.set(h, c) }));
+const isNoun = de => /^\(?(der|die|das)\)?(\/(der|die|das))?\s/i.test(String(de).trim());
+const headOf = de => String(de).replace(/^\(?(der|die|das)\)?(\/(der|die|das))?\s+/i, '').replace(/\(.*?\)/g, '').split(/,| \/ /)[0].replace(/[.?!]|\.\.\./g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+const posOf = de => { if (isNoun(de)) return 'n'; const h = headOf(de); return /\s/.test(h) ? 'p' : /^[a-zäöü]/.test(String(de).trim()) && /(en|ern|eln|n)$/.test(h) ? 'v' : 'o' };
+const catOf = w => w._c || (w._c = CATM.get((isNoun(w.de) ? '' : '~') + headOf(w.de)) || 'pos:' + posOf(w.de));
+// noto'g'ri variantlar: avval shu mavzudan, keyin shu so'z turkumidan, oxirida istalgan. pools — afzal ro'yxatdan kengrog'iga qarab.
+function pickWrong(w, pools, n, key) {
+  const c = catOf(w), p = posOf(w.de), out = [], seen = new Set([key(w)]);
+  const add = list => { for (const x of shuffle(list.slice())) { if (out.length >= n) return; const k = key(x); if (x.id == w.id || !k || seen.has(k)) continue; seen.add(k); out.push(x) } };
+  for (const pl of pools) add(pl.filter(x => catOf(x) == c));
+  for (const pl of pools) add(pl.filter(x => posOf(x.de) == p));
+  for (const pl of pools) add(pl);
+  return out;
+}
+const allLesenWords = () => LB.flatMap(b => LLS(b.id).flatMap(l => lWords(b.id, l.u)));
 function startQuiz(o) {
   const un = [...o.units], bw = bookWords(o.book); let ws = bw.filter(w => un.includes(w.u));
   if (o.onlyM) { const m = new Set(mistakeIds()); ws = ws.filter(w => m.has(w.id)) }
@@ -522,7 +588,7 @@ function startQuiz(o) {
   const L = o.lang, qs = ws.map(w => {
     const d = o.dir == 'a' ? 'de-' + L : o.dir == 'b' ? L + '-de' : (Math.random() < .5 ? 'de-' + L : L + '-de'), [f, to] = d.split('-'), a = w[to];
     const it = { id: w.id, dir: d, q: w[f], a, acc: accepts(a, to), emoji: o.emo ? w.e : '' };
-    if (o.mode == 'choice') { const wr = []; for (const x of shuffle(pool.slice())) { const tx = x[to]; if (x.id != w.id && tx != a && !wr.includes(tx)) wr.push(tx); if (wr.length >= o.n - 1) break } it.opts = shuffle([...wr, a]) }
+    if (o.mode == 'choice') it.opts = shuffle([...pickWrong(w, [pool, bw, WORDS], o.n - 1, x => x[to]).map(x => x[to]), a]);
     return it;
   });
   QZ = { qs, o: { ...o }, i: 0, res: [], done: false }; location.hash = '#/quiz';
@@ -722,7 +788,8 @@ function lesenLesson(b, u) {
   const ix = lIndex(ws), sents = l.text.replace(/\n+/g, ' ').match(/[^.!?]+[.!?]/g) || [], cloze = [];
   for (const s of shuffle(sents.slice())) { if (cloze.length >= 8) break; const tk = s.match(/[A-Za-zÄÖÜäöüß]+(?:-[A-Za-zÄÖÜäöüß]+)*/g) || [];
     const cand = shuffle(tk.filter(x => x.length > 3 && ix.one.get(x.toLowerCase()))); if (!cand.length) continue; const ans = cand[0], w = ix.one.get(ans.toLowerCase());
-    const wrong = shuffle(ws.filter(x => x.id != w.id && !/\s/.test(x.de)).map(x => x.de.split(',')[0].replace(/^(der|die|das)\s+/, '').split(' / ')[0].trim()).filter(x => x && x.toLowerCase() != ans.toLowerCase() && !x.endsWith('-'))).slice(0, 3);
+    const form = x => { const f = x.de.split(',')[0].replace(/^(der|die|das)\s+/, '').split(' / ')[0].trim(); return f && !/\s/.test(f) && !f.endsWith('-') && f.toLowerCase() != ans.toLowerCase() ? f : '' };
+    const wrong = pickWrong(w, [ws], 3, form).map(form);
     cloze.push({ q: s.trim().replace(new RegExp(`(^|[^A-Za-zÄÖÜäöüß])${ans}(?![A-Za-zÄÖÜäöüß])`), `$1___`), a: ans, o: shuffle([ans, ...wrong]), w }) }
   app.innerHTML = `<p class="mute" style="margin:0">${lbName(b)} · Lesen</p><h1>Lektion ${l.u}</h1><p class="mute" lang="de" style="margin-top:0">${esc(l.title)}</p>
   <div class="card ltext"><div class="row" style="justify-content:space-between;gap:8px;align-items:center"><h2 style="margin:0">📖 ${t('lText')}</h2><span class="row" style="gap:6px"><button type="button" class="pill sm" id="lSay">🔊 ${t('lListen')}</button><button type="button" class="pill sm" id="lFs" title="A+">A⁺</button><button type="button" class="pill sm" id="lHl" aria-pressed="true">🖍️</button></span></div>
@@ -769,7 +836,7 @@ function startLesenQuiz(b, u) {
   const qs = ws.map(w => {
     const d = LS_.dir == 'a' ? 'de-' + L : LS_.dir == 'b' ? L + '-de' : (Math.random() < .5 ? 'de-' + L : L + '-de'), [f, to] = d.split('-'), a = w[to];
     const it = { id: w.id, dir: d, q: w[f], a, acc: accepts(a, to), emoji: '' };
-    if (LS_.mode == 'choice') { const wr = []; for (const x of shuffle(all.slice())) { const tx = x[to]; if (x.id != w.id && tx != a && !wr.includes(tx)) wr.push(tx); if (wr.length >= 5) break } it.opts = shuffle([...wr, a]) }
+    if (LS_.mode == 'choice') it.opts = shuffle([...pickWrong(w, [all, allLesenWords(), WORDS], 5, x => x[to]).map(x => x[to]), a]);
     return it;
   });
   QZ = { qs, o: { kind: 'lesen', book: b, u, mode: LS_.mode, lang: L, dir: LS_.dir }, i: 0, res: [], done: false }; location.hash = '#/quiz';
@@ -802,8 +869,7 @@ function liveQuestions(s) {
   const qs = [], ans = [];
   for (const it of shuffle(src).slice(0, s.n)) {
     if (it.k == 'g') { const o = shuffle(it.m[1].map((x, j) => [x, j])).slice(0, 4); if (!o.some(x => x[1] == it.m[2])) o[0] = [it.m[1][it.m[2]], it.m[2]]; const oo = shuffle(o); qs.push({ k: 'g', p: it.m[0], o: oo.map(x => x[0]) }); ans.push(oo.findIndex(x => x[1] == it.m[2])); continue }
-    const w = it.w, de2x = Math.random() < .5, key = x => de2x ? x.uz : x.de, wr = [];
-    for (const x of shuffle(it.pool.slice())) { if (x.id != w.id && key(x) != key(w) && !wr.some(y => key(y) == key(x))) wr.push(x); if (wr.length >= 3) break }
+    const w = it.w, de2x = Math.random() < .5, key = x => de2x ? x.uz : x.de, wr = pickWrong(w, [it.pool, vb ? bookWords(vb) : [], allLesenWords()], 3, key);
     const all = shuffle([w, ...wr]), tr = x => ({ uz: x.uz, ru: x.ru, en: x.en });
     qs.push({ k: de2x ? 'd' : 'x', p: de2x ? w.de : tr(w), o: all.map(x => de2x ? tr(x) : x.de), e: w.e || '' }); ans.push(all.indexOf(w));
   }

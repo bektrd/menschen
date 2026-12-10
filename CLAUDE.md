@@ -150,3 +150,10 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Mavzu: foydalanuvchi ☀️/🌙 ni o'zi bosmaguncha (`mz_theme_set`) Telegram mavzusiga ergashadi.
 - Arena havolasi: `config.js` da `window.TG_APP_URL = "https://t.me/<bot>/<app>"` bo'lsa, ulashish havolasi `...?startapp=<kod>`; Telegram'da ochilganda `start_param` orqali xonaga olib boradi. Bo'lmasa sayt havolasi `#/live/<kod>`.
 - Kirish talab qiladigan sahifaga kirilmagan holda kelinsa, manzil `sessionStorage.mz_next` ga saqlanadi va kirgandan keyin o'sha yerga qaytariladi.
+
+## Variantlar va so'z toifalari (app.js: CATS, pickWrong)
+- Test variantlari bir mavzudan olinadi: "der Donnerstag" uchun boshqa hafta kunlari, "der Schinken" uchun ovqatlar va hokazo. Wortschatz testi, Lesen testi, Arena va Lesen'dagi bo'shliqli mashqlar shu qoidaga amal qiladi.
+- `CATS`: toifa → so'z bosh shakllari (artiklsiz, kichik harf). Otlar artiklsiz yoziladi, fe'l, sifat va iboralar oldidan `~` qo'yiladi (masalan `~rot`, `~guten tag`).
+- `pickWrong(w, pools, n, key)`: avval shu toifadan, keyin shu so'z turkumidan (ot, fe'l, ibora), oxirida istalgan so'zdan tanlaydi. `pools` — avval tanlangan darslar, keyin butun kitob.
+- Yangi so'z qo'shilsa va u hech qaysi toifaga tushmasa, u o'z turkumi (ot yoki fe'l) bo'yicha guruhlanadi. Yaxshiroq natija uchun uni `CATS` dagi mos qatorga ham yozing.
+- Tarjimalar: o'zbekchasida ruscha yoki kam tushuniladigan so'z ishlatmang (masalan "jambon", "vetchina" o'rniga "dudlangan go'sht"). Kerak bo'lsa ruscha so'zni qavsda bering.

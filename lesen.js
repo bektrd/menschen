@@ -180,7 +180,7 @@ Wir haben Hunger und Durst. Auf der Speisekarte wählen wir eine Speise und ein 
         "heiß|issiq (juda issiq)|жаркий|hot", "der Frühling|bahor|весна|spring", "der Herbst|kuz|осень|autumn", "schlecht|yomon|плохой|bad", "der Winter|qish|зима|winter",
         "der Wind, -e|shamol|ветер|wind", "angenehm|yoqimli|приятный|pleasant", "die Speisekarte, -n|taomnoma (menyu)|меню|menu", "der Hamburger, -|gamburger|гамбургер|hamburger",
         "die Speise, -n|taom|блюдо|dish", "die Pommes frites (Pl.)|kartoshka fri|картофель фри|chips, fries", "die Portion, -en|porsiya (ulush)|порция|portion",
-        "der/das Ketchup, -s|ketchup|кетчуп|ketchup", "der Salat, -e|salat|салат|salad", "der Schinken, -|dudlangan go'sht (vetchina)|ветчина|ham", "das Getränk, -e|ichimlik|напиток|drink",
+        "der/das Ketchup, -s|ketchup|кетчуп|ketchup", "der Salat, -e|salat|салат|salad", "der Schinken, -|dudlangan go'sht|ветчина|ham", "das Getränk, -e|ichimlik|напиток|drink",
         "die Cola, -s|kola|кола|cola", "doch|yo'g'e / aksincha (inkor savolga tasdiq)|нет же, да (на отриц. вопрос)|yes (contradicting)", "lieber|afzalroq / yaxshisi|лучше, охотнее|rather",
         "nehmen|olmoq|брать|to take", "warum|nega / nima uchun|почему|why", "der Hund, -e|it|собака|dog", "das Eis|muzqaymoq / muz|мороженое; лёд|ice cream; ice",
         "tanzen|raqsga tushmoq|танцевать|to dance", "schwimmen|suzmoq|плавать|to swim", "treffen|uchrashmoq|встречать|to meet", "das Fahrrad, ¨-er|velosiped|велосипед|bicycle",
