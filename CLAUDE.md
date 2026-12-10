@@ -158,8 +158,18 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Yangi so'z qo'shilsa va u hech qaysi toifaga tushmasa, u o'z turkumi (ot yoki fe'l) bo'yicha guruhlanadi. Yaxshiroq natija uchun uni `CATS` dagi mos qatorga ham yozing.
 - Tarjimalar: o'zbekchasida ruscha yoki kam tushuniladigan so'z ishlatmang (masalan "jambon", "vetchina" o'rniga "dudlangan go'sht"). Kerak bo'lsa ruscha so'zni qavsda bering.
 
-## Bot orqali xabar (tg.sql)
-- Mini App ochilganda (`tgRegister`) Telegram foydalanuvchisi `tg_users` jadvaliga yoziladi va sayt akkauntiga bog'lanadi. Bir marta Telegram'ning "xabar yuborishga ruxsat" oynasi (`requestWriteAccess`) chiqadi.
-- Admin panel → "📣 Bot orqali xabar": bot token faqat admin brauzerida (`sessionStorage`, oyna yopilguncha) turadi, saytda va bazada SAQLANMAYDI. Xabar brauzerdan to'g'ridan-to'g'ri `api.telegram.org/sendMessage` ga, sekundiga ~20 tadan yuboriladi. HTML (`<b>`, `<i>`) ishlaydi.
-- Botni bloklaganlar (403) `tg_mark_blocked` bilan ro'yxatdan chiqariladi; ular Mini App'ni qayta ochsa, yana qo'shiladi.
-- Bot tokenni hech qachon koddga, config.js ga yoki repoga yozmang.
+## Bot orqali xabar (tg.sql + Edge Function tg-bot)
+- Ro'yxat `tg_users`:
+  - botga /start bosgan yoki yozgan har bir odamni `supabase/functions/tg-bot` (Telegram webhook) yozadi;
+  - Mini App'ni ochgan foydalanuvchi esa `tgRegister` orqali sayt akkauntiga bog'lanadi. Ruxsat oynasi chiqmaydi.
+- `tg-bot`:
+  - /start ga salomlashuv xabari va "🚀 Ochish" (web_app) tugmasini yuboradi, tili `language_code` bo'yicha (uz/ru/en);
+  - botni bloklaganlarni (`my_chat_member: kicked`) belgilaydi.
+- `tg-bot` sozlamalari:
+  - maxfiy qiymatlar (Supabase Secrets): `TG_BOT_TOKEN`, `TG_WEBHOOK_SECRET`;
+  - "Verify JWT" O'CHIRILGAN, chunki Telegram Supabase tokenini yubormaydi; himoya `X-Telegram-Bot-Api-Secret-Token` sarlavhasi bilan.
+- Webhook: `https://api.telegram.org/bot<TOKEN>/setWebhook?url=https://<loyiha>.supabase.co/functions/v1/tg-bot&secret_token=<TG_WEBHOOK_SECRET>&allowed_updates=["message","my_chat_member"]`.
+- Admin panel → "📣 Bot orqali xabar": bot token faqat admin brauzerida (`sessionStorage`) turadi, saytda va bazada saqlanmaydi. Xabar brauzerdan to'g'ridan-to'g'ri `api.telegram.org/sendMessage` ga, sekundiga ~20 tadan ketadi. HTML (`<b>`, `<i>`) ishlaydi.
+- Botni bloklaganlar (403) ro'yxatda belgilanadi va keyingi yuborishlarda o'tkazib yuboriladi. Qayta /start bossa, avtomatik qaytadi.
+- Ma'lum cheklov: `tg_register` Mini App yuborgan Telegram ID'ni tekshirmaydi. Tuzatish uchun initData imzosini `tg-bot` da tekshirish kerak.
+- Bot tokenni hech qachon kodga, config.js ga yoki repoga yozmang.

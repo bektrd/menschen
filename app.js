@@ -410,14 +410,13 @@ if (TG) {
     if (/^https:\/\/t\.me\//.test(h)) { e.preventDefault(); try { TG.openTelegramLink(h) } catch { location.href = h } }
     else if (/^https?:/.test(h) && a.target == '_blank') { e.preventDefault(); try { TG.openLink(h) } catch { open(h) } } }, true);
 }
-// bot xabarlari uchun: Mini App'ni ochgan foydalanuvchi ro'yxatga yoziladi (bot yangiliklarini olishi uchun)
+// bot xabarlari uchun: Mini App'ni ochgan foydalanuvchi ro'yxatga yoziladi va sayt akkauntiga bog'lanadi (ruxsat oynasi chiqmaydi).
+// /start bosganlarni esa Supabase Edge Function "tg-bot" o'zi yozadi.
 async function tgRegister() {
   if (!TG || !SB || !ME) return; const u = TG.initDataUnsafe && TG.initDataUnsafe.user; if (!u || !u.id) return;
   const k = 'mz_tgreg_' + u.id; try { if (Date.now() - (+localStorage.getItem(k) || 0) < 3 * 864e5) return } catch { }
   const reg = ok => SB.rpc('tg_register', { p_id: u.id, p_username: u.username || '', p_first: u.first_name || '', p_allowed: ok }).then(r => { if (!r.error) try { localStorage.setItem(k, Date.now()) } catch { } });
-  let wa = null; try { wa = localStorage.getItem('mz_tgwa') } catch { }
-  if (wa == null && tgV('6.9')) { try { TG.requestWriteAccess(ok => { try { localStorage.setItem('mz_tgwa', ok ? '1' : '0') } catch { } reg(!!ok) }) } catch { reg(true) } }
-  else reg(wa != '0');
+  reg(true);
 }
 function tgBack() { if (!TG) return; try { $('#crumb a') ? TG.BackButton.show() : TG.BackButton.hide() } catch { } }
 const shareLink = c => TG_APP ? `${TG_APP}?startapp=${c}` : `${location.origin}${location.pathname}#/live/${c}`;
@@ -1167,7 +1166,7 @@ async function admin() {
   <div class="card"><h2>Sozlamalar</h2><label>"Parolni unutdingizmi?" tugmasi uchun Telegram manzili<input type="text" id="sTg" placeholder="https://t.me/username yoki @username" value="${esc(stv.support_telegram || '')}"></label>
   <label>"🐞 Xatolik haqida xabar" uchun Telegram manzili <small class="mute">(bo'sh qolsa, yuqoridagisi ishlatiladi)</small><input type="text" id="sRp" placeholder="https://t.me/username yoki @username" value="${esc(stv.report_telegram || '')}"></label>
   <p class="row" style="gap:10px"><button id="sSave">Saqlash</button><span id="sMsg"></span></p></div>
-  <div class="card" id="bc"><h2>📣 Bot orqali xabar</h2><p class="mute" style="margin-top:-6px;font-size:.9rem">Mini App'ni ochgan va ruxsat bergan foydalanuvchilarga @bot nomidan xabar yuboriladi. <span id="bcN"></span></p>
+  <div class="card" id="bc"><h2>📣 Bot orqali xabar</h2><p class="mute" style="margin-top:-6px;font-size:.9rem">Botga /start bosgan yoki Mini App'ni ochgan hamma foydalanuvchiga bot nomidan xabar yuboriladi. <span id="bcN"></span></p>
   <label>Bot token <small class="mute">(BotFather → /mybots → bot → API Token). Faqat shu brauzer oynasida vaqtincha turadi, oyna yopilganda o'chadi. Bazaga va saytga saqlanmaydi.</small><input type="password" id="bcTok" autocomplete="off" placeholder="123456789:AA..." spellcheck="false"></label>
   <label>Xabar matni <small class="mute">(&lt;b&gt;qalin&lt;/b&gt;, &lt;i&gt;qiya&lt;/i&gt; ishlatsa bo'ladi)</small><textarea id="bcTxt" rows="5" maxlength="4000" placeholder="🎉 Bot yangilandi! ..."></textarea></label>
   <p class="row" style="gap:10px"><button type="button" class="alt" id="bcTest">🧪 O'zimga sinash</button><button type="button" id="bcAll">📣 Hammaga yuborish</button></p>
