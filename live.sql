@@ -64,13 +64,20 @@ returns public.live_rooms language sql stable security definer set search_path =
 $$;
 create or replace function public._live_check_settings(s jsonb)
 returns jsonb language plpgsql immutable as $$
-declare n int := coalesce((s->>'n')::int, 10); tm int := coalesce((s->>'time')::int, 20); ty text := coalesce(s->>'type', 'mix');
+declare n int := coalesce((s->>'n')::int, 10); tm int := coalesce((s->>'time')::int, 20); ty text := coalesce(s->>'type', 'mix'); tys jsonb; lv jsonb;
 begin
   if n not in (5, 10, 15, 20, 30) then n := 10; end if;
   if tm not in (5, 10, 15, 20, 30, 60) then tm := 20; end if;
   if ty not in ('mix', 'vocab', 'grammar', 'lesen') then ty := 'mix'; end if;
-  return jsonb_build_object('type', ty, 'n', n, 'time', tm,
-    'units', coalesce((select jsonb_agg(x order by x) from (select distinct (v)::int x from jsonb_array_elements_text(coalesce(s->'units', '[]'::jsonb)) v where v ~ '^[0-9]{1,2}$') u where x between 1 and 30), '[]'::jsonb));
+  -- bir nechta bo'lim: vocab / grammar / lesen (2026-12-11)
+  tys := (select jsonb_agg(x order by x) from (select distinct v x from jsonb_array_elements_text(case when jsonb_typeof(s->'types') = 'array' then s->'types' else '[]'::jsonb end) v where v in ('vocab', 'grammar', 'lesen')) q);
+  if tys is null then tys := case ty when 'mix' then '["grammar","lesen","vocab"]'::jsonb else jsonb_build_array(ty) end; end if;
+  ty := case when jsonb_array_length(tys) = 1 then tys->>0 else 'mix' end;
+  -- darajalar: A1.1, A1.2, ...
+  lv := (select jsonb_agg(x order by x) from (select distinct v x from jsonb_array_elements_text(case when jsonb_typeof(s->'lv') = 'array' then s->'lv' else '[]'::jsonb end) v where v ~ '^[ABC][12]\.[12]$') q);
+  if lv is null then lv := '["A1.1"]'::jsonb; end if;
+  return jsonb_build_object('type', ty, 'types', tys, 'lv', lv, 'n', n, 'time', tm,
+    'units', coalesce((select jsonb_agg(x order by x) from (select distinct (v)::int x from jsonb_array_elements_text(coalesce(s->'units', '[]'::jsonb)) v where v ~ '^[0-9]{1,2}$') u where x between 1 and 40), '[]'::jsonb));
 end $$;
 
 create or replace function public.live_create(p_settings jsonb default '{}'::jsonb)

@@ -77,6 +77,8 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - `mc`: `[savol_bilan_'___', [variantlar], to'g'ri_indeks]`. Mashq sahifasi variantlarni aralashtirmaydi — to'g'ri javobni har xil o'ringa qo'ying (A1.2 da 4 ta variant, o'rtadan yuqori qiyinlik). `fill`: `[savol, 'javob|muqobil_javob']` (umlaut o'rniga ae/oe/ue ham qabul qilinadi).
 - Yangi darslik grammatikasi: `GRAMMAR['a1.2'] = [...]` qo'shing va `BOOKS` dagi `soon` ni olib tashlang.
 - Yo'llar: `#/grammar` darsliklar, `#/grammar/<id>` lektionlar, `#/grammar/<id>/<u>` qoida + mashqlar (A: tanlash, B: to'ldirish, C: test).
+- Savollar banki: har darsda 20 ta `mc` + 20 ta `fill` (`grammar.js` oxiridagi qo'shimcha blok ularni massivlar oxiriga qo'shadi). Mashq sahifasi har kirishda bankdan tasodifiy 8 + 8 savol ko'rsatadi.
+- Test (`gRound`): bank foydalanuvchi + dars bo'yicha bir marta seed bilan aralashtirilib, 5 talik bo'laklarga bo'linadi. 1–3-urinish — har safar yangi bo'lak, 4-urinish — 80% yangi + 20% eski, 5+ — hammasi aralash. Urinish soni = max(bazadagi saqlangan testlar, `localStorage.mz_gtry_<login>_<kitob>_<u>`).
 - Test natijasi `attempts` ga `mode: 'grammar'`, `direction: <kitob id>`, `units: 'A1.1 · L6'` bilan saqlanadi; `answers` ichida `{ d: 'g', q, a, g, ok }`.
 
 ## Reyting va admin (panel.sql)
@@ -91,6 +93,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Tarjimon (`TR`): o'ng pastki burchakdagi to'q sariq tugma (`#trFab`), panel `#trPanel`. Sahifa almashmaydi, shuning uchun test/o'qish jarayoni saqlanadi. Telefonda "orqaga" panelni yopadi (`history.pushState`). Input bosilganda tugma yashirinadi. Avval `vocab.js` dan qidiradi, keyin onlayn: `translate.googleapis.com` (gtx), u ishlamasa `api.mymemory.translated.net`, ikkalasi ham bo'lmasa Google Translate havolasi.
 - Xatolik haqida xabar: har sahifa pastida (`#foot`) va menyuda. Telegram havolasi `site_settings.report_telegram` (bo'sh bo'lsa `support_telegram`), `?text=` bilan sahifa manzili, login va qurilma tayyor yoziladi. Skrinshotni foydalanuvchi o'zi biriktiradi.
 - Oyna (modal): `modal(html)` / `closeModal()`.
+- Umlaut tugmalari (`umBar()`): yozish maydonlari ostida ä ö ü ß, bosilganda oxirgi tanlangan maydonga qo'shiladi; ostida "ae, oe, ue, ss ham bo'ladi" izohi (`umHint`). Test (yozish), grammatika B mashqi va tarjimon (nemischa tomoni) da bor.
 - Palitra: #0F1F17 · #1E3A2E · #3E5A3F · #6B7F67 · #C7CBB8 · #3D4337 (`index.html` CSS o'zgaruvchilari va `bg.js` BASE).
 
 ## Xabarlar (messages.sql)
@@ -113,6 +116,8 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Kun Toshkent vaqti bilan. Faol kun = kamida 300 soniya. Hafta seriyasi: har haftada 3+ faol kun. Oy seriyasi: har oyda 10+ faol kun.
 - Bosh sahifada: "⏱️ testlarda" (testlar davomiyligi) va "🌐 saytda" (heartbeat) alohida; seriya kartochkasi `#stk` (kunlik seriya, hafta kunlari, eng uzun seriya). Haftalik/oylik seriya ko'rsatilmaydi (SQL da hisoblanadi, lekin sayt ishlatmaydi).
 - `activity.sql` ishga tushirilmagan bo'lsa, sayt eski `touch_active` ga qaytadi.
+- `heartbeat`: faol bo'lmagan oyna yoki qurilma (`p_sec = 0`) `last_hb` ni yangilamaydi (2026-12-11 tuzatish) — aks holda bir nechta oyna ochiq bo'lsa, faol oynaning vaqti kesilib qolardi.
+- Test vaqti (`attempts.duration`): har savolga ko'rsatilgandan "Keyingi" bosilguncha (ko'pi bilan 3 daqiqa). Test sahifasida jonli soat (`#qzT`). `next()` ikki marta saqlamaydi (`QZ.saving`).
 
 ## Lesen (lesen.js)
 - Yo'llar: `#/lesen` kitoblar, `#/lesen/<kitob>` lektionlar, `#/lesen/<kitob>/<u>` matn + lug'at + mashqlar.
@@ -131,6 +136,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Taymer va sanoq `requestAnimationFrame` da, server soatiga moslab (eng tez javobdagi o'lchov, `LV.off`). Keyingi tekshiruv bosqich almashadigan aniq vaqtga rejalashtiriladi.
 - Tezkor signal: Supabase Realtime broadcast kanallari `arena-<kod>` va `inv-<login>` (`rtOn`, `rtPing`). Signal faqat "hozir tekshir" degani, ichidagi ma'lumotga ishonilmaydi. Realtime ishlamasa ham hammasi oddiy so'rovlar bilan ishlaydi (takliflar 5 s da bir).
 - Ball: `1000 - 500 * o'tgan_vaqt / savol_vaqti`, noto'g'ri — 0. Kamida 2 o'yinchi, ko'pi bilan 30.
+- Sozlamalar (`_live_check_settings`): `types` — bir nechta bo'lim (vocab / grammar / lesen), `lv` — darajalar (A1.1, A1.2…), `units` — Menschen lektionlari (1–40), `type` = bitta bo'lim yoki `mix` (eski mijozlar uchun). Eski sozlamalar `lvNorm` bilan yangisiga aylanadi. Savollar bo'limlar bo'yicha navbatma-navbat olinadi (`liveQuestions`), Lesen kitoblari ham darajasi bo'yicha tanlanadi.
 
 ## Reyting (reyting.sql)
 - Tablar: 🔥 Umumiy, 📚 Wortschatz, ✍️ Grammatik, 📖 Lesen. Wortschatz tabiga grammatika va lesen testlari kirmaydi.

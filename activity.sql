@@ -54,8 +54,9 @@ declare me uuid := auth.uid(); lh timestamptz; sec int; d date := (now() at time
 begin
   if me is null then return null; end if;
   select last_hb into lh from profiles where id = me for update;   -- bir vaqtdagi ikki chaqiruv bir xil vaqtni ikki marta olmasin
-  sec := least(greatest(coalesce(p_sec, 0), 0), 120, coalesce(greatest(floor(extract(epoch from now() - lh))::int, 0), 60));
-  update profiles set last_active = now(), last_hb = now() where id = me;
+  sec := least(greatest(coalesce(p_sec, 0), 0), 120, coalesce(greatest(floor(extract(epoch from now() - lh))::int, 0) + 5, 120));
+  -- faol bo'lmagan oyna yoki qurilma (p_sec = 0) last_hb ni yangilamaydi, aks holda faol oynaning vaqti kesilib qolardi (2026-12-11)
+  update profiles set last_active = now(), last_hb = case when sec > 0 then now() else last_hb end where id = me;
   if sec > 0 then
     insert into daily_activity(user_id, day, seconds) values (me, d, sec)
     on conflict (user_id, day) do update set seconds = daily_activity.seconds + excluded.seconds;
