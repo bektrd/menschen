@@ -61,11 +61,18 @@ $$;
 revoke all on function public.tg_link_start(), public.my_tg(), public.tg_unlink(), public.tg_set_notify(boolean) from public, anon;
 grant execute on function public.tg_link_start(), public.my_tg(), public.tg_unlink(), public.tg_set_notify(boolean) to authenticated;
 
--- (service) bog'lash: bitta sayt akkauntiga bitta Telegram
-create or replace function public.tg_bind(p_tg bigint, p_user uuid, p_username text, p_first text, p_lang text)
+-- (service) bog'lash: bitta sayt akkauntiga bitta Telegram.
+-- p_force = true: egasi o'zi ulayapti (Profil → "Telegram'ni ulash" havolasi) — eski ulanish almashtiriladi.
+-- p_force = false: Mini App ochilganda avtomatik — faqat akkaunt ham, Telegram ham hali hech kimga ulanmagan bo'lsa.
+drop function if exists public.tg_bind(bigint, uuid, text, text, text);
+create or replace function public.tg_bind(p_tg bigint, p_user uuid, p_username text, p_first text, p_lang text, p_force boolean default false)
 returns text language plpgsql security definer set search_path = public as $$
 begin
   if p_tg is null or p_user is null then return null; end if;
+  if not p_force then
+    if exists (select 1 from tg_users where user_id = p_user and tg_id <> p_tg) then return null; end if;
+    if exists (select 1 from tg_users where tg_id = p_tg and user_id is not null and user_id <> p_user) then return null; end if;
+  end if;
   update tg_users set user_id = null where user_id = p_user and tg_id <> p_tg;
   insert into tg_users(tg_id, user_id, username, first_name, lang, allowed, blocked)
   values (p_tg, p_user, left(p_username, 64), left(p_first, 64), p_lang, true, false)
@@ -80,7 +87,7 @@ declare uid uuid;
 begin
   delete from tg_link_codes where code = p_code and expires_at > now() returning user_id into uid;
   if uid is null then return null; end if;
-  return public.tg_bind(p_tg, uid, p_username, p_first, p_lang);
+  return public.tg_bind(p_tg, uid, p_username, p_first, p_lang, true);
 end $$;
 
 -- ===== parolni tiklash =====
@@ -282,11 +289,11 @@ language sql security definer set search_path = public as $$ update tg_users set
 create or replace function public.tg_set_notify_bot(p_tg bigint, p_on boolean) returns void
 language sql security definer set search_path = public as $$ update tg_users set notify = p_on, updated_at = now() where tg_id = p_tg $$;
 
-revoke all on function public.tg_bind(bigint, uuid, text, text, text), public.tg_link_consume(text, bigint, text, text, text),
+revoke all on function public.tg_bind(bigint, uuid, text, text, text, boolean), public.tg_link_consume(text, bigint, text, text, text),
   public.tg_pw_request(bigint, text), public.tg_pw_decide(bigint, bigint, boolean), public.tg_pw_check(text, text), public.tg_pw_used(bigint),
   public.tg_outbox_take(int), public.tg_remind_targets(), public.tg_state(bigint, text), public.tg_set_notify_bot(bigint, boolean),
   public._tg_kick(), public._tg_push(uuid, text, jsonb, text, interval), public._pw_code(), public._pw_hash(text) from public, anon, authenticated;
-grant execute on function public.tg_bind(bigint, uuid, text, text, text), public.tg_link_consume(text, bigint, text, text, text),
+grant execute on function public.tg_bind(bigint, uuid, text, text, text, boolean), public.tg_link_consume(text, bigint, text, text, text),
   public.tg_pw_request(bigint, text), public.tg_pw_decide(bigint, bigint, boolean), public.tg_pw_check(text, text), public.tg_pw_used(bigint),
   public.tg_outbox_take(int), public.tg_remind_targets(), public.tg_state(bigint, text), public.tg_set_notify_bot(bigint, boolean) to service_role;
 
