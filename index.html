@@ -258,6 +258,33 @@ html.tg #crumb{display:none}html.tg main{padding-top:12px}
 .ch-f button{width:46px;height:44px;padding:0;border-radius:14px;font-size:1.1rem;flex:none}
 @media(max-width:760px){input[type=text],input[type=password],textarea,select{font-size:16px!important}.bb{max-width:88%}.ch-l{max-height:58vh}.lb td,.lb th{padding:8px 6px}}
 @media(max-width:760px){nav{gap:6px;padding:8px 10px}nav .pill.sm{padding:3px 8px;margin:0}nav .seg{gap:2px}.auth{grid-template-columns:1fr;gap:18px;margin:2vh auto 6vh}.auth-card{padding:22px 18px}.logo{height:28px}}
+
+/* --- reyting v2, profil, do'stlar --- */
+.gold{background:linear-gradient(90deg,#b8860b,#f5c542,#b8860b);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.ptag{display:inline-block;font-size:.9rem;vertical-align:middle;background:color-mix(in srgb,#f5c542 22%,transparent);color:var(--ink);padding:3px 10px;border-radius:999px;margin-left:6px}
+.lbper{gap:8px;margin:8px 0 0;flex-wrap:wrap}.lbper .seg{display:inline-flex;gap:2px;background:var(--bg);border-radius:999px;padding:3px}.lbper .pill{margin:0}
+.lbsub{margin:8px 0;font-size:.88rem}.lb tr.me td{background:color-mix(in srgb,var(--sage) 8%,transparent)}.lb tr.lbgap td{text-align:center;color:var(--mute);padding:2px}
+.lbhow{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;font-size:.9rem}.lbhow summary{cursor:pointer;font-weight:600}.lbhow ul{margin:8px 0 0;padding-left:20px;line-height:1.6}
+.bar2{position:relative}.bar2 i{position:absolute;left:0;top:0}.bar2 i.sn{opacity:.35}
+.tile small{font-size:.6em;color:var(--mute);font-weight:500}
+.prof-head{align-items:flex-start}.ph-main{min-width:0;flex:1}.ph-sub{font-size:.92rem;margin-top:4px}.ph-bio{margin:.6em 0 0;white-space:pre-wrap}.ph-since{font-size:.82rem;margin-top:8px}
+.ph-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;justify-content:flex-end}.ph-acts .btn,.ph-acts button{margin:0}
+.secs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.sec{display:flex;flex-direction:column;gap:3px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.sec .se{font-size:1.5rem;line-height:1}.sec b{font-family:'Noto Serif',Georgia,serif;font-size:1.15rem;font-weight:500}.sec strong{font-size:1rem}.sec small{font-size:.82rem}
+.btn.sm,button.sm{padding:6px 12px;font-size:.88rem;border-radius:8px}
+.fr-head .fr-t{display:flex;gap:14px;align-items:center;margin-bottom:12px}.fr-ico{width:50px;height:50px;border-radius:12px;display:grid;place-items:center;background:var(--sage);color:var(--on-acc);font:700 1.6rem 'Noto Serif',serif;flex:none}
+.fr-head input{margin:0}.fr-sub{font-size:.85rem;margin:0 0 4px}
+.fr-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line)}.fr-row:last-child{border-bottom:0}
+.fr-who{display:flex;gap:10px;align-items:center;min-width:0;color:var(--ink)!important;text-decoration:none;flex:1}.fr-nm{display:flex;flex-direction:column;min-width:0}.fr-nm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fr-nm small{font-size:.8rem}
+img.mav{object-fit:cover;padding:0}.fr-acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.nfr{text-decoration:none;position:relative}.nfr .nbadge{margin-left:4px}
+.chk{display:flex;gap:8px;align-items:center;cursor:pointer}.chk input{width:auto;margin:0}
+.rs-card{max-width:520px;margin:3vh auto}.rs-card ol{padding-left:20px;line-height:1.6;margin:6px 0 12px}
+@media(max-width:760px){.nfr .nlbl{display:none}.ph-acts{justify-content:flex-start;width:100%}.fr-row{flex-wrap:wrap}.fr-acts{width:100%;justify-content:flex-start;padding-left:50px}}
+.tiles.ptiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px}.ptiles .tile{margin:0;min-width:0}
+.cmp .fr-row{flex-wrap:wrap}.cmp .fr-who{flex:1 1 100%}.cmp .fr-acts{width:100%;justify-content:flex-start;padding-left:50px}
+.nfr.on .nbadge{background:#fff;color:var(--acc)}
 </style></head><body>
 <nav id="nav"></nav><main id="main"><div id="crumb"></div><div id="app"></div><footer id="foot"></footer></main>
 <div class="um-menu" id="umMenu" role="menu" hidden></div>

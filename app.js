@@ -8,6 +8,7 @@ const bookWords = id => WORDS.filter(w => bookOf(w) == id);
 const unitsOf = id => [...new Set(bookWords(id).map(w => w.u))].sort((a, b) => a - b);
 const UNITS = unitsOf(BOOKS[0].id);
 const SB = (window.SUPABASE_URL && window.supabase) ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+let GOLD = null, FRIN = 0, RSDONE = null;
 let ME = null, ADMIN = false, ATT = [], QZ = null, PROF = null, UID = null, ADM = null, BLOCKED = false;
 document.head.insertAdjacentHTML('beforeend', `<style>
 .tag{display:inline-block;font-size:.7rem;padding:1px 7px;margin-left:6px;border-radius:6px;background:var(--slate);color:#fff;vertical-align:middle}
@@ -92,7 +93,7 @@ const T = {
   e_bio_too_long: "Bio 300 belgidan oshmasin.|Био — не более 300 символов.|Keep the bio to 300 characters.",
   e_generic: "Saqlab bo'lmadi: |Не удалось сохранить: |Couldn't save: ", e_photo: "Rasm yuklanmadi: |Фото не загружено: |Photo upload failed: ",
   forgot: "Parolni unutdingizmi?|Забыли пароль?|Forgot your password?",
-  forgotTxt: "Login yoki parolingizni unutgan bo'lsangiz, adminga Telegram orqali yozing. U sizga yangi parol beradi.|Если вы забыли логин или пароль, напишите администратору в Telegram — он выдаст новый пароль.|If you've forgotten your username or password, message the admin on Telegram. They'll set a new password for you.",
+  forgotTxt0: "Login yoki parolingizni unutgan bo'lsangiz, adminga Telegram orqali yozing. U sizga yangi parol beradi.|Если вы забыли логин или пароль, напишите администратору в Telegram — он выдаст новый пароль.|If you've forgotten your username or password, message the admin on Telegram. They'll set a new password for you.",
   forgotBtn: "Telegram'da yozish|Написать в Telegram|Message on Telegram", forgotNone: "Admin hali Telegram manzilini qo'shmagan.|Администратор пока не добавил Telegram.|The admin hasn't added a Telegram contact yet.",
   blocked: "Hisobingiz bloklangan. Savollar bo'lsa, adminga murojaat qiling.|Ваш аккаунт заблокирован. По вопросам обратитесь к администратору.|Your account is blocked. Contact the admin if you have questions.",
   notFound: "Profil topilmadi.|Профиль не найден.|Profile not found.", localOnly: "Profil Supabase ulanganda ishlaydi.|Профиль работает при подключённом Supabase.|Profiles need Supabase to be connected.",
@@ -199,7 +200,48 @@ Object.assign(T, {
   e_msg_rate: "Juda tez yozyapsiz. Bir daqiqadan keyin urinib ko'ring.|Слишком часто. Попробуйте через минуту.|Too fast. Try again in a minute.",
   e_msg_long: "Xabar juda uzun (2000 belgigacha).|Сообщение слишком длинное (до 2000 символов).|Message is too long (up to 2000 characters).",
   e_msg_self: "O'zingizga yozib bo'lmaydi.|Нельзя писать самому себе.|You can't message yourself.", e_user_not_found: "Bunday foydalanuvchi topilmadi.|Пользователь не найден.|User not found.",
-  e_noSql: "Xabarlar hali yoqilmagan (messages.sql ishga tushirilmagan).|Сообщения ещё не включены (не запущен messages.sql).|Messages are not enabled yet (messages.sql not run)."
+  e_noSql: "Xabarlar hali yoqilmagan (messages.sql ishga tushirilmagan).|Сообщения ещё не включены (не запущен messages.sql).|Messages are not enabled yet (messages.sql not run).",
+  // --- yangi reyting / ball ---
+  lbArena: "Arena|Arena|Arena", lbPAll: "Hammasi|Всё время|All time", lbPWeek: "Hafta|Неделя|Week", lbPMonth: "Oy|Месяц|Month",
+  lbSAll: "Hamma|Все|Everyone", lbSFr: "👥 Do'stlar|👥 Друзья|👥 Friends",
+  cPts: "Ball|Очки|Points", cAcc: "Aniqlik|Точность|Accuracy", cMast: "O'zlashtirilgan|Выучено|Mastered", cGames: "O'yinlar|Игры|Games", cWins: "G'alaba|Победы|Wins",
+  lbSubAll: "Ball har bir to'g'ri javob uchun beriladi: yozma javob, nemischani topish, qiyinroq bo'lim, keyingi darslar va yangi so'zlar ko'proq ball olib keladi.|Очки начисляются за каждый верный ответ: письменный ответ, перевод на немецкий, сложный раздел, дальние уроки и новые слова дают больше.|Points come from every correct answer: typed answers, translating into German, harder sections, later lessons and new words earn more.",
+  lbSubArena: "Arena: o'yindagi ochko ÷ 100 (savolga 10 ballgacha) + g'olibga 20 ball.|Arena: очки в игре ÷ 100 (до 10 за вопрос) + 20 победителю.|Arena: game score ÷ 100 (up to 10 per question) + 20 for the winner.",
+  lbMeRow: "Siz|Вы|You", lbNotIn: "Siz bu ro'yxatda hali yo'qsiz — test ishlab, reytingga kiring!|Вас пока нет в списке — пройдите тест и попадите в рейтинг!|You're not on this list yet — take a test to get in!",
+  lbFrEmpty: "Do'stlaringiz hali yo'q yoki bu davrda hech kim test ishlamagan.|Друзей пока нет или за этот период никто не проходил тесты.|No friends yet, or nobody took a test in this period.",
+  lbGold: "Oltin nom — o'tgan haftaning 1-o'rni|Золотое имя — 1-е место прошлой недели|Golden name — last week's #1",
+  lbHow: "ℹ️ Ball qanday hisoblanadi?|ℹ️ Как считаются очки?|ℹ️ How are points counted?",
+  lbHowTxt: "<ul><li>Faqat <b>to'g'ri javob</b> ball beradi, asosiy ball — 10. Uzun test = ko'proq ball.</li><li>✍️ Yozib javob berish <b>×1.6</b>, variantli ×1.0.</li><li>🇩🇪 Nemischa so'zni topish (uz→de) <b>×1.3</b>.</li><li>Bo'lim: Wortschatz ×1.0 · Lesen ×1.15 · Grammatik <b>×1.3</b>.</li><li>Har keyingi dars +3% (L1 ×1.00 … L24 ×1.69).</li><li>🆕 Yangi so'z ×1.0, keyingi takrorlar ×0.8 → ×0.6 → ×0.4. 3+ kundan keyin takrorlasangiz kamida ×0.7.</li><li>Bitta so'z bir kunda ko'pi bilan 3 marta ball beradi.</li><li>🎯 Aniqlik ≥90% → +20% bonus, 50% dan past → ×0.5.</li><li>🎮 Arena: ochko ÷ 100 + g'olibga 20.</li><li>🥇 Top-3 stiker oladi, o'tgan haftaning 1-o'rni — 👑 oltin nom.</li></ul>|<ul><li>Очки дают только <b>верные ответы</b>, база — 10. Длиннее тест = больше очков.</li><li>✍️ Письменный ответ <b>×1.6</b>, выбор ×1.0.</li><li>🇩🇪 Найти немецкое слово (ru→de) <b>×1.3</b>.</li><li>Раздел: Wortschatz ×1.0 · Lesen ×1.15 · Grammatik <b>×1.3</b>.</li><li>Каждый следующий урок +3% (L1 ×1.00 … L24 ×1.69).</li><li>🆕 Новое слово ×1.0, повторы ×0.8 → ×0.6 → ×0.4. Повтор через 3+ дня — минимум ×0.7.</li><li>Одно слово даёт очки не более 3 раз в день.</li><li>🎯 Точность ≥90% → +20%, ниже 50% → ×0.5.</li><li>🎮 Arena: очки ÷ 100 + 20 победителю.</li><li>🥇 Топ-3 получают стикер, 1-е место прошлой недели — 👑 золотое имя.</li></ul>|<ul><li>Only <b>correct answers</b> score, base 10. Longer test = more points.</li><li>✍️ Typed answer <b>×1.6</b>, multiple choice ×1.0.</li><li>🇩🇪 Finding the German word (en→de) <b>×1.3</b>.</li><li>Section: Wortschatz ×1.0 · Lesen ×1.15 · Grammatik <b>×1.3</b>.</li><li>Each later lesson +3% (L1 ×1.00 … L24 ×1.69).</li><li>🆕 New word ×1.0, repeats ×0.8 → ×0.6 → ×0.4. Reviewing after 3+ days gives at least ×0.7.</li><li>One word scores at most 3 times a day.</li><li>🎯 Accuracy ≥90% → +20% bonus, below 50% → ×0.5.</li><li>🎮 Arena: score ÷ 100 + 20 for the winner.</li><li>🥇 Top 3 get a sticker, last week's #1 gets a 👑 golden name.</li></ul>",
+  ptsPlus: "+{n} ball|+{n} очк.|+{n} pts",
+  // --- do'stlar ---
+  fr: "Do'stlar|Друзья|Friends", frSub: "Do'st toping, so'rov yuboring va yozishing|Находите друзей, отправляйте заявки и общайтесь|Find friends, send requests and chat",
+  frSearch: "Login yozing…|Введите логин…|Type a username…", frChats: "Chatlar|Чаты|Chats", frNoChats: "Hali chat yo'q|Чатов пока нет|No chats yet", frAllChats: "Barcha xabarlar →|Все сообщения →|All messages →",
+  frMine: "Do'stlarim|Мои друзья|My friends", frNone: "Hali do'st yo'q — pastdan qidiring va qo'shing!|Друзей пока нет — найдите и добавьте ниже!|No friends yet — find and add some below!",
+  frReqs: "Sizga so'rov yuborganlar|Вам отправили заявку|Sent you a request", frAll: "Barcha foydalanuvchilar|Все пользователи|All users",
+  frAdd: "➕ Do'st qo'shish|➕ В друзья|➕ Add friend", frSent: "⏳ Yuborildi|⏳ Отправлено|⏳ Sent", frIs: "✓ Do'st|✓ Друг|✓ Friend", frAccept: "✓ Qabul qilish|✓ Принять|✓ Accept", frDecline: "Rad etish|Отклонить|Decline",
+  frRemoveQ: "{u} do'stlar ro'yxatidan olib tashlansinmi?|Удалить {u} из друзей?|Remove {u} from your friends?", frCancelQ: "{u} ga yuborilgan so'rov bekor qilinsinmi?|Отменить заявку для {u}?|Cancel your request to {u}?",
+  frMsg: "✉️ Xabar|✉️ Написать|✉️ Message", frNoRes: "Hech kim topilmadi.|Никого не найдено.|Nobody found.", frMore: "Yana ko'rsatish|Показать ещё|Show more",
+  e_friend_self: "O'zingizni do'st qila olmaysiz.|Нельзя добавить себя.|You can't add yourself.", e_friend_rate: "Bugun juda ko'p so'rov yubordingiz.|Слишком много заявок за сегодня.|Too many requests today.",
+  // --- profil ---
+  playInvite: "🎮 O'yinga chaqirish|🎮 Позвать в игру|🎮 Invite to a game", pTests: "test ishlangan|тестов пройдено|tests taken", pMast: "so'z o'zlashtirilgan|слов выучено|words mastered",
+  pAcc: "aniqlik|точность|accuracy", pWins: "g'alaba / o'yin|победы / игры|wins / games", pSecs: "Bo'limlar bo'yicha|По разделам|By section",
+  nTestsS: "{n} ta test|{n} тест(ов)|{n} tests", nGames: "{n} ta o'yin|{n} игр|{n} games", nWins: "{n} g'alaba|{n} побед|{n} wins",
+  pSettings: "⚙️ Sozlamalar|⚙️ Настройки|⚙️ Settings", pMore: "⚙️ Batafsil|⚙️ Подробнее|⚙️ Details", streakSm: "🔥 {n} kun seriya|🔥 серия {n} дн.|🔥 {n}-day streak",
+  ubLegend: "Och rang — kamida 1 marta to'g'ri topilgan, to'q rang — mustahkam (2+ marta). Raqam: topilgan / jami.|Светлый — угадано хотя бы раз, тёмный — закреплено (2+ раза). Число: угадано / всего.|Light — answered correctly at least once, dark — mastered (2+ times). Number: answered / total.",
+  // --- Telegram ---
+  tgCard: "✈️ Telegram bot|✈️ Telegram-бот|✈️ Telegram bot",
+  tgCardTxt: "Akkauntingizni botga ulang: yangi xabarlar, do'stlik so'rovlari va kunlik eslatma Telegram'ga keladi. Parolni unutsangiz, bot kodni darhol yuboradi.|Подключите аккаунт к боту: новые сообщения, заявки в друзья и ежедневное напоминание будут приходить в Telegram. Если забудете пароль, бот сразу пришлёт код.|Connect your account to the bot: new messages, friend requests and a daily reminder arrive in Telegram. If you forget your password, the bot sends a code right away.",
+  tgLinkBtn: "✈️ Telegram'ni ulash|✈️ Подключить Telegram|✈️ Connect Telegram", tgLinked: "✅ Ulangan: <b>{u}</b>|✅ Подключено: <b>{u}</b>|✅ Connected: <b>{u}</b>", tgUnlink: "Uzish|Отключить|Disconnect",
+  tgNotif: "Bildirishnomalar (xabar, do'stlik, kunlik eslatma 20:00)|Уведомления (сообщения, друзья, напоминание в 20:00)|Notifications (messages, friends, 20:00 reminder)",
+  tgWait: "Telegram'da «Start» ni bosing — bu sahifa o'zi yangilanadi.|Нажмите «Start» в Telegram — страница обновится сама.|Press “Start” in Telegram — this page updates itself.",
+  tgUnlinkQ: "Telegram uzilsinmi? Bildirishnomalar kelmaydi va parolni avtomatik tiklab bo'lmaydi.|Отключить Telegram? Уведомления перестанут приходить, а пароль нельзя будет восстановить автоматически.|Disconnect Telegram? Notifications stop and password reset will need admin approval.",
+  // --- parolni tiklash ---
+  forgotBot: "✈️ Botni ochish|✈️ Открыть бота|✈️ Open the bot", forgotCode: "🔑 Kodni kiritish|🔑 Ввести код|🔑 Enter the code",
+  rsTitle: "🔐 Parolni tiklash|🔐 Восстановление пароля|🔐 Reset password",
+  rsSteps: "<ol><li>Botni oching va <b>/parol</b> deb yozing, keyin loginingizni yuboring.</li><li>Telegram akkauntingiz shu loginga ulangan bo'lsa, kod <b>darhol</b> keladi. Ulanmagan bo'lsa — admin tasdiqlagach keladi.</li><li>Kodni va yangi parolni pastga kiriting. Natijalaringiz saqlanib qoladi.</li></ol>|<ol><li>Откройте бота, напишите <b>/parol</b> и отправьте свой логин.</li><li>Если ваш Telegram подключён к этому логину, код придёт <b>сразу</b>. Если нет — после подтверждения админом.</li><li>Введите код и новый пароль ниже. Ваши результаты сохранятся.</li></ol>|<ol><li>Open the bot, type <b>/parol</b> and send your username.</li><li>If your Telegram is connected to this username, the code arrives <b>instantly</b>. Otherwise it comes after the admin approves.</li><li>Enter the code and a new password below. Your results are kept.</li></ol>",
+  rsCode: "Botdan kelgan kod|Код из бота|Code from the bot", rsBtn: "Parolni yangilash|Обновить пароль|Update password",
+  rsDone: "Parol yangilandi! Endi yangi parol bilan kiring.|Пароль обновлён! Войдите с новым паролем.|Password updated! Sign in with your new password.",
+  rsBad: "Login yoki kod noto'g'ri.|Неверный логин или код.|Wrong username or code.", rsExp: "Kod eskirgan yoki ko'p marta noto'g'ri kiritilgan. Botga /parol ni qayta yuboring.|Код устарел или введён неверно слишком много раз. Отправьте /parol боту ещё раз.|The code expired or was entered wrong too many times. Send /parol to the bot again."
 });
 const t = (k, o) => { let s = (T[k] || k).split('|')[LANGS.indexOf(LANG)] ?? k; for (const x in o || {}) s = s.replace('{' + x + '}', o[x]); return s };
 const TT = {
@@ -320,11 +362,11 @@ const ago = d => { if (!d) return '—'; const m = (Date.now() - new Date(d)) / 
 const okHex = c => /^#[0-9a-f]{6}$/i.test(c || '') ? c : '#3f6593';
 const txtOn = c => { const n = parseInt(okHex(c).slice(1), 16); return ((n >> 16) * 299 + (n >> 8 & 255) * 587 + (n & 255) * 114) / 1000 > 150 ? '#1b2333' : '#ffffff' };
 const pfx = p => p?.prefix ? `<span class="pfx" style="background:${okHex(p.prefix_color)};color:${txtOn(p.prefix_color)}">${esc(p.prefix)}</span>` : '';
-const nameHtml = p => `${pfx(p)}${esc(p.username)}${p.role == 'admin' ? '<span class="tag">admin</span>' : ''}${p.badge ? `<span class="tag">${esc(p.badge)}</span>` : ''}`;
+const nameHtml = p => `${pfx(p)}${GOLD && p.username == GOLD ? `<span class="gold" title="${t('lbGold')}">👑 ${esc(p.username)}</span>` : esc(p.username)}${p.role == 'admin' ? '<span class="tag">admin</span>' : ''}${p.badge ? `<span class="tag">${esc(p.badge)}</span>` : ''}`;
 const avatarUrl = p => SB && p?.avatar_v ? `${SUPABASE_URL}/storage/v1/object/public/avatars/${p.id}/avatar.jpg?v=${p.avatar_v}` : '';
 const tgOk = u => /^https:\/\/t\.me\/[A-Za-z0-9_]{5,32}$/.test(u || '');
 const errMsg = e => { const m = String(e?.message || e); const w = m.match(/username_wait:(\S+)/); if (w) return t('e_username_wait', { d: fmt(w[1]) }); if (m.includes('username_invalid')) return t('badLogin');
-  for (const k of ['prefix_limit', 'prefix_reserved', 'prefix_too_long', 'telegram_invalid', 'bio_too_long', 'username_taken', 'msg_rate', 'msg_long', 'msg_self', 'user_not_found']) if (m.includes(k)) return t('e_' + k);
+  for (const k of ['prefix_limit', 'prefix_reserved', 'prefix_too_long', 'telegram_invalid', 'bio_too_long', 'username_taken', 'msg_rate', 'msg_long', 'msg_self', 'user_not_found', 'friend_self', 'friend_rate']) if (m.includes(k)) return t('e_' + k);
   if (/send_message|get_thread|my_threads|unread_count|admin_conversation/.test(m) && /not find|does not exist|schema cache/i.test(m)) return t('e_noSql'); return t('e_generic') + m };
 const totalSec = att => att.reduce((n, a) => n + (a.duration || 0), 0);
 const tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`;
@@ -365,9 +407,9 @@ let UNREAD = 0;
 function nav() {
   const lg = LANGS.map(l => `<button class="pill sm${l == LANG ? ' on' : ''}" data-lang="${l}">${l.toUpperCase()}</button>`).join('');
   const nb = UNREAD ? `<span class="nbadge" aria-label="${UNREAD}">${UNREAD > 99 ? '99+' : UNREAD}</span>` : '';
-  $('#nav').innerHTML = `<a href="#/" aria-label="diePerspektive"><img class="logo" src="assets/logo.png" alt="diePerspektive" width="602" height="132"></a><span class="seg">${lg}</span><span class="sp"></span>${window.BG ? `<button class="pill sm" id="tgTheme" title="${t('themeT')}" aria-label="${t('themeT')}">${BG.theme == 'dark' ? '🌙' : '☀️'}</button><button class="pill sm${BG.fx ? ' on' : ''}" id="tgFx" title="${t('fxT')}" aria-label="${t('fxT')}" aria-pressed="${BG.fx}">${BG.icon}</button>` : ''}` + (ME ? `<div class="um"><button type="button" class="um-btn" id="umBtn" aria-haspopup="true" aria-expanded="false" aria-controls="umMenu">${pfx(PROF)}<span class="um-name">${esc(ME)}</span>${SB ? '' : ' (lokal)'}${nb} <span aria-hidden="true">▾</span></button></div>` : '');
+  $('#nav').innerHTML = `<a href="#/" aria-label="diePerspektive"><img class="logo" src="assets/logo.png" alt="diePerspektive" width="602" height="132"></a><span class="seg">${lg}</span><span class="sp"></span>${window.BG ? `<button class="pill sm" id="tgTheme" title="${t('themeT')}" aria-label="${t('themeT')}">${BG.theme == 'dark' ? '🌙' : '☀️'}</button><button class="pill sm${BG.fx ? ' on' : ''}" id="tgFx" title="${t('fxT')}" aria-label="${t('fxT')}" aria-pressed="${BG.fx}">${BG.icon}</button>` : ''}` + (ME && SB ? `<a class="pill sm nfr${location.hash.startsWith('#/friends') ? ' on' : ''}" href="#/friends" title="${t('fr')}" aria-label="${t('fr')}">👥<span class="nlbl"> ${t('fr')}</span>${FRIN ? `<span class="nbadge">${FRIN}</span>` : ''}</a>` : '') + (ME ? `<div class="um"><button type="button" class="um-btn" id="umBtn" aria-haspopup="true" aria-expanded="false" aria-controls="umMenu">${pfx(PROF)}<span class="um-name">${esc(ME)}</span>${SB ? '' : ' (lokal)'}${nb} <span aria-hidden="true">▾</span></button></div>` : '');
   const m = $('#umMenu'); m.hidden = true;
-  m.innerHTML = ME ? `<a role="menuitem" href="#/me">👤 ${t('myProfile')}</a>${SB ? `<a role="menuitem" href="#/msg">✉️ ${t('msgs')}${nb}</a>` : ''}<a role="menuitem" href="#/results">📊 ${t('results')}</a><a role="menuitem" href="#/me/pw">🔑 ${t('pwTitle')}</a>${ADMIN ? `<a role="menuitem" href="#/admin">⚙️ ${t('admin')}</a>` : ''}<button type="button" role="menuitem" id="umRep">🐞 ${t('rpMenu')}</button><button type="button" role="menuitem" id="out">🚪 ${t('logout')}</button>` : '';
+  m.innerHTML = ME ? `<a role="menuitem" href="#/me">👤 ${t('myProfile')}</a>${SB ? `<a role="menuitem" href="#/msg">✉️ ${t('msgs')}${nb}</a><a role="menuitem" href="#/friends">👥 ${t('fr')}${FRIN ? `<span class="nbadge">${FRIN}</span>` : ''}</a>` : ''}<a role="menuitem" href="#/results">📊 ${t('results')}</a><a role="menuitem" href="#/me/pw">🔑 ${t('pwTitle')}</a>${ADMIN ? `<a role="menuitem" href="#/admin">⚙️ ${t('admin')}</a>` : ''}<button type="button" role="menuitem" id="umRep">🐞 ${t('rpMenu')}</button><button type="button" role="menuitem" id="out">🚪 ${t('logout')}</button>` : '';
   $('#nav').querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { LANG = b.dataset.lang; S.lang = LANG; localStorage.setItem('mz_lang', LANG); route(); TR.redraw() });
   if (window.BG) { $('#tgTheme').onclick = () => { BG.toggleTheme(); try { localStorage.setItem('mz_theme_set', '1') } catch { } tgColors(); nav() }; $('#tgFx').onclick = () => { BG.toggleFx(); nav() } }
   if (ME) {
@@ -384,8 +426,8 @@ function nav() {
   foot();
 }
 async function pollUnread() {
-  if (!SB || !ME || document.hidden) return; const r = await SB.rpc('unread_count'); if (r.error) return;
-  const n = +r.data || 0; if (n != UNREAD) { UNREAD = n; const open = !$('#umMenu').hidden; nav(); if (open) $('#umBtn').click() }
+  if (!SB || !ME || document.hidden) return; const [r, f] = await Promise.all([SB.rpc('unread_count'), SB.rpc('friend_in_count')]); if (r.error) return;
+  const n = +r.data || 0, fi = f.error ? 0 : +f.data || 0; if (n != UNREAD || fi != FRIN) { UNREAD = n; FRIN = fi; const open = !$('#umMenu').hidden; nav(); if (open) $('#umBtn').click() }
 }
 setInterval(pollUnread, 45000);
 let LD = 0, LDT = null;
@@ -400,6 +442,9 @@ const withBusy = async (p, txt) => { busy(1, txt); try { return await p } finall
 /* ---------- TELEGRAM MINI APP ---------- */
 // Sayt Telegram ichida ochilganda: to'liq ekran, Telegram "Orqaga" tugmasi, mavzu ranglari, titrash, havolalar.
 // Oddiy brauzerda TG = null va bu qism hech narsa qilmaydi.
+// bot tugmalari kerakli sahifani ochadi: ...?go=msg/u/ali  →  #/msg/u/ali
+const GO = (() => { try { const g = new URLSearchParams(location.search).get('go') || ''; return /^[a-z0-9_\/.-]{1,80}$/i.test(g) ? g : '' } catch { return '' } })();
+if (GO && !(window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData)) history.replaceState(null, '', location.pathname + '#/' + GO);
 const TG = (() => { const w = window.Telegram && window.Telegram.WebApp; return w && w.initData ? w : null })();
 const TG_APP = window.TG_APP_URL || '';
 const tgV = v => { try { return TG.isVersionAtLeast(v) } catch { return false } };
@@ -410,7 +455,7 @@ if (TG) {
   document.documentElement.classList.add('tg');
   try { TG.ready(); TG.expand(); if (tgV('7.7')) TG.disableVerticalSwipes() } catch { }
   // Telegram manzilga o'z ma'lumotini qo'shadi (#tgWebAppData=...) — routerimiz uchun tozalaymiz
-  if (/tgWebApp/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search + '#/');
+  if (/tgWebApp/.test(location.hash) || GO) history.replaceState(null, '', location.pathname + '#/' + GO);
   // havola orqali Arena xonasiga: t.me/<bot>/<app>?startapp=123456
   const sp = (TG.initDataUnsafe && TG.initDataUnsafe.start_param) || '';
   try { if (/^\d{6}$/.test(sp) && !sessionStorage.getItem('mz_sp')) { sessionStorage.setItem('mz_sp', sp); sessionStorage.setItem('mz_next', '#/live/' + sp) } } catch { }
@@ -425,11 +470,13 @@ if (TG) {
 }
 // bot xabarlari uchun: Mini App'ni ochgan foydalanuvchi ro'yxatga yoziladi va sayt akkauntiga bog'lanadi (ruxsat oynasi chiqmaydi).
 // /start bosganlarni esa Supabase Edge Function "tg-bot" o'zi yozadi.
+// Mini App ochilganda: Telegram ma'lumoti (initData) serverda tekshiriladi va akkaunt shu Telegram'ga ulanadi.
 async function tgRegister() {
-  if (!TG || !SB || !ME) return; const u = TG.initDataUnsafe && TG.initDataUnsafe.user; if (!u || !u.id) return;
-  const k = 'mz_tgreg_' + u.id; try { if (Date.now() - (+localStorage.getItem(k) || 0) < 3 * 864e5) return } catch { }
-  const reg = ok => SB.rpc('tg_register', { p_id: u.id, p_username: u.username || '', p_first: u.first_name || '', p_allowed: ok }).then(r => { if (!r.error) try { localStorage.setItem(k, Date.now()) } catch { } });
-  reg(true);
+  if (!TG || !SB || !ME || !TG.initData) return; const u = TG.initDataUnsafe && TG.initDataUnsafe.user; if (!u || !u.id) return;
+  const k = 'mz_tglink_' + u.id + '_' + UID; try { if (Date.now() - (+localStorage.getItem(k) || 0) < 3 * 864e5) return } catch { }
+  try { const s = (await SB.auth.getSession()).data.session; if (!s) return;
+    const r = await fetch(`${SUPABASE_URL}/functions/v1/tg-site`, { method: 'POST', headers: { 'content-type': 'application/json', apikey: SUPABASE_KEY, authorization: 'Bearer ' + s.access_token }, body: JSON.stringify({ action: 'link', initData: TG.initData, lang: LANG }) });
+    if (r.ok) localStorage.setItem(k, Date.now()) } catch { }
 }
 function tgBack() { if (!TG) return; try { $('#crumb a') ? TG.BackButton.show() : TG.BackButton.hide() } catch { } }
 const shareLink = c => TG_APP ? `${TG_APP}?startapp=${c}` : `${location.origin}${location.pathname}#/live/${c}`;
@@ -457,12 +504,13 @@ function authView(reg) {
   <p id="err" class="bad" style="margin:0;min-height:1.2em;font-size:.9rem">${BLOCKED ? t('blocked') : ''}</p><button class="go">${reg ? t('create') : t('login')} →</button></form>
   <div class="sw"><span class="mute">${reg ? t('haveAcc') : t('noAcc')}</span> <a href="#/${reg ? 'login' : 'register'}">${reg ? t('login') : t('regNow')}</a></div>
   ${SB ? '' : `<p class="mute" style="margin:10px 0 0"><small>${t('localNote')}</small></p>`}</div></div>`;
-  if ($('#fg')) $('#fg').onclick = async e => {
-    e.preventDefault(); const box = $('#fgBox'); if (!box.hidden) return box.hidden = true; box.hidden = false; box.textContent = '…';
-    let link = ''; if (SB) { const r = await SB.from('site_settings').select('value').eq('key', 'support_telegram').maybeSingle(); link = r.data?.value || '' }
-    box.innerHTML = `<p style="margin:0 0 10px">${t('forgotTxt')}</p>` + (tgOk(link) ? `<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">✈️ ${t('forgotBtn')}</a>` : `<span class="mute">${t('forgotNone')}</span>`);
+  if ($('#fg')) $('#fg').onclick = e => {
+    e.preventDefault(); const box = $('#fgBox'); if (!box.hidden) return box.hidden = true; box.hidden = false;
+    const u = $('#u').value.trim().toLowerCase();
+    box.innerHTML = `${t('rsSteps')}<p class="row" style="gap:8px;margin:8px 0 0"><a class="btn" href="${BOT_URL}?start=parol" target="_blank" rel="noopener">${t('forgotBot')}</a><a class="btn alt" href="#/reset/${encodeURIComponent(u)}">${t('forgotCode')}</a></p>`;
   };
   bindEyes();
+  if (!reg && RSDONE) { $('#u').value = RSDONE; $('#err').className = 'ok'; $('#err').textContent = t('rsDone'); RSDONE = null; $('#p').focus() }
   if (!reg && REGDONE) { $('#u').value = REGDONE; $('#err').className = 'ok'; $('#err').textContent = t('regDone'); REGDONE = null; $('#p').focus() }
   $('#f').onsubmit = async e => {
     e.preventDefault(); const u = $('#u').value.trim().toLowerCase(), p = $('#p').value;
@@ -476,35 +524,54 @@ function authView(reg) {
   };
 }
 const card = (de, ttl, sub, href, extra = '') => `<a class="hc" href="${href}"><span class="arr" aria-hidden="true">→</span><div class="de" lang="de">${de}</div><b>${ttl}</b><span class="mute">${sub}</span>${extra}</a>`;
-const MED = ['🥇', '🥈', '🥉'], STK = { all: '🔥', vocab: '📚', grammar: '✍️', lesen: '📖' }, LBC = {}, LBKS = ['all', 'vocab', 'grammar', 'lesen'];
-let LBT = 0;   // reyting keshi: 60 soniyada bir yangilanadi (har bosh sahifaga kirishda 4 ta so'rov yubormaslik uchun)
-let LBK = 'all';
+const MED = ['🥇', '🥈', '🥉'], STK = { all: '🔥', vocab: '📚', grammar: '✍️', lesen: '📖', arena: '🎮' }, LBC = {}, LBKS = ['all', 'vocab', 'grammar', 'lesen', 'arena'];
+let LBT = 0;   // reyting keshi: 60 soniyada bir yangilanadi
+let LBK = 'all', LBP = 'all', LBS = 'all';
+const lbKey = (k, p = 'all', s = 'all') => k + '|' + p + '|' + s;
+const fmtN = n => (+n || 0).toLocaleString('en-US');
 const onDot = d => `<span class="dot${d && Date.now() - new Date(d) < 180000 ? ' on' : ''}" aria-hidden="true"></span>`;
-// titullar: kim qaysi reytingda top-3 da turgan bo'lsa, o'sha stiker. Umumiy tabda hammasi ko'rinadi.
+// titullar: kim qaysi bo'limda (hamma vaqt bo'yicha) top-3 da bo'lsa, o'sha stiker. Umumiy tabda hammasi ko'rinadi.
 function titlesOf(name, kind) {
   const ks = kind == 'all' ? LBKS : [kind];
-  return ks.filter(k => (LBC[k] || []).slice(0, 3).some(x => x.username == name && +x.tests > 0)).map(k => STK[k]).join('');
+  return ks.filter(k => (LBC[lbKey(k)]?.rows || []).filter(x => x.rk <= 3).some(x => x.username == name)).map(k => STK[k]).join('');
 }
-const durC = s => { s = Math.round(s || 0); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? t('durHMs', { h, m }) : t('durMs', { m }) };
-function leaderboardHtml(rows, kind) {
+function leaderboardHtml(d, kind) {
   const tab = (k, lbl) => `<button type="button" class="pill${k == kind ? ' on' : ''}" data-lb="${k}">${lbl}</button>`;
-  return `<div class="card lb"><h2>${t('leader')}</h2><div class="row lbtabs">${tab('all', '🔥 ' + t('lbAll'))}${tab('vocab', '📚 ' + t('lbVocab'))}${tab('grammar', '✍️ ' + t('lbGram'))}${tab('lesen', '📖 ' + t('lbLesen'))}</div><p class="mute" style="margin:6px 0 8px;font-size:.9rem">${t('leaderSub')}</p>
-  ${rows.length ? `<div style="overflow-x:auto"><table><tr><th>#</th><th>${t('cUser')}</th><th>${t('cTests')}</th><th>${t('cQ')}</th><th>${t('hTime')}</th></tr>
-  ${rows.map((x, i) => { const tl = titlesOf(x.username, kind); return `<tr class="lbr${i == 0 ? ' top1' : ''}" tabindex="0" data-u="${esc(x.username)}"><td>${i < 3 ? `<span class="medal" aria-label="${i + 1}">${MED[i]}</span>` : `<span class="rank">${i + 1}</span>`}</td><td>${onDot(x.last_active)}${nameHtml(x)}${tl ? ` <span class="stk" title="${t('titles')}">${tl}</span>` : ''}</td><td><b>${x.tests}</b></td><td>${x.questions}</td><td class="nw">${durC(x.seconds)}</td></tr>` }).join('')}</table></div>` : `<p class="mute">${t('lbEmpty')}</p>`}</div>`;
+  const sp = (a, v, lbl, cur) => `<button type="button" class="pill sm${v == cur ? ' on' : ''}" data-${a}="${v}">${lbl}</button>`;
+  const rows = d?.rows || [], ar = kind == 'arena', vo = kind == 'vocab', mine = d?.me, inTop = mine && rows.some(x => x.username == mine.username);
+  const head = `<tr><th>#</th><th>${t('cUser')}</th><th>${t('cPts')}</th>${ar ? `<th>${t('cGames')}</th><th>${t('cWins')}</th>` : `<th>${vo ? t('cMast') : t('cQ')}</th><th>${t('cAcc')}</th>`}</tr>`;
+  const cells = x => ar ? `<td>${x.games}</td><td>${x.wins}</td>` : `<td>${vo ? `${x.mastered ?? 0}<small class="mute">/${WORDS.length}</small>` : fmtN(x.q)}</td><td>${x.q ? Math.round(100 * x.c / x.q) : 0}%</td>`;
+  const row = (x, me) => { const tl = titlesOf(x.username, kind); return `<tr class="lbr${x.rk == 1 ? ' top1' : ''}${me ? ' me' : ''}" tabindex="0" data-u="${esc(x.username)}"><td>${x.rk <= 3 ? `<span class="medal" aria-label="${x.rk}">${MED[x.rk - 1]}</span>` : `<span class="rank">${x.rk}</span>`}</td><td>${onDot(x.last_active)}${nameHtml(x)}${tl ? ` <span class="stk" title="${t('titles')}">${tl}</span>` : ''}</td><td class="nw"><b>${fmtN(x.pts)}</b></td>${cells(x)}</tr>` };
+  return `<div class="card lb"><h2>${t('leader')}</h2>
+  <div class="row lbtabs">${tab('all', '🔥 ' + t('lbAll'))}${tab('vocab', '📚 ' + t('lbVocab'))}${tab('grammar', '✍️ ' + t('lbGram'))}${tab('lesen', '📖 ' + t('lbLesen'))}${tab('arena', '🎮 ' + t('lbArena'))}</div>
+  <div class="row lbper"><span class="seg">${sp('lp', 'all', t('lbPAll'), LBP)}${sp('lp', 'week', t('lbPWeek'), LBP)}${sp('lp', 'month', t('lbPMonth'), LBP)}</span><span class="seg">${sp('ls', 'all', t('lbSAll'), LBS)}${sp('ls', 'friends', t('lbSFr'), LBS)}</span></div>
+  <p class="mute lbsub">${t(ar ? 'lbSubArena' : 'lbSubAll')}</p>
+  ${!d ? '<p class="mute">…</p>' : d.err ? `<p class="bad">${esc(d.err)}</p>` : rows.length ? `<div style="overflow-x:auto"><table>${head}${rows.map(x => row(x, mine && x.username == mine.username)).join('')}${mine && !inTop ? `<tr class="lbgap"><td colspan="5">⋯</td></tr>${row(mine, 1)}` : ''}</table></div>` : `<p class="mute">${LBS == 'friends' ? t('lbFrEmpty') : t('lbEmpty')}</p>`}
+  ${d && !d.err && !mine ? `<p class="mute lbsub" style="margin-top:10px">${t('lbNotIn')}</p>` : ''}
+  <details class="lbhow"><summary>${t('lbHow')}</summary>${t('lbHowTxt')}</details></div>`;
 }
-async function loadLeaderboard(kind) {
+async function loadLeaderboard(kind = LBK) {
   const box = $('#lb'); if (!box || !SB) return; LBK = kind;
-  // titullar uchun uchala reyting kerak: yetishmaganlarini birga olamiz
-  const need = LBKS.filter(k => !LBC[k]); if (need.length) LBT = Date.now();
-  if (need.length) { const rs = await Promise.all(need.map(k => SB.rpc('leaderboard', { p_kind: k }))); rs.forEach((r, i) => { if (!r.error) LBC[need[i]] = r.data || [] }) }
-  if (!LBC[kind] || !$('#lb')) return; box.innerHTML = leaderboardHtml(LBC[kind], kind); bindLeaderboard(box);
+  if (Date.now() - LBT > 60000) { Object.keys(LBC).forEach(k => delete LBC[k]); LBT = Date.now() }
+  const cur = lbKey(kind, LBP, LBS), want = [cur, ...LBKS.map(k => lbKey(k))].filter((k, i, a) => a.indexOf(k) == i && !LBC[k]);
+  if (!LBC[cur]) { box.innerHTML = leaderboardHtml(null, kind); bindLeaderboard(box) }
+  if (want.length) {
+    const rs = await Promise.all(want.map(k => { const [a, b, c] = k.split('|'); return SB.rpc('leaderboard2', { p_kind: a, p_period: b, p_scope: c }) }));
+    rs.forEach((r, i) => { if (r.error) { if (want[i] == cur) LBC[cur] = { err: errMsg(r.error) }; return } LBC[want[i]] = r.data; if (r.data && 'gold' in r.data) GOLD = r.data.gold || null });
+  }
+  if (!$('#lb') || LBK != kind || cur != lbKey(LBK, LBP, LBS)) return; box.innerHTML = leaderboardHtml(LBC[cur] || { rows: [] }, kind); bindLeaderboard(box);
 }
 function bindLeaderboard(box) {
   const open = tr => {
     const next = tr.nextElementSibling, had = next?.classList.contains('act'); box.querySelectorAll('tr.act').forEach(r => r.remove()); if (had) return;
     tr.insertAdjacentHTML('afterend', `<tr class="act"><td colspan="5"><a class="btn" href="#/u/${encodeURIComponent(tr.dataset.u)}">${ADMIN ? t('editProfile') : t('viewProfile')} →</a></td></tr>`);
   };
-  box.onclick = e => { const b = e.target.closest('[data-lb]'); if (b) return loadLeaderboard(b.dataset.lb); const tr = e.target.closest('tr.lbr'); if (tr) open(tr) };
+  box.onclick = e => {
+    const b = e.target.closest('[data-lb]'); if (b) return loadLeaderboard(b.dataset.lb);
+    const p = e.target.closest('[data-lp]'); if (p) { LBP = p.dataset.lp; return loadLeaderboard(LBK) }
+    const s = e.target.closest('[data-ls]'); if (s) { LBS = s.dataset.ls; return loadLeaderboard(LBK) }
+    const tr = e.target.closest('tr.lbr'); if (tr) open(tr);
+  };
   box.onkeydown = e => { const tr = e.target.closest('tr.lbr'); if (tr && (e.key == 'Enter' || e.key == ' ')) { e.preventDefault(); open(tr) } };
 }
 function home() {
@@ -513,7 +580,7 @@ function home() {
   <div class="tiles">${tile(sm.tests, t('tTests'))}${tile(sm.acc + '%', t('tAcc'))}${tile(sm.mastered + '/' + WORDS.length, t('tMastered'))}${tile(dur(totalSec(mine())), '⏱️ ' + t('tTime'))}<div class="tile" id="siteT"${ACTV ? '' : ' hidden'}><b>${ACTV ? dur(ACTV.site_seconds) : ''}</b><span>🌐 ${t('tSite')}</span></div></div>${streakHtml()}
   <div class="cards">${card('Wortschatz', t('vocab'), t('vocabSub', { n: WORDS.length, b: BOOKS.filter(b => !b.soon).map(b => b.level).join(', ') }), '#/vocab', `<div class="bar" style="margin-top:8px"><i style="width:${pc}%"></i></div><small class="mute">${sm.mastered}/${WORDS.length} ${t('tMastered')}</small>`)}
   ${gramCard()}${lesenCard()}${liveCard()}${card('Fehler', t('mistCard'), t('mistSub', { n: m }), '#/mistakes')}${card('Ergebnisse', t('results'), t('nTests', { n: sm.tests }), '#/results')}${ADMIN ? card('Verwaltung', t('admin'), 'Foydalanuvchilar, bloklash, parollar', '#/admin') : ''}</div><div id="lb"></div>`;
-  if (Date.now() - LBT > 60000) Object.keys(LBC).forEach(k => delete LBC[k]); if (SB) loadLeaderboard(LBK);
+  if (SB) loadLeaderboard(LBK);
 }
 function setup(err) {
   const ws = bookWords(S.book).filter(w => S.units.has(w.u)).length, L = S.lang.toUpperCase();
@@ -625,7 +692,7 @@ function quiz() {
   <p id="fb" style="min-height:2em;font-size:1.1rem"></p><button id="next" style="display:none">${t('next')}</button></div>`;
   QZ.done = false; QZ.ts = Date.now();
   const answer = (g, ok, btn) => {
-    if (QZ.done) return; QZ.done = true; hap(ok ? 'ok' : 'bad'); QZ.res.push(q.dir == 'g' ? { id: q.id, d: 'g', g, ok, q: q.q, a: q.a } : { id: q.id, d: q.dir, g, ok });
+    if (QZ.done) return; QZ.done = true; hap(ok ? 'ok' : 'bad'); QZ.res.push(q.dir == 'g' ? { id: q.id, d: 'g', g, ok, q: q.q, a: q.a } : { id: q.id, d: q.dir, g, ok, ...(q.opts ? {} : { t: 1 }) });
     if (q.opts) document.querySelectorAll('#opts button').forEach(b => { b.disabled = true; if (b.textContent == q.a) { b.style.background = 'var(--ok)'; b.style.color = '#fff' } });
     if (btn && !ok) { btn.style.background = 'var(--bad)'; btn.style.color = '#fff' }
     $('#fb').className = ok ? 'ok' : 'bad'; $('#fb').textContent = ok ? t('right') : t('wrongA') + q.a;
@@ -648,7 +715,7 @@ function result(id) {
   const row = (x, c) => { if (x.d == 'g') return `<tr><td lang="de">${esc(x.q)}</td>${c ? `<td class="bad">${esc(x.g) || '—'}</td>` : ''}<td class="${c ? 'ok' : ''}">${esc(x.a)}</td></tr>`; const w = WMAP[x.id] || LWMAP[x.id] || {}, [f, to] = (x.d || 'uz-de').split('-'); return `<tr><td>${w.e || ''} ${esc(w[f])}</td>${c ? `<td class="bad">${esc(x.g) || '—'}</td>` : ''}<td class="${c ? 'ok' : ''}">${esc(w[to])}</td></tr>` };
   const gm = a.mode == 'grammar' && (a.units || '').match(/L(\d+)/), lm = a.mode == 'lesen' && (a.units || '').match(/L(\d+)$/), again = gm ? `#/grammar/${a.direction}/${gm[1]}` : lm ? `#/lesen/${a.direction}/${lm[1]}` : '#/vocab';
   const wr = a.answers.filter(x => !x.ok), rt = a.answers.filter(x => x.ok);
-  app.innerHTML = `<h1>${t('result')}: ${a.correct} / ${a.total} (${pct(a)}%)</h1><p><a class="btn" href="${again}">${t('newTest')}</a> ${wr.length && !gm && !lm ? `<a class="btn alt" href="#/mistakes">${t('reviewM')}</a>` : ''}</p>
+  app.innerHTML = `<h1>${t('result')}: ${a.correct} / ${a.total} (${pct(a)}%)${a.points != null ? ` <span class="ptag">⭐ ${t('ptsPlus', { n: fmtN(a.points) })}</span>` : ''}</h1><p><a class="btn" href="${again}">${t('newTest')}</a> ${wr.length && !gm && !lm ? `<a class="btn alt" href="#/mistakes">${t('reviewM')}</a>` : ''}</p>
   ${wr.length ? `<div class="card"><h2 class="bad">${t('mistakes')} (${wr.length})</h2><div class="tw"><table><tr><th>${t('qCol')}</th><th>${t('yourA')}</th><th>${t('corrA')}</th></tr>${wr.map(x => row(x, 1)).join('')}</table></div></div>` : `<div class="card">${t('allRight')}</div>`}
   ${rt.length ? `<div class="card"><h2 class="ok">${t('correctA')} (${rt.length})</h2><div class="tw"><table>${rt.map(x => row(x, 0)).join('')}</table></div></div>` : ''}`;
 }
@@ -1110,14 +1177,21 @@ function avatarHtml(p) {
 async function profile(name, goPw) {
   if (!SB) return app.innerHTML = `<div class="card">${t('localOnly')}</div>`;
   app.innerHTML = '<p class="mute">…</p>';
-  const nm = decodeURIComponent(name || ME), [r, ra] = await withBusy(Promise.all([SB.rpc('get_profile', { p_username: nm }), SB.rpc('activity_of', { p_username: nm })])), p = r.data, av = ra.error ? null : ra.data;
+  const nm = decodeURIComponent(name || ME).toLowerCase(), self = nm == ME;
+  const [r, ra, rs, rp] = await withBusy(Promise.all([SB.rpc('get_profile', { p_username: nm }), SB.rpc('activity_of', { p_username: nm }), SB.rpc('profile_stats', { p_username: nm }), self ? Promise.resolve({}) : SB.rpc('people', { p_q: nm })])), p = r.data, av = ra.error ? null : ra.data;
   if (r.error || !p) return app.innerHTML = `<div class="card">${t('notFound')}</div>`;
-  const own = p.id == UID, acc = p.questions ? Math.round(100 * p.correct / p.questions) : 0;
-  let h = `<div class="card prof-head">${avatarHtml(p)}<div style="min-width:0;flex:1"><h1 style="margin:0">${nameHtml(p)}${p.blocked ? `<span class="tag" style="background:var(--bad)">${t('bannedLabel')}</span>` : ''}</h1>
-  <div class="mute" style="font-size:.9rem">${t('since')}: ${fmtD(p.created)} · ${t('lastSeen')}: ${ago(p.last_active)}</div>
-  ${p.bio ? `<p style="margin:.6em 0 0;white-space:pre-wrap">${esc(p.bio)}</p>` : ''}
-  ${tgOk(p.telegram) || !own ? `<p class="row" style="margin:.7em 0 0;gap:8px">${tgOk(p.telegram) ? `<a class="btn alt" href="${esc(p.telegram)}" target="_blank" rel="noopener">✈️ Telegram</a>` : ''}${!own && ME ? `<a class="btn" href="#/msg/u/${encodeURIComponent(p.username)}">${t('msgWrite')}</a>` : ''}</p>` : ''}</div></div>
-  <div class="tiles">${tile(p.tests, t('tTests'))}${tile(acc + '%', t('tAcc'))}${tile(p.questions, t('cQ'))}${tile(dur(p.seconds), '⏱️ ' + t('tTime'))}${av ? tile(dur(av.site_seconds), '🌐 ' + t('tSite')) + tile('🔥 ' + av.streak, t('stkDays')) + tile(av.best, t('stkBest')) : ''}</div>`;
+  const own = p.id == UID, st = rs.error ? null : rs.data, rel = (rp.data || []).find(x => x.username == p.username)?.rel || null;
+  if (st && st.gold) GOLD = p.username;
+  const S0 = st || { points: 0, tests: p.tests, q: p.questions, c: p.correct, mastered: 0, sections: {}, arena: { pts: 0, games: 0, wins: 0 } };
+  const acc = S0.q ? Math.round(100 * S0.c / S0.q) : 0, sc = S0.sections || {}, arn = S0.arena || { pts: 0, games: 0, wins: 0 };
+  const sec = (ico, de, x) => `<div class="sec"><span class="se" aria-hidden="true">${ico}</span><b lang="de">${de}</b><strong>${fmtN(x?.pts)} ${t('cPts').toLowerCase()}</strong><small class="mute">${t('nTestsS', { n: x?.tests || 0 })}</small><small class="mute">${x?.q ? Math.round(100 * x.c / x.q) + '% ' + t('pAcc') : '—'}</small></div>`;
+  let h = `<div class="card prof-head">${avatarHtml(p)}<div class="ph-main"><h1 style="margin:0">${nameHtml(p)}${p.blocked ? `<span class="tag" style="background:var(--bad)">${t('bannedLabel')}</span>` : ''}</h1>
+  <div class="mute ph-sub">${t('lastSeen')}: ${ago(p.last_active)}${av?.streak ? ` · ${t('streakSm', { n: av.streak })}` : ''}</div>
+  ${p.bio ? `<p class="ph-bio">${esc(p.bio)}</p>` : ''}<div class="mute ph-since">${t('since')}: ${fmtD(p.created)}</div></div>
+  <div class="ph-acts">${own ? `<button type="button" class="alt" id="pSet" aria-expanded="false">${t('pSettings')}</button>` : ME ? `<button type="button" id="pPlay">${t('playInvite')}</button>${frBtn(rel, p.username)}<a class="btn alt" href="#/msg/u/${encodeURIComponent(p.username)}">${t('frMsg')}</a>` : ''}${tgOk(p.telegram) ? `<a class="btn alt" href="${esc(p.telegram)}" target="_blank" rel="noopener">✈️ Telegram</a>` : ''}${ADMIN ? `<a class="btn alt" href="#/admin/user/${p.id}">${t('pMore')}</a><button type="button" class="alt" id="pAdm" aria-expanded="false">🛠 Admin</button>` : ''}</div></div>
+  <div class="tiles ptiles">${tile(fmtN(S0.points), '⭐ ' + t('cPts'))}${tile(S0.tests, t('pTests'))}${tile(`${S0.mastered}<small>/${WORDS.length}</small>`, t('pMast'))}${tile(acc + '%', t('pAcc'))}${tile(`${arn.wins}<small>/${arn.games}</small>`, t('pWins'))}</div>
+  <div class="card"><h2>${t('pSecs')}</h2><div class="secs">${sec('📚', 'Wortschatz', sc.vocab)}${sec('✍️', 'Grammatik', sc.grammar)}${sec('📖', 'Lesen', sc.lesen)}<div class="sec"><span class="se" aria-hidden="true">🎮</span><b lang="de">Arena</b><strong>${fmtN(arn.pts)} ${t('cPts').toLowerCase()}</strong><small class="mute">${t('nGames', { n: arn.games })}</small><small class="mute">${t('nWins', { n: arn.wins })}</small></div></div></div>`;
+  if (own) h += `<div id="pEdit" hidden><div class="card"><h2>${t('tgCard')}</h2><div id="tgBox"><p class="mute">…</p></div></div>`;
   if (own) h += `<div class="card"><h2>${t('myEdit')}</h2>
   <div class="row" style="gap:8px"><label class="btn alt" style="margin:0">${t('upload')}<input type="file" id="avIn" accept="image/jpeg,image/png,image/webp" hidden></label>${p.avatar_v ? `<button class="alt" id="avDel">${t('remove')}</button>` : ''}<span id="avMsg"></span></div>
   <p class="mute" style="font-size:.85rem;margin:.4em 0 1em">${t('photoNote')}</p>
@@ -1134,8 +1208,8 @@ async function profile(name, goPw) {
   <div class="card" id="pwCard"><h2>${t('pwTitle')}</h2><p class="mute" style="margin-top:-6px;font-size:.9rem">${t('pwHint')}</p>
   <div class="grid2"><label>${t('pwCur')}<input type="password" id="pwC" autocomplete="current-password"></label><span></span>
   <label>${t('pwNew')} <small class="mute">${t('lblPassHint')}</small><input type="password" id="pwN" autocomplete="new-password"></label><label>${t('lblPass2')}<input type="password" id="pwN2" autocomplete="new-password"></label></div>
-  <p class="row" style="gap:10px"><button id="pwSave">${t('pwChange')}</button><span id="pwMsg"></span></p></div>`;
-  if (ADMIN) h += `<div class="card adm"><h2>⚙️ Admin boshqaruvi</h2><p class="mute" style="margin-top:-6px"><a href="#/admin/user/${p.id}">Batafsil statistika →</a></p>
+  <p class="row" style="gap:10px"><button id="pwSave">${t('pwChange')}</button><span id="pwMsg"></span></p></div></div>`;
+  if (ADMIN) h += `<div class="card adm" id="pAdmBox" hidden><h2>⚙️ Admin boshqaruvi</h2><p class="mute" style="margin-top:-6px"><a href="#/admin/user/${p.id}">Batafsil statistika →</a></p>
   <label>Login (cheklovsiz o'zgartirish mumkin)</label><div class="row" style="gap:8px;flex-wrap:nowrap"><input type="text" id="aUn" value="${esc(p.username)}" autocapitalize="off" spellcheck="false" style="margin:0"><button type="button" id="aUnSave" style="white-space:nowrap">Loginni o'zgartirish</button></div><p id="aUnMsg" style="margin:.4em 0 10px"></p>
   <div class="grid2"><label>Prefiks<input type="text" id="aPf" maxlength="12" value="${esc(p.prefix || '')}"></label><label>Prefiks rangi<input type="color" id="aPc" value="${okHex(p.prefix_color)}"></label>
   <label>Belgi (masalan VIP)<input type="text" id="aBd" maxlength="12" value="${esc(p.badge || '')}"></label><label>Rol<select id="aRl"><option value="user">user</option><option value="admin">admin</option></select></label>
@@ -1145,6 +1219,15 @@ async function profile(name, goPw) {
   <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
   <p class="row" style="gap:8px"><a class="btn alt" href="#/admin/user/${p.id}">⚙️ Admin sahifasi: blok, parol, rol, o'chirish →</a>${p.avatar_v ? '<button type="button" class="alt" id="aAvDel">Rasmni o\'chirish</button>' : ''}<span id="aMsg2"></span></p></div>`;
   app.innerHTML = h;
+  const tog = (b, box, after) => { if (!b || !box) return; b.onclick = () => { box.hidden = !box.hidden; b.setAttribute('aria-expanded', !box.hidden); if (!box.hidden) { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); after?.() } } };
+  let tgDone = false; const tgGo = () => { if (!tgDone) { tgDone = true; tgCard($('#tgBox')) } };
+  tog($('#pSet'), $('#pEdit'), tgGo); tog($('#pAdm'), $('#pAdmBox'));
+  if (!own && $('.ph-acts [data-fr]')) $('.ph-acts').addEventListener('click', async e => { const b = e.target.closest('[data-fr]'); if (b && await frAct(b)) profile(p.username) });
+  if ($('#pPlay')) $('#pPlay').onclick = async () => {
+    const r = await withBusy(SB.rpc('live_create', { p_settings: lvNorm(LS('mz_live', { types: LV_TYPES, lv: ['A1.1'], n: 10, time: 20, units: [] })) })); if (r.error) return toast(esc(liveErr(r.error)));
+    const v = await SB.rpc('live_invite', { p_code: r.data, p_username: p.username }); if (!v.error) rtPing('inv-' + p.username); location.hash = '#/live/' + r.data;
+  };
+  if (goPw && $('#pEdit')) { $('#pEdit').hidden = false; tgGo() }
   if (goPw && $('#pwCard')) { $('#pwCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => $('#pwC')?.focus(), 400) }
   const img = $('#avImg'); if (img) img.onerror = () => img.replaceWith(Object.assign(document.createElement('div'), { className: 'avatar', textContent: p.username[0].toUpperCase() }));
   const say = (id, txt, ok) => { const e = $(id); if (e) { e.textContent = txt; e.className = ok ? 'ok' : 'bad' } };
@@ -1226,9 +1309,9 @@ async function admin() {
 function unitBars(att, book) {
   const s = stats(att);
   return unitsOf(book).map(u => {
-    const ws = bookWords(book).filter(w => w.u == u); let n = 0, ok = 0, m = 0;
-    ws.forEach(w => { const r = s[w.id]; if (r) { n += r.w + r.r; ok += r.r; if (r.r >= 2 && r.r > r.w) m++ } });
-    return `<div class="ubar"><b>L${u}</b><div class="bar"><i style="width:${Math.round(100 * m / ws.length)}%"></i></div><span>${m}/${ws.length}</span><span class="mute acc">${n ? Math.round(100 * ok / n) + '% aniqlik' : 'boshlanmagan'}</span></div>`;
+    const ws = bookWords(book).filter(w => w.u == u); let n = 0, ok = 0, m = 0, sn = 0;
+    ws.forEach(w => { const r = s[w.id]; if (r) { n += r.w + r.r; ok += r.r; if (r.r >= 1) sn++; if (r.r >= 2 && r.r > r.w) m++ } });
+    return `<div class="ubar"><b>L${u}</b><div class="bar bar2" title="${sn} / ${m} / ${ws.length}"><i class="sn" style="width:${Math.round(100 * sn / ws.length)}%"></i><i style="width:${Math.round(100 * m / ws.length)}%"></i></div><span>${sn}/${ws.length}</span><span class="mute acc">${n ? Math.round(100 * ok / n) + '% aniqlik' : 'boshlanmagan'}</span></div>`;
   }).join('');
 }
 const mmss = s => { s = Math.round(s || 0); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` };
@@ -1280,7 +1363,7 @@ async function adminUser(id) {
   <div class="grid2c"><div class="card"><h2>Wortschatz</h2><p><b>${vs.mastered}</b> o'zlashtirilgan · aniqlik <b>${vs.acc}%</b> · ${vs.q} javob · ${vs.tests} test</p>
   ${mist.length ? `<p class="mute" style="margin:0">Xatolar ro'yxatida: ${mist.length}</p><div class="chips">${mist.slice(0, 12).map(w => `<span class="chip2" lang="de">${esc(w.de)}</span>`).join('')}</div>` : '<p class="mute">Xato yo\'q.</p>'}</div>
   <div class="card"><h2>Grammatik</h2><p><b>${gs.tests}</b> test · o'rtacha <b>${gs.acc}%</b></p>${gl.length ? `<div class="chips">${gl.map(x => `<span class="chip2">${BMAP[x.b].level} · L${x.u}: ${x.best}%</span>`).join('')}</div>` : '<p class="mute">Hali grammatika testi yo\'q.</p>'}</div></div>
-  ${BOOKS.filter(b => !b.soon).map(b => `<div class="card"><h2>${bookName(b.id)} — darslar bo'yicha</h2>${unitBars(va, b.id)}</div>`).join('')}
+  ${BOOKS.filter(b => !b.soon).map(b => `<div class="card"><h2>${bookName(b.id)} — darslar bo'yicha</h2><p class="mute" style="font-size:.85rem;margin:-4px 0 8px">${t('ubLegend')}</p>${unitBars(va, b.id)}</div>`).join('')}
   <div class="card"><h2>Ko'p xato qilingan so'zlar</h2>${missed.length ? `<div style="overflow-x:auto"><table><tr><th>Nemischa</th><th>Tarjima</th><th>✔</th><th>✘</th></tr>${missed.map(([k, v]) => { const w = WMAP[k]; return `<tr><td lang="de"><b>${esc(w.de)}</b></td><td>${esc(w[LANG])}</td><td class="ok">${v.r}</td><td class="bad">${v.w}</td></tr>` }).join('')}</table></div>` : '<p class="mute">Ma\'lumot yo\'q.</p>'}</div>
   <div class="card"><h2>Test tarixi</h2>${att.length ? `<div style="overflow-x:auto"><table><tr><th>Sana</th><th>Bo'lim</th><th>Turi</th><th>Vaqt</th><th>Natija</th></tr>${att.map(a => `<tr><td><a href="#/result/${a.id}">${fmt(a.created)}</a></td><td>${typeOf(a)} · ${esc(a.units)}</td><td>${kindOf(a)}</td><td>${mmss(a.duration)}</td><td>${resBadge(a)}</td></tr>`).join('')}</table></div>` : '<p class="mute">Hali test yo\'q.</p>'}</div>`;
   const say = (txt, ok) => { const e = $('#xMsg'); e.textContent = txt; e.className = ok ? 'ok' : 'bad' };
@@ -1464,13 +1547,109 @@ async function adminChat(a, b) {
   <div class="ch-l" id="chL" style="max-height:none">${xs.length ? xs.map(x => `<div class="bb${x.sender_id == a ? '' : ' me'}" data-id="${x.id}"><div class="bt">${esc(x.body)}</div><small>${esc(x.sender_name || '—')} · ${fmt(x.created_at)}${x.read_at ? ' · ✓✓' : ''} <button type="button" class="linkish del" data-del="${x.id}" title="O'chirish">🗑</button></small></div>`).join('') : `<p class="mute">${t('msgNone')}</p>`}</div></div>`;
   $('#chL').onclick = async e => { const d = e.target.closest('[data-del]'); if (!d || !(await ask("Bu xabar butunlay o'chirilsinmi?"))) return; const x = await withBusy(SB.rpc('admin_delete_message', { p_id: +d.dataset.del })); if (x.error) return alert(errMsg(x.error)); d.closest('.bb').remove() };
 }
+/* ---------- DO'STLAR ---------- */
+const BOT_URL = (TG_APP || 'https://t.me/diePerspektive_bot/app').replace(/\/[^/]+$/, '');
+const FN_URL = n => `${SUPABASE_URL}/functions/v1/${n}`;
+const avMini = p => { const u = avatarUrl(p), L = esc((p.username || '?')[0].toUpperCase()); return u ? `<img class="mav" src="${u}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mav',textContent:'${L}'}))">` : avL(p.username) };
+const frBtn = (rel, u) => { const d = `data-u="${esc(u)}"`;
+  return rel == 'friend' ? `<button type="button" class="alt sm" data-fr="rm" ${d}>${t('frIs')}</button>`
+    : rel == 'out' ? `<button type="button" class="alt sm" data-fr="cancel" ${d}>${t('frSent')}</button>`
+    : rel == 'in' ? `<button type="button" class="sm" data-fr="ok" ${d}>${t('frAccept')}</button><button type="button" class="alt sm" data-fr="no" ${d}>${t('frDecline')}</button>`
+    : `<button type="button" class="alt sm" data-fr="add" ${d}>${t('frAdd')}</button>` };
+// do'stlik tugmalari (hamma sahifada bitta ishlovchi). Muvaffaqiyatli bo'lsa true.
+async function frAct(btn) {
+  const k = btn.dataset.fr, u = btn.dataset.u;
+  if (k == 'rm' && !(await ask(t('frRemoveQ', { u })))) return false;
+  if (k == 'cancel' && !(await ask(t('frCancelQ', { u })))) return false;
+  btn.disabled = true;
+  const r = await SB.rpc(k == 'add' ? 'friend_request' : k == 'ok' ? 'friend_accept' : 'friend_remove', { p_username: u });
+  btn.disabled = false; if (r.error) { toast(esc(errMsg(r.error))); return false }
+  hap('ok'); if (LBS == 'friends') Object.keys(LBC).forEach(x => delete LBC[x]); pollUnread(); return true;
+}
+async function friendsPage() {
+  if (!SB) return app.innerHTML = `<div class="card">${t('localOnly')}</div>`;
+  const h0 = location.hash; let PPL = [], TH = [], q = '', lim = 60;
+  app.innerHTML = `<div class="card fr-head"><div class="fr-t"><span class="fr-ico" aria-hidden="true">友</span><div><h1 style="margin:0">${t('fr')}</h1><p class="mute" style="margin:2px 0 0">${t('frSub')}</p></div></div>
+  <input type="text" inputmode="search" id="frQ" placeholder="🔍 ${t('frSearch')}" autocapitalize="off" spellcheck="false" autocomplete="off"></div>
+  <div class="grid2c"><div class="card"><h2>💬 ${t('frChats')}</h2><div id="frC"><p class="mute">…</p></div></div><div class="card"><h2>⭐ ${t('frMine')} <small class="mute" id="frN"></small></h2><div id="frF" class="cmp"><p class="mute">…</p></div></div></div>
+  <div class="card"><h2>🧑‍🤝‍🧑 ${t('frAll')}</h2><div id="frL"><p class="mute">…</p></div></div>`;
+  const row = x => `<div class="fr-row"><a class="fr-who" href="#/u/${encodeURIComponent(x.username)}">${avMini(x)}<span class="fr-nm"><b>${nameHtml(x)}</b><small class="mute">${ago(x.last_active)}${+x.points ? ` · ⭐ ${fmtN(x.points)}` : ''}</small></span></a><span class="fr-acts">${frBtn(x.rel, x.username)}<a class="btn sm" href="#/msg/u/${encodeURIComponent(x.username)}">${t('frMsg')}</a></span></div>`;
+  const draw = () => {
+    if (location.hash != h0) return;
+    const dms = TH.filter(x => x.kind == 'dm' && x.other).slice(0, 5);
+    $('#frC').innerHTML = (dms.length ? `<div class="thl">${dms.map(x => `<a class="thr${+x.unread ? ' un' : ''}" href="#/msg/u/${encodeURIComponent(x.other)}">${avL(x.other)}<span class="tb"><b>${nameHtml({ username: x.other, prefix: x.prefix, prefix_color: x.prefix_color })}</b><small class="mute">${x.last_mine ? t('msgYou') + ': ' : ''}${esc(cut(x.last_body, 50))}</small></span><span class="tm"><small class="mute">${when(x.last_at)}</small>${+x.unread ? `<span class="nbadge">${x.unread}</span>` : ''}</span></a>`).join('')}</div>` : `<p class="mute">${t('frNoChats')}</p>`) + `<p style="margin:8px 0 0"><a href="#/msg">${t('frAllChats')}</a></p>`;
+    const inc = PPL.filter(x => x.rel == 'in'), fr = PPL.filter(x => x.rel == 'friend');
+    $('#frN').textContent = fr.length;
+    $('#frF').innerHTML = (inc.length ? `<p class="mute fr-sub">${t('frReqs')}</p>${inc.map(row).join('')}` : '') + (fr.length ? fr.map(row).join('') : inc.length ? '' : `<p class="mute">${t('frNone')}</p>`);
+    const ql = q.trim().toLowerCase().replace(/^@/, ''), all = PPL.filter(x => !ql || x.username.includes(ql)).sort((a, b) => ql ? (b.username.startsWith(ql) - a.username.startsWith(ql)) : 0);
+    $('#frL').innerHTML = all.length ? all.slice(0, lim).map(row).join('') + (all.length > lim ? `<p style="text-align:center;margin:10px 0 0"><button type="button" class="alt" id="frMore">${t('frMore')}</button></p>` : '') : `<p class="mute">${t('frNoRes')}</p>`;
+    if ($('#frMore')) $('#frMore').onclick = () => { lim += 60; draw() };
+  };
+  const load = async first => {
+    const [pr, th] = await (first ? withBusy(Promise.all([SB.rpc('people', { p_q: '' }), SB.rpc('my_threads')])) : Promise.all([SB.rpc('people', { p_q: '' }), SB.rpc('my_threads')]));
+    if (location.hash != h0) return; if (pr.error) return $('#frL').innerHTML = `<p class="bad">${esc(errMsg(pr.error))}</p>`;
+    PPL = pr.data || []; TH = th.data || []; draw();
+  };
+  $('#frQ').oninput = e => { q = e.target.value; lim = 60; draw() };
+  app.onclick = async e => { const b = e.target.closest('[data-fr]'); if (b && await frAct(b)) load() };
+  await load(true);
+}
+
+/* ---------- PAROLNI TIKLASH (bot kodi bilan) ---------- */
+function resetPage(u0) {
+  crumb(ME ? '#/' : '#/login');
+  app.innerHTML = `<div class="card rs-card"><h1>${t('rsTitle')}</h1>${t('rsSteps')}
+  <p><a class="btn alt" href="${BOT_URL}?start=parol" target="_blank" rel="noopener">${t('forgotBot')}</a></p>
+  <form id="rsF" novalidate><label class="lbl" for="rsU">${t('lblLogin')}</label><input type="text" id="rsU" value="${esc(decodeURIComponent(u0 || ''))}" autocapitalize="off" spellcheck="false" autocomplete="username">
+  <label class="lbl" for="rsC">${t('rsCode')}</label><input type="text" id="rsC" placeholder="XXXX-XXXX" autocapitalize="characters" spellcheck="false" autocomplete="one-time-code">
+  <label class="lbl" for="rsP">${t('pwNew')} <small class="mute">${t('lblPassHint')}</small></label><input type="password" id="rsP" autocomplete="new-password">
+  <label class="lbl" for="rsP2">${t('lblPass2')}</label><input type="password" id="rsP2" autocomplete="new-password">
+  <p id="rsE" class="bad" style="min-height:1.2em;margin:6px 0"></p><button class="go">${t('rsBtn')} →</button></form></div>`;
+  $('#rsF').onsubmit = async e => {
+    e.preventDefault(); const u = $('#rsU').value.trim().toLowerCase(), c = $('#rsC').value.trim(), p = $('#rsP').value, E = $('#rsE');
+    if (!/^[a-z0-9_.-]{3,20}$/.test(u)) return E.textContent = t('badLogin'); if (!c) return E.textContent = t('rsBad');
+    if (p.length < 6) return E.textContent = t('pwShort'); if (p != $('#rsP2').value) return E.textContent = t('pwMismatch');
+    const btn = $('#rsF .go'); btn.disabled = true; E.textContent = '';
+    try {
+      const r = await withBusy(fetch(FN_URL('tg-site'), { method: 'POST', headers: { 'content-type': 'application/json', apikey: SUPABASE_KEY }, body: JSON.stringify({ action: 'reset', login: u, code: c, password: p }) }));
+      const j = await r.json().catch(() => ({})); btn.disabled = false;
+      if (!j.ok) return E.textContent = j.error == 'expired' ? t('rsExp') : j.error == 'bad' ? t('rsBad') : t('e_generic') + (j.error || r.status);
+      hap('ok'); if (ME) await DB.signOut(); RSDONE = u; location.hash = '#/login';
+    } catch (x) { btn.disabled = false; E.textContent = t('e_generic') + x.message }
+  };
+}
+
+/* ---------- PROFILDA: Telegram'ni ulash ---------- */
+async function tgCard(box) {
+  if (!box || !SB) return; let poll = null;
+  const draw = async () => {
+    const r = await SB.rpc('my_tg'); if (!document.contains(box)) return clearInterval(poll); const d = r.data;
+    if (r.error) return box.innerHTML = `<p class="bad">${esc(errMsg(r.error))}</p>`;
+    if (d) { clearInterval(poll);
+      box.innerHTML = `<p style="margin:0 0 10px">${t('tgLinked', { u: d.username ? '@' + esc(d.username) : esc(d.first_name || 'Telegram') })}</p>
+      <label class="chk"><input type="checkbox" id="tgN"${d.notify ? ' checked' : ''}> ${t('tgNotif')}</label>
+      <p class="row" style="gap:8px;margin:10px 0 0"><a class="btn alt" href="${BOT_URL}" target="_blank" rel="noopener">${t('forgotBot')}</a><button type="button" class="alt" id="tgU">${t('tgUnlink')}</button></p>`;
+      $('#tgN').onchange = e => SB.rpc('tg_set_notify', { p_on: e.target.checked });
+      $('#tgU').onclick = async () => { if (!(await ask(t('tgUnlinkQ')))) return; await SB.rpc('tg_unlink'); draw() };
+    } else {
+      box.innerHTML = `<p class="mute" style="margin:0 0 10px">${t('tgCardTxt')}</p><button type="button" id="tgL">${t('tgLinkBtn')}</button><p id="tgW" class="mute" hidden style="margin:8px 0 0">${t('tgWait')}</p>`;
+      $('#tgL').onclick = async () => {
+        const c = await SB.rpc('tg_link_start'); if (c.error) return toast(esc(errMsg(c.error)));
+        const url = `${BOT_URL}?start=link_${c.data}`; if (TG) { try { TG.openTelegramLink(url) } catch { location.href = url } } else open(url, '_blank', 'noopener');
+        $('#tgW').hidden = false; let n = 0; clearInterval(poll); poll = setInterval(async () => { if (++n > 60 || !document.contains(box)) return clearInterval(poll); const r = await SB.rpc('my_tg'); if (r.data) draw() }, 3000);
+      };
+    }
+  };
+  await draw();
+}
+
 function route() {
   const [, r, p, q, q2] = (location.hash || '#/').split('/'); app.onclick = null; clearInterval(MSGT); closeModal(); $('#main').classList.toggle('wide', !ME || (r == 'live' && !!p)); nav(); window.scrollTo(0, 0);
-  invListen(); if (!ME) { crumb(null); tgBack(); try { if (r && r != 'login' && r != 'register') sessionStorage.setItem('mz_next', location.hash) } catch { } return authView(r == 'register') }
+  invListen(); if (r == 'reset') { tgBack(); return resetPage(p) } if (!ME) { crumb(null); tgBack(); try { if (r && r != 'login' && r != 'register') sessionStorage.setItem('mz_next', location.hash) } catch { } return authView(r == 'register') }
   setTimeout(() => { roomBar(); tgBack() }, 0);
   const par = { vocab: p ? (q == 'm' ? '#/vocab/' + p : '#/vocab') : '#/', words: '#/vocab/' + (p || S.book), grammar: q ? '#/grammar/' + p : p ? '#/grammar' : '#/',
     lesen: q ? '#/lesen/' + p : p ? '#/lesen' : '#/', live: p ? '#/live' : '#/',
-    quiz: QZ?.o.kind == 'grammar' ? `#/grammar/${QZ.o.book}/${QZ.o.u}` : QZ?.o.kind == 'lesen' ? `#/lesen/${QZ.o.book}/${QZ.o.u}` : '#/vocab/' + S.book, result: '#/results', results: '#/', mistakes: '#/', me: '#/', u: '#/', msg: p ? '#/msg' : '#/', admin: p == 'user' || p == 'msgs' ? '#/admin' : p == 'chat' ? '#/admin/msgs' : '#/' };
+    quiz: QZ?.o.kind == 'grammar' ? `#/grammar/${QZ.o.book}/${QZ.o.u}` : QZ?.o.kind == 'lesen' ? `#/lesen/${QZ.o.book}/${QZ.o.u}` : '#/vocab/' + S.book, result: '#/results', results: '#/', mistakes: '#/', me: '#/', u: '#/', msg: p ? '#/msg' : '#/', friends: '#/', admin: p == 'user' || p == 'msgs' ? '#/admin' : p == 'chat' ? '#/admin/msgs' : '#/' };
   crumb(par[r] || null);
   const pickBook = (id, m) => { if (!BMAP[id] || BMAP[id].soon) return false; if (S.book != id) { S.book = id; S.units = new Set([unitsOf(id)[0]]) } S.onlyM = !!m; if (m) S.units = new Set(unitsOf(id)); return true };
   if (r == 'quiz') quiz(); else if (r == 'vocab') { if (p == 'm') location.hash = '#/vocab/' + BOOKS[0].id + '/m'; else if (p && pickBook(p, q == 'm')) setup(); else books() }
@@ -1479,7 +1658,7 @@ function route() {
   else if (r == 'live') (p ? liveRoom(p) : liveHome());
   else if (r == 'grammar') { const ok = p && BMAP[p] && !BMAP[p].soon && gLessons(p).length; if (ok && q) grammarLesson(p, +q); else if (ok) grammarLessons(p); else grammarBooks() }
   else if (r == 'admin') (p == 'user' ? adminUser(q) : p == 'msgs' ? adminMsgs(q) : p == 'chat' ? adminChat(q, q2) : admin());
-  else if (r == 'msg') (p == 's' ? msgThread('support') : p == 'u' && q ? msgThread('dm', q) : p == 'a' && q && ADMIN ? msgThread('inbox', q) : msgInbox()); else if (r == 'u') profile(p); else if (r == 'me') profile(ME, p == 'pw'); else home();
+  else if (r == 'msg') (p == 's' ? msgThread('support') : p == 'u' && q ? msgThread('dm', q) : p == 'a' && q && ADMIN ? msgThread('inbox', q) : msgInbox()); else if (r == 'u') profile(p); else if (r == 'friends') friendsPage(); else if (r == 'me') profile(ME, p == 'pw'); else home();
 }
 window.addEventListener('hashchange', route);
 TR.init(); busy(1); DB.init().then(() => { busy(0); try { const nx = ME && sessionStorage.getItem('mz_next'); if (nx) { sessionStorage.removeItem('mz_next'); history.replaceState(null, '', location.pathname + location.search + nx) } } catch { } route(); pollUnread(); tgRegister() }).catch(e => { busy(0); throw e }).catch(e => app.innerHTML = '<div class="card bad">Xato: ' + esc(e.message) + '</div>');

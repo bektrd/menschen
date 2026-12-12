@@ -28,6 +28,11 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 | `activity.sql` | Saytdagi vaqt (`heartbeat`), kunlik/haftalik/oylik seriya (`activity_of`). `messages.sql` dan keyin |
 | `live.sql` | Jonli o'yin: xonalar, takliflar, ball, chat. `activity.sql` dan keyin |
 | `reyting.sql` | Reytingga Lesen qo'shadi (`leaderboard(p_kind)`: all / vocab / grammar / lesen). `live.sql` dan keyin |
+| `ball.sql` | **Ball tizimi**: `attempts.points/kind` (trigger hisoblaydi), `item_progress`, `vocab_units`, `leaderboard2(kind, period, scope)`, `profile_stats`, `gold_user`, `rescore_all()`. `reyting.sql` dan keyin |
+| `friends.sql` | Do'stlar: `friendships`, `friend_request/accept/remove`, `people(q)`, `friend_in_count`. `ball.sql` dan keyin |
+| `tgbot.sql` | Telegram: akkaunt ulash (`tg_link_start`, `my_tg`), parol tiklash (`pw_resets`, `tg_pw_*`), bildirishnoma navbati (`tg_outbox` + triggerlar), kunlik eslatma (pg_cron 15:00 UTC). `friends.sql` dan keyin |
+| `supabase/functions/tg-bot` | Bot (Supabase'da nomi **`quick-endpoint`**, webhook shu yerda): /start, /parol, /stop, /on, /help, admin tasdiqlash tugmalari, navbatni yuborish |
+| `supabase/functions/tg-site` | Saytdan chaqiriladi: Mini App initData tekshirib akkauntni ulash (`link`), kod bilan parolni yangilash (`reset`) |
 
 ## Qoidalar
 1. **`vocab.js`: yangi so'zlarni faqat OXIRIGA qo'shing, mavjud `id`larni hech qachon o'zgartirmang yoki qayta ishlatmang.** Natijalar so'zlarga `id` orqali bog'langan.
@@ -183,3 +188,15 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Botni bloklaganlar (403) ro'yxatda belgilanadi va keyingi yuborishlarda o'tkazib yuboriladi. Qayta /start bossa, avtomatik qaytadi.
 - Ma'lum cheklov: `tg_register` Mini App yuborgan Telegram ID'ni tekshirmaydi. Tuzatish uchun initData imzosini `tg-bot` da tekshirish kerak.
 - Bot tokenni hech qachon kodga, config.js ga yoki repoga yozmang.
+
+## Ball tizimi (ball.sql)
+- Ball faqat to'g'ri javob uchun: 10 × usul (yozma 1.6) × yo'nalish (…→de 1.3) × bo'lim (Lesen 1.15, Grammatik 1.3) × dars (+3%/dars) × takror (1 / .8 / .6 / .4, 3+ kun tanaffusdan keyin ≥.7). Bir so'z kuniga ≤3 marta ball beradi. Aniqlik ≥90% → ×1.2, <50% → ×0.5. Arena: ochko/100 + g'olibga 20.
+- Hisob `attempts` ga yozilayotganda trigger bilan bo'ladi (mijoz `points` ni o'zi qo'ya olmaydi). Natija o'chirilsa — o'sha foydalanuvchi qayta hisoblanadi. Koeffitsiyent o'zgarsa: `select rescore_all();`.
+- **Yangi so'z qo'shilsa** `vocab_units` ga ham `(id, dars)` qo'shing (aks holda dars koeffitsiyenti 1.0).
+- Javoblarda `t:1` — yozib javob berilgan (grammatikada `g<u>-f<n>` id lari yozma).
+
+## Telegram bot
+- Secrets: `TG_BOT_TOKEN`, `TG_WEBHOOK_SECRET`, `NOTIFY_SECRET` (= Vault'dagi `notify_secret`, baza triggerlari botni shu bilan chaqiradi).
+- Akkaunt ulash: Profil → Sozlamalar → «Telegram'ni ulash» (`/start link_<kod>`) yoki Mini App ochilganda avtomatik (`tg-site`, initData imzosi tekshiriladi).
+- /parol: Telegram shu loginga ulangan bo'lsa kod darhol; aks holda ulangan adminlarga tasdiqlash tugmasi boradi. Kod 24 soat, 5 ta xato urinish. Saytda `#/reset/<login>`.
+- Bildirishnomalar: shaxsiy xabar (saytda bo'lmasa, 10 daqiqada bittadan), yordam xabari, do'stlik so'rovi/qabul, Arena taklifi; kunlik eslatma 20:00 (bugun mashq qilmaganlarga). Bot tugmalari `?go=<yo'l>` bilan kerakli sahifani ochadi.
