@@ -1,7 +1,7 @@
 -- diePerspektive: Telegram bot — akkauntni ulash, parolni tiklash (/parol), bildirishnomalar, kunlik eslatma.
 -- tg.sql, friends.sql dan keyin. Qayta ishga tushirish xavfsiz.
 -- Bot (Edge Function "quick-endpoint") va sayt yordamchisi ("tg-site") bu funksiyalarni service_role bilan chaqiradi.
--- Ichki chaqiruv kaliti: Vault'dagi "notify_secret" = Edge Function secret NOTIFY_SECRET (bir xil bo'lishi kerak).
+-- Ichki chaqiruv kaliti: Vault'dagi "notify_secret". Bot uni tg_notify_ok() bilan tekshiradi (kalit hech qayerga ko'chirilmaydi).
 
 create extension if not exists pg_net;
 create extension if not exists pg_cron;
@@ -305,3 +305,13 @@ revoke all on function public._tg_task(text) from public, anon, authenticated;
 select cron.unschedule(jobid) from cron.job where jobname in ('tg-remind', 'tg-flush');
 select cron.schedule('tg-remind', '0 15 * * *', $$select public._tg_task('remind')$$);
 select cron.schedule('tg-flush', '*/10 * * * *', $$select public._tg_task('flush')$$);
+
+-- ichki kalit (bir marta yaratiladi) va uni tekshirish
+select vault.create_secret(encode(extensions.gen_random_bytes(24), 'hex'), 'notify_secret')
+where not exists (select 1 from vault.secrets where name = 'notify_secret');
+create or replace function public.tg_notify_ok(p_s text) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from vault.decrypted_secrets where name = 'notify_secret' and decrypted_secret = p_s and length(coalesce(p_s, '')) >= 32)
+$$;
+revoke all on function public.tg_notify_ok(text) from public, anon, authenticated;
+grant execute on function public.tg_notify_ok(text) to service_role;

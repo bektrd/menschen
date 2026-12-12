@@ -42,23 +42,23 @@ revoke all on public.item_progress from anon, authenticated;
 create or replace function public._score(a public.attempts) returns int
 language plpgsql security definer set search_path = public as $$
 declare
-  x jsonb; key text; id text; u int; typed boolean; f numeric; s numeric := 0;
+  x jsonb; key text; iid text; u int; typed boolean; f numeric; s numeric := 0;
   n int := 0; okn int := 0; d date := (coalesce(a.created, now()) at time zone 'Asia/Tashkent')::date;
   pr item_progress; dn int; rep numeric; sec numeric;
 begin
   if a.user_id is null or a.answers is null or jsonb_typeof(a.answers) <> 'array' then return 0; end if;
   sec := case a.mode when 'grammar' then 1.3 when 'lesen' then 1.15 else 1.0 end;
   for x in select v from jsonb_array_elements(a.answers) v limit 100 loop
-    n := n + 1; u := null; id := x->>'id'; if id is null then continue; end if;
+    n := n + 1; u := null; iid := x->>'id'; if iid is null then continue; end if;
     if a.mode = 'grammar' then
-      key := 'g:' || id; u := nullif(substring(id from '^g(\d+)-'), '')::int; typed := id ~ '^g\d+-f';
+      key := 'g:' || iid; u := nullif(substring(iid from '^g(\d+)-'), '')::int; typed := iid ~ '^g\d+-f';
     elsif a.mode = 'lesen' then
-      key := id; u := nullif(split_part(id, ':', 2), '')::int; typed := coalesce(x->>'t', '') = '1';
+      key := iid; u := nullif(split_part(iid, ':', 2), '')::int; typed := coalesce(x->>'t', '') = '1';
     else
-      key := 'v:' || id; select vu.u into u from vocab_units vu where vu.id = (case when id ~ '^\d+$' then id::int end);
+      key := 'v:' || iid; select vu.u into u from vocab_units vu where vu.id = (case when iid ~ '^\d+$' then iid::int end);
       typed := a.mode = 'type' or coalesce(x->>'t', '') = '1';
     end if;
-    select * into pr from item_progress where user_id = a.user_id and item = key;
+    select * into pr from item_progress ip where ip.user_id = a.user_id and ip.item = key;
     if coalesce((x->>'ok')::boolean, false) then
       okn := okn + 1;
       dn := case when pr.last_day = d then pr.day_n else 0 end;

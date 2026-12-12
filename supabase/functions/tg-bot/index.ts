@@ -6,12 +6,12 @@
 //   • /stop — bildirishnomalarni o'chirish, /on — yoqish, /help — yordam;
 //   • ichki chaqiruvlar (x-notify-secret): "flush" — navbatdagi bildirishnomalarni yuborish,
 //     "remind" — kunlik eslatma (20:00), "setup" — buyruqlar ro'yxati va webhook sozlamasi.
-// Maxfiy sozlamalar (Edge Functions → Secrets): TG_BOT_TOKEN, TG_WEBHOOK_SECRET, NOTIFY_SECRET.
+// Maxfiy sozlamalar (Edge Functions → Secrets): TG_BOT_TOKEN, TG_WEBHOOK_SECRET.
+// Ichki chaqiruv kaliti Vault'da (notify_secret) turadi, bot uni bazadan tekshiradi (tg_notify_ok).
 // SUPABASE_URL va SUPABASE_SERVICE_ROLE_KEY ni Supabase o'zi beradi. Tokenlarni hech qachon kodga yozmang.
 
 const TOKEN = Deno.env.get('TG_BOT_TOKEN') ?? '';
 const SECRET = Deno.env.get('TG_WEBHOOK_SECRET') ?? '';
-const NOTIFY = Deno.env.get('NOTIFY_SECRET') ?? '';
 const SB_URL = Deno.env.get('SUPABASE_URL') ?? '';
 const SB_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 const SITE = Deno.env.get('SITE_URL') ?? 'https://bektrd.github.io/menschen/';
@@ -79,6 +79,8 @@ const TX: Record<string, Record<L, string>> = {
   aNo: { uz: '❌ Rad etish', ru: '❌ Отклонить', en: '❌ Decline' },
 };
 const tx = (k: string, l: L, o: Record<string, unknown> = {}) => fill(TX[k][l] ?? TX[k].uz, o);
+// /start salomlashuvi va tugmasi hamma uchun ingliz tilida (Bekzodning qarori)
+const txw = (k: string, o: Record<string, unknown> = {}) => fill(TX[k].en, o);
 
 async function tg(method: string, body: unknown) {
   const r = await fetch(`${TG_API}/bot${TOKEN}/${method}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
@@ -167,7 +169,7 @@ async function onMessage(m: any) {
       }
       if (arg === 'parol') return pwStart(chat, l, from.id);
       await rpc('tg_state', { p_tg: from.id, p_state: null });
-      return send(chat, tx('welcome', l, { name: from.first_name ?? '' }), openBtn(l));
+      return send(chat, txw('welcome', { name: from.first_name ?? '' }), openBtn('en'));
     }
     if (c === 'parol' || c === 'password' || c === 'pass') return pwStart(chat, l, from.id);
     if (c === 'stop') { await rpc('tg_set_notify_bot', { p_tg: from.id, p_on: false }); return send(chat, tx('stop', l)) }
@@ -228,7 +230,7 @@ Deno.serve(async (req) => {
   // 1) ichki chaqiruv (baza triggeri / jadval)
   const ns = req.headers.get('x-notify-secret');
   if (ns !== null) {
-    if (!NOTIFY || ns !== NOTIFY) return new Response('forbidden', { status: 403 });
+    if (ns.length < 32 || (await rpc('tg_notify_ok', { p_s: ns })) !== true) return new Response('forbidden', { status: 403 });
     const b = await req.json().catch(() => ({}));
     try {
       if (b.task === 'flush') await flush();

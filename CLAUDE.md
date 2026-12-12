@@ -196,7 +196,8 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Javoblarda `t:1` — yozib javob berilgan (grammatikada `g<u>-f<n>` id lari yozma).
 
 ## Telegram bot
-- Secrets: `TG_BOT_TOKEN`, `TG_WEBHOOK_SECRET`, `NOTIFY_SECRET` (= Vault'dagi `notify_secret`, baza triggerlari botni shu bilan chaqiradi).
+- Secrets: `TG_BOT_TOKEN`, `TG_WEBHOOK_SECRET`. Baza triggerlari botni Vault'dagi `notify_secret` bilan chaqiradi, bot uni `tg_notify_ok()` orqali tekshiradi.
+- /start salomlashuvi va "Open" tugmasi hamma uchun ingliz tilida (Bekzodning qarori); qolgan xabarlar uz/ru/en.
 - Akkaunt ulash: Profil → Sozlamalar → «Telegram'ni ulash» (`/start link_<kod>`) yoki Mini App ochilganda avtomatik (`tg-site`, initData imzosi tekshiriladi).
 - /parol: Telegram shu loginga ulangan bo'lsa kod darhol; aks holda ulangan adminlarga tasdiqlash tugmasi boradi. Kod 24 soat, 5 ta xato urinish. Saytda `#/reset/<login>`.
 - Bildirishnomalar: shaxsiy xabar (saytda bo'lmasa, 10 daqiqada bittadan), yordam xabari, do'stlik so'rovi/qabul, Arena taklifi; kunlik eslatma 20:00 (bugun mashq qilmaganlarga). Bot tugmalari `?go=<yo'l>` bilan kerakli sahifani ochadi.
