@@ -285,6 +285,24 @@ img.mav{object-fit:cover;padding:0}.fr-acts{display:flex;gap:6px;flex-wrap:wrap;
 .tiles.ptiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px}.ptiles .tile{margin:0;min-width:0}
 .cmp .fr-row{flex-wrap:wrap}.cmp .fr-who{flex:1 1 100%}.cmp .fr-acts{width:100%;justify-content:flex-start;padding-left:50px}
 .nfr.on .nbadge{background:#fff;color:var(--acc)}
+
+/* --- artikl ranglari, tarjimon tablari, Der·Die·Das o'yini --- */
+:root{--der:#2f6fd6;--die:#d43c55;--das:#1f9a5a}[data-theme=dark]{--der:#6ea4ff;--die:#ff7a8e;--das:#4fd18c}
+.a-der{color:var(--der);font-weight:700}.a-die{color:var(--die);font-weight:700}.a-das{color:var(--das);font-weight:700}
+.tr-tabs{display:flex;gap:4px;background:var(--bg);border-radius:999px;padding:3px}.tr-tabs button{background:none;color:var(--ink);border:0;padding:6px 12px;border-radius:999px;font:600 .86rem 'Plus Jakarta Sans',sans-serif;margin:0;box-shadow:none}.tr-tabs button.on{background:var(--acc);color:#fff}
+.tr-info .art-line{display:flex;align-items:center;gap:10px;margin:6px 0 2px;flex-wrap:wrap}.art-big{font:800 1.6rem 'Plus Jakarta Sans',sans-serif}.art-noun{font-size:1.4rem}
+.syn{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin:3px 2px 0 0;font-size:.85rem;box-shadow:none}
+.say{background:none;border:0;padding:2px 6px;margin:0;font-size:1rem;cursor:pointer;box-shadow:none;color:inherit}
+.art-mini{display:flex;gap:10px;margin-top:8px;font:800 1rem 'Plus Jakarta Sans',sans-serif}
+.art-legend{font-size:.95rem}
+.art-game{text-align:center;max-width:620px;margin:0 auto}.art-top{display:flex;justify-content:space-between;font-size:1.05rem}
+.art-word{font:700 clamp(2rem,7vw,3rem) 'Noto Serif',Georgia,serif;margin:28px 0 6px}.art-tr{min-height:1.4em;margin-bottom:22px}
+.art-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.art-b{position:relative;padding:22px 6px;font:800 1.5rem 'Plus Jakarta Sans',sans-serif;border-radius:16px;color:#fff;border:0;margin:0}
+.art-b small{position:absolute;top:6px;left:10px;font-size:.7rem;opacity:.7}
+.b-der{background:var(--der)}.b-die{background:var(--die)}.b-das{background:var(--das)}
+.art-b.right{outline:4px solid var(--ok);outline-offset:2px}.art-b.wrong{opacity:.35}.art-b:disabled{cursor:default}
+.art-fb{min-height:1.8em;font-size:1.2rem;margin:16px 0 8px}.art-combo{color:var(--acc);font-weight:700}
 </style></head><body>
 <nav id="nav"></nav><main id="main"><div id="crumb"></div><div id="app"></div><footer id="foot"></footer></main>
 <div class="um-menu" id="umMenu" role="menu" hidden></div>

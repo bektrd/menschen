@@ -13,6 +13,7 @@
 --   test aniqligi (≥5 savol): ≥90% → +20%,  <50% → ×0.5 (taxmin qilib bosishga qarshi)
 --   juda tez (savoliga 1 soniyadan kam) → ×0.5
 -- Arena: o'yindagi ochko / 100 (savolga 10 gacha) + g'olibga 20 ball.
+-- Yangi bo'limlar: Der·Die·Das ×0.5, Gaplar ×1.2 (tur: tde/ord ×1.3, gap ×1.2, yozma ×1.6×1.15), Hören ×1.4 (⭐⭐ ×1.3, ⭐⭐⭐ ×1.6, A1.2 dars 13 kabi). "bonus" — kunlik vazifa mukofoti, faqat claim_daily() beradi.
 -- Yangi so'zlar qo'shilsa: vocab_units ga ham qo'shing (pastdagi "vocab_units" bo'limi, CLAUDE.md ga qarang).
 
 alter table public.attempts add column if not exists points int not null default 0;
@@ -39,21 +40,35 @@ alter table public.item_progress enable row level security;
 revoke all on public.item_progress from anon, authenticated;
 
 -- bitta testning balli. item_progress ni ham yangilaydi, shuning uchun testlar vaqt tartibida hisoblanadi.
+-- Yangi bo'limlar: artikel (Der·Die·Das), saetze (Gaplar), hoeren (Hören)
 create or replace function public._score(a public.attempts) returns int
 language plpgsql security definer set search_path = public as $$
 declare
-  x jsonb; key text; iid text; u int; typed boolean; f numeric; s numeric := 0;
+  x jsonb; key text; iid text; u int; typed boolean; f numeric; s numeric := 0; m numeric;
   n int := 0; okn int := 0; d date := (coalesce(a.created, now()) at time zone 'Asia/Tashkent')::date;
-  pr item_progress; dn int; rep numeric; sec numeric;
+  pr item_progress; dn int; rep numeric; sec numeric; k text; hm text[]; fast numeric;
 begin
   if a.user_id is null or a.answers is null or jsonb_typeof(a.answers) <> 'array' then return 0; end if;
-  sec := case a.mode when 'grammar' then 1.3 when 'lesen' then 1.15 else 1.0 end;
+  if a.mode = 'bonus' then return coalesce(nullif(current_setting('app.bonus', true), '')::int, 0); end if;
+  sec := case a.mode when 'grammar' then 1.3 when 'lesen' then 1.15 when 'artikel' then 0.5 when 'saetze' then 1.2 when 'hoeren' then 1.4 else 1.0 end;
   for x in select v from jsonb_array_elements(a.answers) v limit 100 loop
-    n := n + 1; u := null; iid := x->>'id'; if iid is null then continue; end if;
+    n := n + 1; u := null; m := 1; iid := x->>'id'; if iid is null then continue; end if;
+    k := coalesce(x->>'k', '');
     if a.mode = 'grammar' then
       key := 'g:' || iid; u := nullif(substring(iid from '^g(\d+)-'), '')::int; typed := iid ~ '^g\d+-f';
     elsif a.mode = 'lesen' then
       key := iid; u := nullif(split_part(iid, ':', 2), '')::int; typed := coalesce(x->>'t', '') = '1';
+    elsif a.mode = 'artikel' then
+      key := 'a:' || iid; typed := false;
+      select vu.u into u from vocab_units vu where vu.id = (case when iid ~ '^a?\d+$' then ltrim(iid, 'a')::int end);
+    elsif a.mode = 'saetze' then
+      key := 's:' || iid; u := nullif(substring(iid from '^s(\d+)-'), '')::int; typed := k = 'wr';
+      m := case k when 'tde' then 1.3 when 'ord' then 1.3 when 'gap' then 1.2 when 'wr' then 1.15 else 1.0 end;
+    elsif a.mode = 'hoeren' then
+      key := 'h:' || iid; hm := regexp_match(iid, '^h([12])-([123])-');
+      typed := k = 'fill';
+      u := case when hm is null then 1 when hm[1] = '2' then 13 else 1 end;
+      m := case when hm is null then 1 when hm[2] = '3' then 1.6 when hm[2] = '2' then 1.3 else 1.0 end;
     else
       key := 'v:' || iid; select vu.u into u from vocab_units vu where vu.id = (case when iid ~ '^\d+$' then iid::int end);
       typed := a.mode = 'type' or coalesce(x->>'t', '') = '1';
@@ -66,8 +81,8 @@ begin
         rep := case coalesce(pr.ok, 0) when 0 then 1.0 when 1 then 0.8 when 2 then 0.6 else 0.4 end;
         if pr.last_day is not null and pr.last_day <= d - 3 then rep := greatest(rep, 0.7); end if;
         f := 10 * case when typed then 1.6 else 1.0 end
-                 * case when coalesce(x->>'d', '') like '%-de' then 1.3 else 1.0 end
-                 * sec * (1 + 0.03 * (least(greatest(coalesce(u, 1), 1), 40) - 1)) * rep;
+                 * case when a.mode not in ('saetze', 'hoeren', 'artikel') and coalesce(x->>'d', '') like '%-de' then 1.3 else 1.0 end
+                 * sec * m * (1 + 0.03 * (least(greatest(coalesce(u, 1), 1), 40) - 1)) * rep;
         s := s + f;
       end if;
       insert into item_progress(user_id, item, ok, last_day, day_n) values (a.user_id, key, 1, d, 1)
@@ -79,7 +94,8 @@ begin
     end if;
   end loop;
   if n >= 5 and okn >= 0.9 * n then s := s * 1.2; elsif n > 0 and okn < 0.5 * n then s := s * 0.5; end if;
-  if coalesce(a.duration, 0) > 0 and a.duration < n then s := s * 0.5; end if;
+  fast := case when a.mode = 'artikel' then 0.4 else 1 end;
+  if coalesce(a.duration, 0) > 0 and a.duration < n * fast then s := s * 0.5; end if;
   return round(s)::int;
 end $$;
 revoke all on function public._score(public.attempts) from public, anon, authenticated;
@@ -87,10 +103,11 @@ revoke all on function public._score(public.attempts) from public, anon, authent
 create or replace function public._attempt_score_trg() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
-  new.kind := case when new.mode in ('grammar', 'lesen') then new.mode else 'vocab' end;
+  new.kind := case when new.mode in ('grammar', 'lesen', 'artikel', 'saetze', 'hoeren', 'bonus') then new.mode else 'vocab' end;
   new.points := public._score(new);
   return new;
 end $$;
+
 drop trigger if exists attempt_score on public.attempts;
 create trigger attempt_score before insert on public.attempts for each row execute function public._attempt_score_trg();
 
@@ -100,8 +117,8 @@ language plpgsql security definer set search_path = public as $$
 declare a attempts;
 begin
   delete from item_progress where user_id = p_id;
-  for a in select * from attempts where user_id = p_id order by created, id loop
-    update attempts set points = public._score(a), kind = case when a.mode in ('grammar', 'lesen') then a.mode else 'vocab' end where id = a.id;
+  for a in select * from attempts where user_id = p_id and mode <> 'bonus' order by created, id loop
+    update attempts set points = public._score(a), kind = case when a.mode in ('grammar', 'lesen', 'artikel', 'saetze', 'hoeren') then a.mode else 'vocab' end where id = a.id;
   end loop;
 end $$;
 revoke all on function public._rescore_user(uuid) from public, anon, authenticated;
