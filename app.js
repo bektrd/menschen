@@ -139,7 +139,7 @@ Object.assign(T, {
   liveLobby: "Lobbi|Лобби|Lobby", liveRoomOf: "{n} ochgan xona|Комната {n}|{n}'s room", liveStart: "Boshlash|Начать|Start", liveClose: "Xonani yopish|Закрыть комнату|Close room", liveLeave: "Chiqish|Выйти|Leave",
   liveCloseQ: "Xona hamma uchun yopilsinmi?|Закрыть комнату для всех?|Close the room for everyone?", liveCodeL: "Xona kodi|Код комнаты|Room code", liveCodeSub: "Shu kodni bilgan har kim xonaga qo'shila oladi.|Любой, кто знает код, может войти.|Anyone with this code can join the room.",
   liveSettings: "O'yin sozlamalari|Настройки игры|Game settings", liveOnlyHost: "Sozlamalarni faqat xonani ochgan odam o'zgartiradi.|Настройки меняет только создатель комнаты.|Only the room's host can change the settings.",
-  liveType: "Test turi|Тип теста|Test type", liveTy_mix: "🎲 Aralash|🎲 Смешанный|🎲 Mixed", liveTy_vocab: "📚 Wortschatz|📚 Wortschatz|📚 Vocabulary", liveTy_grammar: "✍️ Grammatik|✍️ Grammatik|✍️ Grammar", liveTy_lesen: "📖 Lesen|📖 Lesen|📖 Reading",
+  liveType: "Test turi|Тип теста|Test type", liveTy_mix: "🎲 Aralash|🎲 Смешанный|🎲 Mixed", liveTy_vocab: "📚 Wortschatz|📚 Wortschatz|📚 Vocabulary", liveTy_grammar: "✍️ Grammatik|✍️ Grammatik|✍️ Grammar", liveTy_lesen: "📖 Lesen|📖 Lesen|📖 Reading", liveTy_saetze: "💬 Gaplar|💬 Предложения|💬 Sentences", liveTy_artikel: "🎯 Der·Die·Das|🎯 Der·Die·Das|🎯 Der·Die·Das", liveTy_hoeren: "🎧 Hören|🎧 Hören|🎧 Listening", liveArtHint: "Artiklni tanlang|Выберите артикль|Pick the article", liveHrHint: "Tinglang va javob bering|Послушайте и ответьте|Listen and answer",
   liveUnits: "Lektionlar (Menschen)|Уроки (Menschen)|Lessons (Menschen)", liveLv: "Daraja|Уровень|Level", liveMulti: "bir nechtasini tanlash mumkin|можно выбрать несколько|you can pick several", liveN: "Savollar soni|Количество вопросов|Number of questions", liveTime: "Har savolga vaqt|Время на вопрос|Time per question",
   livePts: "Ball: darhol to'g'ri javob — 1000, oxirgi soniyada — 500, noto'g'ri — 0.|Очки: мгновенный верный ответ — 1000, в последнюю секунду — 500, неверный — 0.|Points: instant correct answer — 1000, at the last second — 500, wrong — 0.",
   livePlayers: "O'yinchilar|Игроки|Players", liveNeed2: "Boshlash uchun kamida 2 o'yinchi kerak — do'stlaringizni chaqiring.|Нужно минимум 2 игрока — пригласите друзей.|You need at least 2 players — invite your friends.",
@@ -248,7 +248,7 @@ Object.assign(T, {
   artNotNoun: "bu ot emas — artikli yo'q|это не существительное — артикля нет|not a noun — no article", artNoInfo: "Bu so'z topilmadi. Imloni tekshiring (masalan: Tisch, Lampe).|Слово не найдено. Проверьте написание (например: Tisch, Lampe).|Word not found. Check the spelling (e.g. Tisch, Lampe).",
   artFindSub: "Nemischa otni yozing — artikli, ko'plik shakli va sinonimlari chiqadi.|Введите немецкое существительное — покажу артикль, мн. число и синонимы.|Type a German noun — you'll get its article, plural and synonyms.",
   artFindPh: "masalan: Tisch|например: Tisch|e.g. Tisch",
-  artT: "Der · Die · Das|Der · Die · Das|Der · Die · Das", artCardSub: "Artiklni tez toping: blits, 3 jon yoki oddiy rejim|Угадайте артикль: блиц, 3 жизни или спокойный режим|Guess the article: blitz, 3 lives or calm mode",
+  artT: "Der · Die · Das|Der · Die · Das|Der · Die · Das", artGame: "Artikl o'yini|Игра с артиклями|Article game", artCardSub: "Artiklni tez toping: blits, 3 jon yoki oddiy rejim|Угадайте артикль: блиц, 3 жизни или спокойный режим|Guess the article: blitz, 3 lives or calm mode",
   artSubL: "So'z chiqadi — uning artiklini tanlang. Klaviaturada 1 · 2 · 3 tugmalari ham ishlaydi.|Появится слово — выберите артикль. Работают и клавиши 1 · 2 · 3.|A noun appears — pick its article. Keys 1 · 2 · 3 work too.",
   artM: "erkak rodi|мужской род|masculine", artF: "ayol rodi|женский род|feminine", artN: "o'rta rod|средний род|neuter",
   artLv: "Daraja|Уровень|Level", artMode: "Rejim|Режим|Mode", artBlitz: "Blits|Блиц|Blitz", artBlitzD: "60 soniyada iloji boricha ko'p|Как можно больше за 60 секунд|As many as you can in 60 seconds",
@@ -284,7 +284,15 @@ Object.assign(T, {
   hrPhonesS: "Quloqchin bilan ishlang|Используйте наушники|Use headphones", hrSel: "Tanlangan audiolar: {n}|Выбрано аудио: {n}|Selected audios: {n}",
   hrLeft: "Yana {n} marta tinglash mumkin|Можно прослушать ещё {n} раз(а)|{n} plays left", hrNoLeft: "Tinglash imkoniyati tugadi|Прослушивания закончились|No plays left", hrUnl: "Cheksiz tinglash mumkin|Можно слушать без ограничений|Unlimited plays",
   hrFillQ: "Eshitgan so'zingizni yozing:|Напишите услышанное слово:|Type the word you hear:", hrScript: "Audio matni|Текст аудио|Transcript",
-  hrAudioErr: "Audio yuklanmadi. Internetni tekshiring.|Аудио не загрузилось. Проверьте интернет.|The audio didn't load. Check your connection."
+  hrAudioErr: "Audio yuklanmadi. Internetni tekshiring.|Аудио не загрузилось. Проверьте интернет.|The audio didn't load. Check your connection.",
+  // --- kunlik vazifalar ---
+  dT: "Bugungi vazifalar|Задания на сегодня|Today's tasks", dSub: "3 ta vazifani bajaring va mukofot oling|Выполните 3 задания и получите награду|Finish 3 tasks to get a reward",
+  d_vocab10: "📚 Lug'atda 10 ta to'g'ri javob|📚 10 верных ответов в словах|📚 10 correct vocabulary answers", d_saetze5: "💬 5 ta gapni to'g'ri yeching|💬 5 верных предложений|💬 5 correct sentences",
+  d_hoeren2: "🎧 2 ta audioni tinglang|🎧 Прослушайте 2 аудио|🎧 Listen to 2 audios", d_artikel15: "🎯 Der·Die·Das'da 15 ta to'g'ri|🎯 15 верных артиклей|🎯 15 correct articles",
+  d_gram5: "✍️ Grammatikada 5 ta to'g'ri javob|✍️ 5 верных ответов по грамматике|✍️ 5 correct grammar answers", d_type5: "⌨️ 5 ta javobni yozib bering|⌨️ 5 письменных ответов|⌨️ 5 typed answers",
+  d_arena1: "🎮 Arena'da 1 ta o'yin|🎮 1 игра в Arena|🎮 Play 1 Arena game", dClaim: "🎁 Mukofotni olish (+{n} ball)|🎁 Забрать награду (+{n} очк.)|🎁 Claim reward (+{n} pts)",
+  dDone: "✓ Bugungi vazifalar bajarildi! +{n} ball. Ertaga yangi vazifalar.|✓ Задания выполнены! +{n} очк. Завтра новые.|✓ All done today! +{n} pts. New tasks tomorrow.", dStreak: "🔥 {n} kun ketma-ket|🔥 {n} дн. подряд|🔥 {n} days in a row",
+  e_daily_not_done: "Hali hamma vazifa bajarilmagan.|Ещё не все задания выполнены.|Not all tasks are done yet.", e_daily_claimed: "Mukofot allaqachon olingan.|Награда уже получена.|Reward already claimed."
 });
 const t = (k, o) => { let s = (T[k] || k).split('|')[LANGS.indexOf(LANG)] ?? k; for (const x in o || {}) s = s.replace('{' + x + '}', o[x]); return s };
 const TT = {
@@ -339,7 +347,7 @@ const DB = {
   },
   async signOut() { if (SB) await SB.auth.signOut(); localStorage.removeItem('mz_me'); ME = null; ADMIN = false; ATT = []; PROF = null; UID = null; ADM = null },
   async load() {
-    if (SB) { const r = await SB.from('attempts').select('*').eq('user_id', UID).order('created', { ascending: false }).limit(2000); ATT = r.data || [] }
+    if (SB) { const r = await SB.from('attempts').select('*').eq('user_id', UID).order('created', { ascending: false }).limit(2000); ATT = (r.data || []).filter(a => a.mode != 'bonus') }
     else ATT = LS('mz_att', []).filter(a => a.username === ME).reverse();
   },
   async save(a) {
@@ -409,7 +417,7 @@ const nameHtml = p => `${pfx(p)}${GOLD && p.username == GOLD ? `<span class="gol
 const avatarUrl = p => SB && p?.avatar_v ? `${SUPABASE_URL}/storage/v1/object/public/avatars/${p.id}/avatar.jpg?v=${p.avatar_v}` : '';
 const tgOk = u => /^https:\/\/t\.me\/[A-Za-z0-9_]{5,32}$/.test(u || '');
 const errMsg = e => { const m = String(e?.message || e); const w = m.match(/username_wait:(\S+)/); if (w) return t('e_username_wait', { d: fmt(w[1]) }); if (m.includes('username_invalid')) return t('badLogin');
-  for (const k of ['prefix_limit', 'prefix_reserved', 'prefix_too_long', 'telegram_invalid', 'bio_too_long', 'username_taken', 'msg_rate', 'msg_long', 'msg_self', 'user_not_found', 'friend_self', 'friend_rate']) if (m.includes(k)) return t('e_' + k);
+  for (const k of ['prefix_limit', 'prefix_reserved', 'prefix_too_long', 'telegram_invalid', 'bio_too_long', 'username_taken', 'msg_rate', 'msg_long', 'msg_self', 'user_not_found', 'friend_self', 'friend_rate', 'daily_not_done', 'daily_claimed']) if (m.includes(k)) return t('e_' + k);
   if (/send_message|get_thread|my_threads|unread_count|admin_conversation/.test(m) && /not find|does not exist|schema cache/i.test(m)) return t('e_noSql'); return t('e_generic') + m };
 const totalSec = att => att.reduce((n, a) => n + (a.duration || 0), 0);
 const tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`;
@@ -617,13 +625,26 @@ function bindLeaderboard(box) {
   };
   box.onkeydown = e => { const tr = e.target.closest('tr.lbr'); if (tr && (e.key == 'Enter' || e.key == ' ')) { e.preventDefault(); open(tr) } };
 }
+
+/* ---------- KUNLIK VAZIFALAR (daily.sql) ---------- */
+const DLINK = { vocab10: '#/vocab', saetze5: '#/saetze', hoeren2: '#/hoeren', artikel15: '#/artikel', gram5: '#/grammar', type5: '#/vocab', arena1: '#/live' };
+async function dailyCard() {
+  const box = $('#daily'); if (!box || !SB) return;
+  const r = await SB.rpc('daily_tasks'); if (r.error || !r.data || !$('#daily')) { if ($('#daily')) $('#daily').remove(); return }
+  const d = r.data, ts = d.tasks || [], all = ts.every(x => x.have >= x.need);
+  box.innerHTML = `<div class="dl-h"><div><h2 style="margin:0">✅ ${t('dT')}</h2><small class="mute">${t('dSub')}</small></div>${d.streak ? `<span class="chip">${t('dStreak', { n: d.streak })}</span>` : ''}</div>
+  ${ts.map(x => `<a class="dl-row${x.have >= x.need ? ' ok' : ''}" href="${DLINK[x.k] || '#/'}"><span>${t('d_' + x.k)}</span><span class="dl-n">${x.have >= x.need ? '✓' : `${x.have}/${x.need}`}</span><span class="dl-bar"><i style="width:${Math.round(100 * x.have / x.need)}%"></i></span></a>`).join('')}
+  ${d.claimed ? `<p class="ok" style="margin:10px 0 0;font-weight:600">${t('dDone', { n: d.claimed })}</p>` : all ? `<p style="margin:12px 0 0"><button type="button" id="dlClaim">${t('dClaim', { n: d.bonus })}</button></p>` : ''}`;
+  if ($('#dlClaim')) $('#dlClaim').onclick = async () => { $('#dlClaim').disabled = true; const c = await SB.rpc('claim_daily'); if (c.error) { toast(esc(errMsg(c.error))); $('#dlClaim').disabled = false; return } hap('ok'); toast('🎁 +' + c.data, 'ok'); Object.keys(LBC).forEach(k => delete LBC[k]); dailyCard(); loadLeaderboard(LBK) };
+}
 function home() {
   const sm = summary(mine()), m = mistakeIds().length, pc = Math.round(100 * sm.mastered / WORDS.length);
   app.innerHTML = `<h1>${t('hello')}, ${esc(ME)}!</h1><p class="mute">${t('sub')}</p>
   <div class="tiles">${tile(sm.tests, t('tTests'))}${tile(sm.acc + '%', t('tAcc'))}${tile(sm.mastered + '/' + WORDS.length, t('tMastered'))}${tile(dur(totalSec(mine())), '⏱️ ' + t('tTime'))}<div class="tile" id="siteT"${ACTV ? '' : ' hidden'}><b>${ACTV ? dur(ACTV.site_seconds) : ''}</b><span>🌐 ${t('tSite')}</span></div></div>${streakHtml()}
+  ${SB ? '<div class="card dl" id="daily"><p class="mute" style="margin:0">…</p></div>' : ''}
   <div class="cards">${card('Wortschatz', t('vocab'), t('vocabSub', { n: WORDS.length, b: BOOKS.filter(b => !b.soon).map(b => b.level).join(', ') }), '#/vocab', `<div class="bar" style="margin-top:8px"><i style="width:${pc}%"></i></div><small class="mute">${sm.mastered}/${WORDS.length} ${t('tMastered')}</small>`)}
-  ${gramCard()}${lesenCard()}${card('Sätze', t('szT'), t('szCard', { n: SZL.length }), '#/saetze')}${card('Hören', t('hrT'), t('hrCard', { n: HRL.length }), '#/hoeren')}${card('Der · Die · Das', t('artT'), t('artCardSub'), '#/artikel', '<div class="art-mini"><span class="a-der">der</span><span class="a-die">die</span><span class="a-das">das</span></div>')}${liveCard()}${card('Fehler', t('mistCard'), t('mistSub', { n: m }), '#/mistakes')}${card('Ergebnisse', t('results'), t('nTests', { n: sm.tests }), '#/results')}${ADMIN ? card('Verwaltung', t('admin'), 'Foydalanuvchilar, bloklash, parollar', '#/admin') : ''}</div><div id="lb"></div>`;
-  if (SB) loadLeaderboard(LBK);
+  ${gramCard()}${lesenCard()}${card('Sätze', t('szT'), t('szCard', { n: SZL.length }), '#/saetze')}${card('Hören', t('hrT'), t('hrCard', { n: HRL.length }), '#/hoeren')}${card('Der · Die · Das', t('artGame'), t('artCardSub'), '#/artikel', '<div class="art-mini"><span class="a-der">der</span><span class="a-die">die</span><span class="a-das">das</span></div>')}${liveCard()}${card('Fehler', t('mistCard'), t('mistSub', { n: m }), '#/mistakes')}${card('Ergebnisse', t('results'), t('nTests', { n: sm.tests }), '#/results')}${ADMIN ? card('Verwaltung', t('admin'), 'Foydalanuvchilar, bloklash, parollar', '#/admin') : ''}</div><div id="lb"></div>`;
+  if (SB) { loadLeaderboard(LBK); dailyCard() }
 }
 function setup(err) {
   const ws = bookWords(S.book).filter(w => S.units.has(w.u)).length, L = S.lang.toUpperCase();
@@ -1008,21 +1029,28 @@ function liveHome() {
 }
 // savollar: boshlovchi tuzadi (hamma uchun bir xil savol va variantlar)
 // Arena sozlamalari: types — bir nechta bo'lim (vocab/grammar/lesen), lv — darajalar (A1.1, A1.2…), units — Menschen lektionlari
-const LV_TYPES = ['vocab', 'grammar', 'lesen'];
+const LV_TYPES = ['vocab', 'grammar', 'lesen', 'saetze', 'artikel', 'hoeren'];
 const lvNorm = x => ({ ...x, types: x.types?.length ? x.types.slice() : x.type && x.type != 'mix' ? [x.type] : LV_TYPES.slice(), lv: x.lv?.length ? x.lv.slice() : ['A1.1'], units: (x.units || []).slice() });
 const lvLevels = () => [...new Set([...BOOKS.filter(b => !b.soon).map(b => b.level), ...LB.filter(b => !b.soon).map(b => b.level)])].sort();
 const lvUnits = lv => [...new Set(BOOKS.filter(b => !b.soon && lv.includes(b.level)).flatMap(b => [...unitsOf(b.id), ...gLessons(b.id).map(l => l.u)]))].sort((a, b) => a - b);
 function liveQuestions(s0) {
-  const s = lvNorm(s0), U = new Set(s.units), inU = u => !U.size || U.has(+u), G = { vocab: [], grammar: [], lesen: [] };
+  const s = lvNorm(s0), U = new Set(s.units), inU = u => !U.size || U.has(+u), G = { vocab: [], grammar: [], lesen: [], saetze: [], artikel: [], hoeren: [] };
   const mb = BOOKS.filter(b => !b.soon && s.lv.includes(b.level)), lbs = LB.filter(b => !b.soon && s.lv.includes(b.level));
   if (s.types.includes('vocab')) mb.forEach(b => { const all = bookWords(b.id), ws = all.filter(w => inU(w.u)); ws.forEach(w => G.vocab.push({ k: 'v', w, pool: ws.length >= 4 ? ws : all, bw: all })) });
   if (s.types.includes('lesen')) lbs.forEach(b => LLS(b.id).forEach(l => { const ws = lWords(b.id, l.u); ws.forEach(w => G.lesen.push({ k: 'v', w, pool: ws, bw: ws })) }));
   if (s.types.includes('grammar')) mb.forEach(b => gLessons(b.id).filter(l => inU(l.u)).forEach(l => l.mc.forEach(m => G.grammar.push({ k: 'g', m }))));
+  const mbi = new Set(mb.map(b => b.id));
+  if (s.types.includes('artikel')) WORDS.forEach(w => { const n = nounOf(w); if (n && n.only != 'Pl' && mbi.has(bookOf(w)) && inU(w.u)) G.artikel.push({ k: 'a', n }) });
+  if (s.types.includes('saetze')) SZL.forEach(x => { if (mbi.has(x.lv) && inU(x.u)) G.saetze.push({ k: 's', x }) });
+  if (s.types.includes('hoeren')) HRL.forEach(h => { if (mbi.has(h.lv) && h.d <= 2) h.q.forEach(q => { if (q.t == 'mc') G.hoeren.push({ k: 'h', h, q }) }) });
   // bo'limlar navbatma-navbat olinadi: lug'at ko'p bo'lsa ham grammatika va lesen savollari chetda qolmasin
   const gs = s.types.map(k => shuffle(G[k])).filter(x => x.length), pick = [];
   for (let r = 0; pick.length < s.n && gs.some(x => r < x.length); r++) for (const x of shuffle(gs.slice())) if (r < x.length && pick.length < s.n) pick.push(x[r]);
   const qs = [], ans = [], allL = allLesenWords();
   for (const it of shuffle(pick)) {
+    if (it.k == 'a') { qs.push({ k: 'a', p: it.n.noun, o: ['der', 'die', 'das'] }); ans.push(['der', 'die', 'das'].indexOf(it.n.art)); continue }
+    if (it.k == 's') { const x = it.x, o = shuffle([x.de, ...x.ds.map(d => x.raw.replace(/\[[^\]]+\]/, d))]); qs.push({ k: 's', p: { uz: x.uz, ru: x.ru, en: x.en }, o }); ans.push(o.indexOf(x.de)); continue }
+    if (it.k == 'h') { const ord = shuffle([0, 1, 2, 3]); qs.push({ k: 'h', au: it.h.id, p: it.q.q, o: ord.map(j => it.q.o[j]) }); ans.push(ord.indexOf(it.q.a)); continue }
     if (it.k == 'g') { const o = shuffle(it.m[1].map((x, j) => [x, j])).slice(0, 4); if (!o.some(x => x[1] == it.m[2])) o[0] = [it.m[1][it.m[2]], it.m[2]]; const oo = shuffle(o); qs.push({ k: 'g', p: it.m[0], o: oo.map(x => x[0]) }); ans.push(oo.findIndex(x => x[1] == it.m[2])); continue }
     const w = it.w, de2x = Math.random() < .5, key = x => de2x ? x.uz : x.de, wr = pickWrong(w, [it.pool, it.bw, allL], 3, key);
     const all = shuffle([w, ...wr]), tr = x => ({ uz: x.uz, ru: x.ru, en: x.en });
@@ -1128,13 +1156,15 @@ function liveRoom(code) {
     const q = s.question, qn = s.q_index + 1, my = s.players.find(p => p.me), T0 = new Date(s.q_start).getTime(), tm = s.settings.time, tok = ++LV.tok;
     if (!q) { M.innerHTML = `<div class="lv-count"><small class="mute">${t('liveQ', { i: qn, n: s.n })}</small><b id="lvCd"></b><span>${t('liveGetReady')}</span></div>`;
       const cd = () => { if (LV.tok != tok || !$('#lvCd')) return; const left = (T0 - now()) / 1000; $('#lvCd').textContent = Math.max(1, Math.ceil(left)); if (left > 0) requestAnimationFrame(cd); else tick() }; cd(); return }
-    const rev = s.correct != null, picked = s.my_choice, hint = q.k == 'g' ? t('gHint') : q.k == 'd' ? t('findTr') : t('findDe');
+    const rev = s.correct != null, picked = s.my_choice, hint = q.k == 'g' ? t('gHint') : q.k == 'd' ? t('findTr') : q.k == 'a' ? t('liveArtHint') : q.k == 's' ? t('szQtde') : q.k == 'h' ? t('liveHrHint') : t('findDe');
     M.innerHTML = `<div class="lv-top"><span class="tag">${t('liveQ', { i: qn, n: s.n })}</span><span class="lv-score">⭐ <b>${my?.score ?? 0}</b></span></div>
-    <div class="lv-timer"><i id="lvBar"></i></div><div class="lv-q card"><div class="lv-qt" lang="${q.k == 'x' ? '' : 'de'}">${q.e ? `<span style="font-size:2rem">${q.e}</span><br>` : ''}${q.k == 'g' ? esc(q.p).replace('___', '<span class="gap">___</span>') : esc(ltx(q.p))}</div><div class="mute" style="font-size:.9rem">${hint}</div><b class="lv-sec" id="lvSec"></b></div>
+    <div class="lv-timer"><i id="lvBar"></i></div><div class="lv-q card"><div class="lv-qt" lang="${['x', 's', 'h'].includes(q.k) ? '' : 'de'}">${q.e ? `<span style="font-size:2rem">${q.e}</span><br>` : ''}${q.k == 'h' ? `<button type="button" class="hr-play lv-au" data-au="${esc(q.au)}" aria-label="🔊"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>` : ''}${q.k == 'g' ? esc(q.p).replace('___', '<span class="gap">___</span>') : esc(ltx(q.p))}</div><div class="mute" style="font-size:.9rem">${hint}</div><b class="lv-sec" id="lvSec"></b></div>
     <div class="lv-opts" id="lvO">${q.o.map((o, j) => `<button type="button" data-j="${j}" style="--c:${LCOL[j][0]}" class="${rev ? (j == s.correct ? 'right' : j == picked ? 'wrong' : 'dim') : picked != null ? (j == picked ? 'pick' : 'dim') : ''}"${picked != null || rev ? ' disabled' : ''}><i aria-hidden="true">${LCOL[j][1]}</i><span lang="${q.k == 'd' ? '' : 'de'}">${esc(ltx(o))}</span></button>`).join('')}</div>
     <div id="lvFb" class="lv-fb">${rev ? (picked == null ? `<span class="mute">${t('liveNoAns')}</span>` : s.my_points ? `<span class="ok">✔ +${s.my_points}</span>` : `<span class="bad">✘ 0</span>`) : picked != null ? `<span class="mute">${t('liveWait', { a: s.players.filter(p => p.answered).length, n: s.players.length })}</span>` : ''}</div>
     ${rev ? `<div class="card"><h2>🏆 ${t('liveTop')}</h2>${players({ ...s, players: s.players.slice(0, 6) }, 1)}</div>` : ''}`;
     if (rev && picked != null) hap(s.my_points ? 'ok' : 'bad');
+    if (q.k == 'h') { const k = code + ':' + s.q_index, playAu = () => { if (HRA) HRA.pause(); HRA = new Audio(`audio/h/${q.au}.mp3?v=1`); HRA.play().catch(() => { }) };
+      if (!rev && LV.au != k) { LV.au = k; playAu() } const b = M.querySelector('.lv-au'); if (b) b.onclick = playAu }
     if (!rev && picked == null) $('#lvO').onclick = async e => { const b = e.target.closest('[data-j]'); if (!b || LV.answering) return; LV.answering = true;
       document.querySelectorAll('#lvO button').forEach(x => { x.disabled = true; x.classList.add(x == b ? 'pick' : 'dim') }); $('#lvFb').innerHTML = `<span class="mute">${t('liveSending')}</span>`;
       const r = await SB.rpc('live_answer', { p_code: code, p_q: s.q_index, p_choice: +b.dataset.j }); LV.answering = false;
@@ -1316,7 +1346,7 @@ async function profile(name, goPw) {
 async function loadAdm() {
   const [p, a] = await Promise.all([SB.from('profiles').select('*').order('created', { ascending: false }), SB.from('attempts').select('*').order('created', { ascending: false }).limit(5000)]);
   if (p.error || a.error) throw new Error((p.error || a.error).message);
-  ADM = { profiles: p.data, attempts: a.data };
+  ADM = { profiles: p.data, attempts: (a.data || []).filter(x => x.mode != 'bonus') };
 }
 const byUser = () => { const g = {}; ADM.attempts.forEach(a => (g[a.user_id] || (g[a.user_id] = [])).push(a)); return g };
 async function admin() {

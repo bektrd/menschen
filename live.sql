@@ -68,9 +68,9 @@ declare n int := coalesce((s->>'n')::int, 10); tm int := coalesce((s->>'time')::
 begin
   if n not in (5, 10, 15, 20, 30) then n := 10; end if;
   if tm not in (5, 10, 15, 20, 30, 60) then tm := 20; end if;
-  if ty not in ('mix', 'vocab', 'grammar', 'lesen') then ty := 'mix'; end if;
-  -- bir nechta bo'lim: vocab / grammar / lesen (2026-12-11)
-  tys := (select jsonb_agg(x order by x) from (select distinct v x from jsonb_array_elements_text(case when jsonb_typeof(s->'types') = 'array' then s->'types' else '[]'::jsonb end) v where v in ('vocab', 'grammar', 'lesen')) q);
+  if ty not in ('mix', 'vocab', 'grammar', 'lesen', 'saetze', 'artikel', 'hoeren') then ty := 'mix'; end if;
+  -- bir nechta bo'lim: vocab / grammar / lesen (2026-12-11); saetze / artikel / hoeren (2026-12-14)
+  tys := (select jsonb_agg(x order by x) from (select distinct v x from jsonb_array_elements_text(case when jsonb_typeof(s->'types') = 'array' then s->'types' else '[]'::jsonb end) v where v in ('vocab', 'grammar', 'lesen', 'saetze', 'artikel', 'hoeren')) q);
   if tys is null then tys := case ty when 'mix' then '["grammar","lesen","vocab"]'::jsonb else jsonb_build_array(ty) end; end if;
   ty := case when jsonb_array_length(tys) = 1 then tys->>0 else 'mix' end;
   -- darajalar: A1.1, A1.2, ...
