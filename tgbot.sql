@@ -322,3 +322,20 @@ language sql stable security definer set search_path = public as $$
 $$;
 revoke all on function public.tg_notify_ok(text) from public, anon, authenticated;
 grant execute on function public.tg_notify_ok(text) to service_role;
+
+-- ===== kun so'zi: har kuni 08:00 (Toshkent = 03:00 UTC), bildirishnomasi yoqilgan hammaga (akkaunt ulanmagan bo'lsa ham) =====
+alter table public.tg_users add column if not exists last_word date;
+create or replace function public.tg_word_targets() returns table(tg_id bigint, lang text)
+language sql security definer set search_path = public as $$
+  with today as (select (now() at time zone 'Asia/Tashkent')::date d),
+  t as (
+    select tu.tg_id, tu.lang from tg_users tu left join profiles p on p.id = tu.user_id, today
+    where tu.notify and not coalesce(tu.blocked, false) and coalesce(tu.allowed, true) and not coalesce(p.blocked, false)
+      and tu.last_word is distinct from today.d
+  ), upd as (update tg_users u set last_word = (select d from today) from t where u.tg_id = t.tg_id returning u.tg_id)
+  select t.tg_id, t.lang from t where t.tg_id in (select tg_id from upd)
+$$;
+revoke all on function public.tg_word_targets() from public, anon, authenticated;
+grant execute on function public.tg_word_targets() to service_role;
+select cron.unschedule(jobid) from cron.job where jobname = 'tg-word';
+select cron.schedule('tg-word', '0 3 * * *', $$select public._tg_task('word')$$);

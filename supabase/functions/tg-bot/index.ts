@@ -5,7 +5,7 @@
 //     aks holda adminlarga "Tasdiqlash / Rad etish" tugmali so'rov boradi;
 //   • /stop — bildirishnomalarni o'chirish, /on — yoqish, /help — yordam;
 //   • ichki chaqiruvlar (x-notify-secret): "flush" — navbatdagi bildirishnomalarni yuborish,
-//     "remind" — kunlik eslatma (20:00), "setup" — buyruqlar ro'yxati va webhook sozlamasi.
+//     "remind" — kunlik eslatma (20:00), "word" — kun so'zi (08:00, audio bilan), "setup" — buyruqlar ro'yxati va webhook sozlamasi.
 // Maxfiy sozlamalar (Edge Functions → Secrets): TG_BOT_TOKEN, TG_WEBHOOK_SECRET.
 // Ichki chaqiruv kaliti Vault'da (notify_secret) turadi, bot uni bazadan tekshiradi (tg_notify_ok).
 // SUPABASE_URL va SUPABASE_SERVICE_ROLE_KEY ni Supabase o'zi beradi. Tokenlarni hech qachon kodga yozmang.
@@ -69,6 +69,13 @@ const TX: Record<string, Record<L, string>> = {
   bOpenChat: { uz: '💬 Javob yozish', ru: '💬 Ответить', en: '💬 Reply' },
   bFriends: { uz: "👥 Do'stlar", ru: '👥 Друзья', en: '👥 Friends' },
   bJoin: { uz: "🎮 O'yinga kirish", ru: '🎮 Войти в игру', en: '🎮 Join the game' },
+  word: {
+    uz: "📅 <b>Kun so'zi</b>\n\n{e}<b>{de}</b>\n🇺🇿 {tr}",
+    ru: '📅 <b>Слово дня</b>\n\n{e}<b>{de}</b>\n🇷🇺 {tr}',
+    en: '📅 <b>Word of the day</b>\n\n{e}<b>{de}</b>\n🇬🇧 {tr}',
+  },
+  wordEx: { uz: '\n\n💬 <i>{de}</i>\n{tr}', ru: '\n\n💬 <i>{de}</i>\n{tr}', en: '\n\n💬 <i>{de}</i>\n{tr}' },
+  bWords: { uz: "📚 So'zlarni takrorlash", ru: '📚 Повторить слова', en: '📚 Review words' },
   bPractice: { uz: '📚 Mashq qilish', ru: '📚 Заниматься', en: '📚 Practise' },
   aReq: {
     uz: "🔑 <b>Parol so'rovi</b>\nLogin: <b>{u}</b>\nSo'radi: {who}\nBu Telegram akkauntga ulanmagan{linked}.",
@@ -210,6 +217,56 @@ async function remind() {
   }
   return xs.length;
 }
+// ---- kun so'zi ----
+// Saytdagi app.js bilan bir xil hisob (dayWord, dayHead, dayExample) — birini o'zgartirsangiz, ikkinchisini ham o'zgartiring.
+type W = { id: number; u: number; de: string; uz: string; ru: string; en: string; e?: string };
+type S = { u: number; de: string; uz: string; ru: string; en: string };
+const tashDate = () => new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10);
+function dayWord(date: string, V: W[]) {
+  const pool = V.filter((w) => w.de.length <= 32 && w.de.replace(/\(.*?\)/g, '').trim().length >= 4 && !/\.\.\.|…/.test(w.de));
+  let h = 2166136261; for (const c of date) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0 }
+  return pool[h % pool.length];
+}
+function dayHead(w: W) {
+  const m = w.de.match(/^(?:der|die|das) ([A-ZÄÖÜ][\wäöüß-]*)/);
+  if (m) return { re: new RegExp('(^|[^\\p{L}])' + m[1] + (m[1].length >= 4 ? '(?:e|en|n|s|er|es|ern)?' : '') + '(?![\\p{L}])', 'u') };
+  const x = w.de.split(/ \/ |,/)[0].replace(/\(.*?\)/g, '').trim().split(' ').pop();
+  return x && x.length > 2 ? { re: new RegExp('(^|[^\\p{L}])' + x + '(?![\\p{L}])', 'iu') } : null;
+}
+function dayExample(w: W, xs: S[]) {
+  const h = dayHead(w); if (!h) return null;
+  const f = xs.filter((s) => h.re.test(s.de)); return f.find((s) => s.u == w.u) || f[0] || null;
+}
+async function loadJs(file: string, name: string) {   // saytdagi vocab.js / saetze.js dan JSON qismini o'qish
+  const txt = await (await fetch(SITE + file + '?t=' + Date.now())).text();
+  const i = txt.indexOf(name), a = txt.indexOf(name.endsWith('VOCAB') ? '[' : '{', i), b = txt.lastIndexOf(name.endsWith('VOCAB') ? ']' : '}');
+  return JSON.parse(txt.slice(a, b + 1));
+}
+async function word() {
+  const xs: any[] = (await rpc('tg_word_targets')) ?? [];
+  if (!xs.length) return 0;
+  const V: W[] = await loadJs('vocab.js', 'window.VOCAB');
+  const src = await loadJs('saetze.js', 'window.SAETZE'), SS: S[] = [];
+  for (const lv of Object.keys(src)) for (const u of Object.keys(src[lv])) for (const line of src[lv][u]) {
+    const [de0, , uz, ru, en] = String(line).split('¦').map((x) => x.trim());
+    SS.push({ u: +u, de: de0.replace(/\s*\{[^}]*\}/, '').replace(/\[|\]/g, ''), uz, ru, en });
+  }
+  const w = dayWord(tashDate(), V), ex = dayExample(w, SS);
+  let fileId: string | null = null, sent = 0;
+  for (const x of xs) {
+    const l = lang(x.lang);
+    let cap = tx('word', l, { e: w.e ? w.e + ' ' : '', de: w.de, tr: w[l] || w.uz });
+    if (ex) cap += tx('wordEx', l, { de: ex.de, tr: ex[l] || ex.uz });
+    const kb = { inline_keyboard: [[{ text: TX.bWords[l], web_app: { url: go('words/' + ((w as any).b || 'a1.1')) } }]] };
+    let r = await tg('sendAudio', { chat_id: x.tg_id, audio: fileId ?? `${SITE}audio/w/${w.id}.mp3`, title: w.de.split(/,| \/ /)[0], performer: 'diePerspektive', caption: cap, parse_mode: 'HTML', reply_markup: kb });
+    if (r.ok && !fileId) fileId = r.j?.result?.audio?.file_id ?? null;
+    if (!r.ok && r.status !== 403) r = await tg('sendMessage', { chat_id: x.tg_id, text: cap, parse_mode: 'HTML', reply_markup: kb });
+    if (r.status === 403) await save({ id: x.tg_id }, { blocked: true });
+    else if (r.ok) sent++;
+    await new Promise((ok) => setTimeout(ok, 40));
+  }
+  return sent;
+}
 async function setup() {
   const cmds: Record<L, { command: string; description: string }[]> = {
     uz: [{ command: 'start', description: 'Boshlash va saytni ochish' }, { command: 'parol', description: 'Parolni tiklash' }, { command: 'stop', description: "Bildirishnomalarni o'chirish" }, { command: 'on', description: 'Bildirishnomalarni yoqish' }, { command: 'help', description: 'Yordam' }],
@@ -235,6 +292,7 @@ Deno.serve(async (req) => {
     try {
       if (b.task === 'flush') await flush();
       else if (b.task === 'remind') return Response.json({ sent: await remind() });
+      else if (b.task === 'word') return Response.json({ sent: await word() });
       else if (b.task === 'setup') return Response.json(await setup());
     } catch (e) { console.error(e) }
     return new Response('ok');

@@ -201,3 +201,16 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Akkaunt ulash: Profil → Sozlamalar → «Telegram'ni ulash» (`/start link_<kod>`, eski ulanishni almashtiradi) yoki Mini App ochilganda avtomatik (`tg-site`, initData imzosi tekshiriladi). Avtomatik ulanish faqat akkaunt ham, Telegram ham hali hech kimga ulanmagan bo'lsa ishlaydi (`tg_bind(..., p_force=false)`) — begona Telegram'dan kirish ulanishni tortib ololmaydi.
 - /parol: Telegram shu loginga ulangan bo'lsa kod darhol; aks holda ulangan adminlarga tasdiqlash tugmasi boradi. Kod 24 soat, 5 ta xato urinish. Saytda `#/reset/<login>`.
 - Bildirishnomalar: shaxsiy xabar (saytda bo'lmasa, 10 daqiqada bittadan), yordam xabari, do'stlik so'rovi/qabul, Arena taklifi; kunlik eslatma 20:00 (bugun mashq qilmaganlarga). Bot tugmalari `?go=<yo'l>` bilan kerakli sahifani ochadi.
+
+## Yangi bo'limlar (2026-12-14)
+| Bo'lim | Fayl / yo'l | Qisqacha |
+|---|---|---|
+| **Der·Die·Das** | `#/artikel`, `#/artikel/play` (app.js: `artikelHome`, `artPlay`) | Blits 60 s / 3 jon / oddiy 20. Natija `mode: 'artikel'`, javob id `a<so'z id>`. Artikl ranglari hamma joyda: `artHtml()` (`.a-der/.a-die/.a-das`) |
+| **Tarjimon** | `TR` | Tablar "Tarjimon \| Der·Die·Das". Nemischa bitta so'zda artikl, ko'plik, sinonimlar (`wordInfo`: avval `vocab.js`, keyin de.wiktionary.org) |
+| **Gaplar (Sätze)** | `saetze.js`, `#/saetze` | 600 gap (24 dars × 25). Turlar: tde/fde/ord/gap/wr. Qator: `de [bo'shliq] {izoh} ¦ 3 xato variant ¦ uz ¦ ru ¦ en`. id `s<u>-<n>` — faqat oxiriga qo'shing. Tekshiruv: `tools/saetze/build_s.py` |
+| **Hören** | `hoeren.js`, `audio/h/*.mp3`, `#/hoeren` | 120 audio (A1.1/A1.2 × ⭐/⭐⭐/⭐⭐⭐ × 20), mc + so'z to'ldirish. Ovoz: Piper (thorsten M, kerstin F). Har audio Whisper bilan tekshirilgan. Yaratish: `tools/hoeren/build_h.py` (matn `a11_*.txt`, `a12_*.txt`) |
+| **So'z audiosi** | `audio/w/<id>.mp3` (`tools/build_w.py`) | Har so'z 5 tagacha variantda (thorsten/kerstin) yasaladi va Whisper eng to'g'ri tanigani olinadi. 🔊 tugmalarida `data-wid` bo'lsa mp3, bo'lmasa qurilma ovozi (`sayWord`, `speak`). Yangi so'z qo'shsangiz `build_w.py` ni qayta ishga tushiring |
+| **Kunlik vazifalar** | `daily.sql`, bosh sahifa `#daily` | Har kuni 3 ta vazifa (foydalanuvchi+kun bo'yicha doimiy), progress serverda `attempts` dan. `claim_daily()` → `attempts` ga `mode: 'bonus'` (30 + 5×seriya, ≤60 ball). Bonus qatorlar sayt statistikasiga kirmaydi (`ATT`, `ADM` filtrlaydi) |
+| **Kun so'zi** | app.js `dayWord/dayExample/kwCard`, bot `word()` | Toshkent sanasidan FNV-hash bilan so'z + `saetze.js` dan misol. Bot 08:00 da (pg_cron `tg-word`, 03:00 UTC) audio bilan yuboradi (`tg_word_targets`). **Sayt va botdagi funksiyalar bir xil bo'lishi kerak** |
+| **Arena** | `live.sql` | `types` ga `saetze`, `artikel`, `hoeren` qo'shildi |
+| **Reyting** | `ball.sql` | Tablar: Umumiy, Wortschatz, Grammatik, Lesen, Sätze, Hören, Artikel, Arena. Bo'lim koeffitsiyenti: artikel 0.5, saetze 1.2, hoeren 1.4 (⭐⭐ ×1.3, ⭐⭐⭐ ×1.6) |

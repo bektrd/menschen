@@ -339,10 +339,16 @@ img.mav{object-fit:cover;padding:0}.fr-acts{display:flex;gap:6px;flex-wrap:wrap;
 .hr-tx{margin-top:16px;background:var(--bg);border-radius:12px;padding:12px 14px}.hr-line{display:flex;gap:8px;margin-top:6px}.hr-sp{flex:none}
 
 /* --- kunlik vazifalar --- */
-.dl-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.dl-h .chip{white-space:nowrap}.dl-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
 .dl-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);color:var(--ink)!important;text-decoration:none}
 .dl-row .dl-bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.dl-row .dl-bar i{display:block;height:100%;background:var(--acc)}
 .dl-row.ok .dl-bar i{background:var(--ok)}.dl-row.ok .dl-n{color:var(--ok);font-weight:700}.dl-n{font-weight:600;font-size:.9rem}
+
+/* --- kun so'zi --- */
+.dl-wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin:14px 0}.dl-wrap>.card{margin:0}
+@media(max-width:760px){.dl-wrap{grid-template-columns:1fr}}
+.kw-w{font-family:'Noto Serif',serif;font-size:1.6rem;margin:8px 0 2px;line-height:1.25}.kw-tr{font-weight:600;margin-bottom:10px}
+.kw-ex{border-top:1px solid var(--line);padding-top:10px;font-size:.95rem}
 </style></head><body>
 <nav id="nav"></nav><main id="main"><div id="crumb"></div><div id="app"></div><footer id="foot"></footer></main>
 <div class="um-menu" id="umMenu" role="menu" hidden></div>

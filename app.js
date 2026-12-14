@@ -286,6 +286,7 @@ Object.assign(T, {
   hrFillQ: "Eshitgan so'zingizni yozing:|Напишите услышанное слово:|Type the word you hear:", hrScript: "Audio matni|Текст аудио|Transcript",
   hrAudioErr: "Audio yuklanmadi. Internetni tekshiring.|Аудио не загрузилось. Проверьте интернет.|The audio didn't load. Check your connection.",
   // --- kunlik vazifalar ---
+  kwT: "Kun so'zi|Слово дня|Word of the day", kwEx: "Misol|Пример|Example",
   dT: "Bugungi vazifalar|Задания на сегодня|Today's tasks", dSub: "3 ta vazifani bajaring va mukofot oling|Выполните 3 задания и получите награду|Finish 3 tasks to get a reward",
   d_vocab10: "📚 Lug'atda 10 ta to'g'ri javob|📚 10 верных ответов в словах|📚 10 correct vocabulary answers", d_saetze5: "💬 5 ta gapni to'g'ri yeching|💬 5 верных предложений|💬 5 correct sentences",
   d_hoeren2: "🎧 2 ta audioni tinglang|🎧 Прослушайте 2 аудио|🎧 Listen to 2 audios", d_artikel15: "🎯 Der·Die·Das'da 15 ta to'g'ri|🎯 15 верных артиклей|🎯 15 correct articles",
@@ -626,6 +627,34 @@ function bindLeaderboard(box) {
   box.onkeydown = e => { const tr = e.target.closest('tr.lbr'); if (tr && (e.key == 'Enter' || e.key == ' ')) { e.preventDefault(); open(tr) } };
 }
 
+
+/* ---------- KUN SO'ZI ----------
+   Har kuni (Toshkent sanasi) bitta so'z. Xuddi shu hisob botda ham (supabase/functions/tg-bot: dayWord, dayExample) —
+   ikkalasini birga o'zgartiring, aks holda saytdagi va botdagi so'z har xil bo'ladi. */
+const tashDate = () => new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10);
+function dayWord(date, V) {
+  const pool = V.filter(w => w.de.length <= 32 && w.de.replace(/\(.*?\)/g, '').trim().length >= 4 && !/\.\.\.|…/.test(w.de));
+  let h = 2166136261; for (const c of date) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0 }
+  return pool[h % pool.length];
+}
+function dayHead(w) {   // gapdan qidiriladigan so'z
+  const m = w.de.match(/^(?:der|die|das) ([A-ZÄÖÜ][\wäöüß-]*)/);
+  if (m) return { re: new RegExp('(^|[^\\p{L}])' + m[1] + (m[1].length >= 4 ? '(?:e|en|n|s|er|es|ern)?' : '') + '(?![\\p{L}])', 'u') };
+  const x = w.de.split(/ \/ |,/)[0].replace(/\(.*?\)/g, '').trim().split(' ').pop();
+  return x && x.length > 2 ? { re: new RegExp('(^|[^\\p{L}])' + x + '(?![\\p{L}])', 'iu') } : null;
+}
+function dayExample(w, S) {   // S: [{u, de, uz, ru, en}] — avval shu darsdan
+  const h = dayHead(w); if (!h) return null;
+  const xs = S.filter(s => h.re.test(s.de)); return xs.find(s => s.u == w.u) || xs[0] || null;
+}
+function kwCard() {
+  const w = dayWord(tashDate(), WORDS); if (!w) return '';
+  const ex = dayExample(w, SZL);
+  return `<div class="card kw"><div class="kw-top"><small class="mute">📅 ${t('kwT')} · L${w.u}</small></div>
+  <div class="kw-w" lang="de">${w.e ? w.e + ' ' : ''}${artHtml(w.de)} <button type="button" class="say" data-wid="${w.id}" data-sayw="${esc(w.de.split(/,| \/ /)[0])}" aria-label="🔊">🔊</button></div>
+  <div class="kw-tr">${esc(w[LANG] || w.uz)}</div>
+  ${ex ? `<div class="kw-ex"><span lang="de">${esc(ex.de)}</span> <button type="button" class="say" data-sayw="${esc(ex.de)}" aria-label="🔊">🔊</button><br><small class="mute">${esc(ex[LANG] || ex.uz)}</small></div>` : ''}</div>`;
+}
 /* ---------- KUNLIK VAZIFALAR (daily.sql) ---------- */
 const DLINK = { vocab10: '#/vocab', saetze5: '#/saetze', hoeren2: '#/hoeren', artikel15: '#/artikel', gram5: '#/grammar', type5: '#/vocab', arena1: '#/live' };
 async function dailyCard() {
@@ -641,7 +670,7 @@ function home() {
   const sm = summary(mine()), m = mistakeIds().length, pc = Math.round(100 * sm.mastered / WORDS.length);
   app.innerHTML = `<h1>${t('hello')}, ${esc(ME)}!</h1><p class="mute">${t('sub')}</p>
   <div class="tiles">${tile(sm.tests, t('tTests'))}${tile(sm.acc + '%', t('tAcc'))}${tile(sm.mastered + '/' + WORDS.length, t('tMastered'))}${tile(dur(totalSec(mine())), '⏱️ ' + t('tTime'))}<div class="tile" id="siteT"${ACTV ? '' : ' hidden'}><b>${ACTV ? dur(ACTV.site_seconds) : ''}</b><span>🌐 ${t('tSite')}</span></div></div>${streakHtml()}
-  ${SB ? '<div class="card dl" id="daily"><p class="mute" style="margin:0">…</p></div>' : ''}
+  <div class="dl-wrap">${SB ? '<div class="card dl" id="daily"><p class="mute" style="margin:0">…</p></div>' : ''}${kwCard()}</div>
   <div class="cards">${card('Wortschatz', t('vocab'), t('vocabSub', { n: WORDS.length, b: BOOKS.filter(b => !b.soon).map(b => b.level).join(', ') }), '#/vocab', `<div class="bar" style="margin-top:8px"><i style="width:${pc}%"></i></div><small class="mute">${sm.mastered}/${WORDS.length} ${t('tMastered')}</small>`)}
   ${gramCard()}${lesenCard()}${card('Sätze', t('szT'), t('szCard', { n: SZL.length }), '#/saetze')}${card('Hören', t('hrT'), t('hrCard', { n: HRL.length }), '#/hoeren')}${card('Der · Die · Das', t('artGame'), t('artCardSub'), '#/artikel', '<div class="art-mini"><span class="a-der">der</span><span class="a-die">die</span><span class="a-das">das</span></div>')}${liveCard()}${card('Fehler', t('mistCard'), t('mistSub', { n: m }), '#/mistakes')}${card('Ergebnisse', t('results'), t('nTests', { n: sm.tests }), '#/results')}${ADMIN ? card('Verwaltung', t('admin'), 'Foydalanuvchilar, bloklash, parollar', '#/admin') : ''}</div><div id="lb"></div>`;
   if (SB) { loadLeaderboard(LBK); dailyCard() }
@@ -662,7 +691,7 @@ function setup(err) {
 function words() {
   const ws = bookWords(S.book).filter(w => S.units.has(w.u));
   app.innerHTML = `${tabs('words')}<h1>${bookName(S.book)} · ${t('words').replace(/^\S+ /, '')}</h1><div class="card"><h2>${t('s2')}</h2>${langPills()}<h2>${t('s1')}</h2>${unitPills()}</div>
-  <div class="card"><div class="tw"><table>${ws.map(w => `<tr><td class="mute">L${w.u}</td><td>${w.e}</td><td><b lang="de">${artHtml(w.de)}</b></td><td>${esc(w[S.lang])}</td><td><button type="button" class="say" data-sayw="${esc(w.de.split(/,| \/ /)[0])}" aria-label="🔊">🔊</button></td></tr>`).join('')}</table></div></div>`;
+  <div class="card"><div class="tw"><table>${ws.map(w => `<tr><td class="mute">L${w.u}</td><td>${w.e}</td><td><b lang="de">${artHtml(w.de)}</b></td><td>${esc(w[S.lang])}</td><td><button type="button" class="say" data-wid="${w.id}" data-sayw="${esc(w.de.split(/,| \/ /)[0])}" aria-label="🔊">🔊</button></td></tr>`).join('')}</table></div></div>`;
   bindPick(() => words(), () => { });
 }
 /* ---------- so'z toifalari: variantlar bir mavzudan bo'lsin (masalan, "der Donnerstag" — 4 ta hafta kuni) ----------
@@ -751,7 +780,7 @@ function quiz() {
   if (!QZ) return location.hash = '#/vocab';
   const q = QZ.qs[QZ.i], o = QZ.o, to = q.dir.split('-')[1], g = q.dir == 'g';
   app.innerHTML = `<div class="card" style="text-align:center"><div class="mute row" style="justify-content:space-between"><span>${QZ.i + 1} / ${QZ.qs.length}</span><span id="qzT">⏱ ${mmss(Math.round((QZ.ms || 0) / 1000))}</span></div><div class="bar"><i style="width:${QZ.i / QZ.qs.length * 100}%"></i></div>
-  <div style="font-size:3rem;margin-top:14px">${q.emoji}</div><div class="${g ? 'qg' : ''}" style="font-size:${g ? '1.35rem' : '1.6rem'};margin:8px 0 18px" lang="${g ? 'de' : ''}">${g ? esc(q.q).replace('___', '<span class="gap">___</span>') : q.dir.startsWith('de-') ? artHtml(q.q) + ` <button type="button" class="say" data-sayw="${esc(String(q.q).split(/,| \/ /)[0])}" aria-label="🔊">🔊</button>` : esc(q.q)}</div><div class="mute">${g ? t('gHint') : to == 'de' ? t('findDe') : t('findTr')}</div>
+  <div style="font-size:3rem;margin-top:14px">${q.emoji}</div><div class="${g ? 'qg' : ''}" style="font-size:${g ? '1.35rem' : '1.6rem'};margin:8px 0 18px" lang="${g ? 'de' : ''}">${g ? esc(q.q).replace('___', '<span class="gap">___</span>') : q.dir.startsWith('de-') ? artHtml(q.q) + ` <button type="button" class="say"${typeof q.id == 'number' ? ` data-wid="${q.id}"` : ''} data-sayw="${esc(String(q.q).split(/,| \/ /)[0])}" aria-label="🔊">🔊</button>` : esc(q.q)}</div><div class="mute">${g ? t('gHint') : to == 'de' ? t('findDe') : t('findTr')}</div>
   ${q.opts ? `<div class="opts" id="opts">${q.opts.map(x => `<button class="alt">${to == 'de' ? artHtml(x) : esc(x)}</button>`).join('')}</div>` : `<form id="tf"><input type="text" id="ti" autocomplete="off" autocapitalize="off" placeholder="${t('typePh')}"><button>${t('check')}</button></form>${umBar()}`}
   <p id="fb" style="min-height:2em;font-size:1.1rem"></p><button id="next" style="display:none">${t('next')}</button></div>`;
   QZ.done = false; QZ.ts = Date.now();
@@ -1540,7 +1569,16 @@ function infoHtml(o, ol) {
 }
 // nemischa ovoz (qurilma ovozi). Hören uchun alohida mp3 fayllar ishlatiladi.
 function speak(s, rate = 0.95) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String(s)); u.lang = 'de-DE'; u.rate = rate; const v = speechSynthesis.getVoices().find(x => /^de(-|_)/i.test(x.lang)); if (v) u.voice = v; speechSynthesis.speak(u) } catch { } }
-document.addEventListener('click', e => { const b = e.target.closest?.('[data-sayw]'); if (b) { e.preventDefault(); speak(b.dataset.sayw) } });
+// So'z audiosi: audio/w/<id>.mp3 (tools/build_w.py, Piper TTS). Yuklanmasa — qurilmaning ovozi (speak)
+let WAU = null;
+function sayWord(id, txt) {
+  try { speechSynthesis.cancel() } catch { }
+  if (!id) return speak(txt);
+  if (WAU) WAU.pause();
+  const a = WAU = new Audio('audio/w/' + id + '.mp3'); let fb = false; const f = () => { if (!fb) { fb = true; speak(txt) } };
+  a.onerror = f; a.play().catch(f);
+}
+document.addEventListener('click', e => { const b = e.target.closest?.('[data-sayw]'); if (b) { e.preventDefault(); sayWord(b.dataset.wid, b.dataset.sayw) } });
 
 /* ---------- Der · Die · Das o'yini (#/artikel) ---------- */
 let ART = null;
@@ -1568,7 +1606,7 @@ function artPlay() {
   if (!ART) return location.hash = '#/artikel';
   const A = ART, w = A.pool[A.i % A.pool.length], n = nounOf(w), L = LANG;
   app.innerHTML = `<div class="card art-game"><div class="art-top"><span>${A.o.mode == 'blitz' ? `⏱ <b id="artT">60</b>` : A.o.mode == 'lives' ? `<b id="artL">${'❤️'.repeat(A.lives)}${'🤍'.repeat(3 - A.lives)}</b>` : `<b>${A.i + 1}</b> / ${A.max}`}</span><span>⭐ <b id="artS">${A.score}</b>${A.combo > 2 ? ` <span class="art-combo">🔥×${A.combo}</span>` : ''}</span></div>
-  <div class="art-word" lang="de">${esc(n.noun)}</div>${A.o.tr ? `<div class="mute art-tr">${esc(w[L] || w.uz)}</div>` : '<div class="art-tr"></div>'}
+  <div class="art-word" lang="de">${esc(n.noun)}</div>${A.o.tr ? `<div class="mute art-tr">${esc(w[LANG] || w.uz)}</div>` : '<div class="art-tr"></div>'}
   <div class="art-btns">${['der', 'die', 'das'].map((a, i) => `<button type="button" class="art-b b-${a}" data-a="${a}"><small>${i + 1}</small>${a}</button>`).join('')}</div>
   <p id="artFb" class="art-fb"></p><p style="text-align:center;margin:0"><button type="button" class="alt sm" id="artStop">${t('artStop')}</button></p></div>`;
   const pick = a => {
