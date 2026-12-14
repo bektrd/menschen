@@ -1,0 +1,187 @@
+@h2-3-01
+F: Entschuldigung, ich suche das Stadtmuseum.
+M: Das Stadtmuseum? Das ist nicht weit. Gehen Sie hier geradeaus bis zur Ampel.
+M: Dann gehen Sie rechts in die Goethestraße.
+M: Das Museum ist auf der linken Seite, gegenüber dem Park.
+F: Vielen Dank! Wie lange brauche ich zu Fuß?
+M: Ungefähr zehn Minuten.
+? Svetoforda qaysi tomonga burilish kerak? | Куда повернуть у светофора? | Which way at the traffic lights? || links / *rechts / geradeaus / zurück
+? Muzey nimaning qarshisida? | Напротив чего музей? | What is the museum opposite? || dem Bahnhof / *dem Park / der Kirche / der Schule
+? Piyoda qancha vaqt? | Сколько идти пешком? | How long on foot? || 5 Minuten / *10 Minuten / 15 Minuten / 20 Minuten
+
+@h2-3-02
+M: Ich habe eine neue Wohnung gefunden!
+F: Toll! Wie ist sie?
+M: Sie hat zwei Zimmer, eine Küche und ein Bad. Sie liegt im vierten Stock.
+F: Gibt es einen Aufzug?
+M: Nein, leider nicht. Aber die Miete ist nicht so hoch, nur fünfhundertfünfzig Euro warm.
+? Kvartira qaysi qavatda? | На каком этаже квартира? | Which floor is the flat on? || 3. / *4. / 5. / 14.
+? Lift bormi? | Есть ли лифт? | Is there a lift? || Ja. / *Nein. / Er ist kaputt. / Nur am Wochenende.
+? Ijara qancha? | Сколько аренда? | How much is the rent? || 505 € / *550 € / 450 € / 555 €
+
+@h2-3-03
+F: Guten Tag, Hotel Sonne, was kann ich für Sie tun?
+M: Guten Tag! Haben Sie vom zehnten bis zum dreizehnten Mai ein Doppelzimmer frei?
+F: Ja, wir haben noch ein Doppelzimmer. Es kostet neunzig Euro pro Nacht, mit Frühstück.
+M: Gut. Und ab wann gibt es Frühstück?
+F: Von halb sieben bis zehn Uhr.
+? Erkak qaysi sanalarga xona so'rayapti? | На какие даты он бронирует? | Which dates does he want? || 10.–12. Mai / *10.–13. Mai / 13.–20. Mai / 3.–10. Mai
+? Bir kechasi qancha? | Сколько стоит ночь? | How much per night? || 19 € / *90 € / 99 € / 60 €
+? Nonushta soat nechadan boshlanadi? | С какого времени завтрак? | From what time is breakfast? || 6:00 / *6:30 / 7:00 / 7:30
+
+@h2-3-04
+M: Was sind deine Pläne für den Sommer?
+F: Ich will einen Sprachkurs in Berlin machen. Der Kurs dauert vier Wochen.
+M: Und danach?
+F: Danach werde ich mit meiner Freundin nach Österreich fahren. Wir wollen in den Bergen wandern.
+? Kurs qayerda? | Где курс? | Where is the course? || in München / *in Berlin / in Wien / in Hamburg
+? Kurs qancha davom etadi? | Сколько длится курс? | How long is the course? || 2 Wochen / 3 Wochen / *4 Wochen / 4 Monate
+? Ular Avstriyada nima qilmoqchi? | Что они хотят делать в Австрии? | What do they want to do in Austria? || schwimmen / Ski fahren / *wandern / einkaufen
+
+@h2-3-05
+F: Guten Morgen, Herr Doktor.
+M: Guten Morgen. Was fehlt Ihnen denn?
+F: Ich habe Husten und Halsschmerzen. Und ich bin immer so müde.
+M: Haben Sie auch Fieber?
+F: Ja, gestern Abend hatte ich achtunddreißig Grad.
+M: Sie haben eine Grippe. Bleiben Sie drei Tage zu Hause und trinken Sie viel Tee.
+? Kecha kechqurun harorati necha edi? | Какая была температура вчера вечером? | What was her temperature last night? || 37 Grad / *38 Grad / 39 Grad / 36 Grad
+? Unga nima bo'lgan? | Что у неё? | What does she have? || eine Erkältung / *eine Grippe / Bauchschmerzen / eine Allergie
+? Necha kun uyda qolishi kerak? | Сколько дней ей нужно оставаться дома? | How many days should she stay at home? || 2 / *3 / 5 / 7
+
+@h2-3-06
+M: Kennst du die neue Kollegin?
+F: Ja, sie heißt Sara. Sie hat lange, braune Haare und grüne Augen.
+F: Sie ist sehr nett und lustig, aber manchmal ein bisschen chaotisch.
+M: Chaotisch? Warum?
+F: Gestern hat sie ihren Schlüssel im Büro vergessen!
+? Saraning ko'zlari qanday rangda? | Какого цвета глаза у Сары? | What colour are Sara's eyes? || braun / blau / *grün / grau
+? Sara qanday? | Какая Сара? | What is Sara like? || ruhig und ernst / *nett und lustig / unfreundlich / langweilig
+? Sara kecha nimani unutdi? | Что Сара забыла вчера? | What did Sara forget yesterday? || ihr Handy / ihre Tasche / *ihren Schlüssel / ihre Brille
+
+@h2-3-07
+F: So, wer macht heute was? Paul, du bringst den Müll raus.
+M: Okay, Mama. Und Lisa?
+F: Lisa saugt das Wohnzimmer und ich koche das Mittagessen.
+M: Und wer wäscht ab?
+F: Abwaschen macht Papa heute Abend.
+? Paul nima qiladi? | Что делает Пауль? | What does Paul do? || Er saugt. / *Er bringt den Müll raus. / Er kocht. / Er wäscht ab.
+? Liza nima qiladi? | Что делает Лиза? | What does Lisa do? || *Sie saugt das Wohnzimmer. / Sie kocht. / Sie wäscht ab. / Sie räumt auf.
+? Idishlarni kim yuvadi? | Кто моет посуду? | Who does the washing-up? || Mama / Paul / Lisa / *Papa
+
+@h2-3-08
+M: Achtung, hier sind die Regeln im Schwimmbad.
+M: Sie müssen vor dem Schwimmen duschen.
+M: Im Schwimmbad darf man nicht essen und nicht rennen.
+M: Kinder unter zehn Jahren dürfen nur mit Erwachsenen ins Wasser.
+? Suzishdan oldin nima qilish kerak? | Что нужно сделать перед плаванием? | What must you do before swimming? || essen / *duschen / bezahlen / warten
+? Nima mumkin emas? | Что нельзя? | What isn't allowed? || duschen / *rennen / schwimmen / sprechen
+? Necha yoshgacha bolalar kattalar bilan kirishi kerak? | До какого возраста дети должны быть со взрослыми? | Children under which age need an adult? || 8 / *10 / 12 / 14
+
+@h2-3-09
+F: Ich brauche ein Kleid für die Hochzeit von meiner Schwester.
+M: Wie gefällt dir das rote Kleid hier?
+F: Es ist schön, aber zu kurz. Das grüne ist länger.
+M: Und das grüne ist auch billiger! Es kostet nur neunundfünfzig Euro.
+F: Super, dann nehme ich das grüne.
+? Ko'ylak nima uchun kerak? | Для чего нужно платье? | What is the dress for? || eine Party / *eine Hochzeit / die Arbeit / einen Geburtstag
+? Qizil ko'ylak qanday? | Какое красное платье? | What is the red dress like? || zu lang / *zu kurz / zu teuer / zu groß
+? Ayol qaysi ko'ylakni oladi? | Какое платье она берёт? | Which dress does she take? || das rote / *das grüne / das blaue / keins
+
+@h2-3-10
+M: Und jetzt das Wetter für morgen.
+M: Im Norden ist es bewölkt und es regnet. Die Temperaturen liegen bei zwölf Grad.
+M: Im Süden scheint die Sonne. Dort wird es bis zu zwanzig Grad warm.
+M: Am Wochenende wird es überall wärmer.
+? Shimolda havo qanday? | Какая погода на севере? | What's the weather in the north? || sonnig / *Regen / Schnee / Gewitter
+? Janubda necha darajagacha? | До скольки градусов на юге? | How warm in the south? || 12 Grad / 18 Grad / *20 Grad / 22 Grad
+? Dam olish kunlari nima bo'ladi? | Что будет на выходных? | What happens at the weekend? || Es wird kälter. / *Es wird wärmer. / Es schneit. / Es regnet überall.
+
+@h2-3-11
+F: Wie feiert ihr Nouruz in Usbekistan?
+M: Nouruz ist am einundzwanzigsten März. Wir kochen Sumalak, das dauert die ganze Nacht.
+M: Die ganze Familie kommt zusammen und wir besuchen auch die Nachbarn.
+F: Das klingt schön! Ich würde gern einmal Nouruz in Taschkent feiern.
+? Navro'z qachon? | Когда Навруз? | When is Nowruz? || 12. März / *21. März / 21. Mai / 1. März
+? Sumalak qancha vaqt pishiriladi? | Сколько варят сумаляк? | How long does sumalak take? || eine Stunde / den ganzen Tag / *die ganze Nacht / zwei Tage
+? Ayol nima xohlaydi? | Чего хочет женщина? | What would the woman like to do? || Sumalak kochen / *Nouruz in Taschkent feiern / nach Samarkand fahren / Usbekisch lernen
+
+@h2-3-12
+M: Entschuldigung, fährt dieser Bus zum Hauptbahnhof?
+F: Nein, der Bus fährt zum Flughafen. Zum Hauptbahnhof nehmen Sie die Linie vier.
+M: Und wo ist die Haltestelle?
+F: Gegenüber, vor der Apotheke.
+? Bu avtobus qayerga boradi? | Куда идёт этот автобус? | Where does this bus go? || zum Hauptbahnhof / *zum Flughafen / zum Markt / zur Uni
+? Vokzalga qaysi liniya boradi? | Какая линия идёт к вокзалу? | Which line goes to the station? || 2 / 3 / *4 / 14
+? Bekat qayerda? | Где остановка? | Where is the stop? || neben der Bank / *vor der Apotheke / hinter der Post / im Bahnhof
+
+@h2-3-13
+F: Wie war dein Urlaub in Italien?
+M: Wunderbar! Wir waren zwei Wochen in Rom.
+M: Das Wetter war heiß, und wir haben jeden Tag Pizza und Eis gegessen.
+F: Und hattet ihr ein Hotel?
+M: Nein, wir hatten eine kleine Wohnung im Zentrum.
+? Ular qancha vaqt Rimda bo'lishdi? | Сколько они были в Риме? | How long were they in Rome? || 1 Woche / *2 Wochen / 3 Wochen / 10 Tage
+? Havo qanday edi? | Какая была погода? | What was the weather like? || kalt / regnerisch / *heiß / windig
+? Ular qayerda yashashdi? | Где они жили? | Where did they stay? || in einem Hotel / *in einer Wohnung im Zentrum / bei Freunden / auf einem Campingplatz
+
+@h2-3-14
+M: Ich muss morgen früh zum Zahnarzt. Kannst du meine Katze füttern?
+F: Natürlich. Wann musst du los?
+M: Um sieben. Der Termin ist um halb acht.
+F: Kein Problem. Ich komme um acht Uhr zu dir.
+? Erkak ertaga qayerga boradi? | Куда мужчина идёт завтра? | Where is the man going tomorrow? || zum Arzt / *zum Zahnarzt / zur Arbeit / zum Bahnhof
+? Ayol nima qiladi? | Что сделает женщина? | What will the woman do? || den Hund füttern / *die Katze füttern / die Blumen gießen / einkaufen
+? Uchrashuv soat nechada? | Во сколько приём? | What time is the appointment? || 7:00 / *7:30 / 8:00 / 8:30
+
+@h2-3-15
+F: Mein Opa war früher Lehrer. Er war sehr streng, aber auch sehr lustig.
+F: Er hatte immer eine Pfeife und einen alten Hut.
+M: Lebt er noch?
+F: Ja, er ist jetzt neunzig Jahre alt und liest jeden Tag die Zeitung.
+? Bobosi kim bo'lib ishlagan? | Кем работал дедушка? | What was the grandpa's job? || Arzt / *Lehrer / Koch / Polizist
+? Bobosi necha yoshda? | Сколько лет дедушке? | How old is the grandpa? || 19 / 80 / *90 / 99
+? U har kuni nima qiladi? | Что он делает каждый день? | What does he do every day? || spazieren gehen / *Zeitung lesen / fernsehen / kochen
+
+@h2-3-16
+M: Liebe Fahrgäste, unser Zug hat leider zwanzig Minuten Verspätung.
+M: Der Zug kommt in Frankfurt um vierzehn Uhr fünfzig an.
+M: Reisende nach Mainz steigen bitte in Frankfurt um.
+? Poyezd necha daqiqa kechikyapti? | На сколько минут опаздывает поезд? | How late is the train? || 10 Minuten / 15 Minuten / *20 Minuten / 50 Minuten
+? Poyezd Frankfurtga soat nechada keladi? | Во сколько поезд прибывает во Франкфурт? | When does it arrive in Frankfurt? || 14:15 / *14:50 / 15:40 / 4:50
+? Maynsga boruvchilar qayerda o'tadi? | Где пересаживаются пассажиры до Майнца? | Where do passengers to Mainz change? || in Mainz / *in Frankfurt / in Köln / in Mannheim
+
+@h2-3-17
+F: Hast du am Samstag schon etwas vor?
+M: Am Vormittag arbeite ich, aber ab zwei Uhr habe ich frei.
+F: Wollen wir zusammen ins Schwimmbad gehen? Das Wetter soll schön werden.
+M: Gute Idee! Ich hole dich um drei Uhr ab.
+? Erkak shanba ertalab nima qiladi? | Что он делает в субботу утром? | What does he do on Saturday morning? || Er schläft. / *Er arbeitet. / Er schwimmt. / Er kauft ein.
+? Ular qayerga borishadi? | Куда они пойдут? | Where will they go? || ins Kino / *ins Schwimmbad / in den Park / ins Café
+? Erkak uni soat nechada olib ketadi? | Во сколько он за ней зайдёт? | What time will he pick her up? || 2:00 / *3:00 / 4:00 / 13:00
+
+@h2-3-18
+M: Wir brauchen eine größere Wohnung. Das Baby kommt im Juni!
+F: Herzlichen Glückwunsch! Wie viele Zimmer braucht ihr?
+M: Mindestens drei. Und es soll nicht so weit vom Kindergarten sein.
+F: Meine Nachbarin zieht aus. Ihre Wohnung hat drei Zimmer. Soll ich sie fragen?
+? Chaqaloq qachon tug'iladi? | Когда родится ребёнок? | When is the baby due? || im Januar / *im Juni / im Juli / im März
+? Ularga kamida nechta xona kerak? | Сколько комнат им нужно минимум? | How many rooms do they need at least? || 2 / *3 / 4 / 5
+? Kim ko'chib ketyapti? | Кто переезжает? | Who is moving out? || ihre Schwester / *ihre Nachbarin / ihr Kollege / ihre Freundin
+
+@h2-3-19
+F: Ich trage im Winter am liebsten Stiefel. Sie sind warm und bequem.
+M: Ich mag lieber Sportschuhe. Aber im Schnee sind Sportschuhe nicht so gut.
+F: Genau! Kauf dir doch auch Stiefel. Im Moment ist alles zwanzig Prozent billiger.
+? Ayol qishda nima kiyishni yoqtiradi? | Что женщина любит носить зимой? | What does the woman like wearing in winter? || Sportschuhe / *Stiefel / Sandalen / Halbschuhe
+? Erkak nimani afzal ko'radi? | Что предпочитает мужчина? | What does the man prefer? || Stiefel / *Sportschuhe / Sandalen / Hausschuhe
+? Hozir hammasi necha foiz arzon? | На сколько процентов всё дешевле? | How much cheaper is everything now? || 10 % / 12 % / *20 % / 30 %
+
+@h2-3-20
+M: Was würdest du machen, wenn du einen Tag frei hättest?
+F: Ich würde lange schlafen und dann mit Freunden frühstücken.
+F: Am Nachmittag würde ich ins Museum gehen und am Abend ins Konzert.
+M: Das klingt nach einem perfekten Tag!
+? Ayol avval nima qilardi? | Что бы она сделала сначала? | What would she do first? || frühstücken / *lange schlafen / ins Museum gehen / arbeiten
+? Tushdan keyin qayerga borardi? | Куда бы она пошла днём? | Where would she go in the afternoon? || ins Kino / *ins Museum / ins Konzert / in den Park
+? Kechqurun-chi? | А вечером? | And in the evening? || ins Theater / ins Restaurant / *ins Konzert / nach Hause

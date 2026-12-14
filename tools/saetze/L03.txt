@@ -1,0 +1,25 @@
+Das ist [meine] Mutter. ¦ mein,meinen,meiner ¦ Bu mening onam. ¦ Это моя мама. ¦ This is my mother.
+Das ist [mein] Vater. ¦ meine,meinen,meines ¦ Bu mening otam. ¦ Это мой папа. ¦ This is my father.
+Ist das [dein] Bruder? ¦ deine,deinen,deines ¦ Bu sening akangmi? ¦ Это твой брат? ¦ Is that your brother?
+Ja, das ist [meine] Schwester. ¦ mein,meinen,meines ¦ Ha, bu mening opam (singlim). ¦ Да, это моя сестра. ¦ Yes, that's my sister.
+[Hast] du Geschwister? ¦ Habe,Hat,Haben ¦ Aka-uka, opa-singillaring bormi? ¦ У тебя есть братья и сёстры? ¦ Do you have siblings?
+Ich [habe] einen Bruder. ¦ hast,hat,haben ¦ Mening bitta akam (ukam) bor. ¦ У меня есть брат. ¦ I have a brother.
+Meine Eltern [wohnen] in Samarkand. ¦ wohnt,wohnst,wohne ¦ Ota-onam Samarqandda yashashadi. ¦ Мои родители живут в Самарканде. ¦ My parents live in Samarkand.
+[Sprichst] du Englisch? ¦ Spreche,Spricht,Sprechen ¦ Inglizcha gapirasanmi? ¦ Ты говоришь по-английски? ¦ Do you speak English?
+Ja, ich [spreche] ein bisschen Englisch. ¦ sprichst,spricht,sprechen ¦ Ha, ozgina inglizcha gapiraman. ¦ Да, я немного говорю по-английски. ¦ Yes, I speak a little English.
+Meine Oma [spricht] sehr gut Deutsch. ¦ spreche,sprichst,sprechen ¦ Buvim nemischani juda yaxshi gapiradi. ¦ Моя бабушка очень хорошо говорит по-немецки. ¦ My grandma speaks German very well.
+[Kommst] du aus Russland? – Nein, aus Kasachstan. ¦ Komme,Kommt,Kommen ¦ Rossiyadanmisan? – Yo'q, Qozog'istondan. ¦ Ты из России? – Нет, из Казахстана. ¦ Are you from Russia? – No, from Kazakhstan.
+Wie [heißt] deine Tochter? ¦ heiße,heißen,heißest ¦ Qizingning ismi nima? ¦ Как зовут твою дочь? ¦ What's your daughter's name?
+Mein Sohn [ist] fünf Jahre alt. ¦ bin,bist,sind ¦ O'g'lim besh yoshda. ¦ Моему сыну пять лет. ¦ My son is five years old.
+Mein [Großvater] heißt Karim. ¦ Großmutter,Großeltern,Großvaters ¦ Bobomning ismi Karim. ¦ Моего дедушку зовут Карим. ¦ My grandfather's name is Karim.
+Wo [wohnt] deine Familie? ¦ wohne,wohnst,wohnen ¦ Oilang qayerda yashaydi? ¦ Где живёт твоя семья? ¦ Where does your family live?
+Mein Onkel und [meine] Tante leben in Hamburg. ¦ mein,meinen,meines ¦ Amakim va xolam Gamburgda yashashadi. ¦ Мои дядя и тётя живут в Гамбурге. ¦ My uncle and aunt live in Hamburg.
+Sind das [deine] Kinder? ¦ dein,deinen,deines ¦ Bular sening bolalaringmi? ¦ Это твои дети? ¦ Are those your children?
+Er [liest] gern Bücher. ¦ lese,lest,lesen ¦ U kitob o'qishni yaxshi ko'radi. ¦ Он любит читать книги. ¦ He likes reading books.
+Mein Bruder [fährt] nach Berlin. ¦ fahre,fahrt,fahren ¦ Akam Berlinga ketyapti. ¦ Мой брат едет в Берлин. ¦ My brother is going to Berlin.
+[Ist] das deine Familie? ¦ Bin,Bist,Sind ¦ Bu sening oilangmi? ¦ Это твоя семья? ¦ Is this your family?
+Ich habe [keine] Geschwister. ¦ nicht,kein,keinen ¦ Mening aka-uka, opa-singillarim yo'q. ¦ У меня нет братьев и сестёр. ¦ I don't have any siblings.
+Meine Schwester [ist] verheiratet. ¦ bin,bist,sind ¦ Opam turmushga chiqqan. ¦ Моя сестра замужем. ¦ My sister is married.
+Welche Sprachen [sprecht] ihr? ¦ sprechen,sprichst,spreche ¦ Sizlar qaysi tillarda gapirasizlar? ¦ На каких языках вы (ребята) говорите? ¦ Which languages do you (all) speak?
+Wir sprechen [Usbekisch], Russisch und Deutsch. ¦ usbekisch,Usbekistan,Usbeke ¦ Biz o'zbek, rus va nemis tillarida gapiramiz. ¦ Мы говорим по-узбекски, по-русски и по-немецки. ¦ We speak Uzbek, Russian and German.
+Wie geht es deiner [Mutter]? ¦ Mutters,Mütter,Muttern ¦ Onangning ahvoli qanday? ¦ Как дела у твоей мамы? ¦ How is your mother?

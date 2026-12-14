@@ -1,0 +1,25 @@
+Wie ist das Wetter [heute]? ¦ heutige,heuten,heutig ¦ Bugun havo qanday? ¦ Какая сегодня погода? ¦ What's the weather like today?
+Es [regnet] den ganzen Tag. ¦ regnen,regne,regnest ¦ Kun bo'yi yomg'ir yog'yapti. ¦ Весь день идёт дождь. ¦ It's raining all day.
+Im Winter [schneit] es oft. ¦ schneien,schneie,schneist ¦ Qishda tez-tez qor yog'adi. ¦ Зимой часто идёт снег. ¦ It often snows in winter.
+Heute ist es [sonnig] und warm. ¦ sonnige,sonnigen,sonniges ¦ Bugun quyoshli va iliq. ¦ Сегодня солнечно и тепло. ¦ Today it's sunny and warm.
+Ich bleibe zu Hause, [denn] es ist kalt. ¦ dass,weil,wenn ¦ Uyda qolaman, chunki sovuq. ¦ Я остаюсь дома, потому что холодно. ¦ I'm staying at home because it's cold.
+Wir gehen nicht spazieren, denn es [ist] zu windig. ¦ sind,bin,bist ¦ Sayrga chiqmaymiz, chunki juda shamol. ¦ Мы не идём гулять, потому что слишком ветрено. ¦ We're not going for a walk because it's too windy.
+Nimm einen Regenschirm mit, denn es [regnet] bald. ¦ regnen,regne,regnest ¦ Soyabon olib ol, chunki tez orada yomg'ir yog'adi. ¦ Возьми зонт, потому что скоро пойдёт дождь. ¦ Take an umbrella because it'll rain soon.
+Morgen wird es [wärmer]. ¦ wärmste,wärmerer,wärmeren ¦ Ertaga havo iliqroq bo'ladi. ¦ Завтра станет теплее. ¦ It'll be warmer tomorrow.
+Es sind minus fünf [Grad]. ¦ Grade,Grads,grad ¦ Havo harorati minus besh daraja. ¦ Сейчас минус пять градусов. ¦ It's minus five degrees.
+Der Himmel ist [bewölkt]. ¦ bewölkte,bewölkten,Wolke ¦ Osmon bulutli. ¦ Небо облачное. ¦ The sky is cloudy.
+Es [ist] neblig. Fahr bitte langsam! ¦ sind,bin,bist ¦ Tuman tushgan. Iltimos, sekin hayda! ¦ Туман. Пожалуйста, езжай медленно! ¦ It's foggy. Please drive slowly!
+Im Sommer [ist] es in Usbekistan sehr heiß. ¦ sind,bin,bist ¦ Yozda O'zbekistonda juda issiq bo'ladi. ¦ Летом в Узбекистане очень жарко. ¦ In summer it's very hot in Uzbekistan.
+Der Eintritt ist [kostenlos]. ¦ kosten los,Kostenlos,kostenlose ¦ Kirish bepul. ¦ Вход бесплатный. ¦ Admission is free.
+Er ist seit einem Jahr [arbeitslos]. ¦ Arbeitslos,arbeitlos,arbeitslose ¦ U bir yildan beri ishsiz. ¦ Он уже год безработный. ¦ He's been unemployed for a year.
+Das Wasser ist [farblos]. ¦ farbelos,farbenlos,Farblos ¦ Suv rangsiz. ¦ Вода бесцветная. ¦ The water is colourless.
+Das Wetter ist [schlecht], wir bleiben drinnen. ¦ schlechte,schlechten,schlechtes ¦ Havo yomon, biz ichkarida qolamiz. ¦ Погода плохая, мы остаёмся внутри. ¦ The weather is bad, we're staying inside.
+Es [donnert] und blitzt. ¦ donnern,donnere,donnerst ¦ Momaqaldiroq gumburlab, chaqmoq chaqyapti. ¦ Гремит гром и сверкает молния. ¦ There's thunder and lightning.
+Wie viel Grad [sind] es? ¦ ist,bin,bist ¦ Necha daraja? ¦ Сколько градусов? ¦ What's the temperature?
+Am Wochenende soll es [schön] werden. ¦ schöne,schönen,schönes ¦ Dam olish kunlari havo yaxshi bo'larmish. ¦ На выходных обещают хорошую погоду. ¦ The weather is supposed to be nice at the weekend.
+Ich trage einen Schal, denn mir [ist] kalt. ¦ bin,habe,hat ¦ Sharf taqib olaman, chunki menga sovuq. ¦ Я надеваю шарф, потому что мне холодно. ¦ I'm wearing a scarf because I'm cold.
+Im Frühling ist das Wetter oft [wechselhaft]. ¦ wechselhafte,wechselhaften,wechselhaftes ¦ Bahorda havo tez-tez o'zgarib turadi. ¦ Весной погода часто переменчивая. ¦ In spring the weather is often changeable.
+Der Wind ist heute sehr [stark]. ¦ starke,starken,starkes ¦ Bugun shamol juda kuchli. ¦ Сегодня очень сильный ветер. ¦ The wind is very strong today.
+Wir fahren ans Meer, denn wir [haben] Urlaub. ¦ hat,habt,hast ¦ Dengizga ketyapmiz, chunki ta'tilimiz bor. ¦ Мы едем на море, потому что у нас отпуск. ¦ We're going to the seaside because we're on holiday.
+Die Sonne [scheint]. ¦ scheinen,scheine,scheinst ¦ Quyosh charaqlab turibdi. ¦ Светит солнце. ¦ The sun is shining.
+Bei diesem Wetter gehe ich nicht [raus]. ¦ rauß,raush,rauss ¦ Bunday havoda tashqariga chiqmayman. ¦ В такую погоду я не выйду на улицу. ¦ I'm not going out in this weather.

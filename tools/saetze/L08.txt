@@ -1,0 +1,25 @@
+Wie spät [ist] es? ¦ bin,bist,sind ¦ Soat necha bo'ldi? ¦ Который час? ¦ What time is it?
+Es ist [halb] neun. ¦ halbe,halben,halber ¦ Soat sakkiz yarim. ¦ Половина девятого. ¦ It's half past eight.
+Der Kurs beginnt [um] acht Uhr. ¦ am,im,an ¦ Kurs soat sakkizda boshlanadi. ¦ Курс начинается в восемь часов. ¦ The course starts at eight o'clock.
+[Am] Montag arbeite ich nicht. ¦ Um,Im,An ¦ Dushanba kuni men ishlamayman. ¦ В понедельник я не работаю. ¦ I don't work on Monday.
+Am Abend [sehe] ich fern. ¦ siehst,sieht,sehen ¦ Kechqurun men televizor ko'raman. ¦ Вечером я смотрю телевизор. ¦ In the evening I watch TV.
+Heute [habe] ich keine Zeit. ¦ hast,hat,haben ¦ Bugun vaqtim yo'q. ¦ Сегодня у меня нет времени. ¦ I have no time today.
+Es ist Viertel [nach] drei. ¦ vor,um,bis ¦ Soat uchdan chorak o'tdi. ¦ Четверть четвёртого. ¦ It's a quarter past three.
+Es ist zehn [vor] zwölf. ¦ nach,um,ab ¦ O'n ikkiga o'n daqiqa qoldi. ¦ Без десяти двенадцать. ¦ It's ten to twelve.
+Wann [stehst] du auf? ¦ stehe,steht,stehen ¦ Sen qachon turasan? ¦ Когда ты встаёшь? ¦ When do you get up?
+Um sieben Uhr [frühstücke] ich. ¦ frühstückst,frühstückt,frühstücken ¦ Soat yettida nonushta qilaman. ¦ В семь часов я завтракаю. ¦ At seven o'clock I have breakfast.
+Am Wochenende [schlafe] ich lange. ¦ schläfst,schläft,schlafen ¦ Dam olish kunlari uzoq uxlayman. ¦ По выходным я долго сплю. ¦ At the weekend I sleep in.
+Hast du am Freitag [Zeit]? ¦ Zeiten,zeit,Uhr ¦ Juma kuni vaqting bormi? ¦ У тебя есть время в пятницу? ¦ Are you free on Friday?
+Ja, am Freitag [habe] ich Zeit. ¦ hast,hat,habt ¦ Ha, juma kuni vaqtim bor. ¦ Да, в пятницу у меня есть время. ¦ Yes, I'm free on Friday.
+Der Film [beginnt] um zwanzig Uhr. ¦ beginne,beginnst,beginnen ¦ Film soat yigirmada boshlanadi. ¦ Фильм начинается в двадцать часов. ¦ The film starts at 8 p.m.
+[Am] Nachmittag lerne ich Deutsch. ¦ Um,Im,In ¦ Tushdan keyin nemis tilini o'rganaman. ¦ После обеда я учу немецкий. ¦ In the afternoon I study German.
+In der [Nacht] schlafe ich. ¦ Nächte,Nachts,nacht ¦ Kechasi uxlayman. ¦ Ночью я сплю. ¦ At night I sleep.
+Wann [kommt] der Zug? ¦ komme,kommst,kommen ¦ Poyezd qachon keladi? ¦ Когда приходит поезд? ¦ When does the train arrive?
+Der Zug kommt [um] Viertel vor zehn. ¦ am,im,an ¦ Poyezd o'nga chorak qolganda keladi. ¦ Поезд приходит без четверти десять. ¦ The train arrives at a quarter to ten.
+Am Dienstag [gehe] ich ins Kino. ¦ gehst,geht,gehen ¦ Seshanba kuni kinoga boraman. ¦ Во вторник я иду в кино. ¦ On Tuesday I'm going to the cinema.
+Von Montag [bis] Freitag arbeite ich. ¦ nach,vor,um ¦ Dushanbadan jumagacha ishlayman. ¦ С понедельника по пятницу я работаю. ¦ I work from Monday to Friday.
+Heute Abend [kochen] wir zusammen. ¦ kocht,kochst,koche ¦ Bugun kechqurun birga ovqat pishiramiz. ¦ Сегодня вечером мы вместе готовим. ¦ Tonight we're cooking together.
+Wie lange [dauert] der Kurs? ¦ dauern,daure,dauerst ¦ Kurs qancha davom etadi? ¦ Сколько длится курс? ¦ How long does the course last?
+Der Kurs dauert zwei [Stunden]. ¦ Stunde,Stundes,Stünden ¦ Kurs ikki soat davom etadi. ¦ Курс длится два часа. ¦ The course lasts two hours.
+Am Morgen [trinke] ich Tee. ¦ trinkst,trinkt,trinken ¦ Ertalab choy ichaman. ¦ Утром я пью чай. ¦ In the morning I drink tea.
+Tut mir leid, ich [komme] zu spät. ¦ kommst,kommt,kommen ¦ Kechirasiz, kechikyapman. ¦ Извините, я опаздываю. ¦ Sorry, I'm late.

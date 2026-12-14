@@ -1,0 +1,79 @@
+@h1-1-01
+F: Guten Morgen! Ich heiße Lena.
+? Ayolning ismi nima? | Как зовут женщину? | What is the woman's name? || *Lena / Lea / Lina / Leni
+
+@h1-1-02
+M: Ich komme aus Österreich.
+? U qayerdan? | Откуда он? | Where is he from? || Deutschland / *Österreich / Schweiz / Ungarn
+
+@h1-1-03
+F: Ich wohne in Hamburg.
+_ Ich wohne in ___. = Hamburg
+
+@h1-1-04
+M: Meine Telefonnummer ist null eins sieben, drei vier fünf.
+? Telefon raqami qaysi? | Какой номер телефона? | What is the phone number? || 017 543 / *017 345 / 071 345 / 017 354
+
+@h1-1-05
+F: Ich bin dreiundzwanzig Jahre alt.
+? U necha yoshda? | Сколько ей лет? | How old is she? || 32 / 13 / *23 / 33
+
+@h1-1-06
+M: Ich bin Lehrer von Beruf.
+_ Ich bin ___ von Beruf. = Lehrer
+
+@h1-1-07
+M: Das ist meine Schwester. Sie heißt Clara.
+? Opasining (singlisining) ismi nima? | Как зовут сестру? | What is the sister's name? || Carla / *Clara / Klaus / Laura
+
+@h1-1-08
+M: Ich spreche Deutsch und ein bisschen Englisch.
+_ Ich spreche Deutsch und ein bisschen ___. = Englisch
+
+@h1-1-09
+F: Der Tisch kostet neunundneunzig Euro.
+? Stol qancha turadi? | Сколько стоит стол? | How much is the table? || 19 € / 89 € / *99 € / 9 €
+
+@h1-1-10
+M: Die Lampe ist rot.
+? Chiroq qanday rangda? | Какого цвета лампа? | What colour is the lamp? || blau / grün / *rot / gelb
+
+@h1-1-11
+F: Ich habe keinen Computer.
+_ Ich habe keinen ___. = Computer
+
+@h1-1-12
+M: Ich spiele gern Fußball.
+? U nimani yaxshi ko'radi? | Что он любит? | What does he like doing? || Tennis / *Fußball / Schwimmen / Kochen
+
+@h1-1-13
+F: Der Kurs beginnt um acht Uhr.
+? Kurs soat nechada boshlanadi? | Во сколько начинается курс? | What time does the course start? || 7:00 / *8:00 / 9:00 / 18:00
+
+@h1-1-14
+M: Am Samstag habe ich keine Zeit.
+? Qaysi kuni uning vaqti yo'q? | В какой день у него нет времени? | Which day is he busy? || Montag / Freitag / *Samstag / Sonntag
+
+@h1-1-15
+F: Ich trinke gern Tee mit Milch.
+_ Ich trinke gern Tee mit ___. = Milch
+
+@h1-1-16
+M: Ein Kilo Äpfel kostet zwei Euro.
+? Bir kilo olma qancha turadi? | Сколько стоит килограмм яблок? | How much is a kilo of apples? || 1 € / *2 € / 3 € / 12 €
+
+@h1-1-17
+F: Ich fahre mit dem Bus zur Arbeit.
+? U ishga nimada boradi? | На чём она едет на работу? | How does she get to work? || mit dem Auto / mit dem Zug / *mit dem Bus / mit dem Fahrrad
+
+@h1-1-18
+M: Der Zug fährt von Gleis vier ab.
+_ Der Zug fährt von Gleis ___ ab. = vier|4
+
+@h1-1-19
+M: Gestern habe ich lange geschlafen.
+? U kecha nima qildi? | Что он делал вчера? | What did he do yesterday? || lange gearbeitet / *lange geschlafen / lange gelesen / lange gekocht
+
+@h1-1-20
+M: Im Sommer fahren wir ans Meer.
+_ Im ___ fahren wir ans Meer. = Sommer

@@ -1,0 +1,25 @@
+[Der] Tisch ist neu. ¦ Die,Das,Den ¦ Stol yangi. ¦ Стол новый. ¦ The table is new.
+[Die] Lampe ist schön. ¦ Der,Das,Den ¦ Chiroq chiroyli. ¦ Лампа красивая. ¦ The lamp is beautiful.
+[Das] Sofa ist sehr bequem. ¦ Der,Die,Den ¦ Divan juda qulay. ¦ Диван очень удобный. ¦ The sofa is very comfortable.
+Wie [findest] du den Schrank? ¦ finde,findet,finden ¦ Shkaf senga qanday ko'rinadi? ¦ Как тебе шкаф? ¦ What do you think of the wardrobe?
+[Er] ist sehr praktisch. {der Schrank} ¦ Sie,Es,Ihn ¦ U juda qulay (shkaf haqida). ¦ Он очень практичный (о шкафе). ¦ It's very practical (the wardrobe).
+Was [kostet] der Stuhl? ¦ kosten,koste,kostest ¦ Stul qancha turadi? ¦ Сколько стоит стул? ¦ How much is the chair?
+Er kostet [neunundvierzig] Euro. ¦ neunzigvier,vierundneunzig,neunvierzig ¦ U 49 yevro turadi. ¦ Он стоит 49 евро. ¦ It costs 49 euros.
+Was kosten die [Stühle]? ¦ Stuhl,Stuhls,Stühlen ¦ Stullar qancha turadi? ¦ Сколько стоят стулья? ¦ How much are the chairs?
+Das Bett ist zu [teuer]. ¦ teure,teuren,teures ¦ Karavot juda qimmat. ¦ Кровать слишком дорогая. ¦ The bed is too expensive.
+Die Lampe ist [nicht] modern. ¦ kein,keine,nein ¦ Chiroq zamonaviy emas. ¦ Лампа не современная. ¦ The lamp isn't modern.
+[Sie] ist alt, aber schön. {die Kommode} ¦ Er,Es,Ihr ¦ U eski, lekin chiroyli (komod haqida). ¦ Он старый, но красивый (о комоде). ¦ It's old but pretty (the chest of drawers).
+Das Regal ist [billig]. ¦ billige,billiges,billigen ¦ Javon arzon. ¦ Стеллаж дешёвый. ¦ The shelf is cheap.
+Ich [finde] das Sofa toll. ¦ findest,findet,finden ¦ Divan menga juda yoqadi. ¦ Мне очень нравится диван. ¦ I think the sofa is great.
+[Das] Bild ist hässlich. ¦ Der,Die,Den ¦ Rasm xunuk. ¦ Картина некрасивая. ¦ The picture is ugly.
+Der Teppich ist [groß]. ¦ große,großen,großes ¦ Gilam katta. ¦ Ковёр большой. ¦ The carpet is big.
+Wie viel [kostet] das? ¦ kosten,kostest,koste ¦ Bu qancha turadi? ¦ Сколько это стоит? ¦ How much does that cost?
+Das macht [fünfundzwanzig] Euro. ¦ zwanzigfünf,fünfzwanzig,fünfundzwanzigste ¦ Hammasi 25 yevro. ¦ С вас 25 евро. ¦ That's 25 euros.
+Die Küche ist [hell] und groß. ¦ helle,hellen,helles ¦ Oshxona yorug' va katta. ¦ Кухня светлая и большая. ¦ The kitchen is bright and big.
+[Es] ist neu. {das Regal} ¦ Er,Sie,Ihn ¦ U yangi (javon haqida). ¦ Он новый (о стеллаже). ¦ It's new (the shelf).
+Ist der Tisch [klein]? – Nein, er ist groß. ¦ kleine,kleinen,kleines ¦ Stol kichikmi? – Yo'q, u katta. ¦ Стол маленький? – Нет, он большой. ¦ Is the table small? – No, it's big.
+Die Möbel [sind] sehr modern. ¦ ist,bist,bin ¦ Mebellar juda zamonaviy. ¦ Мебель очень современная. ¦ The furniture is very modern.
+Hundert Euro? Das ist [günstig]! ¦ günstige,günstigen,günstiges ¦ Yuz yevro? Bu arzon ekan! ¦ Сто евро? Это недорого! ¦ A hundred euros? That's a good price!
+Der Sessel ist [bequem], aber teuer. ¦ bequeme,bequemen,bequemes ¦ Kreslo qulay, lekin qimmat. ¦ Кресло удобное, но дорогое. ¦ The armchair is comfortable but expensive.
+Was [kostet] die Waschmaschine? ¦ kosten,koste,kostest ¦ Kir yuvish mashinasi qancha turadi? ¦ Сколько стоит стиральная машина? ¦ How much is the washing machine?
+Ich [brauche] einen Schreibtisch. ¦ brauchst,braucht,brauchen ¦ Menga yozuv stoli kerak. ¦ Мне нужен письменный стол. ¦ I need a desk.

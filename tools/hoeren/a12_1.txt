@@ -1,0 +1,79 @@
+@h2-1-01
+F: Die Apotheke ist neben der Bank.
+? Dorixona qayerda? | Где аптека? | Where is the pharmacy? || hinter der Bank / *neben der Bank / vor der Post / neben der Post
+
+@h2-1-02
+M: Gehen Sie geradeaus und dann die zweite Straße links.
+_ Gehen Sie geradeaus und dann die zweite Straße ___. = links
+
+@h2-1-03
+F: Unsere Wohnung hat drei Zimmer und einen Balkon.
+? Kvartirada nechta xona bor? | Сколько комнат в квартире? | How many rooms does the flat have? || 2 / *3 / 4 / 5
+
+@h2-1-04
+M: Die Miete kostet siebenhundert Euro im Monat.
+? Ijara qancha? | Сколько стоит аренда? | How much is the rent? || 170 € / 600 € / *700 € / 770 €
+
+@h2-1-05
+F: Mir gefällt die Stadt sehr gut.
+_ Mir ___ die Stadt sehr gut. = gefällt
+
+@h2-1-06
+F: Ich habe ein Doppelzimmer für drei Nächte gebucht.
+? Necha kechaga? | На сколько ночей? | For how many nights? || 2 / *3 / 4 / 13
+
+@h2-1-07
+F: Nach dem Kurs gehe ich in die Bibliothek.
+? Kursdan keyin u qayerga boradi? | Куда она идёт после курса? | Where does she go after the course? || ins Kino / nach Hause / *in die Bibliothek / ins Café
+
+@h2-1-08
+M: Nächstes Jahr will ich in Deutschland studieren.
+_ Nächstes Jahr ___ ich in Deutschland studieren. = will
+
+@h2-1-09
+M: Ich habe Halsschmerzen und Fieber.
+? Uning nimasi og'riyapti? | Что у него болит? | What hurts? || der Kopf / *der Hals / der Bauch / der Rücken
+
+@h2-1-10
+M: Nehmen Sie die Tabletten zweimal am Tag.
+? Tabletkani kuniga necha marta ichish kerak? | Сколько раз в день принимать таблетки? | How often a day should you take the tablets? || einmal / *zweimal / dreimal / viermal
+
+@h2-1-11
+F: Mein Bruder hat kurze, schwarze Haare.
+? Akasining sochi qanday? | Какие волосы у брата? | What is the brother's hair like? || lange, schwarze Haare / *kurze, schwarze Haare / kurze, blonde Haare / lange, braune Haare
+
+@h2-1-12
+F: Räume bitte dein Zimmer auf!
+_ ___ bitte dein Zimmer auf! = Räume|Räum
+
+@h2-1-13
+F: Hier darf man nicht parken.
+? Bu yerda nima mumkin emas? | Что здесь нельзя? | What isn't allowed here? || rauchen / *parken / fotografieren / essen
+
+@h2-1-14
+M: Die blaue Jacke ist billiger als die graue.
+? Qaysi kurtka arzonroq? | Какая куртка дешевле? | Which jacket is cheaper? || *die blaue / die graue / die schwarze / beide gleich
+
+@h2-1-15
+F: Morgen regnet es den ganzen Tag.
+? Ertaga havo qanday bo'ladi? | Какая завтра погода? | What will the weather be like tomorrow? || sonnig / *Regen / Schnee / windig
+
+@h2-1-16
+M: Ich würde gern einmal nach Japan reisen.
+_ Ich würde gern einmal nach ___ reisen. = Japan
+
+@h2-1-17
+F: Mein Geburtstag ist am vierten Juli.
+? Uning tug'ilgan kuni qachon? | Когда у неё день рождения? | When is her birthday? || 14. Juli / *4. Juli / 4. Juni / 40. Juli
+
+@h2-1-18
+M: Das Restaurant ist gegenüber dem Bahnhof.
+? Restoran qayerda? | Где ресторан? | Where is the restaurant? || neben dem Bahnhof / *gegenüber dem Bahnhof / im Bahnhof / hinter dem Bahnhof
+
+@h2-1-19
+F: Gestern war ich krank und hatte keine Zeit.
+_ Gestern ___ ich krank und hatte keine Zeit. = war
+
+@h2-1-20
+M: Ich trinke Tee, denn Kaffee mag ich nicht.
+? U nimani yoqtirmaydi? | Что он не любит? | What doesn't he like? || Tee / *Kaffee / Wasser / Saft

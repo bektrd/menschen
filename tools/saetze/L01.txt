@@ -1,0 +1,25 @@
+Ich [heiße] Anna. ¦ heißt,heißen,heiß ¦ Mening ismim Anna. ¦ Меня зовут Анна. ¦ My name is Anna.
+Wie [heißt] du? ¦ heiße,heißen,heißest ¦ Isming nima? ¦ Как тебя зовут? ¦ What's your name?
+Woher [kommst] du? ¦ komme,kommt,kommen ¦ Sen qayerdansan? ¦ Откуда ты? ¦ Where are you from?
+Ich [komme] aus Usbekistan. ¦ kommst,kommt,kommen ¦ Men O'zbekistondanman. ¦ Я из Узбекистана. ¦ I'm from Uzbekistan.
+[Wie] geht es Ihnen? ¦ Wo,Woher,Wer ¦ Ahvollaringiz qanday? ¦ Как у вас дела? ¦ How are you?
+Danke, [gut]. Und dir? ¦ Guten,gute,gutes ¦ Rahmat, yaxshi. O'zingchi? ¦ Спасибо, хорошо. А у тебя? ¦ Fine, thanks. And you?
+[Wer] ist das? – Das ist Herr Klein. ¦ Wie,Was,Wo ¦ Bu kim? – Bu janob Klein. ¦ Кто это? – Это господин Кляйн. ¦ Who is that? – That's Mr Klein.
+Er [kommt] aus Deutschland. ¦ komme,kommst,kommen ¦ U Germaniyadan. ¦ Он из Германии. ¦ He's from Germany.
+Sie [wohnt] in Berlin. ¦ wohne,wohnst,wohnen ¦ U (ayol) Berlinda yashaydi. ¦ Она живёт в Берлине. ¦ She lives in Berlin.
+Wo [wohnst] du? ¦ wohne,wohnt,wohnen ¦ Sen qayerda yashaysan? ¦ Где ты живёшь? ¦ Where do you live?
+Ich [wohne] in Taschkent. ¦ wohnst,wohnt,wohnen ¦ Men Toshkentda yashayman. ¦ Я живу в Ташкенте. ¦ I live in Tashkent.
+Wie [ist] Ihr Name? ¦ bin,bist,sind ¦ Ismingiz nima? ¦ Как ваше имя? ¦ What is your name?
+Mein Name [ist] Peter Müller. ¦ bin,bist,sind ¦ Mening ismim Peter Müller. ¦ Моё имя Петер Мюллер. ¦ My name is Peter Müller.
+[Guten] Morgen, Frau Weber! ¦ Gut,Gute,Gutes ¦ Xayrli tong, Veber xonim! ¦ Доброе утро, госпожа Вебер! ¦ Good morning, Ms Weber!
+Auf [Wiedersehen]! ¦ Wiederhören,Willkommen,Entschuldigung ¦ Xayr! (ko'rishguncha) ¦ До свидания! ¦ Goodbye!
+Wie [schreibt] man das? ¦ schreibe,schreibst,schreiben ¦ Bu qanday yoziladi? ¦ Как это пишется? ¦ How do you spell that?
+Können Sie das bitte [buchstabieren]? ¦ buchstabiert,buchstabierst,buchstabiere ¦ Iltimos, buni harflab ayta olasizmi? ¦ Можете, пожалуйста, это продиктовать по буквам? ¦ Could you spell that, please?
+Ich [bin] Lehrerin. ¦ bist,ist,sind ¦ Men o'qituvchiman (ayol). ¦ Я учительница. ¦ I'm a teacher.
+[Bist] du Student? ¦ Bin,Ist,Sind ¦ Sen talabamisan? ¦ Ты студент? ¦ Are you a student?
+Er spricht Deutsch [und] Englisch. ¦ aber,auch,sondern ¦ U nemis va ingliz tillarida gapiradi. ¦ Он говорит по-немецки и по-английски. ¦ He speaks German and English.
+Was [sprichst] du? ¦ spreche,spricht,sprechen ¦ Sen qaysi tillarda gapirasan? ¦ На каких языках ты говоришь? ¦ What languages do you speak?
+Ich [spreche] Usbekisch und Russisch. ¦ sprichst,spricht,sprechen ¦ Men o'zbek va rus tillarida gapiraman. ¦ Я говорю по-узбекски и по-русски. ¦ I speak Uzbek and Russian.
+Das ist Maria. Sie [kommt] aus Spanien. ¦ komme,kommst,kommen ¦ Bu Mariya. U Ispaniyadan. ¦ Это Мария. Она из Испании. ¦ This is Maria. She's from Spain.
+Tschüs, bis [morgen]! ¦ gestern,Woche,Nacht ¦ Xayr, ertagacha! ¦ Пока, до завтра! ¦ Bye, see you tomorrow!
+[Woher] kommen Sie? ¦ Wo,Wer,Was ¦ Siz qayerdansiz? ¦ Откуда вы? ¦ Where are you from? (formal)

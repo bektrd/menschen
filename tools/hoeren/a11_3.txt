@@ -1,0 +1,196 @@
+@h1-3-01
+M: Guten Tag! Mein Name ist Daniel Weber.
+F: Guten Tag, Herr Weber. Woher kommen Sie?
+M: Ich komme aus der Schweiz, aus Zürich. Und Sie?
+F: Ich komme aus Polen. Ich bin Studentin hier in Leipzig.
+M: Ah, interessant! Was studieren Sie?
+F: Ich studiere Medizin.
+? Janob Veber qaysi shahardan? | Из какого города господин Вебер? | Which city is Mr Weber from? || Bern / *Zürich / Wien / Basel
+? Ayol qayerda o'qiydi? | Где учится женщина? | Where does the woman study? || Berlin / Dresden / *Leipzig / Polen
+_ Ich studiere ___. = Medizin
+
+@h1-3-02
+F: Erzähl mal, wie groß ist deine Familie?
+M: Ich habe eine kleine Familie. Meine Eltern wohnen in Taschkent.
+M: Ich habe eine Schwester. Sie heißt Malika und ist neunzehn Jahre alt.
+F: Und hast du auch Kinder?
+M: Nein, ich habe keine Kinder. Ich bin nicht verheiratet.
+? Ota-onasi qayerda yashaydi? | Где живут его родители? | Where do his parents live? || Samarkand / *Taschkent / Buchara / Berlin
+? Malika necha yoshda? | Сколько лет Малике? | How old is Malika? || 9 / *19 / 29 / 90
+? Qaysi gap to'g'ri? | Какое утверждение верно? | Which statement is true? || Er hat zwei Kinder. / Er ist verheiratet. / *Er hat keine Kinder. / Er hat einen Bruder.
+
+@h1-3-03
+F: Guten Tag! Ich suche einen Schreibtisch.
+M: Wir haben hier einen Schreibtisch aus Holz. Er kostet hundertfünfzig Euro.
+F: Hm, das ist zu teuer. Haben Sie auch einen billigen?
+M: Ja, dieser hier ist aus Metall. Er kostet nur neunzig Euro.
+F: Super, den nehme ich!
+? Yog'och stol qancha turadi? | Сколько стоит деревянный стол? | How much is the wooden desk? || 115 € / *150 € / 90 € / 190 €
+? Ayol qaysi stolni oladi? | Какой стол берёт женщина? | Which desk does she take? || den Tisch aus Holz / *den Tisch aus Metall / keinen Tisch / den Tisch aus Glas
+_ Er kostet nur ___ Euro. = neunzig|90
+
+@h1-3-04
+M: Entschuldigung, wie heißt das auf Deutsch?
+F: Das ist ein Kugelschreiber.
+M: Und das? Ist das auch ein Kugelschreiber?
+F: Nein, das ist kein Kugelschreiber. Das ist ein Bleistift.
+M: Danke! Und welche Farbe hat der Bleistift?
+F: Er ist grün.
+? Ikkinchi buyum nima? | Что второй предмет? | What is the second object? || ein Kugelschreiber / *ein Bleistift / ein Heft / ein Radiergummi
+? Qalam qanday rangda? | Какого цвета карандаш? | What colour is the pencil? || blau / *grün / gelb / rot
+_ Nein, das ist kein ___. = Kugelschreiber
+
+@h1-3-05
+F: Herr Schmidt, haben Sie am Mittwoch Zeit?
+M: Am Mittwoch? Nein, da habe ich einen Termin beim Arzt.
+F: Und am Donnerstag?
+M: Ja, am Donnerstag geht es. Um wie viel Uhr?
+F: Um zehn Uhr im Büro.
+M: Gut, dann bis Donnerstag!
+? Chorshanba kuni janob Shmidt qayerda? | Где господин Шмидт в среду? | Where is Mr Schmidt on Wednesday? || im Büro / *beim Arzt / im Urlaub / zu Hause
+? Ular qachon uchrashishadi? | Когда они встречаются? | When are they meeting? || Mittwoch / *Donnerstag / Freitag / Dienstag
+? Soat nechada? | Во сколько? | At what time? || 9:00 / *10:00 / 11:00 / 12:00
+
+@h1-3-06
+M: Was machst du gern in deiner Freizeit?
+F: Ich lese sehr gern und ich koche gern.
+M: Kannst du gut kochen?
+F: Ja, sehr gut! Mein Lieblingsessen ist Pasta mit Tomatensoße.
+M: Ich kann leider nicht kochen. Aber ich spiele gern Gitarre.
+? Ayolning sevimli taomi nima? | Какое любимое блюдо женщины? | What is the woman's favourite food? || Pizza / *Pasta mit Tomatensoße / Suppe / Reis mit Gemüse
+? Erkak nima qila oladi? | Что умеет мужчина? | What can the man do? || kochen / *Gitarre spielen / Klavier spielen / tanzen
+_ Ich lese sehr gern und ich ___ gern. = koche
+
+@h1-3-07
+F: Wie ist dein Tag? Wann stehst du auf?
+M: Ich stehe um halb sieben auf. Dann frühstücke ich.
+M: Um acht Uhr fahre ich mit der U-Bahn zur Arbeit.
+M: Ich arbeite bis siebzehn Uhr. Am Abend gehe ich oft ins Fitnessstudio.
+F: Du bist ja sehr aktiv!
+? U soat nechada turadi? | Во сколько он встаёт? | When does he get up? || 6:00 / *6:30 / 7:30 / 8:00
+? U ishga nimada boradi? | На чём он едет на работу? | How does he get to work? || mit dem Bus / mit dem Auto / *mit der U-Bahn / zu Fuß
+? U soat nechagacha ishlaydi? | До скольки он работает? | Until when does he work? || 16:00 / *17:00 / 18:00 / 19:00
+
+@h1-3-08
+M: Guten Abend! Was möchten Sie bestellen?
+F: Ich nehme die Gemüsesuppe und einen Salat.
+M: Und was möchten Sie trinken?
+F: Ein Glas Wasser, bitte.
+M: Möchten Sie auch ein Dessert?
+F: Nein, danke. Ich möchte zahlen, bitte.
+? Ayol qanday sho'rva oladi? | Какой суп заказывает женщина? | Which soup does she order? || Tomatensuppe / *Gemüsesuppe / Kartoffelsuppe / Fischsuppe
+? Ayol nima ichadi? | Что она пьёт? | What does she drink? || Saft / Tee / *Wasser / Kaffee
+? Ayol desert oladimi? | Берёт ли она десерт? | Does she have dessert? || Ja, ein Eis. / Ja, einen Kuchen. / *Nein. / Ja, Obst.
+
+@h1-3-09
+F: Entschuldigung, wann fährt der nächste Zug nach München?
+M: Der nächste Zug fährt um vierzehn Uhr zwanzig.
+F: Und von welchem Gleis?
+M: Von Gleis sieben.
+F: Muss ich umsteigen?
+M: Ja, in Nürnberg.
+? Poyezd soat nechada jo'naydi? | Во сколько отправляется поезд? | When does the train leave? || 14:02 / *14:20 / 12:20 / 4:20
+? Qaysi yo'ldan? | С какого пути? | From which platform? || 1 / 6 / *7 / 17
+? Qayerda o'tish kerak? | Где нужно пересесть? | Where does she have to change? || München / Frankfurt / *Nürnberg / Stuttgart
+
+@h1-3-10
+M: Was hast du am Wochenende gemacht?
+F: Am Samstag habe ich meine Oma besucht. Wir haben zusammen Kuchen gebacken.
+M: Und am Sonntag?
+F: Am Sonntag habe ich lange geschlafen. Dann habe ich einen Film gesehen.
+? Shanba kuni ayol kimni ko'rgani bordi? | Кого она навестила в субботу? | Who did she visit on Saturday? || ihre Mutter / *ihre Oma / ihre Freundin / ihren Bruder
+? Ular birga nima qilishdi? | Что они делали вместе? | What did they do together? || gekocht / *Kuchen gebacken / einen Film gesehen / eingekauft
+_ Dann habe ich einen ___ gesehen. = Film
+
+@h1-3-11
+F: Wie viel kosten die Tomaten?
+M: Ein Kilo kostet zwei Euro fünfzig.
+F: Ich nehme zwei Kilo. Und haben Sie auch Bananen?
+M: Ja, die Bananen kosten heute nur einen Euro.
+F: Gut, dann noch ein Kilo Bananen, bitte.
+? Bir kilo pomidor qancha? | Сколько стоит килограмм помидоров? | How much is a kilo of tomatoes? || 2,05 € / *2,50 € / 5,20 € / 1,50 €
+? Ayol necha kilo pomidor oladi? | Сколько килограммов помидоров она берёт? | How many kilos of tomatoes does she buy? || 1 / *2 / 3 / 4
+? Bananlar qancha turadi? | Сколько стоят бананы? | How much are the bananas? || *1 € / 2 € / 0,50 € / 1,50 €
+
+@h1-3-12
+M: Welche Sprachen sprichst du?
+F: Ich spreche Usbekisch, Russisch und ein bisschen Deutsch.
+M: Lernst du Deutsch hier im Kurs?
+F: Ja, der Kurs ist am Montag und am Mittwoch.
+? Ayol nemis tilini qanday biladi? | Как она говорит по-немецки? | How well does she speak German? || sehr gut / *ein bisschen / gar nicht / perfekt
+? Kurs qaysi kunlari? | В какие дни курс? | On which days is the course? || Montag und Dienstag / *Montag und Mittwoch / Mittwoch und Freitag / Dienstag und Donnerstag
+_ Ich spreche Usbekisch, ___ und ein bisschen Deutsch. = Russisch
+
+@h1-3-13
+F: Meine Wohnung ist nicht groß, aber sehr schön.
+F: Die Küche ist neu und das Wohnzimmer ist hell.
+M: Hast du auch einen Balkon?
+F: Nein, leider nicht. Aber ich habe einen kleinen Garten.
+? Oshxona qanday? | Какая кухня? | What is the kitchen like? || alt / *neu / klein / dunkel
+? Ayolda nima bor? | Что есть у женщины? | What does the woman have? || einen Balkon / *einen kleinen Garten / eine Garage / einen großen Garten
+_ Die Küche ist neu und das Wohnzimmer ist ___. = hell
+
+@h1-3-14
+M: Hallo Anna, kommst du heute Abend mit ins Kino?
+F: Heute Abend? Nein, ich kann leider nicht. Ich muss lernen.
+F: Morgen habe ich eine Prüfung.
+M: Schade! Und am Freitag?
+F: Am Freitag kann ich gern mitkommen.
+? Nega Anna bugun bora olmaydi? | Почему Анна не может сегодня? | Why can't Anna come today? || Sie arbeitet. / *Sie muss lernen. / Sie ist krank. / Sie hat keine Zeit für Filme.
+? Ertaga Annada nima bor? | Что у Анны завтра? | What does Anna have tomorrow? || einen Termin / *eine Prüfung / einen Kurs / eine Party
+? Anna qachon bora oladi? | Когда Анна может пойти? | When can Anna come? || Donnerstag / *Freitag / Samstag / heute
+
+@h1-3-15
+F: Wie ist deine Telefonnummer?
+M: Null eins fünf eins, sechs zwei acht, vier vier null.
+F: Und wo wohnst du?
+M: In der Lindenstraße fünfzehn, in Bonn.
+? Telefon raqami qaysi? | Какой номер телефона? | What is the phone number? || 0151 682 440 / *0151 628 440 / 0151 628 404 / 0115 628 440
+? U qaysi ko'chada yashaydi? | На какой улице он живёт? | Which street does he live on? || Lindenstraße 50 / *Lindenstraße 15 / Lindenplatz 15 / Rosenstraße 15
+_ In der Lindenstraße fünfzehn, in ___. = Bonn
+
+@h1-3-16
+M: Im Winter ist es hier sehr kalt. Es schneit oft.
+M: Mein Lieblingsmonat ist Juli, denn im Sommer ist es warm.
+F: Ich mag den Frühling. Im April und im Mai sind die Blumen so schön!
+? Erkakning sevimli oyi qaysi? | Какой любимый месяц мужчины? | What is the man's favourite month? || Juni / *Juli / August / Januar
+? Ayol qaysi faslni yoqtiradi? | Какое время года любит женщина? | Which season does the woman like? || den Sommer / den Herbst / den Winter / *den Frühling
+_ Im Winter ist es hier sehr ___. = kalt
+
+@h1-3-17
+F: Wann hast du Zeit für einen Kaffee?
+M: Am Vormittag arbeite ich. Aber am Nachmittag habe ich Zeit.
+F: Um drei Uhr?
+M: Um drei Uhr geht es leider nicht. Um vier Uhr?
+F: Ja, gut. Um vier Uhr im Café am Markt.
+? Ertalab erkak nima qiladi? | Что мужчина делает утром? | What does the man do in the morning? || Er schläft. / *Er arbeitet. / Er lernt. / Er kauft ein.
+? Ular soat nechada uchrashishadi? | Во сколько они встречаются? | What time do they meet? || 3:00 / *4:00 / 14:00 / 5:00
+? Qayerda? | Где? | Where? || im Park / *im Café am Markt / im Büro / im Kino
+
+@h1-3-18
+M: Wo ist mein Schlüssel? Ich finde meinen Schlüssel nicht!
+F: Ist er in deiner Tasche?
+M: Nein, da ist er nicht.
+F: Hier! Er liegt auf dem Tisch in der Küche.
+? Erkak nimani topa olmayapti? | Что мужчина не может найти? | What can't the man find? || sein Handy / *seinen Schlüssel / seine Tasche / seinen Ausweis
+? Kalit qayerda? | Где ключ? | Where is the key? || in der Tasche / auf dem Sofa / *auf dem Tisch in der Küche / im Auto
+_ Ist er in deiner ___? = Tasche
+
+@h1-3-19
+F: Ich fliege am Montag nach Istanbul.
+F: Mein Flug geht um sieben Uhr morgens. Ich muss schon um vier Uhr aufstehen!
+M: Oh, das ist früh. Wer holt dich am Flughafen ab?
+F: Mein Bruder holt mich ab.
+? Ayol qaysi kuni uchadi? | В какой день она летит? | Which day is she flying? || *Montag / Mittwoch / Freitag / Sonntag
+? U soat nechada turishi kerak? | Во сколько ей нужно встать? | What time does she have to get up? || 3:00 / *4:00 / 5:00 / 7:00
+? Uni kim kutib oladi? | Кто её встречает? | Who picks her up? || ihre Mutter / ihr Mann / *ihr Bruder / ein Freund
+
+@h1-3-20
+M: Herzlichen Glückwunsch zum Geburtstag! Wie alt bist du jetzt?
+F: Danke! Ich bin heute dreißig geworden.
+M: Und feierst du eine Party?
+F: Ja, am Samstag. Ich lade alle meine Freunde ein. Kommst du auch?
+M: Na klar! Ich bringe einen Kuchen mit.
+? Ayol necha yoshga to'ldi? | Сколько ей исполнилось? | How old is she now? || 13 / 20 / *30 / 40
+? Ziyofat qachon? | Когда вечеринка? | When is the party? || Freitag / *Samstag / Sonntag / heute
+? Erkak nima olib keladi? | Что принесёт мужчина? | What will the man bring? || Blumen / *einen Kuchen / Wein / ein Buch

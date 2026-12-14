@@ -1,0 +1,25 @@
+Das ist Peter und das ist [seine] Wohnung. ¦ ihre,sein,seinen ¦ Bu Peter, bu esa uning kvartirasi. ¦ Это Петер, а это его квартира. ¦ This is Peter and this is his flat.
+Anna wohnt mit [ihrem] Freund zusammen. ¦ ihren,seinem,ihr ¦ Anna yigiti bilan birga yashaydi. ¦ Анна живёт вместе со своим парнем. ¦ Anna lives together with her boyfriend.
+Das ist [Marias] Zimmer. ¦ Maria,Mariaes,Marien ¦ Bu Mariyaning xonasi. ¦ Это комната Марии. ¦ This is Maria's room.
+Tom sucht [seinen] Schlüssel. ¦ seine,ihren,sein ¦ Tom kalitini qidiryapti. ¦ Том ищет свой ключ. ¦ Tom is looking for his key.
+Die Wohnung hat drei [Zimmer]. ¦ Zimmern,Zimmers,Zimmere ¦ Kvartirada uchta xona bor. ¦ В квартире три комнаты. ¦ The flat has three rooms.
+Die Küche ist [klein], aber modern. ¦ kleine,kleinen,kleines ¦ Oshxona kichik, lekin zamonaviy. ¦ Кухня маленькая, но современная. ¦ The kitchen is small but modern.
+Wie [hoch] ist die Miete? ¦ hohe,hohen,hoher ¦ Ijara haqi qancha? ¦ Какая арендная плата? ¦ How much is the rent?
+Die Miete kostet 600 Euro [im] Monat. ¦ am,um,in ¦ Ijara oyiga 600 yevro. ¦ Аренда стоит 600 евро в месяц. ¦ The rent is 600 euros a month.
+Wir [suchen] eine Wohnung mit Balkon. ¦ sucht,suchst,suche ¦ Biz balkonli kvartira qidiryapmiz. ¦ Мы ищем квартиру с балконом. ¦ We're looking for a flat with a balcony.
+Lisa und [ihr] Bruder wohnen in Bonn. ¦ sein,ihre,ihren ¦ Liza va uning akasi Bonnda yashashadi. ¦ Лиза и её брат живут в Бонне. ¦ Lisa and her brother live in Bonn.
+Herr Braun und [seine] Frau haben ein Haus. ¦ ihre,sein,seiner ¦ Janob Braun va uning xotini uyga ega. ¦ У господина Брауна и его жены есть дом. ¦ Mr Braun and his wife have a house.
+Das Bad ist [im] ersten Stock. ¦ am,um,in ¦ Hammom ikkinchi qavatda. ¦ Ванная на втором этаже. ¦ The bathroom is on the first floor.
+Im Erdgeschoss [ist] das Wohnzimmer. ¦ sind,bin,bist ¦ Pastki qavatda mehmonxona bor. ¦ На первом этаже гостиная. ¦ The living room is on the ground floor.
+Das Schlafzimmer ist sehr [ruhig]. ¦ ruhige,ruhigen,ruhiges ¦ Yotoqxona juda tinch. ¦ Спальня очень тихая. ¦ The bedroom is very quiet.
+Ist die Wohnung [möbliert]? ¦ möbliere,möblierte,möbel ¦ Kvartira jihozlanganmi? ¦ Квартира с мебелью? ¦ Is the flat furnished?
+Das ist [Pauls] Auto. ¦ Paul,Paules,Paulen ¦ Bu Paulning mashinasi. ¦ Это машина Пауля. ¦ This is Paul's car.
+Wo ist [ihre] Tasche? – Sie liegt im Flur. ¦ ihr,ihren,ihrer ¦ Uning (ayolning) sumkasi qayerda? – U dahlizda. ¦ Где её сумка? – Она лежит в коридоре. ¦ Where's her bag? – It's in the hallway.
+Mein Nachbar [ist] sehr nett. ¦ sind,bist,bin ¦ Qo'shnim juda yoqimli. ¦ Мой сосед очень милый. ¦ My neighbour is very nice.
+Wir [ziehen] nächste Woche um. ¦ zieht,ziehst,ziehe ¦ Biz keyingi hafta ko'chib o'tamiz. ¦ Мы переезжаем на следующей неделе. ¦ We're moving next week.
+Die Wohnung liegt [im] Zentrum. ¦ am,um,ins ¦ Kvartira markazda joylashgan. ¦ Квартира находится в центре. ¦ The flat is in the centre.
+Max wohnt bei [seinen] Eltern. ¦ seine,ihren,seiner ¦ Maks ota-onasinikida yashaydi. ¦ Макс живёт у своих родителей. ¦ Max lives with his parents.
+Der Garten ist [groß] und schön. ¦ große,großen,großes ¦ Bog' katta va chiroyli. ¦ Сад большой и красивый. ¦ The garden is big and beautiful.
+Die Kinder [spielen] im Garten. ¦ spielt,spielst,spiele ¦ Bolalar bog'da o'ynashyapti. ¦ Дети играют в саду. ¦ The children are playing in the garden.
+Frau Klein sucht [ihren] Hund. ¦ ihre,seinen,ihrem ¦ Klein xonim itini qidiryapti. ¦ Госпожа Кляйн ищет свою собаку. ¦ Ms Klein is looking for her dog.
+Wie [findest] du meine neue Wohnung? ¦ finde,findet,finden ¦ Yangi kvartiram senga qanday? ¦ Как тебе моя новая квартира? ¦ What do you think of my new flat?

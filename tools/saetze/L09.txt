@@ -1,0 +1,25 @@
+Ich [möchte] einen Kaffee, bitte. ¦ möchtest,möchtet,möchten ¦ Bir kofe, iltimos. ¦ Мне кофе, пожалуйста. ¦ I'd like a coffee, please.
+[Möchtest] du Tee oder Wasser? ¦ Möchte,Möchtet,Möchten ¦ Choy ichasanmi yoki suv? ¦ Ты хочешь чай или воду? ¦ Would you like tea or water?
+Ich [mag] keinen Fisch. ¦ magst,mögen,mögt ¦ Men baliqni yoqtirmayman. ¦ Я не люблю рыбу. ¦ I don't like fish.
+[Magst] du Schokolade? ¦ Mag,Mögen,Mögt ¦ Shokoladni yaxshi ko'rasanmi? ¦ Ты любишь шоколад? ¦ Do you like chocolate?
+Er [isst] gern Pizza. ¦ esse,esst,essen ¦ U pitsani yaxshi ko'radi. ¦ Он любит пиццу. ¦ He likes eating pizza.
+Was [isst] du zum Frühstück? ¦ esse,esst,essen ¦ Nonushtaga nima yeysan? ¦ Что ты ешь на завтрак? ¦ What do you eat for breakfast?
+Zum Frühstück esse ich [Brot] mit Käse. ¦ Brote,Brots,brot ¦ Nonushtaga pishloqli non yeyman. ¦ На завтрак я ем хлеб с сыром. ¦ For breakfast I eat bread with cheese.
+Wir [trinken] gern Apfelsaft. ¦ trinkt,trinkst,trinke ¦ Biz olma sharbatini yaxshi ko'ramiz. ¦ Мы любим яблочный сок. ¦ We like drinking apple juice.
+Ein Kilo Tomaten [kostet] zwei Euro. ¦ kosten,koste,kostest ¦ Bir kilo pomidor ikki yevro turadi. ¦ Килограмм помидоров стоит два евро. ¦ A kilo of tomatoes costs two euros.
+Ich nehme [die] Suppe. ¦ der,das,den ¦ Men sho'rvani olaman. ¦ Я возьму суп. ¦ I'll have the soup.
+Was [möchten] Sie trinken? ¦ möchte,möchtest,möchtet ¦ Nima ichasiz? ¦ Что вы будете пить? ¦ What would you like to drink?
+Ich [hätte] gern ein Glas Wasser. ¦ hättest,hätten,hast ¦ Bir stakan suv bersangiz. ¦ Мне, пожалуйста, стакан воды. ¦ I'd like a glass of water.
+Das [schmeckt] sehr gut! ¦ schmecke,schmeckst,schmecken ¦ Bu juda mazali! ¦ Это очень вкусно! ¦ That tastes very good!
+Wie [schmeckt] die Suppe? ¦ schmecken,schmecke,schmeckst ¦ Sho'rva qanday ta'mda? ¦ Какой на вкус суп? ¦ How does the soup taste?
+Die [Kartoffelsuppe] ist sehr lecker. ¦ Kartoffelsuppen,Kartoffelsuppes,Kartoffel-Suppen ¦ Kartoshka sho'rvasi juda mazali. ¦ Картофельный суп очень вкусный. ¦ The potato soup is very tasty.
+Ich esse kein [Fleisch]. ¦ Fleische,Fleisches,fleisch ¦ Men go'sht yemayman. ¦ Я не ем мясо. ¦ I don't eat meat.
+Wir [brauchen] noch Milch und Eier. ¦ braucht,brauchst,brauche ¦ Bizga yana sut va tuxum kerak. ¦ Нам ещё нужны молоко и яйца. ¦ We still need milk and eggs.
+[Möchtet] ihr ein Eis? ¦ Möchte,Möchtest,Möchten ¦ Sizlar muzqaymoq yeysizlarmi? ¦ Хотите (ребята) мороженое? ¦ Would you (all) like an ice cream?
+Mein Lieblingsessen [ist] Plov. ¦ sind,bin,bist ¦ Mening sevimli taomim palov. ¦ Моё любимое блюдо – плов. ¦ My favourite food is plov.
+Ich [mag] Obst und Gemüse. ¦ magst,mögen,mögt ¦ Men meva va sabzavotlarni yaxshi ko'raman. ¦ Я люблю фрукты и овощи. ¦ I like fruit and vegetables.
+Zum Mittagessen gibt es [Reis] mit Hähnchen. ¦ Reise,Reises,reis ¦ Tushlikka tovuq go'shtli guruch bor. ¦ На обед рис с курицей. ¦ For lunch there's rice with chicken.
+Das [macht] zusammen elf Euro. ¦ mache,machst,machen ¦ Hammasi bo'lib o'n bir yevro. ¦ Всего одиннадцать евро. ¦ That's eleven euros altogether.
+Zahlen Sie [zusammen] oder getrennt? ¦ zusammenen,zusamen,zusammt ¦ Birga to'laysizmi yoki alohida? ¦ Вы платите вместе или раздельно? ¦ Are you paying together or separately?
+Die Bananen sind sehr [süß]. ¦ süße,süßen,süßes ¦ Bananlar juda shirin. ¦ Бананы очень сладкие. ¦ The bananas are very sweet.
+Wir [essen] am Abend warm. ¦ esst,isst,esse ¦ Biz kechqurun issiq ovqat yeymiz. ¦ Вечером мы едим горячее. ¦ We have a hot meal in the evening.

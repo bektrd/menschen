@@ -270,7 +270,21 @@ Object.assign(T, {
   szQord: "So'zlardan to'g'ri gap tuzing|Составьте правильное предложение|Build the correct sentence", szQgap: "Bo'sh joyga mos so'zni qo'ying|Вставьте подходящее слово|Put the right word in the gap",
   szQwr: "Nemischaga tarjima qiling|Переведите на немецкий|Translate into German", szOrdPh: "So'zlarni to'g'ri tartibda bosing…|Нажимайте слова в правильном порядке…|Tap the words in the right order…",
   szWrPh: "Nemischa yozing…|Пишите по-немецки…|Write in German…", szAuto: "To'g'ri bo'lsa avtomatik o'tish|Автопереход при правильном ответе|Auto-advance when correct",
-  szFinish: "Yakunlash|Завершить|Finish", szWrong: "To'g'ri javob:|Правильный ответ:|Correct answer:", szMine: "✓ Mening javobim ham to'g'ri|✓ Мой ответ тоже верный|✓ My answer was also right", szMineOk: "Qabul qilindi|Принято|Accepted"
+  szFinish: "Yakunlash|Завершить|Finish", szWrong: "To'g'ri javob:|Правильный ответ:|Correct answer:", szMine: "✓ Mening javobim ham to'g'ri|✓ Мой ответ тоже верный|✓ My answer was also right", szMineOk: "Qabul qilindi|Принято|Accepted",
+  // --- Hören ---
+  hrT: "Tinglash|Аудирование|Listening", hrCard: "{n} ta audio · 3 qiyinlik darajasi|{n} аудио · 3 уровня сложности|{n} audios · 3 difficulty levels",
+  hrSub: "Audio topshiriqlar: osondan qiyinga — sekin bitta gapdan tabiiy tezlikdagi dialoggacha.|Аудиозадания: от медленной фразы до диалога в естественном темпе.|Audio tasks from easy to hard — from one slow sentence to a natural-speed dialogue.",
+  hrMistN: "{n} ta audioda adashgansiz|Ошибки в {n} аудио|You got {n} audios wrong", hrDiff: "Qiyinlik darajasi|Уровень сложности|Difficulty",
+  hrD1: "Oson|Легко|Easy", hrD1s: "Sekin, bitta gap · cheksiz tinglash|Медленно, одна фраза · без ограничений|Slow, one sentence · unlimited plays",
+  hrD2: "O'rta|Средне|Medium", hrD2s: "Odatiy tezlik, qisqa dialog · 3 marta|Обычный темп, короткий диалог · 3 раза|Normal speed, short dialogue · 3 plays",
+  hrD3: "Qiyin|Сложно|Hard", hrD3s: "Tabiiy tezlik, uzun dialog · 2 marta|Естественный темп, длинный диалог · 2 раза|Natural speed, long dialogue · 2 plays",
+  hrMc: "A / B / C / D|A / B / C / D|A / B / C / D", hrMcS: "Eshitganingizga mos javobni tanlang|Выберите ответ по услышанному|Pick the answer that matches",
+  hrFill: "So'z to'ldirish|Вставьте слово|Fill in the word", hrFillS: "Eshitgan so'zingizni yozing|Напишите услышанное слово|Type the word you hear",
+  hrCnt: "Audiolar soni|Количество аудио|Number of audios", hrPhones: "Quloqchin bilan ishlang. Audio savol ochilganda o'zi boshlanadi.|Используйте наушники. Аудио запускается автоматически.|Use headphones. The audio starts automatically.",
+  hrPhonesS: "Quloqchin bilan ishlang|Используйте наушники|Use headphones", hrSel: "Tanlangan audiolar: {n}|Выбрано аудио: {n}|Selected audios: {n}",
+  hrLeft: "Yana {n} marta tinglash mumkin|Можно прослушать ещё {n} раз(а)|{n} plays left", hrNoLeft: "Tinglash imkoniyati tugadi|Прослушивания закончились|No plays left", hrUnl: "Cheksiz tinglash mumkin|Можно слушать без ограничений|Unlimited plays",
+  hrFillQ: "Eshitgan so'zingizni yozing:|Напишите услышанное слово:|Type the word you hear:", hrScript: "Audio matni|Текст аудио|Transcript",
+  hrAudioErr: "Audio yuklanmadi. Internetni tekshiring.|Аудио не загрузилось. Проверьте интернет.|The audio didn't load. Check your connection."
 });
 const t = (k, o) => { let s = (T[k] || k).split('|')[LANGS.indexOf(LANG)] ?? k; for (const x in o || {}) s = s.replace('{' + x + '}', o[x]); return s };
 const TT = {
@@ -608,7 +622,7 @@ function home() {
   app.innerHTML = `<h1>${t('hello')}, ${esc(ME)}!</h1><p class="mute">${t('sub')}</p>
   <div class="tiles">${tile(sm.tests, t('tTests'))}${tile(sm.acc + '%', t('tAcc'))}${tile(sm.mastered + '/' + WORDS.length, t('tMastered'))}${tile(dur(totalSec(mine())), '⏱️ ' + t('tTime'))}<div class="tile" id="siteT"${ACTV ? '' : ' hidden'}><b>${ACTV ? dur(ACTV.site_seconds) : ''}</b><span>🌐 ${t('tSite')}</span></div></div>${streakHtml()}
   <div class="cards">${card('Wortschatz', t('vocab'), t('vocabSub', { n: WORDS.length, b: BOOKS.filter(b => !b.soon).map(b => b.level).join(', ') }), '#/vocab', `<div class="bar" style="margin-top:8px"><i style="width:${pc}%"></i></div><small class="mute">${sm.mastered}/${WORDS.length} ${t('tMastered')}</small>`)}
-  ${gramCard()}${lesenCard()}${card('Sätze', t('szT'), t('szCard', { n: SZL.length }), '#/saetze')}${card('Der · Die · Das', t('artT'), t('artCardSub'), '#/artikel', '<div class="art-mini"><span class="a-der">der</span><span class="a-die">die</span><span class="a-das">das</span></div>')}${liveCard()}${card('Fehler', t('mistCard'), t('mistSub', { n: m }), '#/mistakes')}${card('Ergebnisse', t('results'), t('nTests', { n: sm.tests }), '#/results')}${ADMIN ? card('Verwaltung', t('admin'), 'Foydalanuvchilar, bloklash, parollar', '#/admin') : ''}</div><div id="lb"></div>`;
+  ${gramCard()}${lesenCard()}${card('Sätze', t('szT'), t('szCard', { n: SZL.length }), '#/saetze')}${card('Hören', t('hrT'), t('hrCard', { n: HRL.length }), '#/hoeren')}${card('Der · Die · Das', t('artT'), t('artCardSub'), '#/artikel', '<div class="art-mini"><span class="a-der">der</span><span class="a-die">die</span><span class="a-das">das</span></div>')}${liveCard()}${card('Fehler', t('mistCard'), t('mistSub', { n: m }), '#/mistakes')}${card('Ergebnisse', t('results'), t('nTests', { n: sm.tests }), '#/results')}${ADMIN ? card('Verwaltung', t('admin'), 'Foydalanuvchilar, bloklash, parollar', '#/admin') : ''}</div><div id="lb"></div>`;
   if (SB) loadLeaderboard(LBK);
 }
 function setup(err) {
@@ -1669,6 +1683,101 @@ async function szSave() {
   SZ = null; try { const s = await withBusy(DB.save(a)); Object.keys(LBC).forEach(x => delete LBC[x]); location.hash = '#/result/' + s.id } catch (e) { toast(t('saveErr') + e.message); location.hash = '#/saetze' }
 }
 
+/* ---------- HÖREN (tinglash) — hoeren.js + audio/h/<id>.mp3 ----------
+   Har audio: d=1 ⭐ (cheksiz tinglash), d=2 ⭐⭐ (3 marta), d=3 ⭐⭐⭐ (2 marta). Savollar: mc (A/B/C/D) va fill (so'z yozish). */
+const HRL = window.HOEREN || [], HRM = Object.fromEntries(HRL.map(h => [h.id, h]));
+const HR_PLAYS = { 1: 0, 2: 3, 3: 2 };
+const hrOpt = () => LS('mz_hr', { lv: 'a1.1', d: [1, 2, 3], types: ['mc', 'fill'], cnt: 5 });
+function hrStats() {   // savol bo'yicha oxirgi natija
+  const st = {}; [...mine()].reverse().forEach(a => { if (a.mode != 'hoeren') return; (a.answers || []).forEach(x => { const r = st[x.id] || (st[x.id] = { r: 0, w: 0, last: null }); x.ok ? r.r++ : r.w++; r.last = x.ok }) });
+  return st;
+}
+const hrQid = (h, i) => h.id + 'q' + (i + 1);
+function hoerenHome() {
+  const o = hrOpt(), st = hrStats();
+  const done = h => h.q.every((q, i) => st[hrQid(h, i)]?.last === true), bad = h => h.q.some((q, i) => st[hrQid(h, i)]?.last === false);
+  let rr = 0, ww = 0; Object.entries(st).forEach(([k, x]) => { if (HRM[k.split('q')[0]]) { rr += x.r; ww += x.w } }); const acc = rr + ww ? Math.round(100 * rr / (rr + ww)) : 0;
+  const mist = HRL.filter(bad), pool = hrPool(o);
+  const D = (d, l, s) => `<button type="button" class="qt${o.d.includes(d) ? ' on' : ''}" data-hd="${d}"><b class="hr-stars">${'★'.repeat(d)}<span>${'★'.repeat(3 - d)}</span></b><b>${l}</b><small>${s}</small></button>`;
+  const K = (k, ico, l, s) => `<button type="button" class="qt${o.types.includes(k) ? ' on' : ''}" data-hk="${k}"><b>${ico} ${l}</b><small>${s}</small></button>`;
+  app.innerHTML = `<div class="sz-head"><div><h1>Hören · <span class="mute" style="font-weight:500">${t('hrT')}</span></h1><p class="mute">${t('hrSub')}</p></div><div class="tiles">${tile(`${HRL.filter(done).length}<small>/${HRL.length}</small>`, t('pMast2'))}${tile(acc + '%', t('pAcc'))}</div></div>
+  ${mist.length ? `<div class="card sz-mist"><div><b>${t('mistCard')}</b><div class="mute">${t('hrMistN', { n: mist.length })}</div></div><button type="button" id="hrM">${t('start')}</button></div>` : ''}
+  <div class="card"><h2>1. ${t('artLv')}</h2><div class="row">${BOOKS.filter(b => !b.soon && HRL.some(h => h.lv == b.id)).map(b => `<button type="button" class="pill${o.lv == b.id ? ' on' : ''}" data-hlv="${b.id}">${b.level}</button>`).join('')}</div>
+  <h2>2. ${t('hrDiff')}</h2><div class="qtg hr-diff">${D(1, t('hrD1'), t('hrD1s'))}${D(2, t('hrD2'), t('hrD2s'))}${D(3, t('hrD3'), t('hrD3s'))}</div>
+  <h2>3. ${t('szTypes')} <small class="mute">${t('szTypesM')}</small></h2><div class="qtg hr-diff">${K('mc', '🔘', t('hrMc'), t('hrMcS'))}${K('fill', '⌨️', t('hrFill'), t('hrFillS'))}</div>
+  <h2>4. ${t('hrCnt')}</h2><div class="seg2">${[5, 10, 20, 0].map(v => `<button type="button" class="${o.cnt == v ? 'on' : ''}" data-hc="${v}">${v || t('all')}</button>`).join('')}</div>
+  <p class="mute" style="margin:12px 0 0;font-size:.88rem">🎧 ${t('hrPhones')}</p>
+  <p class="row" style="justify-content:space-between;border-top:1px dashed var(--line);padding-top:14px;margin-top:14px"><span class="mute">${t('hrSel', { n: pool.length })}</span><button type="button" id="hrGo"${pool.length ? '' : ' disabled'}>${t('start')}</button></p></div>`;
+  const save = x => { localStorage.setItem('mz_hr', JSON.stringify(x)); hoerenHome() };
+  app.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return; const s = hrOpt();
+    if (b.dataset.hlv) { s.lv = b.dataset.hlv; return save(s) }
+    if (b.dataset.hd) { const d = +b.dataset.hd, set = new Set(s.d); set.has(d) ? set.delete(d) : set.add(d); s.d = [1, 2, 3].filter(x => set.has(x)); return save(s) }
+    if (b.dataset.hk) { const k = b.dataset.hk, set = new Set(s.types); set.has(k) ? set.delete(k) : set.add(k); s.types = ['mc', 'fill'].filter(x => set.has(x)); return save(s) }
+    if (b.dataset.hc) { s.cnt = +b.dataset.hc; return save(s) }
+  };
+  $('#hrGo').onclick = () => hrStart(hrPool(hrOpt()), hrOpt());
+  if ($('#hrM')) $('#hrM').onclick = () => hrStart(mist.filter(h => h.q.some(q => hrOpt().types.includes(q.t))), { ...hrOpt(), cnt: 0, mist: true });
+}
+const hrPool = o => HRL.filter(h => h.lv == o.lv && o.d.includes(h.d) && h.q.some(q => o.types.includes(q.t)));
+let HR = null, HRA = null;
+function hrStart(list, o) {
+  if (!list.length) return; let xs = shuffle(list.slice()); if (o.cnt) xs = xs.slice(0, o.cnt);
+  xs.sort((a, b) => a.d - b.d);   // osondan qiyinga
+  HR = { o, xs, i: 0, res: [], t0: Date.now() }; app.onclick = null; location.hash = '#/hoeren/play';
+}
+const hrNorm = s => szNorm(s).replace(/ /g, '');
+function hrPlay() {
+  if (!HR) return location.hash = '#/hoeren';
+  const Z = HR, h = Z.xs[Z.i], L = LANG, max = HR_PLAYS[h.d]; let plays = 0;
+  const qs = h.q.map((q, i) => ({ ...q, i })).filter(q => Z.o.types.includes(q.t));
+  const ok = Z.res.filter(r => r.ok).length, bad = Z.res.length - ok;
+  app.innerHTML = `<div class="sz-top"><span><b>${Z.i + 1} / ${Z.xs.length}</b> · Hören · <span class="hr-stars sm">${'★'.repeat(h.d)}<span>${'★'.repeat(3 - h.d)}</span></span></span><span class="row" style="gap:6px"><span class="chip ok">✓ ${ok}</span><span class="chip bad">✗ ${bad}</span><span class="chip" id="hrTm">0:00</span></span></div>
+  <div class="bar"><i style="width:${Z.i / Z.xs.length * 100}%"></i></div>
+  <div class="card hr-card"><div class="hr-player"><button type="button" class="hr-play" id="hrPl" aria-label="▶"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+  <div class="hr-pinfo"><div class="hr-prog"><i id="hrPr"></i></div><small class="mute" id="hrLeft">${max ? t('hrLeft', { n: max }) : t('hrUnl')}</small></div></div>
+  <div class="hr-qs">${qs.map((q, j) => q.t == 'mc' ? `<div class="hr-q" data-q="${j}"><div class="hr-qt"><span class="hr-n">${j + 1}</span>${esc(q.q[L] || q.q.uz)}</div><div class="hr-opts">${q.o.map((x, k) => `<button type="button" class="sz-o" data-k="${k}" lang="de"><small>${'ABCD'[k]}</small>${esc(x)}</button>`).join('')}</div></div>`
+    : `<div class="hr-q" data-q="${j}"><div class="hr-qt"><span class="hr-n">${j + 1}</span>${t('hrFillQ')}</div><form class="hr-fill" lang="de">${esc(q.s).replace('___', `<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${t('hrFill')}">`)}<button>${t('check')}</button></form></div>`).join('')}</div>
+  ${qs.some(q => q.t == 'fill') ? umBar() : ''}
+  <div id="hrTx" class="hr-tx" hidden></div>
+  <div class="sz-foot"><span class="mute" style="font-size:.85rem">🎧 ${t('hrPhonesS')}</span><span class="row" style="gap:8px"><button type="button" class="alt" id="hrEnd">${t('szFinish')}</button><button type="button" id="hrNext" disabled>${t('next')}</button></span></div></div>`;
+  if (HRA) { HRA.pause(); HRA = null }
+  const au = HRA = new Audio(`audio/h/${h.id}.mp3?v=1`), pl = $('#hrPl'), pr = $('#hrPr');
+  const ui = () => { pl.classList.toggle('on', !au.paused); pl.innerHTML = au.paused ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>'; const left = max ? max - plays : null;
+    $('#hrLeft').textContent = Z.answered ? t('hrUnl') : max ? (left > 0 || !au.paused ? t('hrLeft', { n: Math.max(left, 0) }) : t('hrNoLeft')) : t('hrUnl'); pl.disabled = !Z.answered && max && left <= 0 && au.paused };
+  const play = () => { if (!au.paused) { au.pause(); return ui() } if (!Z.answered && max && plays >= max) return; if (au.ended || au.currentTime == 0) { au.currentTime = 0; plays++ } au.play().catch(() => { }); ui() };
+  au.ontimeupdate = () => { pr.style.width = (au.duration ? 100 * au.currentTime / au.duration : 0) + '%' };
+  au.onended = () => { au.currentTime = 0; pr.style.width = '0%'; ui() }; au.onpause = ui; au.onplay = ui;
+  au.onerror = () => { $('#hrLeft').textContent = t('hrAudioErr') };
+  pl.onclick = play; Z.answered = false;
+  setTimeout(() => { if (HRA === au && location.hash == '#/hoeren/play') play() }, 350);
+  const left = new Set(qs.map((_, j) => j));
+  const finish = () => {
+    Z.answered = true; ui(); $('#hrNext').disabled = false;
+    $('#hrTx').hidden = false; $('#hrTx').innerHTML = `<small class="mute">${t('hrScript')}</small>${h.lines.map(([k, s]) => `<div class="hr-line"><b class="hr-sp ${k}">${k == 'M' ? '👨' : '👩'}</b><span lang="de">${esc(s)}</span></div>`).join('')}`;
+    $('#hrNext').focus();
+  };
+  const record = (q, g, good) => { Z.res.push({ id: hrQid(h, q.i), d: 'h', k: q.t, q: q.t == 'mc' ? (q.q[L] || q.q.uz) : q.s, a: q.t == 'mc' ? q.o[q.a] : q.a[0], g, ok: good }); hap(good ? 'ok' : 'bad') };
+  app.querySelectorAll('.hr-q').forEach(box => {
+    const j = +box.dataset.q, q = qs[j];
+    if (q.t == 'mc') box.querySelectorAll('.sz-o').forEach(b => b.onclick = () => { if (!left.has(j)) return; left.delete(j); const k = +b.dataset.k, good = k == q.a;
+      box.querySelectorAll('.sz-o').forEach(x => { x.disabled = true; if (+x.dataset.k == q.a) x.classList.add('right') }); if (!good) b.classList.add('wrong'); record(q, q.o[k], good); if (!left.size) finish() });
+    else box.querySelector('form').onsubmit = e => { e.preventDefault(); if (!left.has(j)) return; const inp = box.querySelector('input'), g = inp.value.trim(); if (!g) return; left.delete(j);
+      const good = q.a.some(a => hrNorm(a) == hrNorm(g)); inp.disabled = true; box.querySelector('button').disabled = true; inp.classList.add(good ? 'ok-in' : 'bad-in');
+      if (!good) box.insertAdjacentHTML('beforeend', `<div class="bad" style="margin-top:6px">✗ ${t('szWrong')} <b lang="de">${esc(q.a[0])}</b></div>`); record(q, g, good); if (!left.size) finish() };
+  });
+  $('#hrNext').onclick = () => { if (!Z.answered) return; if (HRA) HRA.pause(); Z.i++; if (Z.i >= Z.xs.length) return hrSave(); hrPlay() };
+  $('#hrEnd').onclick = () => hrSave();
+}
+setInterval(() => { const el = document.getElementById('hrTm'); if (el && HR) el.textContent = mmss(Math.round((Date.now() - HR.t0) / 1000)) }, 1000);
+async function hrSave() {
+  const Z = HR; if (!Z || Z.saving) return; Z.saving = true; if (HRA) { HRA.pause(); HRA = null }
+  if (!Z.res.length) { HR = null; return location.hash = '#/hoeren' }
+  const ds = [...new Set(Z.res.map(r => HRM[r.id.split('q')[0]].d))].sort();
+  const a = { units: `${BMAP[Z.o.lv]?.level || ''} · Hören ${Z.o.mist ? '· ' + t('mistCard') : ds.map(d => '★'.repeat(d)).join(' ')}`, mode: 'hoeren', direction: Z.o.lv, total: Z.res.length, correct: Z.res.filter(r => r.ok).length, answers: Z.res, duration: Math.round((Date.now() - Z.t0) / 1000) };
+  HR = null; try { const s = await withBusy(DB.save(a)); Object.keys(LBC).forEach(x => delete LBC[x]); location.hash = '#/result/' + s.id } catch (e) { toast(t('saveErr') + e.message); location.hash = '#/hoeren' }
+}
+
 const TR = (() => {
   const L = { de: 'Deutsch', uz: "O'zbek", ru: 'Русский', en: 'English' };
   let from = 'de', to = LS('mz_trl', 'uz'), last = '', out = '', info = '', pushed = false, fab, pan, tab = 'tr', aq = '', aout = '';
@@ -1924,12 +2033,12 @@ async function tgCard(box) {
 }
 
 function route() {
-  const [, r, p, q, q2] = (location.hash || '#/').split('/'); app.onclick = null; clearInterval(MSGT); closeModal(); $('#main').classList.toggle('wide', !ME || (r == 'live' && !!p)); nav(); window.scrollTo(0, 0);
+  const [, r, p, q, q2] = (location.hash || '#/').split('/'); app.onclick = null; clearInterval(MSGT); if (HRA && r != 'hoeren') { HRA.pause(); HRA = null } closeModal(); $('#main').classList.toggle('wide', !ME || (r == 'live' && !!p)); nav(); window.scrollTo(0, 0);
   invListen(); if (r == 'reset') { tgBack(); return resetPage(p) } if (!ME) { crumb(null); tgBack(); try { if (r && r != 'login' && r != 'register') sessionStorage.setItem('mz_next', location.hash) } catch { } return authView(r == 'register') }
   setTimeout(() => { roomBar(); tgBack() }, 0);
   const par = { vocab: p ? (q == 'm' ? '#/vocab/' + p : '#/vocab') : '#/', words: '#/vocab/' + (p || S.book), grammar: q ? '#/grammar/' + p : p ? '#/grammar' : '#/',
     lesen: q ? '#/lesen/' + p : p ? '#/lesen' : '#/', live: p ? '#/live' : '#/',
-    quiz: QZ?.o.kind == 'grammar' ? `#/grammar/${QZ.o.book}/${QZ.o.u}` : QZ?.o.kind == 'lesen' ? `#/lesen/${QZ.o.book}/${QZ.o.u}` : '#/vocab/' + S.book, result: '#/results', results: '#/', mistakes: '#/', me: '#/', u: '#/', msg: p ? '#/msg' : '#/', friends: '#/', artikel: p ? '#/artikel' : '#/', saetze: p ? '#/saetze' : '#/', admin: p == 'user' || p == 'msgs' ? '#/admin' : p == 'chat' ? '#/admin/msgs' : '#/' };
+    quiz: QZ?.o.kind == 'grammar' ? `#/grammar/${QZ.o.book}/${QZ.o.u}` : QZ?.o.kind == 'lesen' ? `#/lesen/${QZ.o.book}/${QZ.o.u}` : '#/vocab/' + S.book, result: '#/results', results: '#/', mistakes: '#/', me: '#/', u: '#/', msg: p ? '#/msg' : '#/', friends: '#/', artikel: p ? '#/artikel' : '#/', saetze: p ? '#/saetze' : '#/', hoeren: p ? '#/hoeren' : '#/', admin: p == 'user' || p == 'msgs' ? '#/admin' : p == 'chat' ? '#/admin/msgs' : '#/' };
   crumb(par[r] || null);
   const pickBook = (id, m) => { if (!BMAP[id] || BMAP[id].soon) return false; if (S.book != id) { S.book = id; S.units = new Set([unitsOf(id)[0]]) } S.onlyM = !!m; if (m) S.units = new Set(unitsOf(id)); return true };
   if (r == 'quiz') quiz(); else if (r == 'vocab') { if (p == 'm') location.hash = '#/vocab/' + BOOKS[0].id + '/m'; else if (p && pickBook(p, q == 'm')) setup(); else books() }
@@ -1938,6 +2047,7 @@ function route() {
   else if (r == 'live') (p ? liveRoom(p) : liveHome());
   else if (r == 'artikel') (p == 'play' ? artPlay() : artikelHome());
   else if (r == 'saetze') (p == 'play' ? szPlay() : saetzeHome());
+  else if (r == 'hoeren') (p == 'play' ? hrPlay() : hoerenHome());
   else if (r == 'grammar') { const ok = p && BMAP[p] && !BMAP[p].soon && gLessons(p).length; if (ok && q) grammarLesson(p, +q); else if (ok) grammarLessons(p); else grammarBooks() }
   else if (r == 'admin') (p == 'user' ? adminUser(q) : p == 'msgs' ? adminMsgs(q) : p == 'chat' ? adminChat(q, q2) : admin());
   else if (r == 'msg') (p == 's' ? msgThread('support') : p == 'u' && q ? msgThread('dm', q) : p == 'a' && q && ADMIN ? msgThread('inbox', q) : msgInbox()); else if (r == 'u') profile(p); else if (r == 'friends') friendsPage(); else if (r == 'me') profile(ME, p == 'pw'); else home();

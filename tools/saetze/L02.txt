@@ -1,0 +1,25 @@
+Was [sind] Sie von Beruf? ¦ ist,bist,bin ¦ Kasbingiz nima? ¦ Кто вы по профессии? ¦ What do you do for a living?
+Ich bin [Arzt]. ¦ Ärzte,Arztes,Arzten ¦ Men shifokorman. ¦ Я врач. ¦ I'm a doctor.
+Wir [kommen] aus Italien. ¦ kommt,kommst,komme ¦ Biz Italiyadanmiz. ¦ Мы из Италии. ¦ We're from Italy.
+Woher [kommt] ihr? ¦ kommen,kommst,komme ¦ Sizlar qayerdansizlar? ¦ Откуда вы (ребята)? ¦ Where are you all from?
+Sie [arbeiten] bei Siemens. ¦ arbeitet,arbeitest,arbeite ¦ Ular Siemensda ishlashadi. ¦ Они работают в Siemens. ¦ They work at Siemens.
+Ich bin [nicht] verheiratet. ¦ kein,keine,nein ¦ Men uylanmaganman / turmushga chiqmaganman. ¦ Я не женат / не замужем. ¦ I'm not married.
+Bist du verheiratet? – Nein, ich bin [ledig]. ¦ verheiratet,geschieden,Kinder ¦ Turmush qurganmisan? – Yo'q, bo'ydoqman. ¦ Ты женат? – Нет, я холост. ¦ Are you married? – No, I'm single.
+Wie alt [bist] du? ¦ bin,ist,sind ¦ Necha yoshdasan? ¦ Сколько тебе лет? ¦ How old are you?
+Ich bin zwanzig [Jahre] alt. ¦ Jahr,Jahren,Jahres ¦ Men yigirma yoshdaman. ¦ Мне двадцать лет. ¦ I'm twenty years old.
+Wie ist Ihre [Telefonnummer]? ¦ Telefonnummern,Telefon,Adressen ¦ Telefon raqamingiz qanday? ¦ Какой у вас номер телефона? ¦ What's your phone number?
+Meine Nummer ist null eins [sieben] drei. ¦ siebzehn,siebzig,siebte ¦ Mening raqamim nol bir yetti uch. ¦ Мой номер ноль один семь три. ¦ My number is zero one seven three.
+Er ist Lehrer, [aber] er arbeitet nicht. ¦ sondern,wenn,dass ¦ U o'qituvchi, lekin ishlamaydi. ¦ Он учитель, но не работает. ¦ He's a teacher, but he doesn't work.
+Wir [sind] Studenten. ¦ seid,ist,bin ¦ Biz talabamiz. ¦ Мы студенты. ¦ We're students.
+[Seid] ihr Freunde? ¦ Sind,Bist,Ist ¦ Sizlar do'stmisizlar? ¦ Вы друзья? ¦ Are you friends?
+Sie ist [Ingenieurin]. ¦ Ingenieur,Ingenieure,Ingenieurinnen ¦ U muhandis (ayol). ¦ Она инженер. ¦ She's an engineer.
+Ich habe [zwei] Kinder. ¦ zweite,zweiten,zweiter ¦ Mening ikkita farzandim bor. ¦ У меня двое детей. ¦ I have two children.
+Wo [arbeitest] du? ¦ arbeite,arbeitet,arbeiten ¦ Sen qayerda ishlaysan? ¦ Где ты работаешь? ¦ Where do you work?
+Ich arbeite [als] Kellner. ¦ wie,bei,von ¦ Men ofitsiant bo'lib ishlayman. ¦ Я работаю официантом. ¦ I work as a waiter.
+Das ist [nicht] richtig. ¦ kein,keine,nichts ¦ Bu to'g'ri emas. ¦ Это неправильно. ¦ That's not right.
+Hast du [Kinder]? ¦ Kind,Kinders,Kinde ¦ Farzandlaring bormi? ¦ У тебя есть дети? ¦ Do you have children?
+Er ist [geschieden]. ¦ scheiden,scheidet,geschiedet ¦ U ajrashgan. ¦ Он в разводе. ¦ He's divorced.
+Meine Adresse ist Bahnhofstraße [zwölf]. ¦ zwölfte,zwölften,zwölfter ¦ Mening manzilim Banhofshtrasse 12. ¦ Мой адрес – Банхофштрассе, 12. ¦ My address is 12 Bahnhofstraße.
+Wie ist deine [E-Mail-Adresse]? ¦ E-Mail-Adressen,E-Mails,Nummern ¦ Elektron pochtang qanday? ¦ Какой у тебя адрес электронной почты? ¦ What's your e-mail address?
+Ihr [lernt] Deutsch. ¦ lernen,lernst,lerne ¦ Sizlar nemis tilini o'rganyapsizlar. ¦ Вы (ребята) учите немецкий. ¦ You (all) are learning German.
+Die Studentin [kommt] aus Polen. ¦ kommen,komme,kommst ¦ Talaba qiz Polshadan. ¦ Студентка из Польши. ¦ The student is from Poland.

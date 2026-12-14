@@ -1,0 +1,121 @@
+@h1-2-01
+M: Hallo, ich bin Tom. Wie heißt du?
+F: Ich heiße Mia. Ich komme aus Italien.
+? Ayol qayerdan? | Откуда женщина? | Where is the woman from? || Spanien / *Italien / Polen / Frankreich
+_ Hallo, ich bin ___. Wie heißt du? = Tom
+
+@h1-2-02
+F: Woher kommen Sie, Herr Novak?
+M: Ich komme aus Tschechien. Jetzt wohne ich in Berlin.
+? Janob Novak qayerda yashaydi? | Где живёт господин Новак? | Where does Mr Novak live? || Prag / München / *Berlin / Wien
+? Novak qayerdan? | Откуда господин Новак? | Where is Mr Novak from? || Polen / *Tschechien / Russland / Ungarn
+
+@h1-2-03
+M: Was sind Sie von Beruf?
+F: Ich bin Ärztin. Ich arbeite im Krankenhaus.
+? Ayolning kasbi nima? | Кто женщина по профессии? | What is the woman's job? || Lehrerin / *Ärztin / Kellnerin / Studentin
+_ Ich arbeite im ___. = Krankenhaus
+
+@h1-2-04
+F: Hast du Geschwister?
+M: Ja, ich habe zwei Brüder und eine Schwester.
+? Uning nechta akasi (ukasi) bor? | Сколько у него братьев? | How many brothers does he have? || 1 / *2 / 3 / 0
+? Uning nechta opasi (singlisi) bor? | Сколько у него сестёр? | How many sisters does he have? || *1 / 2 / 3 / 0
+
+@h1-2-05
+M: Wie alt ist dein Sohn?
+F: Er ist sieben Jahre alt.
+? O'g'li necha yoshda? | Сколько лет сыну? | How old is the son? || 6 / *7 / 17 / 70
+_ Er ist ___ Jahre alt. = sieben|7
+
+@h1-2-06
+F: Entschuldigung, was kostet das Sofa?
+M: Das Sofa kostet dreihundert Euro.
+F: Oh, das ist teuer!
+? Divan qancha turadi? | Сколько стоит диван? | How much is the sofa? || 30 € / 200 € / *300 € / 330 €
+? Ayol nima deydi? | Что говорит женщина? | What does the woman say? || Das ist billig. / *Das ist teuer. / Das ist schön. / Das ist alt.
+
+@h1-2-07
+M: Ist das dein Handy?
+F: Nein, das ist nicht mein Handy. Mein Handy ist schwarz.
+? Ayolning telefoni qanday rangda? | Какого цвета телефон женщины? | What colour is the woman's phone? || weiß / *schwarz / rot / grau
+_ Mein Handy ist ___. = schwarz
+
+@h1-2-08
+F: Wir brauchen einen Drucker für das Büro.
+M: Ja, und auch zwei Bildschirme.
+? Ofisga nima kerak? | Что нужно для офиса? | What do they need for the office? || einen Computer / *einen Drucker / einen Tisch / ein Telefon
+? Nechta monitor kerak? | Сколько нужно мониторов? | How many monitors do they need? || 1 / *2 / 3 / 4
+
+@h1-2-09
+M: Kannst du schwimmen?
+F: Ja, ich schwimme sehr gern. Aber ich kann nicht tanzen.
+? Ayol nima qila olmaydi? | Что женщина не умеет? | What can't the woman do? || schwimmen / singen / *tanzen / kochen
+_ Ja, ich ___ sehr gern. = schwimme
+
+@h1-2-10
+F: Was machst du am Wochenende?
+M: Am Samstag spiele ich Tennis und am Sonntag besuche ich meine Eltern.
+? Yakshanba kuni u nima qiladi? | Что он делает в воскресенье? | What does he do on Sunday? || Er spielt Tennis. / *Er besucht seine Eltern. / Er arbeitet. / Er schläft lange.
+? Shanba kuni u nima o'ynaydi? | Во что он играет в субботу? | What does he play on Saturday? || Fußball / *Tennis / Gitarre / Schach
+
+@h1-2-11
+M: Wie spät ist es?
+F: Es ist halb zehn.
+? Soat necha? | Который час? | What time is it? || 10:30 / *9:30 / 9:00 / 10:00
+_ Es ist ___ zehn. = halb
+
+@h1-2-12
+F: Wann beginnt der Film?
+M: Um Viertel nach acht.
+? Film soat nechada boshlanadi? | Во сколько начинается фильм? | What time does the film start? || 7:45 / *8:15 / 8:45 / 8:00
+_ Um ___ nach acht. = Viertel
+
+@h1-2-13
+M: Was möchten Sie trinken?
+F: Einen Kaffee mit Milch, bitte. Ohne Zucker.
+? Ayol nima ichadi? | Что пьёт женщина? | What does the woman drink? || Tee / *Kaffee / Wasser / Saft
+? Ayol nimani istamaydi? | Чего женщина не хочет? | What doesn't the woman want? || Milch / *Zucker / Kaffee / Wasser
+
+@h1-2-14
+F: Ich möchte zwei Brötchen und ein Stück Käse.
+M: Das macht drei Euro zwanzig.
+? Ayol nechta bulochka oladi? | Сколько булочек покупает женщина? | How many bread rolls does she buy? || 1 / *2 / 3 / 4
+? Hammasi qancha? | Сколько всё стоит? | How much is it altogether? || 2,30 € / *3,20 € / 3,02 € / 2,20 €
+
+@h1-2-15
+M: Eine Fahrkarte nach Köln, bitte.
+F: Hin und zurück?
+M: Nein, nur hin.
+? U qayerga boradi? | Куда он едет? | Where is he going? || Bonn / *Köln / Kiel / Bern
+_ Eine ___ nach Köln, bitte. = Fahrkarte
+
+@h1-2-16
+F: Wann kommt der Bus an?
+M: Der Bus kommt um sechzehn Uhr zehn an.
+? Avtobus soat nechada keladi? | Во сколько приходит автобус? | When does the bus arrive? || 15:10 / *16:10 / 16:00 / 6:10
+_ Der Bus kommt um sechzehn Uhr zehn ___. = an
+
+@h1-2-17
+M: Was hast du gestern gemacht?
+F: Ich habe eingekauft und dann habe ich gekocht.
+? Ayol kecha avval nima qildi? | Что женщина сделала вчера сначала? | What did the woman do first yesterday? || *Sie hat eingekauft. / Sie hat gelesen. / Sie hat geschlafen. / Sie hat gearbeitet.
+_ Ich habe eingekauft und dann habe ich ___. = gekocht
+
+@h1-2-18
+F: Wann stehst du auf?
+M: Ich stehe um sechs Uhr auf und frühstücke um halb sieben.
+? U soat nechada turadi? | Во сколько он встаёт? | What time does he get up? || *6:00 / 6:30 / 7:00 / 7:30
+? U soat nechada nonushta qiladi? | Во сколько он завтракает? | What time does he have breakfast? || 6:00 / *6:30 / 7:00 / 7:30
+
+@h1-2-19
+M: Wann hast du Geburtstag?
+F: Im Mai. Am zwölften Mai.
+? Ayolning tug'ilgan kuni qachon? | Когда день рождения у женщины? | When is the woman's birthday? || 2. Mai / *12. Mai / 12. März / 20. Mai
+_ Im ___. Am zwölften Mai. = Mai
+
+@h1-2-20
+F: Wo warst du im Urlaub?
+M: Ich bin nach Spanien gefahren. Das Wetter war super.
+? U ta'tilda qayerga bordi? | Куда он ездил в отпуск? | Where did he go on holiday? || Italien / *Spanien / Portugal / Griechenland
+_ Das Wetter war ___. = super

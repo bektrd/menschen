@@ -1,0 +1,25 @@
+Das ist [ein] Kuli. ¦ eine,einen,einer ¦ Bu ruchka. ¦ Это ручка. ¦ This is a pen.
+Das ist [eine] Brille. ¦ ein,einen,eines ¦ Bu ko'zoynak. ¦ Это очки. ¦ These are glasses.
+Ist das ein Handy? – Nein, das ist [kein] Handy. ¦ keine,nicht,keinen ¦ Bu telefonmi? – Yo'q, bu telefon emas. ¦ Это телефон? – Нет, это не телефон. ¦ Is that a mobile phone? – No, it isn't a phone.
+Das ist [keine] Uhr, das ist ein Kompass. ¦ kein,nicht,keinen ¦ Bu soat emas, bu kompas. ¦ Это не часы, это компас. ¦ That's not a watch, it's a compass.
+Welche Farbe [hat] der Ball? ¦ habe,hast,haben ¦ To'p qanday rangda? ¦ Какого цвета мяч? ¦ What colour is the ball?
+Der Ball ist [rot]. ¦ rote,roten,rotes ¦ To'p qizil. ¦ Мяч красный. ¦ The ball is red.
+Die Tasche ist [aus] Leder. ¦ von,mit,in ¦ Sumka charmdan. ¦ Сумка из кожи. ¦ The bag is made of leather.
+Der Tisch ist aus [Holz]. ¦ Hölzer,Holzes,hölzern ¦ Stol yog'ochdan. ¦ Стол из дерева. ¦ The table is made of wood.
+Wie [heißt] das auf Deutsch? ¦ heiße,heißen,heißest ¦ Bu nemischa qanday ataladi? ¦ Как это называется по-немецки? ¦ What is that called in German?
+Das ist [ein] Schlüssel. ¦ eine,einen,eines ¦ Bu kalit. ¦ Это ключ. ¦ That's a key.
+Ich habe [keinen] Regenschirm. ¦ kein,keine,nicht ¦ Mening soyabonim yo'q. ¦ У меня нет зонта. ¦ I don't have an umbrella.
+Die Flasche ist aus [Glas]. ¦ Gläser,Glases,gläsern ¦ Shisha idish shishadan. ¦ Бутылка из стекла. ¦ The bottle is made of glass.
+Der Stift ist [blau]. ¦ blaue,blauen,blaues ¦ Qalam ko'k. ¦ Карандаш синий. ¦ The pencil is blue.
+Mein Auto ist [schwarz]. ¦ schwarze,schwarzen,schwarzes ¦ Mening mashinam qora. ¦ Моя машина чёрная. ¦ My car is black.
+Die Blume ist [gelb]. ¦ gelbe,gelben,gelbes ¦ Gul sariq. ¦ Цветок жёлтый. ¦ The flower is yellow.
+Ist das [ein] Foto? – Ja, das ist ein Foto von Paris. ¦ eine,einen,einer ¦ Bu suratmi? – Ha, bu Parijning surati. ¦ Это фото? – Да, это фото Парижа. ¦ Is that a photo? – Yes, it's a photo of Paris.
+Das ist kein Buch, das ist [ein] Heft. ¦ eine,einen,einer ¦ Bu kitob emas, bu daftar. ¦ Это не книга, это тетрадь. ¦ That's not a book, it's a notebook.
+Das Handy ist [kaputt]. ¦ kaputte,kaputten,kaputtes ¦ Telefon buzilgan. ¦ Телефон сломан. ¦ The phone is broken.
+Die Tasse ist aus [Plastik]. ¦ Plastiken,Plastiks,plastisch ¦ Piyola plastmassadan. ¦ Чашка из пластика. ¦ The cup is made of plastic.
+Was ist [das]? – Das ist ein Wörterbuch. ¦ der,die,dem ¦ Bu nima? – Bu lug'at. ¦ Что это? – Это словарь. ¦ What's that? – It's a dictionary.
+Die Kette ist [aus] Gold. ¦ von,mit,am ¦ Marjon (zanjir) oltindan. ¦ Цепочка из золота. ¦ The necklace is made of gold.
+Ich [finde] die Farbe schön. ¦ findest,findet,finden ¦ Menga rangi yoqadi. ¦ Мне нравится цвет. ¦ I like the colour.
+Das Fahrrad ist [grün]. ¦ grüne,grünen,grünes ¦ Velosiped yashil. ¦ Велосипед зелёный. ¦ The bike is green.
+Der Koffer ist sehr [schwer]. ¦ schwere,schweren,schweres ¦ Chamadon juda og'ir. ¦ Чемодан очень тяжёлый. ¦ The suitcase is very heavy.
+Hast du [ein] Feuerzeug? ¦ eine,einen,einer ¦ Senda zajigalka bormi? ¦ У тебя есть зажигалка? ¦ Do you have a lighter?

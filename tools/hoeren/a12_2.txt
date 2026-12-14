@@ -1,0 +1,119 @@
+@h2-2-01
+F: Entschuldigung, wie komme ich zur Post?
+M: Gehen Sie hier geradeaus. Die Post ist an der Ecke, neben dem Supermarkt.
+? Pochta nimaning yonida? | Рядом с чем почта? | What is the post office next to? || neben der Bank / *neben dem Supermarkt / neben dem Kino / neben der Schule
+_ Die Post ist an der ___, neben dem Supermarkt. = Ecke
+
+@h2-2-02
+M: Wie gefällt dir deine neue Wohnung?
+F: Sehr gut! Sie ist hell und ruhig. Aber die Küche ist ein bisschen klein.
+? Nima kichik? | Что маленькое? | What is small? || das Wohnzimmer / *die Küche / das Bad / der Balkon
+? Kvartira qanday? | Какая квартира? | What is the flat like? || dunkel und laut / *hell und ruhig / groß und teuer / alt und klein
+
+@h2-2-03
+F: Kannst du mir helfen? Mein Fahrrad ist kaputt.
+M: Klar, ich helfe dir gern. Ich komme am Nachmittag.
+? Nima buzilgan? | Что сломалось? | What is broken? || das Auto / *das Fahrrad / das Handy / der Computer
+? Erkak qachon keladi? | Когда придёт мужчина? | When will the man come? || am Morgen / am Mittag / *am Nachmittag / am Abend
+
+@h2-2-04
+M: Guten Tag, ich habe ein Einzelzimmer reserviert. Mein Name ist Kaya.
+F: Ja, Herr Kaya. Ihr Zimmer ist im dritten Stock, Zimmer dreihundertzwölf.
+? Xona qaysi qavatda? | На каком этаже номер? | Which floor is the room on? || 2. / *3. / 4. / 12.
+? Xona raqami qaysi? | Какой номер комнаты? | What is the room number? || 213 / 302 / *312 / 321
+
+@h2-2-05
+F: Was willst du nach der Schule machen?
+M: Ich will Koch werden. Ich koche sehr gern.
+? U kim bo'lmoqchi? | Кем он хочет стать? | What does he want to become? || Arzt / Lehrer / *Koch / Kellner
+_ Ich koche sehr ___. = gern
+
+@h2-2-06
+M: Was fehlt Ihnen?
+F: Ich habe seit drei Tagen Kopfschmerzen.
+? Qancha vaqtdan beri boshi og'riyapti? | Как долго у неё болит голова? | How long has she had a headache? || seit zwei Tagen / *seit drei Tagen / seit einer Woche / seit heute
+? Uning nimasi og'riyapti? | Что у неё болит? | What's wrong with her? || Bauchschmerzen / *Kopfschmerzen / Halsschmerzen / Rückenschmerzen
+
+@h2-2-07
+F: Wie sieht dein neuer Kollege aus?
+M: Er ist groß und schlank und trägt eine Brille.
+? Hamkasbi nima taqadi? | Что носит коллега? | What does the colleague wear? || einen Hut / *eine Brille / einen Bart / eine Kette
+_ Er ist groß und ___ und trägt eine Brille. = schlank
+
+@h2-2-08
+M: Kinder, deckt bitte den Tisch! Das Essen ist gleich fertig.
+F: Ja, Papa! Wir kommen sofort.
+? Bolalar nima qilishi kerak? | Что должны сделать дети? | What should the children do? || aufräumen / *den Tisch decken / einkaufen / abwaschen
+_ Das Essen ist gleich ___. = fertig
+
+@h2-2-09
+F: Darf man hier fotografieren?
+M: Nein, im Museum darf man nicht fotografieren. Aber draußen dürfen Sie.
+? Muzeyda suratga olish mumkinmi? | Можно ли фотографировать в музее? | Can you take photos in the museum? || Ja. / *Nein. / Nur am Sonntag. / Nur ohne Blitz.
+? Qayerda mumkin? | Где можно? | Where is it allowed? || im Café / *draußen / im Shop / überall
+
+@h2-2-10
+M: Welche Hose gefällt dir besser, die schwarze oder die blaue?
+F: Die blaue. Sie ist schöner und auch billiger.
+? Ayolga qaysi shim ko'proq yoqadi? | Какие брюки ей больше нравятся? | Which trousers does she prefer? || die schwarze / *die blaue / die graue / keine
+_ Sie ist schöner und auch ___. = billiger
+
+@h2-2-11
+F: Wie ist das Wetter bei euch?
+M: Es ist sehr kalt. Heute hat es minus zehn Grad und es schneit.
+? Harorat necha daraja? | Какая температура? | What is the temperature? || 10 Grad / *minus 10 Grad / minus 2 Grad / 0 Grad
+? Havo qanday? | Какая погода? | What is the weather like? || Es regnet. / *Es schneit. / Es ist sonnig. / Es ist windig.
+
+@h2-2-12
+M: Was würdest du mit viel Geld machen?
+F: Ich würde ein Haus am Meer kaufen und viel reisen.
+? Ayol nima sotib olardi? | Что бы купила женщина? | What would she buy? || ein Auto / *ein Haus am Meer / eine Wohnung in Berlin / ein Boot
+_ Ich würde ein Haus am Meer kaufen und viel ___. = reisen
+
+@h2-2-13
+F: Wo ist der Parkplatz?
+M: Hinter dem Hotel. Fahren Sie rechts um das Hotel herum.
+? Avtoturargoh qayerda? | Где парковка? | Where is the car park? || vor dem Hotel / *hinter dem Hotel / neben dem Hotel / unter dem Hotel
+_ Fahren Sie ___ um das Hotel herum. = rechts
+
+@h2-2-14
+M: Wir suchen eine Wohnung mit Garten, denn wir haben einen Hund.
+F: Die Wohnung in der Lindenstraße hat einen Garten. Sie kostet achthundert Euro.
+? Nega ularga bog' kerak? | Почему им нужен сад? | Why do they need a garden? || Sie haben Kinder. / *Sie haben einen Hund. / Sie grillen gern. / Sie haben eine Katze.
+? Kvartira qancha turadi? | Сколько стоит квартира? | How much is the flat? || 180 € / *800 € / 880 € / 900 €
+
+@h2-2-15
+F: Vor dem Frühstück gehe ich immer joggen.
+M: Wirklich? Ich gehe nach der Arbeit ins Fitnessstudio.
+? Ayol qachon yuguradi? | Когда женщина бегает? | When does the woman go jogging? || *vor dem Frühstück / nach dem Frühstück / nach der Arbeit / am Abend
+? Erkak qachon fitnesga boradi? | Когда мужчина ходит в фитнес? | When does the man go to the gym? || vor der Arbeit / *nach der Arbeit / am Morgen / am Wochenende
+
+@h2-2-16
+M: Soll ich das Fenster aufmachen?
+F: Ja, bitte. Es ist sehr warm hier.
+? Erkak nimani ochadi? | Что откроет мужчина? | What will the man open? || die Tür / *das Fenster / den Schrank / die Flasche
+_ Es ist sehr ___ hier. = warm
+
+@h2-2-17
+F: Wo warst du gestern? Ich habe dich angerufen.
+M: Ich war bei meinen Eltern. Mein Handy hatte keinen Akku.
+? Erkak kecha qayerda edi? | Где мужчина был вчера? | Where was the man yesterday? || im Büro / *bei seinen Eltern / beim Arzt / im Kino
+? Nega u telefonga javob bermadi? | Почему он не ответил? | Why didn't he answer? || Er hat geschlafen. / *Sein Handy hatte keinen Akku. / Er hatte keine Zeit. / Er war im Kino.
+
+@h2-2-18
+M: Am einunddreißigsten Dezember feiern wir Silvester.
+F: Und am ersten Januar schlafen alle lange!
+? Silvester qachon? | Когда Сильвестр? | When is New Year's Eve? || 30.12. / *31.12. / 1.1. / 24.12.
+_ Und am ersten Januar schlafen alle ___! = lange
+
+@h2-2-19
+F: Ich möchte die Schuhe anprobieren. Haben Sie die in Größe achtunddreißig?
+M: Moment, ich schaue nach. Ja, hier sind sie.
+? Ayolning o'lchami qancha? | Какой у неё размер? | What size is she? || 36 / 37 / *38 / 39
+_ Ich möchte die Schuhe ___. = anprobieren
+
+@h2-2-20
+M: Du musst morgen nicht kommen. Der Kurs fällt aus.
+F: Oh, super! Dann kann ich ausschlafen.
+? Nega kelish shart emas? | Почему не нужно приходить? | Why doesn't she have to come? || Sie ist krank. / *Der Kurs fällt aus. / Es ist Feiertag. / Der Lehrer kommt später.
+_ Dann kann ich ___. = ausschlafen

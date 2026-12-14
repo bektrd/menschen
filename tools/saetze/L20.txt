@@ -1,0 +1,25 @@
+[Räum] bitte dein Zimmer auf! ¦ Räumst,Räumen,Räumte ¦ Iltimos, xonangni yig'ishtir! ¦ Убери, пожалуйста, свою комнату! ¦ Please tidy your room!
+[Bringt] bitte den Müll raus! ¦ Bringst,Bringen,Brachte ¦ Iltimos, axlatni chiqarib tashlanglar! ¦ Вынесите (ребята), пожалуйста, мусор! ¦ Please take the rubbish out (you all)!
+[Hilf] mir bitte! ¦ Helf,Hilfst,Helfen ¦ Iltimos, menga yordam ber! ¦ Помоги мне, пожалуйста! ¦ Please help me!
+[Sei] bitte leise! ¦ Bist,Sind,Sein ¦ Iltimos, jim bo'l! ¦ Будь, пожалуйста, тише! ¦ Please be quiet!
+[Seid] bitte pünktlich! ¦ Seit,Sind,Seien ¦ Iltimos, o'z vaqtida kelinglar! ¦ Будьте (ребята), пожалуйста, пунктуальны! ¦ Please be on time (you all)!
+Wo ist der Staubsauger? Ich brauche [ihn]. ¦ er,ihm,sein ¦ Changyutgich qayerda? Menga u kerak. ¦ Где пылесос? Он мне нужен. ¦ Where's the vacuum cleaner? I need it.
+Die Wäsche ist trocken. Kannst du [sie] bügeln? ¦ ihr,ihn,ihre ¦ Kir quridi. Uni dazmollay olasanmi? ¦ Бельё высохло. Можешь его погладить? ¦ The washing is dry. Can you iron it?
+Das Geschirr ist schmutzig. Ich spüle [es] gleich. ¦ ihn,ihm,sein ¦ Idishlar iflos. Hozir ularni yuvaman. ¦ Посуда грязная. Я сейчас её помою. ¦ The dishes are dirty. I'll wash them right away.
+[Mach] bitte das Licht aus! ¦ Machst,Machen,Machte ¦ Iltimos, chiroqni o'chir! ¦ Выключи, пожалуйста, свет! ¦ Please turn off the light!
+Kannst du [mich] morgen anrufen? ¦ mir,ich,mein ¦ Ertaga menga qo'ng'iroq qila olasanmi? ¦ Можешь позвонить мне завтра? ¦ Can you call me tomorrow?
+Ich besuche [dich] am Sonntag. ¦ dir,du,dein ¦ Yakshanba kuni seni ko'rgani boraman. ¦ Я навещу тебя в воскресенье. ¦ I'll visit you on Sunday.
+[Gieß] bitte die Blumen! ¦ Gießen,Gießest,Goss ¦ Iltimos, gullarga suv quy! ¦ Полей, пожалуйста, цветы! ¦ Please water the flowers!
+[Deckt] bitte den Tisch! ¦ Deckst,Decken,Deckte ¦ Iltimos, dasturxon yozinglar! ¦ Накройте (ребята), пожалуйста, на стол! ¦ Please set the table (you all)!
+Wer [putzt] heute das Bad? ¦ putze,putzen,putzest ¦ Bugun hammomni kim tozalaydi? ¦ Кто сегодня моет ванную? ¦ Who's cleaning the bathroom today?
+Wir holen [euch] vom Bahnhof ab. ¦ ihr,euer,eure ¦ Sizlarni vokzaldan kutib olamiz. ¦ Мы встретим вас (ребята) на вокзале. ¦ We'll pick you (all) up from the station.
+Liebst du [ihn]? ¦ er,ihm,sein ¦ Uni (erkakni) sevasanmi? ¦ Ты его любишь? ¦ Do you love him?
+[Vergiss] den Schlüssel nicht! ¦ Vergisst,Vergaß,Vergessen ¦ Kalitni unutma! ¦ Не забудь ключ! ¦ Don't forget the key!
+Ich kenne [sie] schon lange. ¦ ihr,ihre,ihrer ¦ Men uni (ayolni) anchadan beri taniyman. ¦ Я давно её знаю. ¦ I've known her for a long time.
+Wo sind meine Schuhe? Ich finde [sie] nicht. ¦ ihnen,ihr,ihre ¦ Oyoq kiyimlarim qayerda? Ularni topa olmayapman. ¦ Где мои туфли? Я не могу их найти. ¦ Where are my shoes? I can't find them.
+[Kauft] bitte Brot und Milch! ¦ Kaufst,Kaufen,Kaufte ¦ Iltimos, non va sut sotib olinglar! ¦ Купите (ребята), пожалуйста, хлеб и молоко! ¦ Please buy bread and milk (you all)!
+[Wasch] bitte das Auto! ¦ Wäschst,Waschen,Wusch ¦ Iltimos, mashinani yuv! ¦ Помой, пожалуйста, машину! ¦ Please wash the car!
+Der Kuchen ist lecker. Willst du [ihn] probieren? ¦ er,ihm,sein ¦ Pirog mazali. Uni tatib ko'rasanmi? ¦ Пирог вкусный. Хочешь его попробовать? ¦ The cake is delicious. Do you want to try it?
+Ruf [mich] bitte heute Abend an! ¦ mir,ich,mein ¦ Iltimos, bugun kechqurun menga qo'ng'iroq qil! ¦ Позвони мне, пожалуйста, сегодня вечером! ¦ Please call me this evening!
+Kinder, [macht] bitte die Hausaufgaben! ¦ machst,machen,machte ¦ Bolalar, iltimos, uy vazifasini qilinglar! ¦ Дети, сделайте, пожалуйста, домашнее задание! ¦ Children, please do your homework!
+Den Film kenne ich. Ich habe [ihn] schon gesehen. ¦ er,ihm,sein ¦ Bu filmni bilaman. Uni allaqachon ko'rganman. ¦ Я знаю этот фильм. Я его уже видел. ¦ I know that film. I've already seen it.

@@ -325,11 +325,23 @@ img.mav{object-fit:cover;padding:0}.fr-acts{display:flex;gap:6px;flex-wrap:wrap;
 #szWf{display:flex;gap:8px;margin-top:18px}#szWf input{margin:0}
 .sz-fb{min-height:1.6em;margin:14px 0 6px;font-size:1.05rem}.sz-de{margin-top:6px;font-weight:600}
 .sz-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:12px;margin-top:10px;text-align:left}
+
+/* --- Hören --- */
+.hr-stars{color:#e8a317;letter-spacing:1px}.hr-stars span{color:var(--line)}.hr-stars.sm{font-size:.9rem}
+.hr-diff{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}.hr-diff .qt b.hr-stars{display:inline-block;background:rgba(0,0,0,.18);border-radius:8px;padding:2px 8px;margin-bottom:6px;font-size:1rem}
+.hr-card{margin-top:10px}.hr-player{display:flex;align-items:center;gap:14px;background:var(--bg);border-radius:16px;padding:14px}
+.hr-play{width:58px;height:58px;border-radius:50%;padding:0;margin:0;display:grid;place-items:center;flex:none}.hr-play svg{width:26px;height:26px;fill:#fff}.hr-play.on{background:var(--ink)}
+.hr-pinfo{flex:1}.hr-prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:6px}.hr-prog i{display:block;height:100%;width:0;background:var(--acc)}
+.hr-qs{margin-top:16px;display:grid;gap:16px}.hr-qt{font-weight:600;margin-bottom:8px;display:flex;gap:8px;align-items:baseline}.hr-n{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:6px;background:var(--acc);color:#fff;font-size:.75rem}
+.hr-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:640px){.hr-opts{grid-template-columns:1fr}}
+.hr-fill{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:1.1rem;line-height:2}.hr-fill input{width:150px;display:inline-block;margin:0;padding:6px 10px}.hr-fill button{margin:0 0 0 6px}
+.ok-in{border-color:var(--ok)!important;background:color-mix(in srgb,var(--ok) 12%,transparent)!important}.bad-in{border-color:var(--bad)!important;background:color-mix(in srgb,var(--bad) 10%,transparent)!important}
+.hr-tx{margin-top:16px;background:var(--bg);border-radius:12px;padding:12px 14px}.hr-line{display:flex;gap:8px;margin-top:6px}.hr-sp{flex:none}
 </style></head><body>
 <nav id="nav"></nav><main id="main"><div id="crumb"></div><div id="app"></div><footer id="foot"></footer></main>
 <div class="um-menu" id="umMenu" role="menu" hidden></div>
 <div id="loader" role="status" aria-live="polite"><div class="ld-card"><div class="ld-de" lang="de">Moment …</div><div class="ld-bar"><i></i></div><small id="ldTxt">Yuklanmoqda…</small><small id="ldSlow" class="ld-slow" hidden></small></div></div>
 <script src="bg.js"></script>
-<script src="config.js"></script><script src="vocab.js"></script><script src="grammar.js"></script><script src="saetze.js?v=1"></script><script src="lesen.js"></script>
+<script src="config.js"></script><script src="vocab.js"></script><script src="grammar.js"></script><script src="saetze.js?v=1"></script><script src="hoeren.js?v=1"></script><script src="lesen.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script src="app.js"></script></body></html>

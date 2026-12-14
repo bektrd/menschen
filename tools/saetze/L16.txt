@@ -1,0 +1,25 @@
+Ich habe ein Zimmer [für] zwei Nächte reserviert. ¦ vor,nach,seit ¦ Men ikki kechaga xona band qildim. ¦ Я забронировал номер на две ночи. ¦ I've booked a room for two nights.
+Das Frühstück gibt es [von] sieben bis zehn Uhr. ¦ seit,vor,nach ¦ Nonushta soat yettidan o'ngacha. ¦ Завтрак с семи до десяти часов. ¦ Breakfast is from seven to ten.
+[Vor] dem Essen wasche ich die Hände. ¦ Für,In,Bis ¦ Ovqatdan oldin qo'limni yuvaman. ¦ Перед едой я мою руки. ¦ Before eating I wash my hands.
+[Nach] der Arbeit gehe ich einkaufen. ¦ Für,Bis,Durch ¦ Ishdan keyin xarid qilgani boraman. ¦ После работы я иду за покупками. ¦ After work I go shopping.
+[In] einer Woche fliege ich nach Hause. ¦ Für,Bis,Um ¦ Bir haftadan keyin uyga uchaman. ¦ Через неделю я лечу домой. ¦ In a week I'm flying home.
+Wir treffen uns [vor] dem Konzert. ¦ für,durch,bis ¦ Biz konsertdan oldin uchrashamiz. ¦ Мы встретимся перед концертом. ¦ We'll meet before the concert.
+Der Termin ist [in] zwei Tagen. ¦ für,um,durch ¦ Uchrashuv ikki kundan keyin. ¦ Встреча через два дня. ¦ The appointment is in two days.
+Haben Sie noch ein [Einzelzimmer] frei? ¦ Einzelzimmern,Einzelzimmers,einzelzimmer ¦ Bo'sh bir kishilik xonangiz bormi? ¦ У вас есть свободный одноместный номер? ¦ Do you have a single room available?
+Das Doppelzimmer [kostet] 90 Euro pro Nacht. ¦ kosten,koste,kostest ¦ Ikki kishilik xona bir kechasi 90 yevro. ¦ Двухместный номер стоит 90 евро за ночь. ¦ The double room costs 90 euros per night.
+Ist das Frühstück im Preis [inklusive]? ¦ inklusiven,inklusives,inklusiver ¦ Nonushta narxga kiradimi? ¦ Завтрак включён в цену? ¦ Is breakfast included in the price?
+Ich möchte [gern] ein Zimmer mit Bad. ¦ gernen,gerns,gernes ¦ Hammomli xona olmoqchi edim. ¦ Я хотел бы номер с ванной. ¦ I'd like a room with a bathroom.
+Wann [müssen] wir das Zimmer verlassen? ¦ muss,musst,müsst ¦ Xonani qachon bo'shatishimiz kerak? ¦ Когда мы должны освободить номер? ¦ When do we have to check out?
+Der Schlüssel ist [an] der Rezeption. ¦ aus,ab,um ¦ Kalit qabulxonada. ¦ Ключ на ресепшене. ¦ The key is at reception.
+Kommen Sie bitte [nach] dem Frühstück. ¦ für,seit,bis ¦ Iltimos, nonushtadan keyin keling. ¦ Приходите, пожалуйста, после завтрака. ¦ Please come after breakfast.
+Ich bleibe [für] eine Woche in Wien. ¦ vor,seit,nach ¦ Men Venada bir haftaga qolaman. ¦ Я остаюсь в Вене на неделю. ¦ I'm staying in Vienna for a week.
+Wir haben uns [vor] drei Jahren kennengelernt. ¦ für,seit,in ¦ Biz uch yil oldin tanishganmiz. ¦ Мы познакомились три года назад. ¦ We met three years ago.
+Das Meeting beginnt [in] zehn Minuten. ¦ für,um,durch ¦ Majlis o'n daqiqadan keyin boshlanadi. ¦ Совещание начнётся через десять минут. ¦ The meeting starts in ten minutes.
+Kann ich mit [Karte] bezahlen? ¦ Karten,Kartes,karte ¦ Karta bilan to'lasam bo'ladimi? ¦ Можно расплатиться картой? ¦ Can I pay by card?
+Das WLAN-Passwort [steht] auf dem Zettel. ¦ stehen,stehe,stehst ¦ Wi-Fi paroli qog'ozda yozilgan. ¦ Пароль от Wi-Fi написан на листке. ¦ The Wi-Fi password is on the note.
+Wir [treffen] uns um acht in der Lobby. ¦ trefft,triffst,trifft ¦ Soat sakkizda vestibyulda uchrashamiz. ¦ Мы встречаемся в восемь в холле. ¦ We're meeting at eight in the lobby.
+Ich habe [eine] Frage zur Rechnung. ¦ ein,einen,einem ¦ Hisob bo'yicha bir savolim bor. ¦ У меня вопрос по счёту. ¦ I have a question about the bill.
+Das Zimmer ist leider [schmutzig]. ¦ schmutzige,schmutzigen,schmutziges ¦ Afsuski, xona iflos. ¦ К сожалению, номер грязный. ¦ Unfortunately the room is dirty.
+[Nach] dem Kurs trinken wir einen Kaffee. ¦ Für,Seit,Bis ¦ Kursdan keyin bir piyola kofe ichamiz. ¦ После курса мы выпьем кофе. ¦ After the course we'll have a coffee.
+Der Aufzug [funktioniert] nicht. ¦ funktionieren,funktioniere,funktionierst ¦ Lift ishlamayapti. ¦ Лифт не работает. ¦ The lift isn't working.
+Vielen Dank für [Ihren] Besuch! ¦ Ihre,Ihrem,Ihrer ¦ Tashrifingiz uchun katta rahmat! ¦ Большое спасибо за ваш визит! ¦ Thank you very much for your visit!
