@@ -16,10 +16,11 @@ def say(w):
     if re.match(r'^(der|die|das) ',s): s=s.split(',')[0]
     s=re.sub(r'\(([^)]*)\)(?=\w)',r'\1',s)          # (genau)so -> genauso
     s=re.sub(r'\s*\([^)]*\)','',s).replace('...','').replace('…','')
+    s=re.sub(r'(?<=[a-zäöü])\.(?=[a-zäöü])','',s)   # ab.holen -> abholen
     return re.sub(r'\s+',' ',s).strip()
-def syn(v,t,ns):
+def syn(v,t,ns,ls=None):
     buf=io.BytesIO()
-    with wave.open(buf,'wb') as f: v.synthesize_wav(t,f,syn_config=SynthesisConfig(length_scale=1.1 if v is TH else 1.05, noise_scale=ns))
+    with wave.open(buf,'wb') as f: v.synthesize_wav(t,f,syn_config=SynthesisConfig(length_scale=ls or (1.1 if v is TH else 1.05), noise_scale=ns))
     buf.seek(0)
     with wave.open(buf,'rb') as r: return r.getframerate(), r.readframes(r.getnframes())
 def to16(sr,a):
@@ -30,19 +31,28 @@ def norm(s):
     s=s.lower().replace('ß','ss')
     s=' '.join(NUM.get(x,x) for x in re.findall(r'[a-zäöü0-9]+',s))
     return s
-CANDS=[(TH,.667),(TH,.5),(KE,.667),(TH,.8),(KE,.5)]
-log={}
+CANDS=[(TH,.667,None),(TH,.5,None),(KE,.667,None),(TH,.8,None),(KE,.5,None),(TH,.5,1.35),(KE,.5,1.3)]
+LOGF='/home/claude/work/w2_redo.json' if len(sys.argv)>1 else '/home/claude/work/w2_log.json'
+log={int(k):v for k,v in json.load(open('/home/claude/work/w2_log.json')).items()} if os.path.exists('/home/claude/work/w2_log.json') and len(sys.argv)==1 else {}
 for k,w in enumerate(V):
+    if w['id'] in log: continue
     t=say(w); best=None
-    for vi,(v,ns) in enumerate(CANDS):
-        sr,a=syn(v,t,ns)
-        segs,_=ASR.transcribe(to16(sr,a),language='de',beam_size=5)
-        h=''.join(s.text for s in segs).strip(); r=difflib.SequenceMatcher(None,norm(t),norm(h)).ratio()
+    for vi,(v,ns,ls) in enumerate(CANDS):
+        sr,a=syn(v,t,ns,ls)
+        x=to16(sr,a)
+        for bs in (1,5):
+            segs,_=ASR.transcribe(x,language='de',beam_size=bs,without_timestamps=True)
+            h=''.join(s.text for s in segs).strip(); r=difflib.SequenceMatcher(None,norm(t),norm(h)).ratio()
+            if r>=0.999: break
+        if r<0.999:   # qisqa so'zlarda Whisper adashadi: so'zni ishora qilib qayta tinglaydi (baribir eshitilishi kerak)
+            segs,_=ASR.transcribe(x,language='de',beam_size=5,without_timestamps=True,initial_prompt=t+'.')
+            h2=''.join(s.text for s in segs).strip(); r2=difflib.SequenceMatcher(None,norm(t),norm(h2)).ratio()*0.99
+            if r2>r: r,h=r2,h2+' (p)'
         if best is None or r>best[0]: best=(r,sr,a,vi,h)
-        if r>=0.999: break
+        if r>=0.98: break
     r,sr,a,vi,h=best
     subprocess.run(['ffmpeg','-v','quiet','-y','-f','s16le','-ar',str(sr),'-ac','1','-i','-','-af','adelay=120,apad=pad_dur=0.15','-codec:a','libmp3lame','-b:a','48k',f"{ROOT}/audio/w/{w['id']}.mp3"],input=a,check=True)
     log[w['id']]={'t':t,'h':h,'r':round(r,2),'v':vi}
-    if k%25==0: print(k,t,'->',h,round(r,2),flush=True); json.dump(log,open('/home/claude/work/w2_log.json','w'),ensure_ascii=False)
-json.dump(log,open('/home/claude/work/w2_log.json','w'),ensure_ascii=False)
+    if k%25==0: print(k,t,'->',h,round(r,2),flush=True); json.dump(log,open(LOGF,'w'),ensure_ascii=False)
+json.dump(log,open(LOGF,'w'),ensure_ascii=False)
 print('done',flush=True)
