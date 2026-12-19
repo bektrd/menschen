@@ -4,6 +4,8 @@ const WORDS = window.VOCAB, WMAP = Object.fromEntries(WORDS.map(w => [w.id, w]))
 const BOOKS = (window.BOOKS && window.BOOKS.length) ? window.BOOKS : [{ id: 'a1.1', name: 'Menschen', level: 'A1.1' }];
 const bookOf = w => w.b || BOOKS[0].id, BMAP = Object.fromEntries(BOOKS.map(b => [b.id, b]));
 const bookName = id => { const b = BMAP[id] || BOOKS[0]; return `${b.name} ${b.level}` };
+// test natijasidagi qisqa nom: Menschen — faqat daraja (eski natijalar bilan bir xil), boshqa darsliklar — nomi bilan
+const bookTag = id => { const b = BMAP[id] || BOOKS[0]; return b.name == BOOKS[0].name ? b.level : `${b.name} ${b.level}` };
 const bookWords = id => WORDS.filter(w => bookOf(w) == id);
 const unitsOf = id => [...new Set(bookWords(id).map(w => w.u))].sort((a, b) => a - b);
 const UNITS = unitsOf(BOOKS[0].id);
@@ -39,7 +41,7 @@ const T = {
   logout: "Chiqish|Выйти|Log out", hello: "Salom|Привет|Hello",
   sub: "Bugun nimani o'rganamiz? Bo'limni tanlang.|Что учим сегодня? Выберите раздел.|What shall we learn today? Pick a section.",
   tTests: "testlar|тесты|tests", tAcc: "to'g'ri javob|верных ответов|accuracy", tMastered: "o'zlashtirilgan|выучено|mastered", tMist: "xatolar|ошибки|mistakes",
-  vocab: "Lug'at|Словарь|Vocabulary", vocabSub: "Menschen {b} · {n} so'z|Menschen {b} · {n} слов|Menschen {b} · {n} words",
+  vocab: "Lug'at|Словарь|Vocabulary", vocabSub: "{b} · {n} so'z|{b} · {n} слов|{b} · {n} words",
   mistCard: "Xatolar ustida ishlash|Работа над ошибками|Review mistakes", mistSub: "{n} ta xato so'z|Слов с ошибками: {n}|{n} words to review",
   results: "Natijalarim|Мои результаты|My results", nTests: "{n} ta test|Тестов: {n}|{n} tests", admin: "Admin|Админ|Admin",
   leader: "🏆 Reyting|🏆 Рейтинг|🏆 Leaderboard",
@@ -84,7 +86,7 @@ const T = {
   photoNote: "Rasm faqat profilingizda ko'rinadi, reytingda emas.|Фото видно только в профиле, не в рейтинге.|Your photo shows on your profile only, not on the leaderboard.",
   prefixL: "Prefiks (loginingiz oldida turadi)|Префикс (перед логином)|Prefix (shown before your username)", prefixPh: "Masalan: Lerner|Например: Lerner|e.g. Lerner", colorL: "Rang|Цвет|Colour",
   prefixLeft: "Bugun yana {n} marta o'zgartira olasiz.|Сегодня можно изменить ещё {n} раз(а).|You can change it {n} more time(s) today.", savePrefix: "Prefiksni saqlash|Сохранить префикс|Save prefix",
-  bioL: "Bio|О себе|Bio", bioPh: "O'zingiz haqingizda qisqacha|Коротко о себе|A few words about you", tgL: "Telegram", saveProfile: "Profilni saqlash|Сохранить профиль|Save profile", saved: "Saqlandi ✔|Сохранено ✔|Saved ✔",
+  bioL: "Bio|О себе|Bio", bioPh: "O'zingiz haqingizda qisqacha|Коротко о себе|A few words about you", tgL: "Telegram|Telegram|Telegram", saveProfile: "Profilni saqlash|Сохранить профиль|Save profile", saved: "Saqlandi ✔|Сохранено ✔|Saved ✔",
   since: "A'zo|Участник с|Member since", lastSeen: "Oxirgi faollik|Последняя активность|Last active", myEdit: "Profilni tahrirlash|Редактировать профиль|Edit your profile",
   e_prefix_limit: "Bugungi 3 ta o'zgartirish tugadi. Ertaga yana urinib ko'ring.|Лимит 3 изменения на сегодня исчерпан. Попробуйте завтра.|You've used today's 3 changes. Try again tomorrow.",
   e_prefix_reserved: "Bu prefiksni faqat admin qo'ya oladi. Boshqasini tanlang.|Этот префикс доступен только админу. Выберите другой.|Only admins can use this prefix. Pick another one.",
@@ -295,7 +297,7 @@ Object.assign(T, {
   dDone: "✓ Bugungi vazifalar bajarildi! +{n} ball. Ertaga yangi vazifalar.|✓ Задания выполнены! +{n} очк. Завтра новые.|✓ All done today! +{n} pts. New tasks tomorrow.", dStreak: "🔥 {n} kun ketma-ket|🔥 {n} дн. подряд|🔥 {n} days in a row",
   e_daily_not_done: "Hali hamma vazifa bajarilmagan.|Ещё не все задания выполнены.|Not all tasks are done yet.", e_daily_claimed: "Mukofot allaqachon olingan.|Награда уже получена.|Reward already claimed."
 });
-const t = (k, o) => { let s = (T[k] || k).split('|')[LANGS.indexOf(LANG)] ?? k; for (const x in o || {}) s = s.replace('{' + x + '}', o[x]); return s };
+const t = (k, o) => { const p = (T[k] || k).split('|'); let s = p[LANGS.indexOf(LANG)] ?? p[0]; for (const x in o || {}) s = s.replace('{' + x + '}', o[x]); return s };
 const TT = {
   uz: {1:"Salomlashish, davlatlar, alifbo",2:"Kasblar, oilaviy holat, raqamlar",3:"Oila va tillar",4:"Mebel, sifatlar, narxlar",5:"Ranglar, buyumlar, materiallar",6:"Ofis va kompyuter",7:"Bo'sh vaqt, hobbi",8:"Hafta kunlari, kun vaqti, soat",9:"Ovqat va ichimliklar",10:"Transport va sayohat",11:"Kundalik ishlar",12:"Fasllar, oylar, bayramlar"},
   ru: {1:"Приветствия, страны, алфавит",2:"Профессии, семейное положение, числа",3:"Семья и языки",4:"Мебель, прилагательные, цены",5:"Цвета, предметы, материалы",6:"Офис и компьютер",7:"Досуг, хобби",8:"Дни недели, время суток, часы",9:"Еда и напитки",10:"Транспорт и путешествия",11:"Повседневные дела",12:"Времена года, месяцы, праздники"},
@@ -459,11 +461,17 @@ let UNREAD = 0;
 function nav() {
   const lg = LANGS.map(l => `<button class="pill sm${l == LANG ? ' on' : ''}" data-lang="${l}">${l.toUpperCase()}</button>`).join('');
   const nb = UNREAD ? `<span class="nbadge" aria-label="${UNREAD}">${UNREAD > 99 ? '99+' : UNREAD}</span>` : '';
-  $('#nav').innerHTML = `<a href="#/" aria-label="diePerspektive"><img class="logo" src="assets/logo.png" alt="diePerspektive" width="602" height="132"></a><span class="seg">${lg}</span><span class="sp"></span>${window.BG ? `<button class="pill sm" id="tgTheme" title="${t('themeT')}" aria-label="${t('themeT')}">${BG.theme == 'dark' ? '🌙' : '☀️'}</button><button class="pill sm${BG.fx ? ' on' : ''}" id="tgFx" title="${t('fxT')}" aria-label="${t('fxT')}" aria-pressed="${BG.fx}">${BG.icon}</button>` : ''}` + (ME && SB ? `<a class="pill sm nfr${location.hash.startsWith('#/friends') ? ' on' : ''}" href="#/friends" title="${t('fr')}" aria-label="${t('fr')}">👥<span class="nlbl"> ${t('fr')}</span>${FRIN ? `<span class="nbadge">${FRIN}</span>` : ''}</a>` : '') + (ME ? `<div class="um"><button type="button" class="um-btn" id="umBtn" aria-haspopup="true" aria-expanded="false" aria-controls="umMenu">${pfx(PROF)}<span class="um-name">${esc(ME)}</span>${SB ? '' : ' (lokal)'}${nb} <span aria-hidden="true">▾</span></button></div>` : '');
+  $('#nav').classList.toggle('in', !!ME);
+  $('#nav').innerHTML = `<a href="#/" aria-label="diePerspektive"><picture><source srcset="assets/logo-s.webp" type="image/webp"><img class="logo" src="assets/logo-s.png" alt="diePerspektive" width="310" height="68"></picture></a><span class="seg">${lg}</span><button type="button" class="pill sm" id="langCyc" aria-label="Til / Язык / Language">${LANG.toUpperCase()}</button><span class="sp"></span>${window.BG ? `<button class="pill sm" id="tgTheme" title="${t('themeT')}" aria-label="${t('themeT')}">${BG.theme == 'dark' ? '🌙' : '☀️'}</button><button class="pill sm${BG.fx ? ' on' : ''}" id="tgFx" title="${t('fxT')}" aria-label="${t('fxT')}" aria-pressed="${BG.fx}">${BG.icon}</button>` : ''}` + (ME && SB ? `<a class="pill sm nfr${location.hash.startsWith('#/friends') ? ' on' : ''}" href="#/friends" title="${t('fr')}" aria-label="${t('fr')}">👥<span class="nlbl"> ${t('fr')}</span>${FRIN ? `<span class="nbadge">${FRIN}</span>` : ''}</a>` : '') + (ME ? `<div class="um"><button type="button" class="um-btn" id="umBtn" aria-haspopup="true" aria-expanded="false" aria-controls="umMenu">${pfx(PROF)}<span class="um-name">${esc(ME)}</span>${SB ? '' : ' (lokal)'}${nb} <span aria-hidden="true">▾</span></button></div>` : '');
   const m = $('#umMenu'); m.hidden = true;
-  m.innerHTML = ME ? `<a role="menuitem" href="#/me">👤 ${t('myProfile')}</a>${SB ? `<a role="menuitem" href="#/msg">✉️ ${t('msgs')}${nb}</a><a role="menuitem" href="#/friends">👥 ${t('fr')}${FRIN ? `<span class="nbadge">${FRIN}</span>` : ''}</a>` : ''}<a role="menuitem" href="#/results">📊 ${t('results')}</a><a role="menuitem" href="#/me/pw">🔑 ${t('pwTitle')}</a>${ADMIN ? `<a role="menuitem" href="#/admin">⚙️ ${t('admin')}</a>` : ''}<button type="button" role="menuitem" id="umRep">🐞 ${t('rpMenu')}</button><button type="button" role="menuitem" id="out">🚪 ${t('logout')}</button>` : '';
-  $('#nav').querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { LANG = b.dataset.lang; S.lang = LANG; localStorage.setItem('mz_lang', LANG); route(); TR.redraw() });
-  if (window.BG) { $('#tgTheme').onclick = () => { BG.toggleTheme(); try { localStorage.setItem('mz_theme_set', '1') } catch { } tgColors(); nav() }; $('#tgFx').onclick = () => { BG.toggleFx(); nav() } }
+  m.innerHTML = ME ? `<a role="menuitem" href="#/me">👤 ${t('myProfile')}</a>${SB ? `<a role="menuitem" href="#/msg">✉️ ${t('msgs')}${nb}</a><a role="menuitem" href="#/friends">👥 ${t('fr')}${FRIN ? `<span class="nbadge">${FRIN}</span>` : ''}</a>` : ''}<a role="menuitem" href="#/results">📊 ${t('results')}</a><a role="menuitem" href="#/me/pw">🔑 ${t('pwTitle')}</a>${ADMIN ? `<a role="menuitem" href="#/admin">⚙️ ${t('admin')}</a>` : ''}${window.BG ? `<button type="button" role="menuitem" class="um-sm" id="umTheme">${BG.theme == 'dark' ? '☀️' : '🌙'} ${t('themeT')}</button><button type="button" role="menuitem" class="um-sm" id="umFx">${BG.icon} ${t('fxT')}</button>` : ''}<button type="button" role="menuitem" id="umRep">🐞 ${t('rpMenu')}</button><button type="button" role="menuitem" id="out">🚪 ${t('logout')}</button>` : '';
+  const setLang = l => { LANG = l; S.lang = LANG; localStorage.setItem('mz_lang', LANG); route(); TR.redraw() };
+  $('#nav').querySelectorAll('[data-lang]').forEach(b => b.onclick = () => setLang(b.dataset.lang));
+  $('#langCyc').onclick = () => setLang(LANGS[(LANGS.indexOf(LANG) + 1) % LANGS.length]);   // telefonda: bitta tugma tillarni almashtiradi
+  if (window.BG) {
+    const th = () => { BG.toggleTheme(); try { localStorage.setItem('mz_theme_set', '1') } catch { } tgColors(); nav() }, fx = () => { BG.toggleFx(); nav() };
+    $('#tgTheme').onclick = th; $('#tgFx').onclick = fx; if ($('#umTheme')) { $('#umTheme').onclick = th; $('#umFx').onclick = fx }   // telefonda bu tugmalar menyuda
+  }
   if (ME) {
     const b = $('#umBtn'), close = () => { m.hidden = true; b.setAttribute('aria-expanded', 'false') };
     // menyu body ichida, tugma ostida joylashadi va ekrandan chiqib ketmaydi
@@ -547,7 +555,7 @@ const ICO = {
   eye: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'
 };
 function authView(reg) {
-  app.innerHTML = `<div class="auth"><div class="auth-art"><img src="assets/hero.jpg" alt="diePerspektive — Deutsch lernen. Neue Perspektiven." width="1462" height="1090"></div>
+  app.innerHTML = `<div class="auth"><div class="auth-art"><picture><source srcset="assets/hero.webp" type="image/webp"><img decoding="async" fetchpriority="high" src="assets/hero.jpg" alt="diePerspektive — Deutsch lernen. Neue Perspektiven." width="1462" height="1090"></picture></div>
   <div class="card auth-card"><span class="acc-bar"></span><h1>${reg ? t('register') : t('login')}</h1><p class="mute">${reg ? t('welcomeNew') : t('welcomeBack')}</p>
   <form id="f" novalidate><label class="lbl" for="u">${t('lblLogin')}</label><div class="fld"><input type="text" id="u" autocomplete="username" autocapitalize="off" spellcheck="false"></div>
   <label class="lbl" for="p">${t('lblPass')} ${reg ? `<small class="mute">${t('lblPassHint')}</small>` : ''}</label><div class="fld"><input type="password" id="p" autocomplete="${reg ? 'new' : 'current'}-password"><button type="button" class="eye" data-eye="p" aria-label="${t('showPw')}" aria-pressed="false">${ICO.eye}</button></div>
@@ -580,7 +588,7 @@ const MED = ['🥇', '🥈', '🥉'], STK = { all: '🔥', vocab: '📚', gramma
 let LBT = 0;   // reyting keshi: 60 soniyada bir yangilanadi
 let LBK = 'all', LBP = 'all', LBS = 'all';
 const lbKey = (k, p = 'all', s = 'all') => k + '|' + p + '|' + s;
-const fmtN = n => (+n || 0).toLocaleString('en-US');
+const NF = new Intl.NumberFormat('en-US'), fmtN = n => NF.format(+n || 0);   // har chaqiruvda yangi formatter yasalmasin (sekin)
 const onDot = d => `<span class="dot${d && Date.now() - new Date(d) < 180000 ? ' on' : ''}" aria-hidden="true"></span>`;
 // titullar: kim qaysi bo'limda (hamma vaqt bo'yicha) top-3 da bo'lsa, o'sha stiker. Umumiy tabda hammasi ko'rinadi.
 function titlesOf(name, kind) {
@@ -671,7 +679,7 @@ function home() {
   app.innerHTML = `<h1>${t('hello')}, ${esc(ME)}!</h1><p class="mute">${t('sub')}</p>
   <div class="tiles">${tile(sm.tests, t('tTests'))}${tile(sm.acc + '%', t('tAcc'))}${tile(sm.mastered + '/' + WORDS.length, t('tMastered'))}${tile(dur(totalSec(mine())), '⏱️ ' + t('tTime'))}<div class="tile" id="siteT"${ACTV ? '' : ' hidden'}><b>${ACTV ? dur(ACTV.site_seconds) : ''}</b><span>🌐 ${t('tSite')}</span></div></div>${streakHtml()}
   <div class="dl-wrap">${SB ? '<div class="card dl" id="daily"><p class="mute" style="margin:0">…</p></div>' : ''}${kwCard()}</div>
-  <div class="cards">${card('Wortschatz', t('vocab'), t('vocabSub', { n: WORDS.length, b: BOOKS.filter(b => !b.soon).map(b => b.level).join(', ') }), '#/vocab', `<div class="bar" style="margin-top:8px"><i style="width:${pc}%"></i></div><small class="mute">${sm.mastered}/${WORDS.length} ${t('tMastered')}</small>`)}
+  <div class="cards">${card('Wortschatz', t('vocab'), t('vocabSub', { n: WORDS.length, b: [...new Set(BOOKS.filter(b => !b.soon).map(b => b.name))].join(', ') }), '#/vocab', `<div class="bar" style="margin-top:8px"><i style="width:${pc}%"></i></div><small class="mute">${sm.mastered}/${WORDS.length} ${t('tMastered')}</small>`)}
   ${gramCard()}${lesenCard()}${card('Sätze', t('szT'), t('szCard', { n: SZL.length }), '#/saetze')}${card('Hören', t('hrT'), t('hrCard', { n: HRL.length }), '#/hoeren')}${card('Der · Die · Das', t('artGame'), t('artCardSub'), '#/artikel', '<div class="art-mini"><span class="a-der">der</span><span class="a-die">die</span><span class="a-das">das</span></div>')}${liveCard()}${card('Fehler', t('mistCard'), t('mistSub', { n: m }), '#/mistakes')}${card('Ergebnisse', t('results'), t('nTests', { n: sm.tests }), '#/results')}${ADMIN ? card('Verwaltung', t('admin'), 'Foydalanuvchilar, bloklash, parollar', '#/admin') : ''}</div><div id="lb"></div>`;
   if (SB) { loadLeaderboard(LBK); dailyCard() }
 }
@@ -690,7 +698,7 @@ function setup(err) {
 }
 function words() {
   const ws = bookWords(S.book).filter(w => S.units.has(w.u));
-  app.innerHTML = `${tabs('words')}<h1>${bookName(S.book)} · ${t('words').replace(/^\S+ /, '')}</h1><div class="card"><h2>${t('s2')}</h2>${langPills()}<h2>${t('s1')}</h2>${unitPills()}</div>
+  app.innerHTML = `${tabs('words')}<h1>${bookName(S.book)} · ${t('words').replace(/^\S+ /, '')}</h1><div class="card"><h2>${t('s1')}</h2>${unitPills()}<h2>${t('s2')}</h2>${langPills()}</div>
   <div class="card"><div class="tw"><table>${ws.map(w => `<tr><td class="mute">L${w.u}</td><td>${w.e}</td><td><b lang="de">${artHtml(w.de)}</b></td><td>${esc(w[S.lang])}</td><td><button type="button" class="say" data-wid="${w.id}" data-sayw="${esc(w.de.split(/,| \/ /)[0])}" aria-label="🔊">🔊</button></td></tr>`).join('')}</table></div></div>`;
   bindPick(() => words(), () => { });
 }
@@ -781,7 +789,7 @@ function quiz() {
   const q = QZ.qs[QZ.i], o = QZ.o, to = q.dir.split('-')[1], g = q.dir == 'g';
   app.innerHTML = `<div class="card" style="text-align:center"><div class="mute row" style="justify-content:space-between"><span>${QZ.i + 1} / ${QZ.qs.length}</span><span id="qzT">⏱ ${mmss(Math.round((QZ.ms || 0) / 1000))}</span></div><div class="bar"><i style="width:${QZ.i / QZ.qs.length * 100}%"></i></div>
   <div style="font-size:3rem;margin-top:14px">${q.emoji}</div><div class="${g ? 'qg' : ''}" style="font-size:${g ? '1.35rem' : '1.6rem'};margin:8px 0 18px" lang="${g ? 'de' : ''}">${g ? esc(q.q).replace('___', '<span class="gap">___</span>') : q.dir.startsWith('de-') ? artHtml(q.q) + ` <button type="button" class="say"${typeof q.id == 'number' ? ` data-wid="${q.id}"` : ''} data-sayw="${esc(String(q.q).split(/,| \/ /)[0])}" aria-label="🔊">🔊</button>` : esc(q.q)}</div><div class="mute">${g ? t('gHint') : to == 'de' ? t('findDe') : t('findTr')}</div>
-  ${q.opts ? `<div class="opts" id="opts">${q.opts.map(x => `<button class="alt">${to == 'de' ? artHtml(x) : esc(x)}</button>`).join('')}</div>` : `<form id="tf"><input type="text" id="ti" autocomplete="off" autocapitalize="off" placeholder="${t('typePh')}"><button>${t('check')}</button></form>${umBar()}`}
+  ${q.opts ? `<div class="opts" id="opts">${q.opts.map(x => `<button class="alt">${to == 'de' ? artHtml(x) : esc(x)}</button>`).join('')}</div>` : `<form id="tf"><input type="text" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false"${to == 'de' ? ' lang="de"' : ''} placeholder="${t('typePh')}"><button>${t('check')}</button></form>${to == 'de' ? umBar() : ''}`}
   <p id="fb" style="min-height:2em;font-size:1.1rem"></p><button id="next" style="display:none">${t('next')}</button></div>`;
   QZ.done = false; QZ.ts = Date.now();
   const answer = (g, ok, btn) => {
@@ -799,14 +807,14 @@ setInterval(() => { const el = document.getElementById('qzT'); if (el && QZ && Q
 async function next() {
   if (!QZ?.done || QZ.saving) return; QZ.ms = (QZ.ms || 0) + Math.min(Date.now() - QZ.ts, 180000); QZ.i++; if (QZ.i < QZ.qs.length) return quiz();
   QZ.saving = true; $('#next').disabled = true; $('#fb').textContent = t('saving');
-  const o = QZ.o, a = o.kind == 'grammar' ? { units: `${BMAP[o.book].level} · L${o.u}`, mode: 'grammar', direction: o.book } : o.kind == 'lesen' ? { units: `${lbName(o.book)} · L${o.u}`, mode: 'lesen', direction: o.book } : { units: BMAP[o.book].level + ': ' + [...o.units].sort((x, y) => x - y).join(','), mode: o.mode, direction: o.lang + ':' + o.dir };
+  const o = QZ.o, a = o.kind == 'grammar' ? { units: `${BMAP[o.book].level} · L${o.u}`, mode: 'grammar', direction: o.book } : o.kind == 'lesen' ? { units: `${lbName(o.book)} · L${o.u}`, mode: 'lesen', direction: o.book } : { units: bookTag(o.book) + ': ' + [...o.units].sort((x, y) => x - y).join(','), mode: o.mode, direction: o.lang + ':' + o.dir };
   Object.assign(a, { total: QZ.res.length, correct: QZ.res.filter(r => r.ok).length, answers: QZ.res, duration: Math.round((QZ.ms || 0) / 1000) });
   QZ = null; try { const s = await withBusy(DB.save(a)); Object.keys(LBC).forEach(k => delete LBC[k]); location.hash = '#/result/' + s.id } catch (e) { $('#fb').textContent = t('saveErr') + e.message }
 }
 function result(id) {
   const a = [...ATT, ...(ADM?.attempts || [])].find(x => String(x.id) == id); if (!a) return location.hash = '#/';
   const row = (x, c) => { if (x.d == 'g' || x.q != null) return `<tr><td lang="de">${esc(x.q)}</td>${c ? `<td class="bad">${esc(x.g) || '—'}</td>` : ''}<td class="${c ? 'ok' : ''}">${esc(x.a)}</td></tr>`; const w = WMAP[x.id] || LWMAP[x.id] || {}, [f, to] = (x.d || 'uz-de').split('-'); return `<tr><td>${w.e || ''} ${esc(w[f])}</td>${c ? `<td class="bad">${esc(x.g) || '—'}</td>` : ''}<td class="${c ? 'ok' : ''}">${esc(w[to])}</td></tr>` };
-  const gm = a.mode == 'grammar' && (a.units || '').match(/L(\d+)/), lm = a.mode == 'lesen' && (a.units || '').match(/L(\d+)$/), xm = ['artikel', 'saetze', 'hoeren'].includes(a.mode), again = gm ? `#/grammar/${a.direction}/${gm[1]}` : lm ? `#/lesen/${a.direction}/${lm[1]}` : xm ? '#/' + a.mode : '#/vocab';
+  const gm = a.mode == 'grammar' && (a.units || '').match(/L(\d+)/), lm = a.mode == 'lesen' && (a.units || '').match(/L(\d+)$/), xm = ['artikel', 'saetze', 'hoeren'].includes(a.mode), again = gm ? `#/grammar/${a.direction}/${gm[1]}` : lm ? `#/lesen/${a.direction}/${lm[1]}` : xm ? '#/' + a.mode : (bk => bk ? '#/vocab/' + bk.id : '#/vocab')(BOOKS.find(b => (a.units || '').startsWith(bookTag(b.id) + ':')));
   const wr = a.answers.filter(x => !x.ok), rt = a.answers.filter(x => x.ok);
   app.innerHTML = `<h1>${t('result')}: ${a.correct} / ${a.total} (${pct(a)}%)${a.points != null ? ` <span class="ptag">⭐ ${t('ptsPlus', { n: fmtN(a.points) })}</span>` : ''}</h1><p><a class="btn" href="${again}">${t('newTest')}</a> ${wr.length && !gm && !lm && !xm ? `<a class="btn alt" href="#/mistakes">${t('reviewM')}</a>` : ''}</p>
   ${wr.length ? `<div class="card"><h2 class="bad">${t('mistakes')} (${wr.length})</h2><div class="tw"><table><tr><th>${t('qCol')}</th><th>${t('yourA')}</th><th>${t('corrA')}</th></tr>${wr.map(x => row(x, 1)).join('')}</table></div></div>` : `<div class="card">${t('allRight')}</div>`}
@@ -1065,11 +1073,11 @@ const lvUnits = lv => [...new Set(BOOKS.filter(b => !b.soon && lv.includes(b.lev
 function liveQuestions(s0) {
   const s = lvNorm(s0), U = new Set(s.units), inU = u => !U.size || U.has(+u), G = { vocab: [], grammar: [], lesen: [], saetze: [], artikel: [], hoeren: [] };
   const mb = BOOKS.filter(b => !b.soon && s.lv.includes(b.level)), lbs = LB.filter(b => !b.soon && s.lv.includes(b.level));
-  if (s.types.includes('vocab')) mb.forEach(b => { const all = bookWords(b.id), ws = all.filter(w => inU(w.u)); ws.forEach(w => G.vocab.push({ k: 'v', w, pool: ws.length >= 4 ? ws : all, bw: all })) });
+  if (s.types.includes('vocab')) { const seen = new Set(); mb.forEach(b => { const all = bookWords(b.id), ws = all.filter(w => inU(w.u)); ws.forEach(w => { const k = w.de.toLowerCase(); if (seen.has(k)) return; seen.add(k); G.vocab.push({ k: 'v', w, pool: ws.length >= 4 ? ws : all, bw: all }) }) }) }   // ikki darslikdagi bir xil so'z bir marta
   if (s.types.includes('lesen')) lbs.forEach(b => LLS(b.id).forEach(l => { const ws = lWords(b.id, l.u); ws.forEach(w => G.lesen.push({ k: 'v', w, pool: ws, bw: ws })) }));
   if (s.types.includes('grammar')) mb.forEach(b => gLessons(b.id).filter(l => inU(l.u)).forEach(l => l.mc.forEach(m => G.grammar.push({ k: 'g', m }))));
   const mbi = new Set(mb.map(b => b.id));
-  if (s.types.includes('artikel')) WORDS.forEach(w => { const n = nounOf(w); if (n && n.only != 'Pl' && mbi.has(bookOf(w)) && inU(w.u)) G.artikel.push({ k: 'a', n }) });
+  if (s.types.includes('artikel')) { artWords(''); const seen = new Set(); WORDS.forEach(w => { const n = nounOf(w); if (n && n.only != 'Pl' && !ARTAMB.has(n.noun) && !seen.has(n.noun) && mbi.has(bookOf(w)) && inU(w.u)) { seen.add(n.noun); G.artikel.push({ k: 'a', n }) } }) }
   if (s.types.includes('saetze')) SZL.forEach(x => { if (mbi.has(x.lv) && inU(x.u)) G.saetze.push({ k: 's', x }) });
   if (s.types.includes('hoeren')) HRL.forEach(h => { if (mbi.has(h.lv) && h.d <= 2) h.q.forEach(q => { if (q.t == 'mc') G.hoeren.push({ k: 'h', h, q }) }) });
   // bo'limlar navbatma-navbat olinadi: lug'at ko'p bo'lsa ham grammatika va lesen savollari chetda qolmasin
@@ -1378,19 +1386,37 @@ async function loadAdm() {
   ADM = { profiles: p.data, attempts: (a.data || []).filter(x => x.mode != 'bonus') };
 }
 const byUser = () => { const g = {}; ADM.attempts.forEach(a => (g[a.user_id] || (g[a.user_id] = [])).push(a)); return g };
+// Admin: foydalanuvchilar ro'yxati — qidiruv, saralash, filtr va betlar (har betda UL_N ta). Holat UL da saqlanadi:
+// foydalanuvchi sahifasidan orqaga qaytilganda o'sha bet ochiladi.
+const UL = { q: '', sort: 'act', f: 'all', pg: 0 }, UL_N = 20;
+function uList(rows) {
+  const now = Date.now(), q = UL.q.trim().toLowerCase(), t0 = new Date(); t0.setHours(0, 0, 0, 0);
+  let xs = rows.filter(r => (!q || r.p.username.includes(q)) && (UL.f == 'all' || UL.f == 'on' && now - new Date(r.p.last_active) < 180000 || UL.f == 'day' && new Date(r.p.last_active) >= t0 || UL.f == 'blk' && r.p.blocked || UL.f == 'adm' && r.p.role == 'admin'));
+  const T = x => new Date(x || 0).getTime();
+  xs.sort(UL.sort == 'new' ? (a, b) => T(b.p.created) - T(a.p.created) : UL.sort == 'old' ? (a, b) => T(a.p.created) - T(b.p.created) : UL.sort == 'tests' ? (a, b) => b.sm.tests - a.sm.tests || T(b.p.last_active) - T(a.p.last_active) : UL.sort == 'name' ? (a, b) => a.p.username.localeCompare(b.p.username) : (a, b) => T(b.p.last_active) - T(a.p.last_active));
+  const pages = Math.max(1, Math.ceil(xs.length / UL_N)); UL.pg = Math.min(Math.max(0, UL.pg), pages - 1);
+  const from = UL.pg * UL_N, part = xs.slice(from, from + UL_N);
+  const pb = (i, l = i + 1) => `<button type="button" class="pill sm${i == UL.pg ? ' on' : ''}" data-pg="${i}"${i == UL.pg ? ' aria-current="page"' : ''}>${l}</button>`;
+  const nums = [...new Set([0, UL.pg - 2, UL.pg - 1, UL.pg, UL.pg + 1, UL.pg + 2, pages - 1])].filter(i => i >= 0 && i < pages).sort((a, b) => a - b);
+  const pager = pages < 2 ? '' : `<nav class="pager" aria-label="Betlar">${UL.pg ? `<button type="button" class="pill sm" data-pg="${UL.pg - 1}" aria-label="Oldingi bet">‹</button>` : ''}${nums.map((i, k) => (k && i - nums[k - 1] > 1 ? '<span class="mute">…</span>' : '') + pb(i)).join('')}${UL.pg < pages - 1 ? `<button type="button" class="pill sm" data-pg="${UL.pg + 1}" aria-label="Keyingi bet">›</button>` : ''}</nav>`;
+  $('#uList').innerHTML = `<p class="mute" style="font-size:.88rem;margin:8px 0">${xs.length ? `${from + 1}–${from + part.length} / ${xs.length} ta` : 'Hech kim topilmadi'}</p>
+  <div style="overflow-x:auto"><table id="ut"><tr><th>Login</th><th>Oxirgi faollik</th><th>Ro'yxatdan o'tgan</th><th>Test</th><th>Vaqt</th><th>Aniqlik</th><th>Xato</th><th></th></tr>
+  ${part.map(({ p, sm, sec }) => `<tr><td>${onDot(p.last_active)}<a href="#/admin/user/${p.id}" style="color:var(--ink)">${nameHtml(p)}</a>${p.blocked ? '<span class="tag" style="background:var(--bad)">bloklangan</span>' : ''}</td><td>${ago(p.last_active)}</td><td>${fmtD(p.created)}</td><td>${sm.tests}</td><td>${dur(sec)}</td><td>${sm.acc}%</td><td>${sm.mistakes}</td><td style="white-space:nowrap"><a href="#/u/${encodeURIComponent(p.username)}">Profil</a> · <a href="#/admin/user/${p.id}">Statistika</a></td></tr>`).join('')}</table></div>${pager}`;
+}
 async function admin() {
   if (!ADMIN) return location.hash = '#/';
   app.innerHTML = '<p class="mute">Yuklanmoqda…</p>';
   try { await withBusy(loadAdm()) } catch (e) { return app.innerHTML = `<div class="card bad">Xato: ${esc(e.message)}. profiles.sql ishga tushirilganmi?</div>` }
   const g = byUser(), all = summary(ADM.attempts), now = Date.now();
   const on = ADM.profiles.filter(p => now - new Date(p.last_active) < 180000).length;
-  const list = ADM.profiles.slice().sort((a, b) => new Date(b.last_active) - new Date(a.last_active));
+  const rows = ADM.profiles.map(p => { const at = g[p.id] || []; return { p, at, sm: summary(at), sec: totalSec(at) } });
   const st0 = await withBusy(SB.from('site_settings').select('key,value').in('key', ['support_telegram', 'report_telegram'])), stv = Object.fromEntries((st0.data || []).map(x => [x.key, x.value]));
   const ur = await SB.rpc('unread_count'), un = ur.error ? 0 : +ur.data;
   app.innerHTML = `<h1>Admin panel</h1><p class="row" style="gap:8px"><a class="btn" href="#/msg">🛟 Yordam so'rovlari${un ? ` <span class="nbadge">${un}</span>` : ''}</a><a class="btn alt" href="#/admin/msgs">💬 Barcha xabarlar</a></p><div class="tiles">${tile(ADM.profiles.length, 'foydalanuvchi')}${tile(on, 'hozir onlayn')}${tile(all.tests, 'test')}${tile(dur(totalSec(ADM.attempts)), "umumiy vaqt")}${tile(all.acc + '%', "o'rtacha aniqlik")}${tile(ADM.profiles.filter(p => p.blocked).length, 'bloklangan')}</div>
-  <div class="card"><h2>Foydalanuvchilar</h2><input type="text" id="q" placeholder="🔎 Login bo'yicha qidirish" style="max-width:320px">
-  <div style="overflow-x:auto"><table id="ut"><tr><th>Login</th><th>Oxirgi faollik</th><th>Ro'yxatdan o'tgan</th><th>Test</th><th>Vaqt</th><th>Aniqlik</th><th>Xato</th><th></th></tr>
-  ${list.map(p => { const at = g[p.id] || [], sm = summary(at); return `<tr data-n="${esc(p.username)}"><td>${onDot(p.last_active)}<a href="#/admin/user/${p.id}" style="color:var(--ink)">${nameHtml(p)}</a>${p.blocked ? '<span class="tag" style="background:var(--bad)">bloklangan</span>' : ''}</td><td>${ago(p.last_active)}</td><td>${fmtD(p.created)}</td><td>${sm.tests}</td><td>${dur(totalSec(at))}</td><td>${sm.acc}%</td><td>${sm.mistakes}</td><td style="white-space:nowrap"><a href="#/u/${encodeURIComponent(p.username)}">Profil</a> · <a href="#/admin/user/${p.id}">Statistika</a></td></tr>` }).join('')}</table></div></div>
+  <div class="card" id="uCard"><h2>Foydalanuvchilar</h2><div class="row ufl"><input type="text" id="q" placeholder="🔎 Login bo'yicha qidirish" value="${esc(UL.q)}">
+  <select id="uSort" aria-label="Saralash">${[['act', 'Oxirgi faollik'], ['new', "Yangi ro'yxatdan o'tganlar"], ['old', "Eski ro'yxatdan o'tganlar"], ['tests', "Eng ko'p test"], ['name', 'Login (A–Z)']].map(([k, l]) => `<option value="${k}"${UL.sort == k ? ' selected' : ''}>${l}</option>`).join('')}</select>
+  <select id="uFlt" aria-label="Filtr">${[['all', 'Hammasi'], ['on', 'Hozir onlayn'], ['day', 'Bugun faol'], ['blk', 'Bloklanganlar'], ['adm', 'Adminlar']].map(([k, l]) => `<option value="${k}"${UL.f == k ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
+  <div id="uList"></div></div>
   <div class="card"><h2>Sozlamalar</h2><label>"Parolni unutdingizmi?" tugmasi uchun Telegram manzili<input type="text" id="sTg" placeholder="https://t.me/username yoki @username" value="${esc(stv.support_telegram || '')}"></label>
   <label>"🐞 Xatolik haqida xabar" uchun Telegram manzili <small class="mute">(bo'sh qolsa, yuqoridagisi ishlatiladi)</small><input type="text" id="sRp" placeholder="https://t.me/username yoki @username" value="${esc(stv.report_telegram || '')}"></label>
   <p class="row" style="gap:10px"><button id="sSave">Saqlash</button><span id="sMsg"></span></p></div>
@@ -1399,7 +1425,12 @@ async function admin() {
   <label>Xabar matni <small class="mute">(&lt;b&gt;qalin&lt;/b&gt;, &lt;i&gt;qiya&lt;/i&gt; ishlatsa bo'ladi)</small><textarea id="bcTxt" rows="5" maxlength="4000" placeholder="🎉 Bot yangilandi! ..."></textarea></label>
   <p class="row" style="gap:10px"><button type="button" class="alt" id="bcTest">🧪 O'zimga sinash</button><button type="button" id="bcAll">📣 Hammaga yuborish</button></p>
   <div class="bar" id="bcBar" hidden><i style="width:0%"></i></div><p id="bcMsg" style="margin:6px 0 0"></p></div>`;
-  $('#q').oninput = e => { const v = e.target.value.trim().toLowerCase(); document.querySelectorAll('#ut tr[data-n]').forEach(r => r.hidden = v && !r.dataset.n.includes(v)) };
+  const draw = () => uList(rows);
+  $('#q').oninput = e => { UL.q = e.target.value; UL.pg = 0; draw() };
+  $('#uSort').onchange = e => { UL.sort = e.target.value; UL.pg = 0; draw() };
+  $('#uFlt').onchange = e => { UL.f = e.target.value; UL.pg = 0; draw() };
+  $('#uList').onclick = e => { const b = e.target.closest('[data-pg]'); if (!b) return; UL.pg = +b.dataset.pg; draw(); $('#uCard').scrollIntoView({ block: 'start', behavior: 'smooth' }) };
+  draw();
   bindBroadcast();
   $('#sSave').onclick = async () => {
     const fix = v => { v = v.trim(); return /^@?[A-Za-z0-9_]{5,32}$/.test(v) ? 'https://t.me/' + v.replace('@', '') : v };
@@ -1422,7 +1453,7 @@ const kindOf = a => a.mode == 'grammar' ? 'Grammatika testi' : a.mode == 'lesen'
 function bindBroadcast() {
   const tok = $('#bcTok'), txt = $('#bcTxt'), msg = (h, c = '') => { $('#bcMsg').className = c; $('#bcMsg').innerHTML = h };
   try { tok.value = sessionStorage.getItem('mz_bctok') || '' } catch { } tok.oninput = () => { try { sessionStorage.setItem('mz_bctok', tok.value.trim()) } catch { } };
-  SB.rpc('tg_stats').then(r => { if (!r.error && $('#bcN')) $('#bcN').textContent = `Ro'yxatda: ${r.data.active} kishi` + (r.data.blocked ? ` (${r.data.blocked} tasi botni bloklagan)` : '') + '.'; else if (r.error && $('#bcN')) $('#bcN').textContent = '⚠️ tg.sql hali ishga tushirilmagan.' });
+  SB.rpc('tg_stats').then(r => { if (!r.error && r.data && $('#bcN')) $('#bcN').textContent = `Ro'yxatda: ${r.data.active} kishi` + (r.data.blocked ? ` (${r.data.blocked} tasi botni bloklagan)` : '') + '.'; else if (r.error && $('#bcN')) $('#bcN').textContent = '⚠️ tg.sql hali ishga tushirilmagan.' });
   const send = async (id, text) => { const body = new URLSearchParams({ chat_id: id, text, parse_mode: 'HTML', disable_web_page_preview: 'true' });
     try { const r = await fetch(`https://api.telegram.org/bot${tok.value.trim()}/sendMessage`, { method: 'POST', body }); const j = await r.json(); return j.ok ? 'ok' : (j.error_code == 403 ? 'blocked' : j.error_code == 401 || j.error_code == 404 ? 'token' : j.error_code == 400 && /parse/i.test(j.description) ? 'html' : j.error_code == 429 ? 'wait:' + ((j.parameters && j.parameters.retry_after) || 3) : 'err:' + j.description) }
     catch { return 'net' } };
@@ -1518,7 +1549,13 @@ function nounOf(w) {
   return w._n = m ? { art: m[1], noun: m[2].trim(), only: m[3] || '', pl: (m[4] || '').trim() } : null;
 }
 const artHtml = s => esc(s).replace(/(^|\/ |\()(der|die|das)\b/g, (x, p, a) => `${p}<span class="a-${a}">${a}</span>`);
-const artWords = lv => WORDS.filter(w => { const n = nounOf(w); return n && n.only != 'Pl' && (!lv || bookOf(w) == lv) });
+// Bir xil ot bir necha darslikda takrorlanadi — o'yinda bir marta chiqadi. Ikki artiklli otlar (der/die Bekannte) o'yinga kirmaydi.
+let ARTAMB = null;
+const artWords = lv => {
+  if (!ARTAMB) { const m = {}; WORDS.forEach(w => { const n = nounOf(w); if (n) (m[n.noun] = m[n.noun] || new Set()).add(n.art) }); ARTAMB = new Set(Object.keys(m).filter(k => m[k].size > 1)) }
+  const seen = new Set();
+  return WORDS.filter(w => { const n = nounOf(w); if (!n || n.only == 'Pl' || ARTAMB.has(n.noun) || (lv && bookOf(w) != lv) || seen.has(n.noun)) return false; seen.add(n.noun); return true });
+};
 // ko'plik: lug'atdagi belgi (masalan "-n", "-e") o'zgarishsiz ko'rsatiladi — umlaut (Arzt → Ärzte) lug'atda yozilmagan, shuning uchun
 // to'liq shaklni o'zimiz yasamaymiz. To'liq shakl Wiktionary'dan kelsa, o'sha ko'rsatiladi (wordInfo).
 function plText(n) {
@@ -1590,7 +1627,7 @@ function artikelHome() {
   const n = artWords(o.lv).length;
   app.innerHTML = `<h1>🎯 Der · Die · Das</h1><p class="mute">${t('artSubL')}</p>
   <div class="card art-legend"><span class="a-der">der</span> ${t('artM')} · <span class="a-die">die</span> ${t('artF')} · <span class="a-das">das</span> ${t('artN')}</div>
-  <div class="card"><h2>${t('artLv')}</h2><div class="row">${P2('lv', '', t('all'))}${BOOKS.filter(b => !b.soon).map(b => P2('lv', b.id, b.level)).join('')}</div>
+  <div class="card"><h2>${t('artLv')}</h2><div class="row">${P2('lv', '', t('all'))}${BOOKS.filter(b => !b.soon).map(b => P2('lv', b.id, bookName(b.id))).join('')}</div>
   <h2>${t('artMode')}</h2><div class="qtg">${M('blitz', '⏱', t('artBlitz'), t('artBlitzD'))}${M('lives', '❤️', t('artLives'), t('artLivesD'))}${M('calm', '📝', t('artCalm'), t('artCalmD'))}</div>
   <p class="row"><button type="button" class="pill${o.tr ? ' on' : ''}" data-ao="tr" data-v="${o.tr ? '' : '1'}">${t('artShowTr')}</button></p>
   <p class="row" style="justify-content:space-between"><span class="mute">${t('artN2', { n })}</span><button type="button" id="artGo">${t('start')}</button></p></div>`;
@@ -1615,7 +1652,7 @@ function artPlay() {
     if (ok) { A.combo++; A.score += 1 } else { A.combo = 0; if (A.o.mode == 'lives') A.lives-- }
     document.querySelectorAll('.art-b').forEach(b => { b.disabled = true; if (b.dataset.a == n.art) b.classList.add('right'); else if (b.dataset.a == a) b.classList.add('wrong') });
     $('#artFb').innerHTML = ok ? `<span class="ok">✓</span> ${artHtml(n.art + ' ' + n.noun)}` : `<span class="bad">✗</span> ${artHtml(n.art + ' ' + n.noun)}`;
-    setTimeout(() => { A.lock = false; A.i++; if (artOver()) return artEnd(); if (location.hash == '#/artikel/play') artPlay() }, ok ? 450 : 1300);
+    setTimeout(() => { if (ART !== A) return; A.lock = false; A.i++; if (artOver()) return artEnd(); if (location.hash == '#/artikel/play') artPlay() }, ok ? 450 : 1300);
   };
   document.querySelectorAll('.art-b').forEach(b => b.onclick = () => pick(b.dataset.a));
   document.onkeydown = e => { if (location.hash != '#/artikel/play') return document.onkeydown = null; const k = { 1: 'der', 2: 'die', 3: 'das' }[e.key]; if (k) pick(k) };
@@ -1627,7 +1664,7 @@ async function artEnd() {
   const A = ART; if (!A || A.saving) return; A.saving = true; clearInterval(A.tm); document.onkeydown = null;
   if (!A.res.length) { ART = null; return location.hash = '#/artikel' }
   const k = 'mz_artbest_' + ME + '_' + A.o.mode; if (A.score > artBest(A.o.mode)) localStorage.setItem(k, A.score);
-  const a = { units: (A.o.lv ? BMAP[A.o.lv].level : 'A1') + ' · Der·Die·Das', mode: 'artikel', direction: A.o.mode, total: A.res.length, correct: A.res.filter(r => r.ok).length, answers: A.res, duration: Math.round((Date.now() - A.t0) / 1000) };
+  const a = { units: (A.o.lv ? bookTag(A.o.lv) : 'A1') + ' · Der·Die·Das', mode: 'artikel', direction: A.o.mode, total: A.res.length, correct: A.res.filter(r => r.ok).length, answers: A.res, duration: Math.round((Date.now() - A.t0) / 1000) };
   ART = null; try { const s = await withBusy(DB.save(a)); Object.keys(LBC).forEach(x => delete LBC[x]); location.hash = '#/result/' + s.id } catch (e) { toast(t('saveErr') + e.message); location.hash = '#/artikel' }
 }
 
@@ -1811,12 +1848,12 @@ function hrPlay() {
   <div class="sz-foot"><span class="mute" style="font-size:.85rem">🎧 ${t('hrPhonesS')}</span><span class="row" style="gap:8px"><button type="button" class="alt" id="hrEnd">${t('szFinish')}</button><button type="button" id="hrNext" disabled>${t('next')}</button></span></div></div>`;
   if (HRA) { HRA.pause(); HRA = null }
   const au = HRA = new Audio(`audio/h/${h.id}.mp3?v=1`), pl = $('#hrPl'), pr = $('#hrPr');
-  const ui = () => { pl.classList.toggle('on', !au.paused); pl.innerHTML = au.paused ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>'; const left = max ? max - plays : null;
+  const ui = () => { if (!pl.isConnected) return; pl.classList.toggle('on', !au.paused); pl.innerHTML = au.paused ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>'; const left = max ? max - plays : null;
     $('#hrLeft').textContent = Z.answered ? t('hrUnl') : max ? (left > 0 || !au.paused ? t('hrLeft', { n: Math.max(left, 0) }) : t('hrNoLeft')) : t('hrUnl'); pl.disabled = !Z.answered && max && left <= 0 && au.paused };
   const play = () => { if (!au.paused) { au.pause(); return ui() } if (!Z.answered && max && plays >= max) return; if (au.ended || au.currentTime == 0) { au.currentTime = 0; plays++ } au.play().catch(() => { }); ui() };
-  au.ontimeupdate = () => { pr.style.width = (au.duration ? 100 * au.currentTime / au.duration : 0) + '%' };
+  au.ontimeupdate = () => { if (pr.isConnected) pr.style.width = (au.duration ? 100 * au.currentTime / au.duration : 0) + '%' };
   au.onended = () => { au.currentTime = 0; pr.style.width = '0%'; ui() }; au.onpause = ui; au.onplay = ui;
-  au.onerror = () => { $('#hrLeft').textContent = t('hrAudioErr') };
+  au.onerror = () => { if ($('#hrLeft')) $('#hrLeft').textContent = t('hrAudioErr') };
   pl.onclick = play; Z.answered = false;
   setTimeout(() => { if (HRA === au && location.hash == '#/hoeren/play') play() }, 350);
   const left = new Set(qs.map((_, j) => j));
@@ -2101,7 +2138,7 @@ async function tgCard(box) {
 }
 
 function route() {
-  const [, r, p, q, q2] = (location.hash || '#/').split('/'); app.onclick = null; clearInterval(MSGT); if (HRA && r != 'hoeren') { HRA.pause(); HRA = null } closeModal(); $('#main').classList.toggle('wide', !ME || (r == 'live' && !!p)); nav(); window.scrollTo(0, 0);
+  const [, r, p, q, q2] = (location.hash || '#/').split('/'); app.onclick = null; clearInterval(MSGT); if (HRA && r != 'hoeren') { HRA.pause(); HRA = null } if (ART && !ART.saving && !(r == 'artikel' && p == 'play')) { clearInterval(ART.tm); document.onkeydown = null; ART = null } closeModal(); $('#main').classList.toggle('wide', !ME || (r == 'live' && !!p)); nav(); window.scrollTo(0, 0);
   invListen(); if (r == 'reset') { tgBack(); return resetPage(p) } if (!ME) { crumb(null); tgBack(); try { if (r && r != 'login' && r != 'register') sessionStorage.setItem('mz_next', location.hash) } catch { } return authView(r == 'register') }
   setTimeout(() => { roomBar(); tgBack() }, 0);
   const par = { vocab: p ? (q == 'm' ? '#/vocab/' + p : '#/vocab') : '#/', words: '#/vocab/' + (p || S.book), grammar: q ? '#/grammar/' + p : p ? '#/grammar' : '#/',

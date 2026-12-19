@@ -1,6 +1,7 @@
 <!doctype html><html lang="uz"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>diePerspektive — Menschen A1.1</title>
-<link rel="icon" href="assets/logo.png">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>diePerspektive — nemis tilini o'rganing</title>
+<link rel="icon" href="assets/logo-s.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://vgejkqblgeolqspevods.supabase.co" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Serif:wght@500;600&display=swap" rel="stylesheet">
 <script>(function(){var h=location.hash+location.search;if(/tgWebApp/.test(h)||window.TelegramWebviewProxy||(function(){try{return sessionStorage.getItem('__telegram__initParams')}catch(e){}})()||(window.parent!==window&&/tgWebApp/.test(document.referrer+h))){document.write('<script src="https://telegram.org/js/telegram-web-app.js?59"><\/script>')}})()</script>
@@ -9,7 +10,7 @@
 :root{--acc:#d4443c;--glow:rgba(212,68,60,.22);--page:#f6f3ee;--field:#fff;--bg:rgba(34,35,43,.045);--card:rgba(255,255,255,.94);--solid:#ffffff;--ink:#22232b;--mute:#6d6b72;--line:rgba(34,35,43,.10);--sage:var(--acc);--on-acc:#fff;--slate:#3a3b45;--ok:#2f8a57;--bad:#c9362e;--shadow:0 12px 30px -20px rgba(60,45,30,.35),0 1px 3px rgba(60,45,30,.08)}
 [data-theme=dark]{--acc:#e0524a;--glow:rgba(224,82,74,.25);--page:#16171d;--field:rgba(255,255,255,.05);--bg:rgba(255,255,255,.05);--card:rgba(31,32,41,.93);--solid:#1f2029;--ink:#ecebef;--mute:#9d9ca6;--line:rgba(255,255,255,.08);--on-acc:#fff;--slate:#d8d7de;--ok:#5ccf8f;--bad:#ff7a70;--shadow:0 16px 36px -20px rgba(0,0,0,.8),0 1px 3px rgba(0,0,0,.3)}
 html{background:var(--page);color-scheme:light}[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:transparent;color:var(--ink);font:15.5px/1.6 'DM Sans',system-ui,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}picture{display:contents}body{margin:0;background:transparent;color:var(--ink);font:15.5px/1.6 'DM Sans',system-ui,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
 h1,h2,h3,.btn,button,.pill,.tile b,.hc b,.qt b{font-family:'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.01em}
 h1{font-weight:700;letter-spacing:-.02em}
 main{max-width:900px;margin:0 auto;padding:16px 16px 96px}main.wide{max-width:1080px}
@@ -49,6 +50,8 @@ label{display:block;margin:6px 0}.grid{display:grid;grid-template-columns:repeat
 .back{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 16px 8px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink)!important;text-decoration:none;font:600 .95rem 'Plus Jakarta Sans',sans-serif;box-shadow:var(--shadow)}
 .back:hover{border-color:var(--sage)}.back span{font-size:1.15rem;line-height:1}
 /* foydalanuvchi menyusi */
+#langCyc,.um-menu .um-sm{display:none}
+@media(max-width:560px){nav .seg,nav.in #tgTheme,nav.in #tgFx{display:none}#langCyc{display:inline-flex;min-width:38px;justify-content:center}.um-menu .um-sm{display:block}.um-btn{max-width:42vw}}
 .um{position:relative}.um-btn{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:500 .95rem 'DM Sans',sans-serif;display:inline-flex;align-items:center;gap:4px;max-width:58vw}
 .um-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .um-menu{position:fixed;top:60px;left:8px;width:240px;max-height:calc(100vh - 80px);overflow:auto;background:var(--solid);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 18px 40px -16px rgba(0,0,0,.45);z-index:40;display:flex;flex-direction:column}
@@ -267,8 +270,8 @@ html.tg #crumb{display:none}html.tg main{padding-top:12px}
 .lbhow{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;font-size:.9rem}.lbhow summary{cursor:pointer;font-weight:600}.lbhow ul{margin:8px 0 0;padding-left:20px;line-height:1.6}
 .bar2{position:relative}.bar2 i{position:absolute;left:0;top:0}.bar2 i.sn{opacity:.35}
 .tile small{font-size:.6em;color:var(--mute);font-weight:500}
-.prof-head{align-items:flex-start}.ph-main{min-width:0;flex:1}.ph-sub{font-size:.92rem;margin-top:4px}.ph-bio{margin:.6em 0 0;white-space:pre-wrap}.ph-since{font-size:.82rem;margin-top:8px}
-.ph-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;justify-content:flex-end}.ph-acts .btn,.ph-acts button{margin:0}
+.prof-head{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;column-gap:20px;row-gap:14px}.prof-head>.ph-acts{grid-column:1/-1;justify-content:flex-start}.ph-main{min-width:0}.ph-main h1{overflow-wrap:anywhere;line-height:1.25}.ph-sub{font-size:.92rem;margin-top:4px}.ph-bio{margin:.6em 0 0;white-space:pre-wrap}.ph-since{font-size:.82rem;margin-top:8px}
+.ph-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;justify-content:flex-end}.ph-acts .btn,.ph-acts button{margin:0}
 .secs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .sec{display:flex;flex-direction:column;gap:3px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
 .sec .se{font-size:1.5rem;line-height:1}.sec b{font-family:'Noto Serif',Georgia,serif;font-size:1.15rem;font-weight:500}.sec strong{font-size:1rem}.sec small{font-size:.82rem}
@@ -281,7 +284,8 @@ img.mav{object-fit:cover;padding:0}.fr-acts{display:flex;gap:6px;flex-wrap:wrap;
 .nfr{text-decoration:none;position:relative}.nfr .nbadge{margin-left:4px}
 .chk{display:flex;gap:8px;align-items:center;cursor:pointer}.chk input{width:auto;margin:0}
 .rs-card{max-width:520px;margin:3vh auto}.rs-card ol{padding-left:20px;line-height:1.6;margin:6px 0 12px}
-@media(max-width:760px){.nfr .nlbl{display:none}.ph-acts{justify-content:flex-start;width:100%}.fr-row{flex-wrap:wrap}.fr-acts{width:100%;justify-content:flex-start;padding-left:50px}}
+@media(max-width:520px){.prof-head .avatar{width:68px;height:68px;font-size:1.7rem}}
+@media(max-width:760px){.nfr .nlbl{display:none}.prof-head{column-gap:14px}.ph-acts .btn,.ph-acts button{flex:1 1 auto}.fr-row{flex-wrap:wrap}.fr-acts{width:100%;justify-content:flex-start;padding-left:50px}}
 .tiles.ptiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px}.ptiles .tile{margin:0;min-width:0}
 .cmp .fr-row{flex-wrap:wrap}.cmp .fr-who{flex:1 1 100%}.cmp .fr-acts{width:100%;justify-content:flex-start;padding-left:50px}
 .nfr.on .nbadge{background:#fff;color:var(--acc)}
@@ -349,11 +353,19 @@ img.mav{object-fit:cover;padding:0}.fr-acts{display:flex;gap:6px;flex-wrap:wrap;
 @media(max-width:760px){.dl-wrap{grid-template-columns:1fr}}
 .kw-w{font-family:'Noto Serif',serif;font-size:1.6rem;margin:8px 0 2px;line-height:1.25}.kw-tr{font-weight:600;margin-bottom:10px}
 .kw-ex{border-top:1px solid var(--line);padding-top:10px;font-size:.95rem}
+
+/* --- admin: foydalanuvchilar ro'yxati --- */
+.ufl{gap:8px;flex-wrap:wrap}.ufl input{flex:1 1 220px;max-width:320px;margin:0}.ufl select{width:auto;margin:0}
+#uCard{scroll-margin-top:90px}#ut td,#ut th{white-space:nowrap}#ut td:first-child{max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.pager{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin-top:12px}.pager .pill{min-width:38px;justify-content:center}
+/* telefon: nav bitta qatorda (oxirida turishi kerak — yuqoridagi 760px qoidalarini bosadi) */
+@media(max-width:400px){nav .logo{height:24px}nav{gap:5px}.um-btn{max-width:30vw;padding:5px 9px;font-size:.9rem}nav .nfr{padding:3px 6px}nav .sp{min-width:0}}
+@media(max-width:340px){nav .logo{height:20px}nav .nfr{display:none}}
 </style></head><body>
 <nav id="nav"></nav><main id="main"><div id="crumb"></div><div id="app"></div><footer id="foot"></footer></main>
 <div class="um-menu" id="umMenu" role="menu" hidden></div>
 <div id="loader" role="status" aria-live="polite"><div class="ld-card"><div class="ld-de" lang="de">Moment …</div><div class="ld-bar"><i></i></div><small id="ldTxt">Yuklanmoqda…</small><small id="ldSlow" class="ld-slow" hidden></small></div></div>
-<script src="bg.js"></script>
-<script src="config.js"></script><script src="vocab.js"></script><script src="grammar.js"></script><script src="saetze.js?v=1"></script><script src="hoeren.js?v=1"></script><script src="lesen.js"></script>
+<script src="bg.js?v=20261219"></script>
+<script src="config.js?v=20261219"></script><script src="vocab.js?v=20261219"></script><script src="grammar.js?v=20261219"></script><script src="saetze.js?v=20261219"></script><script src="hoeren.js?v=20261219"></script><script src="lesen.js?v=20261219"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-<script src="app.js"></script></body></html>
+<script src="app.js?v=20261219"></script></body></html>

@@ -214,3 +214,19 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 | **Kun so'zi** | app.js `dayWord/dayExample/kwCard`, bot `word()` | Toshkent sanasidan FNV-hash bilan so'z + `saetze.js` dan misol. Bot 08:00 da (pg_cron `tg-word`, 03:00 UTC) audio bilan yuboradi (`tg_word_targets`). **Sayt va botdagi funksiyalar bir xil bo'lishi kerak** |
 | **Arena** | `live.sql` | `types` ga `saetze`, `artikel`, `hoeren` qo'shildi |
 | **Reyting** | `ball.sql` | Tablar: Umumiy, Wortschatz, Grammatik, Lesen, Sätze, Hören, Artikel, Arena. Bo'lim koeffitsiyenti: artikel 0.5, saetze 1.2, hoeren 1.4 (⭐⭐ ×1.3, ⭐⭐⭐ ×1.6) |
+
+## Momente A1 (2026-12-19)
+- `BOOKS`: `m1.1` (Momente A1.1, Lektion 1–12) va `m1.2` (Momente A1.2, Lektion 13–24), so'zlar `VOCAB` da id **810–2115**, `"b": "m1.1" | "m1.2"`. Manba: Bekzod yuborgan "Momente A1 Lernwortschatz" PDF'lari (4 tilli jadval). **Lektion 20 PDF'i yo'q edi** — kelganda oxiriga yangi id bilan `u: 20` qo'shing va `topics` ga 20 ni yozing.
+- Fokus Beruf bo'limlari oldingi lektionga qo'shilgan (15, 18, 21, 24) — mavzu nomida "· Fokus Beruf: ..." bor.
+- L1–12 PDF'larida ko'plik shakli yo'q (manbaning o'zida), L13–24 da bor (`der Anwalt, ¨-e`).
+- Bir darslik ichida takrorlangan so'z bir marta olingan. Menschen'da ham bor so'zlarning emoji va toifasi (`e`, `c`, `g`) o'shandan olingan, qolganiga emoji qo'lda qo'yilgan.
+- `vocab_units` (Supabase) ga 810–2115 qo'shilgan. Audio: `audio/w/810…2115.mp3` — Menschen'da bir xil talaffuzli so'z bo'lsa nusxa, aks holda `tools/build_w.py` usulida yasalgan.
+- Ikki darslikdagi bir xil so'z: Arena'da bir marta chiqadi (`liveQuestions`), Der·Die·Das o'yinida ham (`artWords`, ikki artiklli `der/die Bekannte` o'yinga kirmaydi — `ARTAMB`).
+- Test natijasi `units`: Menschen — `A1.1: 1,2` (eski format), boshqa darsliklar — `Momente A1.1: 1,2` (`bookTag`). "Yangi test" tugmasi shu prefiksdan darslikni topadi.
+
+## Keshlash va versiya (2026-12-19)
+- `index.html` dagi barcha mahalliy skriptlar `?v=YYYYMMDD` bilan ulanadi. **JS/vocab o'zgarsa, `v=` ni yangilang** — aks holda ba'zi brauzerlar 10 daqiqagacha eski `vocab.js` bilan yangi `app.js` ni aralashtirib yuklaydi.
+- Logotip: `assets/logo-s.webp` (+png zaxira), kirish rasmi `assets/hero.webp` (+jpg zaxira), `<picture>` bilan.
+- Telefonda (≤560px) nav bitta qatorda: tillar o'rniga bitta `#langCyc` tugmasi (UZ→RU→EN), kun/tun va qor tugmalari foydalanuvchi menyusida (`.um-sm`).
+- Admin → Foydalanuvchilar: qidiruv, saralash, filtr, har betda 20 ta (`UL`, `uList`).
+- `t()` biror tilda matn bo'lmasa o'zbekchasini ko'rsatadi (kalit nomini emas).
