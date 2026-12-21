@@ -295,6 +295,7 @@ Object.assign(T, {
   artWrongA: "So'z to'g'ri, lekin artikl xato:|Слово верное, но артикль неверный:|The word is right, but the article is wrong:", artMissA: "So'z to'g'ri, artiklni ham yozing:|Слово верное, допишите артикль:|The word is right, add the article:",
   instT: "Ilovani o'rnatish|Установить приложение|Install the app", instSub: "Bosh ekrandan bir bosishda oching, audio internetsiz ham ishlaydi|Открывайте с главного экрана, аудио работает без интернета|Open from your home screen; audio works offline",
   instBtn: "O'rnatish|Установить|Install", instIos: "Safari'da pastdagi <b>Ulashish</b> (□↑) tugmasini bosing va <b>«Bosh ekranga qo'shish»</b> ni tanlang.|В Safari нажмите <b>Поделиться</b> (□↑) внизу и выберите <b>«На экран „Домой“»</b>.|In Safari, tap <b>Share</b> (□↑) and choose <b>“Add to Home Screen”</b>.",
+  gRef: "Bu darsning grammatikasi {r} bilan bir xil — qoida va mashqlar umumiy.|Грамматика этого урока совпадает с {r} — правила и упражнения общие.|This lesson's grammar matches {r} — the rules and exercises are shared.",
   srsT: "Takrorlash|Повторение|Review", srsSub: "Har so'z o'z vaqtida qaytadi: yaxshi bilganlaringiz kamroq, qiynalganlaringiz tez-tez.|Каждое слово возвращается вовремя: знакомые реже, трудные чаще.|Each word comes back at the right time: known ones less often, hard ones more often.",
   srsDue: "Bugun takrorlash: {n} ta so'z|Сегодня повторить: {n} сл.|Due today: {n} words", srsNone: "Bugun hammasi takrorlangan. Ertaga: {n} ta|Сегодня всё повторено. Завтра: {n}|All done today. Tomorrow: {n}",
   srsBoxes: "So'zlaringiz qutilarda|Ваши слова по коробкам|Your words by box", srsD: " kun| дн.|d", srsHow: "To'g'ri javob — so'z keyingi qutiga o'tadi va kechroq qaytadi. Xato — 1-qutiga qaytadi.|Верно — слово переходит в следующую коробку и вернётся позже. Ошибка — обратно в 1-ю.|Correct moves a word to the next box (it comes back later). A mistake sends it back to box 1.",
@@ -1051,7 +1052,7 @@ function grammarLesson(b, u) {
   const exs = x => x?.length ? `<h3>${t('gExamples')}</h3><ul class="gex">${x.map(e => `<li><b lang="de">${esc(e[0])}</b><span class="mute">${esc(e[1 + LANGS.indexOf(LANG)])}</span></li>`).join('')}</ul>` : '';
   const gap = q => esc(q).replace('___', '<span class="gap">___</span>');
   const best = gBestOf(mine(), b, u), MI = shuffle([...l.mc.keys()]).slice(0, 8), FI = shuffle([...l.fill.keys()]).slice(0, 8), tryN = gTries(b, u).n + 1;
-  app.innerHTML = `<p class="mute" style="margin:0">${bookName(b)} · Grammatik</p><h1>Lektion ${l.u}</h1><p class="mute" lang="de" style="margin-top:0">${esc(l.name)}</p>
+  app.innerHTML = `<p class="mute" style="margin:0">${bookName(b)} · Grammatik</p><h1>Lektion ${l.u}</h1><p class="mute" lang="de" style="margin-top:0">${esc(l.name)}</p>${l.ref ? `<p class="mute" style="font-size:.85rem">ℹ️ ${t('gRef', { r: l.ref.map(([rb, ru]) => bookName(rb) + ' · L' + ru).join(', ') })}</p>` : ''}
   ${l.points.map((p, k) => `<div class="card gpt"><h2><span class="gnum">${k + 1}</span><span>${lx(p.t)}</span></h2><p class="gx">${lx(p.x)}</p>${tbl(p.tbl)}${exs(p.ex)}${p.tip ? `<div class="gtip">💡 ${lx(p.tip)}</div>` : ''}</div>`).join('')}
   <h2 class="gsec">${t('gExercises')}</h2>
   <div class="card" id="gMC"><h2>${t('gMC')}</h2>${MI.map((k, n) => { const q = l.mc[k]; return `<div class="gq" data-k="${k}"><p lang="de"><span class="gn">${n + 1}.</span> ${gap(q[0])}</p><div class="row">${q[1].map((o, j) => `<button type="button" class="pill" data-j="${j}" lang="de">${esc(o)}</button>`).join('')}</div></div>` }).join('')}
@@ -1252,7 +1253,7 @@ function liveQuestions(s0) {
   const mb = BOOKS.filter(b => !b.soon && s.lv.includes(b.level)), lbs = LB.filter(b => !b.soon && s.lv.includes(b.level));
   if (s.types.includes('vocab')) { const seen = new Set(); mb.forEach(b => { const all = bookWords(b.id), ws = all.filter(w => inU(w.u)); ws.forEach(w => { const k = w.de.toLowerCase(); if (seen.has(k)) return; seen.add(k); G.vocab.push({ k: 'v', w, pool: ws.length >= 4 ? ws : all, bw: all }) }) }) }   // ikki darslikdagi bir xil so'z bir marta
   if (s.types.includes('lesen')) lbs.forEach(b => LLS(b.id).forEach(l => { const ws = lWords(b.id, l.u); ws.forEach(w => G.lesen.push({ k: 'v', w, pool: ws, bw: ws })) }));
-  if (s.types.includes('grammar')) mb.forEach(b => gLessons(b.id).filter(l => inU(l.u)).forEach(l => l.mc.forEach(m => G.grammar.push({ k: 'g', m }))));
+  if (s.types.includes('grammar')) mb.forEach(b => gLessons(b.id).filter(l => !l.ref && inU(l.u)).forEach(l => l.mc.forEach(m => G.grammar.push({ k: 'g', m }))));
   const mbi = new Set(mb.map(b => b.id));
   if (s.types.includes('artikel')) { artWords(''); const seen = new Set(); WORDS.forEach(w => { const n = nounOf(w); if (n && n.only != 'Pl' && !ARTAMB.has(n.noun) && !seen.has(n.noun) && mbi.has(bookOf(w)) && inU(w.u)) { seen.add(n.noun); G.artikel.push({ k: 'a', n }) } }) }
   if (s.types.includes('saetze')) SZL.forEach(x => { if (mbi.has(x.lv) && inU(x.u)) G.saetze.push({ k: 's', x }) });
@@ -1896,7 +1897,13 @@ const SZL = (() => { const out = []; const src = window.SAETZE || {};
 const SZM = Object.fromEntries(SZL.map(s => [s.id, s]));
 const SZ_TYPES = ['tde', 'fde', 'ord', 'gap', 'wr'];
 const szOpt = () => LS('mz_sz', { lv: 'a1.1', units: [1], types: ['tde', 'fde', 'ord', 'gap'], n: 4, cnt: 10, auto: true });
-const szUnits = lv => [...new Set(SZL.filter(s => s.lv == lv).map(s => s.u))];
+const SZMAP = window.MOMENTE_MAP || {};   // Momente darsi → mos Menschen darslari (grammar.js)
+const szUnits = lv => SZMAP[lv] ? Object.keys(SZMAP[lv]).map(Number).filter(u => szPick(lv, [u]).length) : [...new Set(SZL.filter(s => s.lv == lv).map(s => s.u))];
+function szPick(lv, units) {   // tanlangan darslardagi gaplar (Momente uchun — mos Menschen darslaridan, takrorsiz)
+  if (!SZMAP[lv]) return SZL.filter(s => s.lv == lv && units.includes(s.u));
+  const ids = new Set(); units.forEach(u => (SZMAP[lv][u] || []).forEach(([b, n]) => SZL.forEach(s => { if (s.lv == b && s.u == n) ids.add(s.id + '|' + b) })));
+  return SZL.filter(s => ids.has(s.id + '|' + s.lv));
+}
 const szTopic = (lv, u) => (lv == 'a1.1' ? (TT[LANG] || TT.uz)[u] : BMAP[lv]?.topics?.[LANG]?.[u] || BMAP[lv]?.topics?.uz?.[u]) || '';
 // natijalardan: har gap bo'yicha to'g'ri/xato soni
 function szStats() {
@@ -1910,10 +1917,10 @@ function saetzeHome() {
   const mist = SZL.filter(s => st[s.id] && st[s.id].last === false), us = szUnits(o.lv), sel = new Set(o.units.filter(u => us.includes(u)));
   const T2 = (k, ico, l, d) => `<button type="button" class="qt${o.types.includes(k) ? ' on' : ''}" data-szt="${k}"><b>${ico} ${l}</b><small>${d}</small></button>`;
   const seg = (k, vals, lbl) => `<div class="seg2">${vals.map(v => `<button type="button" class="${o[k] == v ? 'on' : ''}" data-szk="${k}" data-v="${v}">${lbl ? lbl(v) : v}</button>`).join('')}</div>`;
-  const nS = SZL.filter(s => s.lv == o.lv && sel.has(s.u)).length;
+  const nS = szPick(o.lv, [...sel]).length;
   app.innerHTML = `<div class="sz-head"><div><h1>Gaplar · <span lang="de">Sätze</span></h1><p class="mute">${t('szSub2')}</p></div><div class="tiles">${tile(`${mastered}<small>/${all}</small>`, t('pMast2'))}${tile(acc + '%', t('pAcc'))}</div></div>
   ${mist.length ? `<div class="card sz-mist"><div><b>${t('mistCard')}</b><div class="mute">${t('szMistN', { n: mist.length })}</div></div><button type="button" id="szM">${t('start')}</button></div>` : ''}
-  <div class="card"><h2>1. ${t('artLv')}</h2><div class="row">${BOOKS.filter(b => !b.soon && SZL.some(s => s.lv == b.id)).map(b => `<button type="button" class="pill${o.lv == b.id ? ' on' : ''}" data-szlv="${b.id}">${b.level}</button>`).join('')}</div>
+  <div class="card"><h2>1. ${t('artLv')}</h2><div class="row">${BOOKS.filter(b => !b.soon && szUnits(b.id).length).map(b => `<button type="button" class="pill${o.lv == b.id ? ' on' : ''}" data-szlv="${b.id}">${b.name} ${b.level}</button>`).join('')}</div>
   <h2 class="row" style="justify-content:space-between">2. ${t('szTopics')}<span><button type="button" class="pill sm" data-szall="1">${t('all')}</button> <button type="button" class="pill sm" data-szall="0">${t('szClear')}</button></span></h2>
   <div class="row sz-units">${us.map(u => `<button type="button" class="pill${sel.has(u) ? ' on' : ''}" data-szu="${u}" title="${esc(szTopic(o.lv, u))}">L${u}<small class="mute"> · ${esc(szTopic(o.lv, u))}</small></button>`).join('')}</div>
   <h2>3. ${t('szTypes')} <small class="mute">${t('szTypesM')}</small></h2>
@@ -1929,7 +1936,7 @@ function saetzeHome() {
     if (b.dataset.szt) { const k = b.dataset.szt, set = new Set(s.types); set.has(k) ? set.delete(k) : set.add(k); s.types = SZ_TYPES.filter(x => set.has(x)); return save(s) }
     if (b.dataset.szk) { s[b.dataset.szk] = +b.dataset.v; return save(s) }
   };
-  $('#szGo').onclick = () => { const s = szOpt(); szStart(SZL.filter(x => x.lv == s.lv && s.units.includes(x.u)), s) };
+  $('#szGo').onclick = () => { const s = szOpt(); szStart(szPick(s.lv, s.units), s) };
   if ($('#szM')) $('#szM').onclick = () => { const s = szOpt(); szStart(mist, { ...s, types: s.types.length ? s.types : ['tde', 'gap'], cnt: 0, mist: true }) };
 }
 function szMake(s, k, o) {
@@ -1958,7 +1965,7 @@ function szPlay() {
   if (!SZ) return location.hash = '#/saetze';
   const Z = SZ, q = Z.qs[Z.i], ok = Z.res.filter(r => r.ok).length, bad = Z.res.length - ok, auto = szOpt().auto;
   const isDe = q.k == 'fde' || q.k == 'gap';
-  app.innerHTML = `<div class="sz-top"><span><b>${Z.i + 1} / ${Z.qs.length}</b> · Gaplar · L${q.s.u}</span><span class="row" style="gap:6px"><span class="chip ok">✓ ${ok}</span><span class="chip bad">✗ ${bad}</span><span class="chip" id="szT">0:00</span></span></div>
+  app.innerHTML = `<div class="sz-top"><span><b>${Z.i + 1} / ${Z.qs.length}</b> · Gaplar${SZMAP[Z.o.lv] ? '' : ' · L' + q.s.u}</span><span class="row" style="gap:6px"><span class="chip ok">✓ ${ok}</span><span class="chip bad">✗ ${bad}</span><span class="chip" id="szT">0:00</span></span></div>
   <div class="bar"><i style="width:${Z.i / Z.qs.length * 100}%"></i></div>
   <div class="card sz-card"><div class="sz-kind">${szTitle(q.k)}</div>
   <div class="sz-prompt"${isDe ? ' lang="de"' : ''}>${q.k == 'gap' ? esc(q.prompt).replace('___', '<span class="sz-gap">?</span>') : esc(q.prompt)}${isDe ? ` <button type="button" class="say" data-sayw="${esc(q.s.de)}" aria-label="🔊">🔊</button>` : ''}</div>
@@ -1999,8 +2006,8 @@ function szNext() { const Z = SZ; if (!Z || !Z.done) return; Z.i++; if (Z.i >= Z
 async function szSave() {
   const Z = SZ; if (!Z || Z.saving) return; Z.saving = true; document.onkeydown = null;
   if (!Z.res.length) { SZ = null; return location.hash = '#/saetze' }
-  const us = [...new Set(Z.res.map(r => SZM[r.id].u))].sort((a, b) => a - b);
-  const a = { units: `${BMAP[Z.o.lv]?.level || ''} · ${Z.o.mist ? t('mistCard') : 'L' + us.join(',')}`, mode: 'saetze', direction: Z.o.lv, total: Z.res.length, correct: Z.res.filter(r => r.ok).length, answers: Z.res, duration: Math.round((Date.now() - Z.t0) / 1000) };
+  const us = SZMAP[Z.o.lv] ? Z.o.units.slice().sort((a, b) => a - b) : [...new Set(Z.res.map(r => SZM[r.id].u))].sort((a, b) => a - b);
+  const a = { units: `${SZMAP[Z.o.lv] ? BMAP[Z.o.lv].name + ' ' : ''}${BMAP[Z.o.lv]?.level || ''} · ${Z.o.mist ? t('mistCard') : 'L' + us.join(',')}`, mode: 'saetze', direction: Z.o.lv, total: Z.res.length, correct: Z.res.filter(r => r.ok).length, answers: Z.res, duration: Math.round((Date.now() - Z.t0) / 1000) };
   SZ = null; try { const s = await withBusy(DB.save(a)); Object.keys(LBC).forEach(x => delete LBC[x]); location.hash = '#/result/' + s.id } catch (e) { toast(t('saveErr') + e.message); location.hash = '#/saetze' }
 }
 
