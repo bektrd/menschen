@@ -293,6 +293,13 @@ Object.assign(T, {
   repPh: "Izoh (ixtiyoriy): to'g'risi qanday bo'lishi kerak?|Комментарий (необязательно): как правильно?|Comment (optional): what should it be?", repSend: "Yuborish|Отправить|Send",
   repThx: "Rahmat! Admin tekshirib chiqadi.|Спасибо! Админ проверит.|Thanks! An admin will check it.", e_report_rate: "Bugun juda ko'p xabar yubordingiz.|Сегодня слишком много сообщений.|Too many reports today.",
   artWrongA: "So'z to'g'ri, lekin artikl xato:|Слово верное, но артикль неверный:|The word is right, but the article is wrong:", artMissA: "So'z to'g'ri, artiklni ham yozing:|Слово верное, допишите артикль:|The word is right, add the article:",
+  srsT: "Takrorlash|Повторение|Review", srsSub: "Har so'z o'z vaqtida qaytadi: yaxshi bilganlaringiz kamroq, qiynalganlaringiz tez-tez.|Каждое слово возвращается вовремя: знакомые реже, трудные чаще.|Each word comes back at the right time: known ones less often, hard ones more often.",
+  srsDue: "Bugun takrorlash: {n} ta so'z|Сегодня повторить: {n} сл.|Due today: {n} words", srsNone: "Bugun hammasi takrorlangan. Ertaga: {n} ta|Сегодня всё повторено. Завтра: {n}|All done today. Tomorrow: {n}",
+  srsBoxes: "So'zlaringiz qutilarda|Ваши слова по коробкам|Your words by box", srsD: " kun| дн.|d", srsHow: "To'g'ri javob — so'z keyingi qutiga o'tadi va kechroq qaytadi. Xato — 1-qutiga qaytadi.|Верно — слово переходит в следующую коробку и вернётся позже. Ошибка — обратно в 1-ю.|Correct moves a word to the next box (it comes back later). A mistake sends it back to box 1.",
+  srsClear: "Bugungi takrorlash tugadi!|На сегодня всё повторено!|You're all caught up!", srsNext: "Keyingi so'zlar: {d}|Следующие слова: {d}|Next words: {d}", srsEmpty: "Avval Wortschatz'da bir nechta test ishlang — so'zlar shu yerga tushadi.|Сначала пройдите несколько тестов в Wortschatz — слова появятся здесь.|Take a few Wortschatz tests first — words will appear here.",
+  cdT: "Kartochkalar|Карточки|Flashcards", cdKnow: "Bilaman|Знаю|Know it", cdDont: "Bilmayman|Не знаю|Don't know", cdTap: "Bosing — tarjimasi|Нажмите — перевод|Tap to see translation", cdFlip: "Kartochkani aylantirish|Перевернуть|Flip card",
+  cdHint: "O'ngga suring — bilaman, chapga — bilmayman. Kompyuterda: ← → va Probel.|Вправо — знаю, влево — не знаю. На компьютере: ← → и пробел.|Swipe right — know, left — don't know. Keyboard: ← → and Space.", cdDone: "Kartochkalar tugadi|Карточки закончились|Deck finished",
+  cdAgain: "Bilmaganlarimni qaytadan ({n})|Повторить незнакомые ({n})|Repeat unknown ({n})", cdTest: "Ularni test qilish|Проверить их тестом|Test them",
   qzPrev: "← Oldingi|← Назад|← Previous", qzReview: "ko'rish|просмотр|review",
   kwT: "Kun so'zi|Слово дня|Word of the day", kwEx: "Misol|Пример|Example",
   dT: "Bugungi vazifalar|Задания на сегодня|Today's tasks", dSub: "3 ta vazifani bajaring va mukofot oling|Выполните 3 задания и получите награду|Finish 3 tasks to get a reward",
@@ -684,10 +691,99 @@ function home() {
   const sm = summary(mine()), m = mistakeIds().length, pc = Math.round(100 * sm.mastered / WORDS.length);
   app.innerHTML = `<h1>${t('hello')}, ${esc(ME)}!</h1><p class="mute">${t('sub')}</p>
   <div class="tiles">${tile(sm.tests, t('tTests'))}${tile(sm.acc + '%', t('tAcc'))}${tile(sm.mastered + '/' + WORDS.length, t('tMastered'))}${tile(dur(totalSec(mine())), '⏱️ ' + t('tTime'))}<div class="tile" id="siteT"${ACTV ? '' : ' hidden'}><b>${ACTV ? dur(ACTV.site_seconds) : ''}</b><span>🌐 ${t('tSite')}</span></div></div>${streakHtml()}
+  ${srsCard()}
   <div class="dl-wrap">${SB ? '<div class="card dl" id="daily"><p class="mute" style="margin:0">…</p></div>' : ''}${kwCard()}</div>
   <div class="cards">${card('Wortschatz', t('vocab'), t('vocabSub', { n: WORDS.length, b: [...new Set(BOOKS.filter(b => !b.soon).map(b => b.name))].join(', ') }), '#/vocab', `<div class="bar" style="margin-top:8px"><i style="width:${pc}%"></i></div><small class="mute">${sm.mastered}/${WORDS.length} ${t('tMastered')}</small>`)}
   ${gramCard()}${lesenCard()}${card('Sätze', t('szT'), t('szCard', { n: SZL.length }), '#/saetze')}${card('Hören', t('hrT'), t('hrCard', { n: HRL.length }), '#/hoeren')}${card('Der · Die · Das', t('artGame'), t('artCardSub'), '#/artikel', '<div class="art-mini"><span class="a-der">der</span><span class="a-die">die</span><span class="a-das">das</span></div>')}${liveCard()}${card('Fehler', t('mistCard'), t('mistSub', { n: m }), '#/mistakes')}${card('Ergebnisse', t('results'), t('nTests', { n: sm.tests }), '#/results')}${ADMIN ? card('Verwaltung', t('admin'), 'Foydalanuvchilar, bloklash, parollar', '#/admin') : ''}</div><div id="lb"></div>`;
   if (SB) { loadLeaderboard(LBK); dailyCard() }
+}
+/* ---------- AQLLI TAKRORLASH (Leitner) ----------
+   Har so'z qutida turadi (1–6). To'g'ri javob — keyingi quti (lekin muddati kelmasdan qayta to'g'ri topilsa, quti oshmaydi),
+   xato — 1-quti. Qayta ko'rish muddati: 1, 2, 4, 8, 16, 32 kun. Ma'lumot foydalanuvchining Wortschatz testlaridan hisoblanadi. */
+const SRS_D = [0, 1, 2, 4, 8, 16, 32], DAY = 864e5;
+let SRSC = null;
+function srsState() {
+  const att = mine(), key = att.length + ':' + (att[0]?.id ?? '');
+  if (SRSC && SRSC.key == key) return SRSC.st;
+  const st = {}, xs = att.filter(a => !['grammar', 'lesen', 'saetze', 'hoeren', 'artikel', 'bonus', 'live'].includes(a.mode)).slice().sort((a, b) => new Date(a.created) - new Date(b.created));
+  for (const a of xs) { const ts = +new Date(a.created);
+    for (const r of a.answers || []) { if (typeof r.id != 'number' || !WMAP[r.id] || r.d == 'g') continue; const x = st[r.id] || (st[r.id] = { b: 0, last: 0, n: 0, w: 0 });
+      x.n++; if (r.ok) { if (x.b == 0 || ts - x.last >= SRS_D[x.b] * .5 * DAY) x.b = Math.min(x.b + 1, 6) } else { x.b = 1; x.w++ } x.last = ts } }
+  SRSC = { key, st }; return st;
+}
+const srsDueAt = x => x.last + SRS_D[x.b] * DAY;
+function srsDue(now = Date.now()) { const st = srsState(); return Object.entries(st).filter(([, x]) => x.b > 0 && srsDueAt(x) <= now).sort((a, b) => (now - srsDueAt(b[1])) / SRS_D[b[1].b] - (now - srsDueAt(a[1])) / SRS_D[a[1].b] || a[1].b - b[1].b).map(([id]) => +id) }
+function srsCard() {
+  const st = srsState(), seen = Object.keys(st).length; if (!seen) return '';
+  const due = srsDue().length, tom = srsDue(Date.now() + DAY).length - due;
+  return `<a class="card srs-card${due ? ' due' : ''}" href="#/review"><div class="srs-ic">🔁</div><div><h2 style="margin:0">${t('srsT')}</h2><p class="mute" style="margin:4px 0 0">${due ? t('srsDue', { n: due }) : t('srsNone', { n: tom })}</p></div><span class="srs-go">${due ? t('start') : '→'}</span></a>`;
+}
+let RV = { cnt: 20, mode: 'choice', dir: 'mix', lang: LANG };
+try { Object.assign(RV, JSON.parse(localStorage.getItem('mz_rv') || '{}')) } catch { }
+function reviewPage() {
+  const st = srsState(), ids = Object.keys(st), due = srsDue(), L = RV.lang.toUpperCase();
+  const box = [1, 2, 3, 4, 5, 6].map(b => ids.filter(id => st[id].b == b).length), mx = Math.max(1, ...box);
+  const nx = Object.values(st).filter(x => x.b > 0 && srsDueAt(x) > Date.now()).map(srsDueAt).sort((a, b) => a - b)[0];
+  const RP = (txt, on, k, v) => `<button type="button" class="pill${on ? ' on' : ''}" data-rk="${k}" data-v="${v}">${txt}</button>`;
+  app.innerHTML = `<h1>🔁 ${t('srsT')}</h1><p class="mute">${t('srsSub')}</p>
+  <div class="card"><h2>${t('srsBoxes')}</h2><div class="srs-boxes">${box.map((n, i) => `<div class="srs-b"><div class="srs-bar">${n ? `<i style="height:${Math.max(4, Math.round(100 * n / mx))}%"></i>` : ''}</div><b>${n}</b><small>${i + 1}${i == 5 ? '★' : ''} · ${SRS_D[i + 1]}${t('srsD')}</small></div>`).join('')}</div>
+  <p class="mute" style="font-size:.88rem;margin:8px 0 0">${t('srsHow')}</p></div>
+  <div class="card">${due.length ? `<h2>${t('srsDue', { n: due.length })}</h2>
+  <h3>${t('s2').replace(/^\d+\.\s*/, '')}</h3><div class="row">${RP("O'zbek", RV.lang == 'uz', 'lang', 'uz')}${RP('Русский', RV.lang == 'ru', 'lang', 'ru')}${RP('English', RV.lang == 'en', 'lang', 'en')}</div>
+  <h3>${t('s3').replace(/^\d+\.\s*/, '')}</h3><div class="row">${RP('DE → ' + L, RV.dir == 'a', 'dir', 'a')}${RP(L + ' → DE', RV.dir == 'b', 'dir', 'b')}${RP('DE ⇄ ' + L, RV.dir == 'mix', 'dir', 'mix')}</div>
+  <h3>${t('s4').replace(/^\d+\.\s*/, '')}</h3><div class="row">${RP('🔘 ' + t('mChoice'), RV.mode == 'choice', 'mode', 'choice')}${RP('⌨️ ' + t('mType'), RV.mode == 'type', 'mode', 'type')}${RP('🃏 ' + t('cdT'), RV.mode == 'cards', 'mode', 'cards')}</div>
+  <h3>${t('s6').replace(/^\d+\.\s*/, '')}</h3><div class="row">${[10, 20, 30].map(n => RP(n, RV.cnt == n, 'cnt', n)).join('')}${RP(t('all') + ` (${due.length})`, RV.cnt == 0, 'cnt', 0)}</div>
+  <p style="margin-bottom:0"><button type="button" id="rvGo">${t('start')}</button></p>`
+    : `<h2>✅ ${t('srsClear')}</h2><p class="mute" style="margin:0">${ids.length ? (nx ? t('srsNext', { d: fmt(new Date(nx).toISOString()) }) : '') : t('srsEmpty')}</p><p style="margin-bottom:0"><a class="btn alt" href="#/vocab">${t('vocab')}</a></p>`}</div>`;
+  app.onclick = e => { const b = e.target.closest('[data-rk]'); if (!b) return; const k = b.dataset.rk; RV[k] = k == 'cnt' ? +b.dataset.v : b.dataset.v; localStorage.setItem('mz_rv', JSON.stringify(RV)); reviewPage() };
+  if ($('#rvGo')) $('#rvGo').onclick = () => startReview();
+}
+function startReview() {
+  let ids = srsDue(); if (RV.cnt) ids = ids.slice(0, RV.cnt); if (!ids.length) return;
+  const ws = ids.map(id => WMAP[id]).filter(Boolean);
+  if (RV.mode == 'cards') return startCards(ws, { from: 'review' });
+  const L = RV.lang, qs = shuffle(ws.slice()).map(w => {
+    const d = RV.dir == 'a' ? 'de-' + L : RV.dir == 'b' ? L + '-de' : (Math.random() < .5 ? 'de-' + L : L + '-de'), [f, to] = d.split('-'), a = w[to], bw = bookWords(bookOf(w));
+    const it = { id: w.id, dir: d, q: w[f], a, acc: accepts(a, to), emoji: w.e };
+    if (RV.mode == 'choice') it.opts = shuffle([...pickWrong(w, [bw, WORDS], 3, x => x[to]).map(x => x[to]), a]);
+    return it;
+  });
+  QZ = { qs, o: { kind: 'review', mode: RV.mode, lang: L, dir: RV.dir, book: bookOf(ws[0]), units: new Set() }, i: 0, res: [], done: false }; location.hash = '#/quiz';
+}
+
+/* ---------- KARTOCHKALAR: chapga/o'ngga surish ---------- */
+let CD = null;
+function startCards(ws, o = {}) { CD = { ws: shuffle(ws.slice()), i: 0, know: [], dont: [], flip: false, o, lang: o.lang || (o.from == 'review' ? RV.lang : S.lang) }; location.hash = '#/cards' }
+function cardsPage() {
+  if (!CD) return location.hash = '#/vocab';
+  const C = CD, w = C.ws[C.i], L = C.lang;
+  if (!w) {
+    const dont = C.dont.map(id => WMAP[id]).filter(Boolean);
+    app.innerHTML = `<div class="card cd-end"><h1 style="margin-top:0">🃏 ${t('cdDone')}</h1><div class="tiles">${tile('✅ ' + C.know.length, t('cdKnow'))}${tile('🤔 ' + C.dont.length, t('cdDont'))}</div>
+    ${dont.length ? `<div class="tw" style="margin-top:12px"><table>${dont.map(x => `<tr><td>${x.e || ''}</td><td><b lang="de">${artHtml(x.de)}</b></td><td>${esc(x[L])}</td></tr>`).join('')}</table></div>` : ''}
+    <p class="row" style="gap:8px">${dont.length ? `<button type="button" id="cdAgain">🔁 ${t('cdAgain', { n: dont.length })}</button><button type="button" class="alt" id="cdTest">✍️ ${t('cdTest')}</button>` : ''}<a class="btn alt" href="${C.o.from == 'review' ? '#/review' : '#/words/' + S.book}">${t('back')}</a></p></div>`;
+    if ($('#cdAgain')) $('#cdAgain').onclick = () => startCards(dont, C.o);
+    if ($('#cdTest')) $('#cdTest').onclick = () => { const L2 = L, qs = dont.map(x => { const a = x[L2], bw = bookWords(bookOf(x)); return { id: x.id, dir: 'de-' + L2, q: x.de, a, acc: accepts(a, L2), emoji: x.e, opts: shuffle([...pickWrong(x, [bw, WORDS], 3, y => y[L2]).map(y => y[L2]), a]) } });
+      QZ = { qs, o: { kind: 'review', mode: 'choice', lang: L2, dir: 'a', book: bookOf(dont[0]), units: new Set() }, i: 0, res: [], done: false }; location.hash = '#/quiz' };
+    return;
+  }
+  app.innerHTML = `<div class="sz-top"><span><b>${C.i + 1} / ${C.ws.length}</b> · 🃏 ${t('cdT')}</span><span class="row" style="gap:6px"><span class="chip ok">✅ ${C.know.length}</span><span class="chip bad">🤔 ${C.dont.length}</span></span></div>
+  <div class="bar"><i style="width:${C.i / C.ws.length * 100}%"></i></div>
+  <div class="cd-stage"><div class="cd" id="cd" tabindex="0" role="button" aria-label="${t('cdFlip')}"><div class="cd-in${C.flip ? ' fl' : ''}">
+    <div class="cd-f cd-front"><div class="cd-e">${w.e || ''}</div><div class="cd-w" lang="de">${artHtml(w.de)}</div><button type="button" class="say" data-wid="${w.id}" data-sayw="${esc(w.de.split(/,| \/ /)[0])}" aria-label="🔊">🔊</button><small class="mute">${t('cdTap')}</small></div>
+    <div class="cd-f cd-back"><div class="cd-e">${w.e || ''}</div><div class="cd-tr">${esc(w[L] || w.uz)}</div><div class="mute" lang="de">${esc(w.de)}</div><small class="mute">${bookName(bookOf(w))} · L${w.u}</small></div>
+  </div><div class="cd-stamp k">${t('cdKnow')}</div><div class="cd-stamp d">${t('cdDont')}</div></div></div>
+  <div class="cd-btns"><button type="button" class="alt cd-no" id="cdNo">🤔 ${t('cdDont')}</button><button type="button" class="alt" id="cdFl">↻</button><button type="button" class="cd-yes" id="cdYes">✅ ${t('cdKnow')}</button></div>
+  <p class="mute" style="text-align:center;font-size:.82rem">${t('cdHint')}</p>`;
+  const el = $('#cd'), go = know => { if (C.busy) return; C.busy = true; (know ? C.know : C.dont).push(w.id); hap(know ? 'ok' : 'bad'); el.style.transition = 'transform .25s ease, opacity .25s'; el.style.transform = `translateX(${know ? 120 : -120}%) rotate(${know ? 12 : -12}deg)`; el.style.opacity = '0'; setTimeout(() => { C.i++; C.flip = false; C.busy = false; if (location.hash == '#/cards') cardsPage() }, 230) };
+  const flip = () => { C.flip = !C.flip; el.querySelector('.cd-in').classList.toggle('fl', C.flip) };
+  $('#cdYes').onclick = () => go(true); $('#cdNo').onclick = () => go(false); $('#cdFl').onclick = flip;
+  let x0 = null, y0 = 0, dx = 0, moved = false;
+  el.onpointerdown = e => { if (e.target.closest('.say')) return; x0 = e.clientX; y0 = e.clientY; dx = 0; moved = false; el.setPointerCapture?.(e.pointerId); el.style.transition = 'none' };
+  el.onpointermove = e => { if (x0 == null) return; dx = e.clientX - x0; if (Math.abs(dx) > 6) moved = true; el.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`; el.classList.toggle('sk', dx > 60); el.classList.toggle('sd', dx < -60) };
+  el.onpointerup = el.onpointercancel = e => { if (x0 == null) return; x0 = null; el.classList.remove('sk', 'sd');
+    if (Math.abs(dx) > 90) return go(dx > 0); el.style.transition = 'transform .2s'; el.style.transform = ''; if (!moved && !e.target.closest('.say')) flip() };
+  document.onkeydown = e => { if (location.hash != '#/cards') return document.onkeydown = null; if (e.key == 'ArrowRight') go(true); else if (e.key == 'ArrowLeft') go(false); else if (e.key == ' ' || e.key == 'Enter') { e.preventDefault(); flip() } };
 }
 function setup(err) {
   const ws = bookWords(S.book).filter(w => S.units.has(w.u)).length, L = S.lang.toUpperCase();
@@ -704,9 +800,10 @@ function setup(err) {
 }
 function words() {
   const ws = bookWords(S.book).filter(w => S.units.has(w.u));
-  app.innerHTML = `${tabs('words')}<h1>${bookName(S.book)} · ${t('words').replace(/^\S+ /, '')}</h1><div class="card"><h2>${t('s1')}</h2>${unitPills()}<h2>${t('s2')}</h2>${langPills()}</div>
+  app.innerHTML = `${tabs('words')}<h1>${bookName(S.book)} · ${t('words').replace(/^\S+ /, '')}</h1><div class="card"><h2>${t('s1')}</h2>${unitPills()}<h2>${t('s2')}</h2>${langPills()}${ws.length ? `<p style="margin-bottom:0"><button type="button" id="cdGo">🃏 ${t('cdT')} (${ws.length})</button></p>` : ''}</div>
   <div class="card"><div class="tw"><table>${ws.map(w => `<tr><td class="mute">L${w.u}</td><td>${w.e}</td><td><b lang="de">${artHtml(w.de)}</b></td><td>${esc(w[S.lang])}</td><td><button type="button" class="say" data-wid="${w.id}" data-sayw="${esc(w.de.split(/,| \/ /)[0])}" aria-label="🔊">🔊</button></td></tr>`).join('')}</table></div></div>`;
   bindPick(() => words(), () => { });
+  if ($('#cdGo')) $('#cdGo').onclick = e => { e.stopPropagation(); startCards(ws, { from: 'words' }) };
 }
 /* ---------- so'z toifalari: variantlar bir mavzudan bo'lsin (masalan, "der Donnerstag" — 4 ta hafta kuni) ----------
    Kalit — so'zning bosh shakli (artiklsiz, kichik harf). Otlar artiklsiz, qolganlari (fe'l, sifat, ibora) "~" bilan.
@@ -863,14 +960,14 @@ async function next() {
   if (QZ && QZ.rv != null) return $('#next')?.click();   // ko'rish rejimida Enter — oldinga
   if (!QZ?.done || QZ.saving) return; QZ.ms = (QZ.ms || 0) + Math.min(Date.now() - QZ.ts, 180000); QZ.i++; if (QZ.i < QZ.qs.length) return quiz();
   QZ.saving = true; $('#next').disabled = true; $('#fb').textContent = t('saving');
-  const o = QZ.o, a = o.kind == 'grammar' ? { units: `${BMAP[o.book].level} · L${o.u}`, mode: 'grammar', direction: o.book } : o.kind == 'lesen' ? { units: `${lbName(o.book)} · L${o.u}`, mode: 'lesen', direction: o.book } : { units: bookTag(o.book) + ': ' + [...o.units].sort((x, y) => x - y).join(','), mode: o.mode, direction: o.lang + ':' + o.dir };
+  const o = QZ.o, a = o.kind == 'review' ? { units: '🔁 ' + t('srsT') + ' · ' + QZ.res.length, mode: o.mode, direction: o.lang + ':' + o.dir } : o.kind == 'grammar' ? { units: `${BMAP[o.book].level} · L${o.u}`, mode: 'grammar', direction: o.book } : o.kind == 'lesen' ? { units: `${lbName(o.book)} · L${o.u}`, mode: 'lesen', direction: o.book } : { units: bookTag(o.book) + ': ' + [...o.units].sort((x, y) => x - y).join(','), mode: o.mode, direction: o.lang + ':' + o.dir };
   Object.assign(a, { total: QZ.res.length, correct: QZ.res.filter(r => r.ok).length, answers: QZ.res, duration: Math.round((QZ.ms || 0) / 1000) });
   QZ = null; try { const s = await withBusy(DB.save(a)); Object.keys(LBC).forEach(k => delete LBC[k]); location.hash = '#/result/' + s.id } catch (e) { $('#fb').textContent = t('saveErr') + e.message }
 }
 function result(id) {
   const a = [...ATT, ...(ADM?.attempts || [])].find(x => String(x.id) == id); if (!a) return location.hash = '#/';
   const row = (x, c) => { if (x.d == 'g' || x.q != null) return `<tr><td lang="de">${esc(x.q)}</td>${c ? `<td class="bad">${esc(x.g) || '—'}</td>` : ''}<td class="${c ? 'ok' : ''}">${esc(x.a)}</td></tr>`; const w = WMAP[x.id] || LWMAP[x.id] || {}, [f, to] = (x.d || 'uz-de').split('-'); return `<tr><td>${w.e || ''} ${esc(w[f])}</td>${c ? `<td class="bad">${esc(x.g) || '—'}</td>` : ''}<td class="${c ? 'ok' : ''}">${esc(w[to])}</td></tr>` };
-  const gm = a.mode == 'grammar' && (a.units || '').match(/L(\d+)/), lm = a.mode == 'lesen' && (a.units || '').match(/L(\d+)$/), xm = ['artikel', 'saetze', 'hoeren'].includes(a.mode), again = gm ? `#/grammar/${a.direction}/${gm[1]}` : lm ? `#/lesen/${a.direction}/${lm[1]}` : xm ? '#/' + a.mode : (bk => bk ? '#/vocab/' + bk.id : '#/vocab')(BOOKS.find(b => (a.units || '').startsWith(bookTag(b.id) + ':')));
+  const gm = a.mode == 'grammar' && (a.units || '').match(/L(\d+)/), lm = a.mode == 'lesen' && (a.units || '').match(/L(\d+)$/), xm = ['artikel', 'saetze', 'hoeren'].includes(a.mode), again = gm ? `#/grammar/${a.direction}/${gm[1]}` : lm ? `#/lesen/${a.direction}/${lm[1]}` : xm ? '#/' + a.mode : (a.units || '').startsWith('🔁') ? '#/review' : (bk => bk ? '#/vocab/' + bk.id : '#/vocab')(BOOKS.find(b => (a.units || '').startsWith(bookTag(b.id) + ':')));
   const wr = a.answers.filter(x => !x.ok), rt = a.answers.filter(x => x.ok);
   app.innerHTML = `<h1>${t('result')}: ${a.correct} / ${a.total} (${pct(a)}%)${a.points != null ? ` <span class="ptag">⭐ ${t('ptsPlus', { n: fmtN(a.points) })}</span>` : ''}</h1><p><a class="btn" href="${again}">${t('newTest')}</a> ${wr.length && !gm && !lm && !xm ? `<a class="btn alt" href="#/mistakes">${t('reviewM')}</a>` : ''}</p>
   ${wr.length ? `<div class="card"><h2 class="bad">${t('mistakes')} (${wr.length})</h2><div class="tw"><table><tr><th>${t('qCol')}</th><th>${t('yourA')}</th><th>${t('corrA')}</th></tr>${wr.map(x => row(x, 1)).join('')}</table></div></div>` : `<div class="card">${t('allRight')}</div>`}
@@ -2238,7 +2335,8 @@ function route() {
   setTimeout(() => { roomBar(); tgBack() }, 0);
   const par = { vocab: p ? (q == 'm' ? '#/vocab/' + p : '#/vocab') : '#/', words: '#/vocab/' + (p || S.book), grammar: q ? '#/grammar/' + p : p ? '#/grammar' : '#/',
     lesen: q ? '#/lesen/' + p : p ? '#/lesen' : '#/', live: p ? '#/live' : '#/',
-    quiz: QZ?.o.kind == 'grammar' ? `#/grammar/${QZ.o.book}/${QZ.o.u}` : QZ?.o.kind == 'lesen' ? `#/lesen/${QZ.o.book}/${QZ.o.u}` : '#/vocab/' + S.book, result: '#/results', results: '#/', mistakes: '#/', me: '#/', u: '#/', msg: p ? '#/msg' : '#/', friends: '#/', artikel: p ? '#/artikel' : '#/', saetze: p ? '#/saetze' : '#/', hoeren: p ? '#/hoeren' : '#/', admin: p == 'user' || p == 'msgs' ? '#/admin' : p == 'chat' ? '#/admin/msgs' : '#/' };
+    review: '#/', cards: CD?.o.from == 'review' ? '#/review' : '#/words/' + S.book,
+    quiz: QZ?.o.kind == 'review' ? '#/review' : QZ?.o.kind == 'grammar' ? `#/grammar/${QZ.o.book}/${QZ.o.u}` : QZ?.o.kind == 'lesen' ? `#/lesen/${QZ.o.book}/${QZ.o.u}` : '#/vocab/' + S.book, result: '#/results', results: '#/', mistakes: '#/', me: '#/', u: '#/', msg: p ? '#/msg' : '#/', friends: '#/', artikel: p ? '#/artikel' : '#/', saetze: p ? '#/saetze' : '#/', hoeren: p ? '#/hoeren' : '#/', admin: p == 'user' || p == 'msgs' ? '#/admin' : p == 'chat' ? '#/admin/msgs' : '#/' };
   crumb(par[r] || null);
   const pickBook = (id, m) => { if (!BMAP[id] || BMAP[id].soon) return false; if (S.book != id) { S.book = id; S.units = new Set([unitsOf(id)[0]]) } S.onlyM = !!m; if (m) S.units = new Set(unitsOf(id)); return true };
   if (r == 'quiz') quiz(); else if (r == 'vocab') { if (p == 'm') location.hash = '#/vocab/' + BOOKS[0].id + '/m'; else if (p && pickBook(p, q == 'm')) setup(); else books() }
@@ -2247,6 +2345,7 @@ function route() {
   else if (r == 'live') (p ? liveRoom(p) : liveHome());
   else if (r == 'artikel') (p == 'play' ? artPlay() : artikelHome());
   else if (r == 'saetze') (p == 'play' ? szPlay() : saetzeHome());
+  else if (r == 'review') reviewPage(); else if (r == 'cards') cardsPage();
   else if (r == 'hoeren') (p == 'play' ? hrPlay() : hoerenHome());
   else if (r == 'grammar') { const ok = p && BMAP[p] && !BMAP[p].soon && gLessons(p).length; if (ok && q) grammarLesson(p, +q); else if (ok) grammarLessons(p); else grammarBooks() }
   else if (r == 'admin') (p == 'user' ? adminUser(q) : p == 'msgs' ? adminMsgs(q) : p == 'chat' ? adminChat(q, q2) : p == 'reports' ? adminReports(q == 'done') : admin());
