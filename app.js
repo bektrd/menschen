@@ -293,6 +293,8 @@ Object.assign(T, {
   repPh: "Izoh (ixtiyoriy): to'g'risi qanday bo'lishi kerak?|Комментарий (необязательно): как правильно?|Comment (optional): what should it be?", repSend: "Yuborish|Отправить|Send",
   repThx: "Rahmat! Admin tekshirib chiqadi.|Спасибо! Админ проверит.|Thanks! An admin will check it.", e_report_rate: "Bugun juda ko'p xabar yubordingiz.|Сегодня слишком много сообщений.|Too many reports today.",
   artWrongA: "So'z to'g'ri, lekin artikl xato:|Слово верное, но артикль неверный:|The word is right, but the article is wrong:", artMissA: "So'z to'g'ri, artiklni ham yozing:|Слово верное, допишите артикль:|The word is right, add the article:",
+  instT: "Ilovani o'rnatish|Установить приложение|Install the app", instSub: "Bosh ekrandan bir bosishda oching, audio internetsiz ham ishlaydi|Открывайте с главного экрана, аудио работает без интернета|Open from your home screen; audio works offline",
+  instBtn: "O'rnatish|Установить|Install", instIos: "Safari'da pastdagi <b>Ulashish</b> (□↑) tugmasini bosing va <b>«Bosh ekranga qo'shish»</b> ni tanlang.|В Safari нажмите <b>Поделиться</b> (□↑) внизу и выберите <b>«На экран „Домой“»</b>.|In Safari, tap <b>Share</b> (□↑) and choose <b>“Add to Home Screen”</b>.",
   srsT: "Takrorlash|Повторение|Review", srsSub: "Har so'z o'z vaqtida qaytadi: yaxshi bilganlaringiz kamroq, qiynalganlaringiz tez-tez.|Каждое слово возвращается вовремя: знакомые реже, трудные чаще.|Each word comes back at the right time: known ones less often, hard ones more often.",
   srsDue: "Bugun takrorlash: {n} ta so'z|Сегодня повторить: {n} сл.|Due today: {n} words", srsNone: "Bugun hammasi takrorlangan. Ertaga: {n} ta|Сегодня всё повторено. Завтра: {n}|All done today. Tomorrow: {n}",
   srsBoxes: "So'zlaringiz qutilarda|Ваши слова по коробкам|Your words by box", srsD: " kun| дн.|d", srsHow: "To'g'ri javob — so'z keyingi qutiga o'tadi va kechroq qaytadi. Xato — 1-qutiga qaytadi.|Верно — слово переходит в следующую коробку и вернётся позже. Ошибка — обратно в 1-ю.|Correct moves a word to the next box (it comes back later). A mistake sends it back to box 1.",
@@ -477,12 +479,13 @@ function nav() {
   $('#nav').classList.toggle('in', !!ME);
   $('#nav').innerHTML = `<a href="#/" aria-label="diePerspektive"><picture><source srcset="assets/logo-s.webp" type="image/webp"><img class="logo" src="assets/logo-s.png" alt="diePerspektive" width="310" height="68"></picture></a><span class="seg">${lg}</span><button type="button" class="pill sm" id="langCyc" aria-label="Til / Язык / Language">${LANG.toUpperCase()}</button><span class="sp"></span>${window.BG ? `<button class="pill sm" id="tgTheme" title="${t('themeT')}" aria-label="${t('themeT')}">${BG.theme == 'dark' ? '🌙' : '☀️'}</button><button class="pill sm${BG.fx ? ' on' : ''}" id="tgFx" title="${t('fxT')}" aria-label="${t('fxT')}" aria-pressed="${BG.fx}">${BG.icon}</button>` : ''}` + (ME && SB ? `<a class="pill sm nfr${location.hash.startsWith('#/friends') ? ' on' : ''}" href="#/friends" title="${t('fr')}" aria-label="${t('fr')}">👥<span class="nlbl"> ${t('fr')}</span>${FRIN ? `<span class="nbadge">${FRIN}</span>` : ''}</a>` : '') + (ME ? `<div class="um"><button type="button" class="um-btn" id="umBtn" aria-haspopup="true" aria-expanded="false" aria-controls="umMenu">${pfx(PROF)}<span class="um-name">${esc(ME)}</span>${SB ? '' : ' (lokal)'}${nb} <span aria-hidden="true">▾</span></button></div>` : '');
   const m = $('#umMenu'); m.hidden = true;
-  m.innerHTML = ME ? `<a role="menuitem" href="#/me">👤 ${t('myProfile')}</a>${SB ? `<a role="menuitem" href="#/msg">✉️ ${t('msgs')}${nb}</a><a role="menuitem" href="#/friends">👥 ${t('fr')}${FRIN ? `<span class="nbadge">${FRIN}</span>` : ''}</a>` : ''}<a role="menuitem" href="#/results">📊 ${t('results')}</a><a role="menuitem" href="#/me/pw">🔑 ${t('pwTitle')}</a>${ADMIN ? `<a role="menuitem" href="#/admin">⚙️ ${t('admin')}</a>` : ''}${window.BG ? `<button type="button" role="menuitem" class="um-sm" id="umTheme">${BG.theme == 'dark' ? '☀️' : '🌙'} ${t('themeT')}</button><button type="button" role="menuitem" class="um-sm" id="umFx">${BG.icon} ${t('fxT')}</button>` : ''}<button type="button" role="menuitem" id="umRep">🐞 ${t('rpMenu')}</button><button type="button" role="menuitem" id="out">🚪 ${t('logout')}</button>` : '';
+  m.innerHTML = ME ? `<a role="menuitem" href="#/me">👤 ${t('myProfile')}</a>${SB ? `<a role="menuitem" href="#/msg">✉️ ${t('msgs')}${nb}</a><a role="menuitem" href="#/friends">👥 ${t('fr')}${FRIN ? `<span class="nbadge">${FRIN}</span>` : ''}</a>` : ''}<a role="menuitem" href="#/results">📊 ${t('results')}</a><a role="menuitem" href="#/me/pw">🔑 ${t('pwTitle')}</a>${ADMIN ? `<a role="menuitem" href="#/admin">⚙️ ${t('admin')}</a>` : ''}${window.BG ? `<button type="button" role="menuitem" class="um-sm" id="umTheme">${BG.theme == 'dark' ? '☀️' : '🌙'} ${t('themeT')}</button><button type="button" role="menuitem" class="um-sm" id="umFx">${BG.icon} ${t('fxT')}</button>` : ''}${canInstall() ? `<button type="button" role="menuitem" id="umInst">📲 ${t('instT')}</button>` : ''}<button type="button" role="menuitem" id="umRep">🐞 ${t('rpMenu')}</button><button type="button" role="menuitem" id="out">🚪 ${t('logout')}</button>` : '';
   const setLang = l => { LANG = l; S.lang = LANG; localStorage.setItem('mz_lang', LANG); route(); TR.redraw() };
   $('#nav').querySelectorAll('[data-lang]').forEach(b => b.onclick = () => setLang(b.dataset.lang));
   $('#langCyc').onclick = () => setLang(LANGS[(LANGS.indexOf(LANG) + 1) % LANGS.length]);   // telefonda: bitta tugma tillarni almashtiradi
   if (window.BG) {
     const th = () => { BG.toggleTheme(); try { localStorage.setItem('mz_theme_set', '1') } catch { } tgColors(); nav() }, fx = () => { BG.toggleFx(); nav() };
+    if ($('#umInst')) $('#umInst').onclick = () => doInstall();
     $('#tgTheme').onclick = th; $('#tgFx').onclick = fx; if ($('#umTheme')) { $('#umTheme').onclick = th; $('#umFx').onclick = fx }   // telefonda bu tugmalar menyuda
   }
   if (ME) {
@@ -691,7 +694,7 @@ function home() {
   const sm = summary(mine()), m = mistakeIds().length, pc = Math.round(100 * sm.mastered / WORDS.length);
   app.innerHTML = `<h1>${t('hello')}, ${esc(ME)}!</h1><p class="mute">${t('sub')}</p>
   <div class="tiles">${tile(sm.tests, t('tTests'))}${tile(sm.acc + '%', t('tAcc'))}${tile(sm.mastered + '/' + WORDS.length, t('tMastered'))}${tile(dur(totalSec(mine())), '⏱️ ' + t('tTime'))}<div class="tile" id="siteT"${ACTV ? '' : ' hidden'}><b>${ACTV ? dur(ACTV.site_seconds) : ''}</b><span>🌐 ${t('tSite')}</span></div></div>${streakHtml()}
-  ${srsCard()}
+  ${instCard()}${srsCard()}
   <div class="dl-wrap">${SB ? '<div class="card dl" id="daily"><p class="mute" style="margin:0">…</p></div>' : ''}${kwCard()}</div>
   <div class="cards">${card('Wortschatz', t('vocab'), t('vocabSub', { n: WORDS.length, b: [...new Set(BOOKS.filter(b => !b.soon).map(b => b.name))].join(', ') }), '#/vocab', `<div class="bar" style="margin-top:8px"><i style="width:${pc}%"></i></div><small class="mute">${sm.mastered}/${WORDS.length} ${t('tMastered')}</small>`)}
   ${gramCard()}${lesenCard()}${card('Sätze', t('szT'), t('szCard', { n: SZL.length }), '#/saetze')}${card('Hören', t('hrT'), t('hrCard', { n: HRL.length }), '#/hoeren')}${card('Der · Die · Das', t('artGame'), t('artCardSub'), '#/artikel', '<div class="art-mini"><span class="a-der">der</span><span class="a-die">die</span><span class="a-das">das</span></div>')}${liveCard()}${card('Fehler', t('mistCard'), t('mistSub', { n: m }), '#/mistakes')}${card('Ergebnisse', t('results'), t('nTests', { n: sm.tests }), '#/results')}${ADMIN ? card('Verwaltung', t('admin'), 'Foydalanuvchilar, bloklash, parollar', '#/admin') : ''}</div><div id="lb"></div>`;
@@ -785,6 +788,27 @@ function cardsPage() {
     if (Math.abs(dx) > 90) return go(dx > 0); el.style.transition = 'transform .2s'; el.style.transform = ''; if (!moved && !e.target.closest('.say')) flip() };
   document.onkeydown = e => { if (location.hash != '#/cards') return document.onkeydown = null; if (e.key == 'ArrowRight') go(true); else if (e.key == 'ArrowLeft') go(false); else if (e.key == ' ' || e.key == 'Enter') { e.preventDefault(); flip() } };
 }
+/* ---------- PWA: service worker va "Ilovani o'rnatish" ---------- */
+let INST = null;
+const IOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform == 'MacIntel' && navigator.maxTouchPoints > 1);
+const STANDALONE = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const canInstall = () => !TG && !STANDALONE() && (!!INST || (IOS && /safari/i.test(navigator.userAgent) && !/crios|fxios|edgios/i.test(navigator.userAgent)));
+function instCard() {
+  if (!canInstall()) return ''; try { if (localStorage.getItem('mz_inst_x')) return '' } catch { }
+  return `<div class="card inst" id="instCard"><img src="assets/icon-192.png" alt=""><div><b>${t('instT')}</b><br><small class="mute">${t('instSub')}</small></div><button type="button" id="instGo">${t('instBtn')}</button><button type="button" class="x" id="instX" aria-label="✕">✕</button></div>`;
+}
+function doInstall() {
+  if (INST) { INST.prompt(); INST.userChoice.then(r => { if (r.outcome == 'accepted') { INST = null; $('#instCard')?.remove(); nav() } }).catch(() => { }); return }
+  modal(`<h2 style="margin-top:0">📲 ${t('instT')}</h2><p>${t('instIos')}</p><p style="margin-bottom:0"><button type="button" onclick="closeModal()">OK</button></p>`);
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('#instGo')) doInstall();
+  else if (e.target.closest('#instX')) { try { localStorage.setItem('mz_inst_x', '1') } catch { } $('#instCard')?.remove() }
+});
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); INST = e; if (ME) nav(); if (location.hash == '#/' || !location.hash) { const h = $('#instCard'); if (!h && app.querySelector('.tiles')) app.querySelector('.tiles').insertAdjacentHTML('afterend', instCard()) } });
+addEventListener('appinstalled', () => { INST = null; $('#instCard')?.remove() });
+if ('serviceWorker' in navigator && !TG && (location.protocol == 'https:' || location.hostname == 'localhost'))
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
 function setup(err) {
   const ws = bookWords(S.book).filter(w => S.units.has(w.u)).length, L = S.lang.toUpperCase();
   app.innerHTML = `${tabs('test')}<h1>${bookName(S.book)} · Wortschatz</h1>${err ? `<p class="bad">${err}</p>` : ''}
