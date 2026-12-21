@@ -305,7 +305,8 @@ begin
   select decrypted_secret into s from vault.decrypted_secrets where name = 'notify_secret';
   if s is null then return; end if;
   perform net.http_post(url := 'https://vgejkqblgeolqspevods.supabase.co/functions/v1/quick-endpoint',
-    body := jsonb_build_object('task', p_task), headers := jsonb_build_object('content-type', 'application/json', 'x-notify-secret', s));
+    body := jsonb_build_object('task', p_task), headers := jsonb_build_object('content-type', 'application/json', 'x-notify-secret', s),
+    timeout_milliseconds := 120000);   -- ko'p xabar yuborilganda 5 s lik standart muddat yetmaydi
 end $$;
 revoke all on function public._tg_task(text) from public, anon, authenticated;
 

@@ -18,73 +18,12 @@ const SITE = Deno.env.get('SITE_URL') ?? 'https://bektrd.github.io/menschen/';
 const TG_API = Deno.env.get('TG_API') ?? 'https://api.telegram.org';
 const REST = Deno.env.get('SB_REST') ?? `${SB_URL}/rest/v1`;
 
-type L = 'uz' | 'ru' | 'en';
+import { TX, type L } from './texts.ts';
 const lang = (c?: string | null): L => (c?.startsWith('ru') ? 'ru' : c?.startsWith('en') ? 'en' : 'uz');
 const esc = (s: unknown) => String(s ?? '').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]!));
 const fill = (s: string, o: Record<string, unknown>) => s.replace(/\{(\w+)\}/g, (_, k) => esc(o[k]));
 const go = (path: string) => `${SITE}?go=${encodeURIComponent(path)}`;   // Mini App ichida kerakli sahifani ochish
 
-const TX: Record<string, Record<L, string>> = {
-  welcome: {
-    uz: `🇩🇪 <b>diePerspektive</b> — nemis tilini o'rganish botiga xush kelibsiz, {name}!\n\n• Pastdagi <b>diePerspektive</b> tugmasi saytni shu yerning o'zida ochadi\n• Saytga kirsangiz, hisobingiz shu Telegram bilan avtomatik bog'lanadi\n• Shundan keyin yangi xabarlar, do'stlik so'rovlari va kunlik eslatmalar shu yerga keladi\n\n/parol — parolni unutdingizmi? Tiklash kodi oling\n/stop — bildirishnomalarni o'chirish · /help — yordam`,
-    ru: `🇩🇪 <b>diePerspektive</b> — добро пожаловать в бот для изучения немецкого, {name}!\n\n• Кнопка <b>diePerspektive</b> ниже открывает сайт прямо здесь\n• Войдите на сайт — аккаунт автоматически привяжется к этому Telegram\n• После этого сюда будут приходить новые сообщения, заявки в друзья и ежедневные напоминания\n\n/parol — забыли пароль? Получите код\n/stop — выключить уведомления · /help — помощь`,
-    en: `🇩🇪 Welcome to <b>diePerspektive</b>, the German-learning bot, {name}!\n\n• The <b>diePerspektive</b> button below opens the site right here\n• Sign in and your account links to this Telegram automatically\n• Then new messages, friend requests and daily reminders arrive here\n\n/parol — forgot your password? Get a reset code\n/stop — turn notifications off · /help — help`,
-  },
-  open: { uz: '🇩🇪 diePerspektive ni ochish', ru: '🇩🇪 Открыть diePerspektive', en: '🇩🇪 Open diePerspektive' },
-  help: {
-    uz: `ℹ️ <b>Buyruqlar</b>\n/start — boshlash va saytni ochish\n/parol — parolni tiklash kodi\n/stop — bildirishnomalarni o'chirish\n/on — bildirishnomalarni yoqish\n/help — shu yordam`,
-    ru: `ℹ️ <b>Команды</b>\n/start — начать и открыть сайт\n/parol — код для сброса пароля\n/stop — выключить уведомления\n/on — включить уведомления\n/help — эта справка`,
-    en: `ℹ️ <b>Commands</b>\n/start — start and open the site\n/parol — password reset code\n/stop — turn notifications off\n/on — turn notifications on\n/help — this help`,
-  },
-  linked: { uz: '✅ Telegram akkauntingiz <b>{u}</b> ga ulandi. Endi bildirishnomalar shu yerga keladi.', ru: '✅ Ваш Telegram подключён к <b>{u}</b>. Теперь уведомления будут приходить сюда.', en: '✅ Your Telegram is now connected to <b>{u}</b>. Notifications will arrive here.' },
-  linkBad: { uz: "⚠️ Havola eskirgan. Saytda Profil → Sozlamalar → «Telegram'ni ulash» ni qayta bosing.", ru: '⚠️ Ссылка устарела. На сайте: Профиль → Настройки → «Подключить Telegram» ещё раз.', en: '⚠️ This link has expired. On the site: Profile → Settings → “Connect Telegram” again.' },
-  pwAsk: { uz: "🔑 <b>Parolni tiklash</b>\nSaytdagi loginingizni yozing (masalan: <code>aziza</code>).", ru: '🔑 <b>Восстановление пароля</b>\nНапишите ваш логин на сайте (например: <code>aziza</code>).', en: '🔑 <b>Password reset</b>\nSend your username on the site (e.g. <code>aziza</code>).' },
-  pwNotFound: { uz: '❌ <b>{u}</b> logini topilmadi. /parol ni qayta yuboring.', ru: '❌ Логин <b>{u}</b> не найден. Отправьте /parol ещё раз.', en: '❌ Username <b>{u}</b> not found. Send /parol again.' },
-  pwRate: { uz: "⏳ Bugun juda ko'p so'rov yubordingiz. Ertaga urinib ko'ring.", ru: '⏳ Слишком много запросов сегодня. Попробуйте завтра.', en: '⏳ Too many requests today. Try again tomorrow.' },
-  pwSent: { uz: "📨 So'rovingiz adminga yuborildi. Admin tasdiqlashi bilan kod shu yerga keladi.", ru: '📨 Запрос отправлен администратору. Код придёт сюда после подтверждения.', en: '📨 Your request was sent to the admin. The code will arrive here once approved.' },
-  pwNoAdmin: { uz: "⚠️ Hozir so'rovni tasdiqlaydigan admin yo'q. Keyinroq urinib ko'ring.", ru: '⚠️ Сейчас нет администратора для подтверждения. Попробуйте позже.', en: '⚠️ No admin is available to approve right now. Try again later.' },
-  pwCode: {
-    uz: "🔑 <b>{u}</b> uchun tiklash kodi:\n\n<code>{c}</code>\n\nKod 24 soat amal qiladi. Saytda «Parolni unutdingizmi?» → «Kodni kiritish» bo'limiga login, shu kod va yangi parolni kiriting. Natijalaringiz saqlanib qoladi.",
-    ru: '🔑 Код восстановления для <b>{u}</b>:\n\n<code>{c}</code>\n\nКод действует 24 часа. На сайте «Забыли пароль?» → «Ввести код»: укажите логин, этот код и новый пароль. Ваши результаты сохранятся.',
-    en: '🔑 Reset code for <b>{u}</b>:\n\n<code>{c}</code>\n\nThe code is valid for 24 hours. On the site: “Forgot your password?” → “Enter the code”, then your username, this code and a new password. Your results are kept.',
-  },
-  pwPage: { uz: '🔐 Parolni tiklash sahifasi', ru: '🔐 Страница восстановления', en: '🔐 Password reset page' },
-  pwRejected: { uz: "❌ <b>{u}</b> uchun parol so'rovi rad etildi. Savollar bo'lsa, saytda adminga yozing.", ru: '❌ Запрос пароля для <b>{u}</b> отклонён. Если есть вопросы, напишите админу на сайте.', en: '❌ The password request for <b>{u}</b> was declined. If you have questions, message the admin on the site.' },
-  pwDone: { uz: '✅ <b>{u}</b> paroli yangilandi. Agar buni siz qilmagan bo‘lsangiz, darhol adminga yozing.', ru: '✅ Пароль <b>{u}</b> обновлён. Если это были не вы, сразу напишите админу.', en: '✅ The password for <b>{u}</b> was updated. If this wasn’t you, contact the admin right away.' },
-  stop: { uz: "🔕 Bildirishnomalar o'chirildi. Qayta yoqish: /on", ru: '🔕 Уведомления выключены. Включить снова: /on', en: '🔕 Notifications are off. Turn back on: /on' },
-  on: { uz: '🔔 Bildirishnomalar yoqildi.', ru: '🔔 Уведомления включены.', en: '🔔 Notifications are on.' },
-  unknown: { uz: "Buyruqni tushunmadim. /help — yordam.", ru: 'Не понял команду. /help — помощь.', en: "I didn't get that. /help for help." },
-  msg: { uz: '✉️ <b>{from}</b> sizga xabar yozdi:\n\n«{body}»', ru: '✉️ <b>{from}</b> написал(а) вам:\n\n«{body}»', en: '✉️ <b>{from}</b> sent you a message:\n\n“{body}”' },
-  support: { uz: "🛟 Yordam so'rovi — <b>{from}</b>:\n\n«{body}»", ru: '🛟 Обращение в поддержку — <b>{from}</b>:\n\n«{body}»', en: '🛟 Support request from <b>{from}</b>:\n\n“{body}”' },
-  support_reply: { uz: '🛟 Admin javob berdi:\n\n«{body}»', ru: '🛟 Администратор ответил:\n\n«{body}»', en: '🛟 The admin replied:\n\n“{body}”' },
-  friend_req: { uz: "👋 <b>{from}</b> sizni do'stlikka taklif qildi.", ru: '👋 <b>{from}</b> хочет добавить вас в друзья.', en: '👋 <b>{from}</b> sent you a friend request.' },
-  friend_ok: { uz: "🤝 <b>{from}</b> do'stlik so'rovingizni qabul qildi!", ru: '🤝 <b>{from}</b> принял(а) вашу заявку в друзья!', en: '🤝 <b>{from}</b> accepted your friend request!' },
-  invite: { uz: "🎮 <b>{from}</b> sizni Arena o'yiniga chaqiryapti! Xona kodi: <code>{code}</code>", ru: '🎮 <b>{from}</b> зовёт вас в игру Arena! Код комнаты: <code>{code}</code>', en: '🎮 <b>{from}</b> invites you to an Arena game! Room code: <code>{code}</code>' },
-  remind: {
-    uz: "🔥 Bugun hali mashq qilmadingiz!\nBir nechta so'z takrorlash uchun 5 daqiqa kifoya.{s}",
-    ru: '🔥 Сегодня вы ещё не занимались!\nЧтобы повторить несколько слов, хватит 5 минут.{s}',
-    en: "🔥 You haven't practised today!\n5 minutes is enough to review a few words.{s}",
-  },
-  remindStreak: { uz: '\n\nSeriyangiz: <b>{n} kun</b> — uzilib qolmasin! 💪', ru: '\n\nВаша серия: <b>{n} дн.</b> — не прерывайте! 💪', en: '\n\nYour streak: <b>{n} days</b> — keep it going! 💪' },
-  bOpenChat: { uz: '💬 Javob yozish', ru: '💬 Ответить', en: '💬 Reply' },
-  bFriends: { uz: "👥 Do'stlar", ru: '👥 Друзья', en: '👥 Friends' },
-  bJoin: { uz: "🎮 O'yinga kirish", ru: '🎮 Войти в игру', en: '🎮 Join the game' },
-  word: {
-    uz: "📅 <b>Kun so'zi</b>\n\n{e}<b>{de}</b>\n🇺🇿 {tr}",
-    ru: '📅 <b>Слово дня</b>\n\n{e}<b>{de}</b>\n🇷🇺 {tr}',
-    en: '📅 <b>Word of the day</b>\n\n{e}<b>{de}</b>\n🇬🇧 {tr}',
-  },
-  wordEx: { uz: '\n\n💬 <i>{de}</i>\n{tr}', ru: '\n\n💬 <i>{de}</i>\n{tr}', en: '\n\n💬 <i>{de}</i>\n{tr}' },
-  bWords: { uz: "📚 So'zlarni takrorlash", ru: '📚 Повторить слова', en: '📚 Review words' },
-  bPractice: { uz: '📚 Mashq qilish', ru: '📚 Заниматься', en: '📚 Practise' },
-  aReq: {
-    uz: "🔑 <b>Parol so'rovi</b>\nLogin: <b>{u}</b>\nSo'radi: {who}\nBu Telegram akkauntga ulanmagan{linked}.",
-    ru: '🔑 <b>Запрос пароля</b>\nЛогин: <b>{u}</b>\nЗапросил: {who}\nЭтот Telegram не привязан к аккаунту{linked}.',
-    en: '🔑 <b>Password request</b>\nUsername: <b>{u}</b>\nRequested by: {who}\nThis Telegram is not linked to the account{linked}.',
-  },
-  aOk: { uz: '✅ Tasdiqlash', ru: '✅ Подтвердить', en: '✅ Approve' },
-  aNo: { uz: '❌ Rad etish', ru: '❌ Отклонить', en: '❌ Decline' },
-};
 const tx = (k: string, l: L, o: Record<string, unknown> = {}) => fill(TX[k][l] ?? TX[k].uz, o);
 // /start salomlashuvi va tugmasi hamma uchun ingliz tilida (Bekzodning qarori)
 const txw = (k: string, o: Record<string, unknown> = {}) => fill(TX[k].en, o);
@@ -201,6 +140,7 @@ async function flush() {
       else if (x.kind === 'support_reply') kb = [[{ text: TX.bOpenChat[l], web_app: { url: go('msg/s') } }]];
       else if (x.kind === 'friend_req' || x.kind === 'friend_ok') kb = [[{ text: TX.bFriends[l], web_app: { url: go('friends') } }]];
       else if (x.kind === 'invite') kb = [[{ text: TX.bJoin[l], web_app: { url: go('live/' + d.code) } }]];
+      else if (x.kind === 'report') { kb = [[{ text: TX.bReports[l], web_app: { url: go('admin/reports') } }]]; d.note = d.note || '—'; d.q = String(d.q ?? d.item ?? '').slice(0, 300) }
       if (!TX[x.kind]) continue;
       const r = await send(x.tg_id, tx(x.kind, l, d), kb);
       if (r.status === 403) await save({ id: x.tg_id }, { blocked: true });
@@ -216,6 +156,26 @@ async function remind() {
     await new Promise((ok) => setTimeout(ok, 40));   // Telegram cheklovi: sekundiga ~30 xabar
   }
   return xs.length;
+}
+// ---- haftalik hisobot (yakshanba 19:00) ----
+async function weekly() {
+  const xs: any[] = (await rpc('tg_weekly_targets')) ?? [];
+  let sent = 0;
+  for (const x of xs) {
+    const l = lang(x.lang), acc = x.q ? ` · ${Math.round(100 * x.c / x.q)}%` : '';
+    const diff = x.prev_pts > 0 ? (x.pts >= x.prev_pts ? (x.pts > x.prev_pts ? tx('wUp', l, { n: x.pts - x.prev_pts }) : '') : tx('wDown', l, { n: x.prev_pts })) : '';
+    const tip = !x.tests ? TX.wTipZero[l] : x.days >= 4 ? TX.wTipGood[l] : TX.wTipMore[l];
+    const tpl = TX.weekly[l].replace('{acc}', acc).replace('{diff}', diff)
+      .replace('{time}', x.seconds >= 60 ? tx('wTime', l, { m: Math.round(x.seconds / 60) }) : '')
+      .replace('{streak}', x.streak > 1 ? tx('wStreak', l, { n: x.streak }) : '')
+      .replace('{rank}', x.rk ? tx('wRank', l, { r: x.rk, t: x.total }) : '')
+      .replace('{tip}', tip);   // tayyor bo'laklarda {..} qolmaydi, keyin fill() faqat qolgan qiymatlarni qo'yadi
+    const txt = x.tests ? fill(tpl, { u: x.username, tests: x.tests, c: x.c, q: x.q, pts: x.pts, days: x.days }) : fill(TX.weeklyZero[l], { u: x.username }) + '\n\n' + esc(tip);
+    const r = await send(x.tg_id, txt, [[{ text: TX.bReview[l], web_app: { url: go('review') } }, { text: TX.bPractice[l], web_app: { url: SITE } }]]);
+    if (r.status === 403) await save({ id: x.tg_id }, { blocked: true }); else if (r.ok) sent++;
+    await new Promise((ok) => setTimeout(ok, 40));
+  }
+  return sent;
 }
 // ---- kun so'zi ----
 // Saytdagi app.js bilan bir xil hisob (dayWord, dayHead, dayExample) — birini o'zgartirsangiz, ikkinchisini ham o'zgartiring.
@@ -293,6 +253,7 @@ Deno.serve(async (req) => {
       if (b.task === 'flush') await flush();
       else if (b.task === 'remind') return Response.json({ sent: await remind() });
       else if (b.task === 'word') return Response.json({ sent: await word() });
+      else if (b.task === 'weekly') return Response.json({ sent: await weekly() });
       else if (b.task === 'setup') return Response.json(await setup());
     } catch (e) { console.error(e) }
     return new Response('ok');
