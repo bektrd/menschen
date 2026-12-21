@@ -288,6 +288,7 @@ Object.assign(T, {
   hrFillQ: "Eshitgan so'zingizni yozing:|Напишите услышанное слово:|Type the word you hear:", hrScript: "Audio matni|Текст аудио|Transcript",
   hrAudioErr: "Audio yuklanmadi. Internetni tekshiring.|Аудио не загрузилось. Проверьте интернет.|The audio didn't load. Check your connection.",
   // --- kunlik vazifalar ---
+  qzPrev: "← Oldingi|← Назад|← Previous", qzReview: "ko'rish|просмотр|review",
   kwT: "Kun so'zi|Слово дня|Word of the day", kwEx: "Misol|Пример|Example",
   dT: "Bugungi vazifalar|Задания на сегодня|Today's tasks", dSub: "3 ta vazifani bajaring va mukofot oling|Выполните 3 задания и получите награду|Finish 3 tasks to get a reward",
   d_vocab10: "📚 Lug'atda 10 ta to'g'ri javob|📚 10 верных ответов в словах|📚 10 correct vocabulary answers", d_saetze5: "💬 5 ta gapni to'g'ri yeching|💬 5 верных предложений|💬 5 correct sentences",
@@ -758,15 +759,43 @@ const isNoun = de => /^\(?(der|die|das)\)?(\/(der|die|das))?\s/i.test(String(de)
 const headOf = de => String(de).replace(/^\(?(der|die|das)\)?(\/(der|die|das))?\s+/i, '').replace(/\(.*?\)/g, '').split(/,| \/ /)[0].replace(/[.?!]|\.\.\./g, '').replace(/\s+/g, ' ').trim().toLowerCase();
 const posOf = de => { if (isNoun(de)) return 'n'; const h = headOf(de); return /\s/.test(h) ? 'p' : /^[a-zäöü]/.test(String(de).trim()) && /(en|ern|eln|n)$/.test(h) ? 'v' : 'o' };
 const catOf = w => w._c || (w._c = w.c || CATM.get((isNoun(w.de) ? '' : '~') + headOf(w.de)) || 'pos:' + posOf(w.de));
-// noto'g'ri variantlar: avval shu mavzudan, keyin shu so'z turkumidan, oxirida istalgan. pools — afzal ro'yxatdan kengrog'iga qarab.
+// noto'g'ri variantlar (2026-12-21 qayta yozildi): javobni bilmasdan "mantiq bilan" topib bo'lmasin.
+//  • Jins belgisi bir xil: "(ayol)/(erkak)/(female)/(жен.)" bor so'zga faqat shunday so'zlar, yo'q so'zga — belgisizlar.
+//  • So'z turkumi bir xil (ot / fe'l / ibora / boshqa) — tarjimadan ham aniqlanadi ("to …", "-moq").
+//  • Avval shu darsning o'zidan (bir mavzu), keyin tanlangan darslar, kitob, hamma so'zlar.
+//  • Ikki to'g'ri javob chiqmasin: bir xil so'z, sinonim guruhi (g), bir xil tarjima yoki tarjimada umumiy so'z ("pirog" ~ "olmali pirog").
+//  • Uzunligi javobga yaqin variantlar afzal (bitta qisqa yoki juda uzun variant ko'zga tashlanmasin).
+const MKRE = /\((?:[^)]*\b)?(ayol|erkak|female|male|жен|муж|женщина|мужчина)\b[^)]*\)/i;
+const mkOf = x => x._mk ?? (x._mk = (() => { for (const l of ['uz', 'en', 'ru']) { const m = MKRE.exec(String(x[l] || '')); if (m) return /ayol|female|жен/i.test(m[1]) ? 'f' : 'm' } return '' })());
+const posW = x => x._p || (x._p = (() => {
+  const de = String(x.de || '').trim(), en = String(x.en || '').trim().toLowerCase(), uz = String(x.uz || '').trim().toLowerCase();
+  if (isNoun(de)) return 'n';
+  if (/[.?!]$|\.\.\.|…/.test(de) || de.split(/\s+/).length >= 3) return 'p';
+  if (/^to\s/.test(en) || /(moq|mak)(\s*\(|$|\s*\/)/.test(uz)) return 'v';
+  return posOf(de) == 'p' ? 'p' : 'o';
+})());
+const TOKRE = /[^\p{L}'ʼ‘’-]+/u;
+const STOPT = new Set("qilmoq bo'lmoq etmoq olmoq bermoq kelmoq ketmoq kerak bilan uchun yoki emas juda biror narsa make have with from that this what быть делать очень что-то который with your take".split(' '));
+const toks = s => new Set(String(s || '').toLowerCase().replace(/\(.*?\)/g, ' ').split(TOKRE).filter(t => t.length >= 4 && t[0] != '-' && !STOPT.has(t)));
+const UNITP = new Map();
+const unitPool = (w, big) => { const k = (w.b || '') + ':' + w.u + ':' + big.length; if (!UNITP.has(k)) UNITP.set(k, big.filter(x => (x.b || '') == (w.b || '') && x.u == w.u)); return UNITP.get(k) };
 function pickWrong(w, pools, n, key) {
-  const c = catOf(w), p = posOf(w.de), out = [], seen = new Set([norm(String(key(w)))]);
-  // sinonim, bir xil so'z yoki bir xil tarjima variant bo'lib chiqmasin (ikki to'g'ri javob bo'lmasin)
-  const hw = headOf(w.de), tr = ['uz', 'ru', 'en'].map(l => norm(String(w[l] || ''))), twin = x => (w.g && x.g == w.g) || headOf(x.de) == hw || ['uz', 'ru', 'en'].some((l, i) => tr[i] && norm(String(x[l] || '')) == tr[i]);
-  const add = list => { for (const x of shuffle(list.slice())) { if (out.length >= n) return; const k = key(x); if (x.id == w.id || !k || seen.has(norm(String(k))) || twin(x)) continue; seen.add(norm(String(k))); out.push(x) } };
-  for (const pl of pools) add(pl.filter(x => catOf(x) == c));
-  for (const pl of pools) add(pl.filter(x => posOf(x.de) == p));
+  const c = catOf(w), p = posW(w), m = mkOf(w), a = String(key(w)), al = a.length || 1, out = [], seen = new Set([norm(a)]);
+  const hw = headOf(w.de), tr = ['uz', 'ru', 'en'].map(l => norm(String(w[l] || ''))), at = toks(a);
+  const twin = x => (w.g && x.g == w.g) || headOf(x.de) == hw || ['uz', 'ru', 'en'].some((l, i) => tr[i] && norm(String(x[l] || '')) == tr[i]) || [...toks(key(x))].some(t => at.has(t));
+  const good = (x, strictMk) => { const k = key(x); return x.id != w.id && k && !seen.has(norm(String(k))) && !twin(x) && (!strictMk || mkOf(x) == m) };
+  const near = x => { const r = String(key(x)).length / al; return r >= .5 && r <= 2 };
+  const add = (list, strictMk = true) => {
+    if (out.length >= n) return;
+    const xs = shuffle(list.filter(x => good(x, strictMk))); xs.sort((x, y) => near(y) - near(x));
+    for (const x of xs) { if (out.length >= n) return; const k = norm(String(key(x))); if (seen.has(k)) continue; seen.add(k); out.push(x) }
+  };
+  const big = pools[pools.length - 1] || [], up = w.u != null ? unitPool(w, big) : [];
+  const tiers = [up, ...pools];
+  for (const pl of tiers) add(pl.filter(x => catOf(x) == c && posW(x) == p));
+  for (const pl of tiers) add(pl.filter(x => posW(x) == p));
   for (const pl of pools) add(pl);
+  for (const pl of pools) add(pl, false);
   return out;
 }
 const allLesenWords = () => LB.flatMap(b => LLS(b.id).flatMap(l => lWords(b.id, l.u)));
@@ -786,12 +815,23 @@ function startQuiz(o) {
 }
 function quiz() {
   if (!QZ) return location.hash = '#/vocab';
-  const q = QZ.qs[QZ.i], o = QZ.o, to = q.dir.split('-')[1], g = q.dir == 'g';
-  app.innerHTML = `<div class="card" style="text-align:center"><div class="mute row" style="justify-content:space-between"><span>${QZ.i + 1} / ${QZ.qs.length}</span><span id="qzT">⏱ ${mmss(Math.round((QZ.ms || 0) / 1000))}</span></div><div class="bar"><i style="width:${QZ.i / QZ.qs.length * 100}%"></i></div>
+  // QZ.rv — oldingi (javob berilgan) savolni ko'rish rejimi: javoblar o'zgarmaydi, faqat ko'rsatiladi
+  const rv = QZ.rv != null && QZ.res[QZ.rv] ? QZ.rv : null; if (rv == null) QZ.rv = null;
+  const qi = rv ?? QZ.i, q = QZ.qs[qi], o = QZ.o, to = q.dir.split('-')[1], g = q.dir == 'g', r0 = rv != null ? QZ.res[rv] : null;
+  app.innerHTML = `<div class="card" style="text-align:center"><div class="mute row" style="justify-content:space-between"><span>${qi + 1} / ${QZ.qs.length}${r0 ? ` · <b>${t('qzReview')}</b>` : ''}</span><span id="qzT">⏱ ${mmss(Math.round((QZ.ms || 0) / 1000))}</span></div><div class="bar"><i style="width:${QZ.i / QZ.qs.length * 100}%"></i></div>
   <div style="font-size:3rem;margin-top:14px">${q.emoji}</div><div class="${g ? 'qg' : ''}" style="font-size:${g ? '1.35rem' : '1.6rem'};margin:8px 0 18px" lang="${g ? 'de' : ''}">${g ? esc(q.q).replace('___', '<span class="gap">___</span>') : q.dir.startsWith('de-') ? artHtml(q.q) + ` <button type="button" class="say"${typeof q.id == 'number' ? ` data-wid="${q.id}"` : ''} data-sayw="${esc(String(q.q).split(/,| \/ /)[0])}" aria-label="🔊">🔊</button>` : esc(q.q)}</div><div class="mute">${g ? t('gHint') : to == 'de' ? t('findDe') : t('findTr')}</div>
   ${q.opts ? `<div class="opts" id="opts">${q.opts.map(x => `<button class="alt">${to == 'de' ? artHtml(x) : esc(x)}</button>`).join('')}</div>` : `<form id="tf"><input type="text" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false"${to == 'de' ? ' lang="de"' : ''} placeholder="${t('typePh')}"><button>${t('check')}</button></form>${to == 'de' ? umBar() : ''}`}
-  <p id="fb" style="min-height:2em;font-size:1.1rem"></p><button id="next" style="display:none">${t('next')}</button></div>`;
-  QZ.done = false; QZ.ts = Date.now();
+  <p id="fb" style="min-height:2em;font-size:1.1rem"></p><div class="row qz-nav" style="justify-content:center">${qi > 0 ? `<button type="button" class="alt" id="prevQ">${t('qzPrev')}</button>` : ''}<button id="next" style="display:none">${t('next')}</button></div></div>`;
+  if ($('#prevQ')) $('#prevQ').onclick = () => { QZ.rv = qi - 1; quiz() };
+  if (r0) {   // ko'rish rejimi: o'sha savoldagi javobni qayta chizish
+    if (q.opts) document.querySelectorAll('#opts button').forEach(b => { b.disabled = true; if (b.textContent == q.a) { b.style.background = 'var(--ok)'; b.style.color = '#fff' } else if (!r0.ok && b.textContent == r0.g) { b.style.background = 'var(--bad)'; b.style.color = '#fff' } });
+    else { $('#ti').value = r0.g ?? ''; $('#ti').disabled = true; $('#tf button').disabled = true }
+    $('#fb').className = r0.ok ? 'ok' : 'bad'; $('#fb').textContent = r0.ok ? t('right') : t('wrongA') + q.a;
+    const nx = $('#next'); nx.style.display = 'inline-block'; nx.focus();
+    nx.onclick = () => { if (rv < QZ.i) { QZ.rv = rv + 1; if (QZ.rv == QZ.i && !QZ.res[QZ.i]) QZ.rv = null; quiz() } else { QZ.rv = null; next() } };
+    return;
+  }
+  QZ.done = false; if (QZ.tsI !== QZ.i) { QZ.ts = Date.now(); QZ.tsI = QZ.i }   // orqaga qaytib kelganda vaqt qaytadan boshlanmaydi
   const answer = (g, ok, btn) => {
     if (QZ.done) return; QZ.done = true; hap(ok ? 'ok' : 'bad'); QZ.res.push(q.dir == 'g' ? { id: q.id, d: 'g', g, ok, q: q.q, a: q.a } : { id: q.id, d: q.dir, g, ok, ...(q.opts ? {} : { t: 1 }) });
     if (q.opts) document.querySelectorAll('#opts button').forEach(b => { b.disabled = true; if (b.textContent == q.a) { b.style.background = 'var(--ok)'; b.style.color = '#fff' } });
@@ -805,6 +845,7 @@ function quiz() {
 }
 setInterval(() => { const el = document.getElementById('qzT'); if (el && QZ && QZ.ts) el.textContent = '⏱ ' + mmss(Math.round(((QZ.ms || 0) + Math.min(Date.now() - QZ.ts, 180000)) / 1000)) }, 1000);
 async function next() {
+  if (QZ && QZ.rv != null) return $('#next')?.click();   // ko'rish rejimida Enter — oldinga
   if (!QZ?.done || QZ.saving) return; QZ.ms = (QZ.ms || 0) + Math.min(Date.now() - QZ.ts, 180000); QZ.i++; if (QZ.i < QZ.qs.length) return quiz();
   QZ.saving = true; $('#next').disabled = true; $('#fb').textContent = t('saving');
   const o = QZ.o, a = o.kind == 'grammar' ? { units: `${BMAP[o.book].level} · L${o.u}`, mode: 'grammar', direction: o.book } : o.kind == 'lesen' ? { units: `${lbName(o.book)} · L${o.u}`, mode: 'lesen', direction: o.book } : { units: bookTag(o.book) + ': ' + [...o.units].sort((x, y) => x - y).join(','), mode: o.mode, direction: o.lang + ':' + o.dir };

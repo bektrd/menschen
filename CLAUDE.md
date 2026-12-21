@@ -230,3 +230,9 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Telefonda (≤560px) nav bitta qatorda: tillar o'rniga bitta `#langCyc` tugmasi (UZ→RU→EN), kun/tun va qor tugmalari foydalanuvchi menyusida (`.um-sm`).
 - Admin → Foydalanuvchilar: qidiruv, saralash, filtr, har betda 20 ta (`UL`, `uList`).
 - `t()` biror tilda matn bo'lmasa o'zbekchasini ko'rsatadi (kalit nomini emas).
+
+## Test variantlari va "Oldingi" tugmasi (2026-12-21)
+- `pickWrong` qayta yozildi: jins belgisi (`mkOf`: "(ayol)/(erkak)/(female)/(жен.)") bir xil, so'z turkumi (`posW`: ot / fe'l / ibora / boshqa, tarjimadan ham) bir xil, avval **shu darsning o'zidan** (`unitPool`), keyin tanlangan darslar → kitob → hamma so'zlar. Tarjimasida umumiy so'z bo'lgan variantlar chiqmaydi (`toks`, `STOPT`), uzunligi yaqinlari afzal.
+- Tarjimalarga nemischa misol yoki "—" bilan izoh yozmang: to'g'ri javob boshqalardan ajralib qoladi.
+- Wortschatz testida "← Oldingi" (`#prevQ`): oldingi savollarni ko'rish rejimi (`QZ.rv`), javob o'zgarmaydi. "Keyingi" yoki Enter oldinga qaytaradi.
+- Momente tarjimalari 2026-12-21 da qo'lda tekshirildi (≈300 tuzatish: jarrang→jigarrang, olmoq→qila olmoq, zakuska→ishtaha ochar taom va h.k.).
