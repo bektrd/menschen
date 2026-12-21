@@ -296,6 +296,43 @@ Object.assign(T, {
   instT: "Ilovani o'rnatish|Установить приложение|Install the app", instSub: "Bosh ekrandan bir bosishda oching, audio internetsiz ham ishlaydi|Открывайте с главного экрана, аудио работает без интернета|Open from your home screen; audio works offline",
   instBtn: "O'rnatish|Установить|Install", instIos: "Safari'da pastdagi <b>Ulashish</b> (□↑) tugmasini bosing va <b>«Bosh ekranga qo'shish»</b> ni tanlang.|В Safari нажмите <b>Поделиться</b> (□↑) внизу и выберите <b>«На экран „Домой“»</b>.|In Safari, tap <b>Share</b> (□↑) and choose <b>“Add to Home Screen”</b>.",
   gRef: "Bu darsning grammatikasi {r} bilan bir xil — qoida va mashqlar umumiy.|Грамматика этого урока совпадает с {r} — правила и упражнения общие.|This lesson's grammar matches {r} — the rules and exercises are shared.",
+  exT: "Imtihonga tayyorgarlik|Подготовка к экзамену|Exam preparation", exCard: "Universitet yakuniy nazorati: {n} ta variant, 60 daqiqa, AI Schreiben'ni tekshiradi|Итоговый контроль в университете: {n} вариантов, 60 минут, AI проверяет Schreiben|University final exam: {n} versions, 60 minutes, AI checks your Schreiben",
+  exSub: "Universitet yakuniy nazorati shaklida: test, Lesen va Schreiben — 60 daqiqa.|В формате итогового контроля: тест, Lesen и Schreiben — 60 минут.|In the format of the final exam: test, Lesen and Schreiben — 60 minutes.",
+  exTabV: "Variantlar|Варианты|Versions", exTabW: "Yozma ishlarim|Мои письменные работы|My writing", exBase: "Variantlar|Варианты|Versions",
+  exMix: "Mix variantlar|Микс-варианты|Mixed versions", exMixSub: "Yangi savollar va avvalgi variantlardan 40% savol — takrorlash uchun.|Новые вопросы и 40% вопросов из прежних вариантов — для повторения.|New questions plus 40% from earlier versions — for review.",
+  exRulesT: "Imtihon qoidalari|Правила экзамена|Exam rules", exR1: "⏱ 60 daqiqa. Vaqt tugasa, imtihon avtomatik yakunlanadi.|⏱ 60 минут. Когда время выйдет, экзамен завершится автоматически.|⏱ 60 minutes. When time runs out, the exam ends automatically.",
+  exR2: "📝 20 ta savol (grammatika + Lesen), har biri 1 ball. Lesen'da ball kataklarga bo'linadi.|📝 20 вопросов (грамматика + Lesen), каждый 1 балл. В Lesen балл делится между пропусками.|📝 20 questions (grammar + Lesen), 1 point each. In Lesen the point is split between the gaps.",
+  exR3: "✍️ Schreiben — 20 ball: kamida 50 so'z (ideal 50–60). AI grammatika, gap tuzilishi va so'z boyligini baholaydi.|✍️ Schreiben — 20 баллов: минимум 50 слов (лучше 50–60). AI оценивает грамматику, структуру предложений и лексику.|✍️ Schreiben — 20 points: at least 50 words (ideally 50–60). AI grades grammar, sentence structure and vocabulary.",
+  exR4: "🤖 AI tekshiruvi 24 soatda 5 marta. Javoblar har bosishda saqlanadi — sahifa yopilsa ham davom ettirasiz.|🤖 Проверка AI — 5 раз за 24 часа. Ответы сохраняются сразу — можно продолжить, даже если закрыть страницу.|🤖 AI checks: 5 per 24 hours. Answers are saved as you go — you can continue even after closing the page.",
+  exBest: "Eng yaxshi: {s}/20 · {n} marta|Лучший: {s}/20 · {n} раз|Best: {s}/20 · {n} tries", exRunning: "{v} ishlanmoqda|Идёт {v}|{v} in progress", exLeftT: "Qolgan vaqt: ~{m} daqiqa|Осталось: ~{m} мин|Time left: ~{m} min",
+  exCont: "Davom ettirish|Продолжить|Continue", exStart: "Imtihonni boshlash|Начать экзамен|Start the exam", exPast: "Oldingi urinishlar|Прошлые попытки|Previous attempts",
+  exDrop: "{v} hali tugamagan. Uni bekor qilib, yangisini boshlaysizmi?|{v} ещё не завершён. Отменить его и начать новый?|{v} is not finished. Discard it and start a new one?",
+  exQ: "Savol|Вопрос|Question", exSaved: "Javob saqlandi|Ответ сохранён|Answer saved", exNoAns: "Javob berilmagan|Нет ответа|Not answered", exPt1: "1 ball|1 балл|1 point", exPt20: "20 ball|20 баллов|20 points",
+  exPrev: "Oldingi|Назад|Previous", exNext: "Keyingi|Далее|Next", exFin: "Yakunlash|Завершить|Finish", exPick: "Tanlang…|Выберите…|Choose…",
+  exTr: "Topshiriq tarjimasi|Перевод задания|Task translation", exWph: "Matningizni shu yerga nemis tilida yozing…|Напишите текст на немецком здесь…|Write your text in German here…",
+  exWords: "{n} ta so'z|{n} слов|{n} words", exWmin: "kamida 50, ideal 50–60|минимум 50, лучше 50–60|at least 50, ideally 50–60",
+  exFinQ: "Imtihonni yakunlaysizmi?|Завершить экзамен?|Finish the exam?", exMiss: "Javob berilmagan savollar: {n} ta.|Без ответа: {n}.|Unanswered: {n}.", exWlow: "Schreiben'da {n} ta so'z — kamida 50 ta kerak.|В Schreiben {n} слов — нужно минимум 50.|Schreiben has {n} words — at least 50 are needed.",
+  exSaving: "Natija saqlanmoqda…|Сохраняем результат…|Saving the result…", exTimeUp: "⏱ Vaqt tugadi — imtihon yakunlandi.|⏱ Время вышло — экзамен завершён.|⏱ Time is up — the exam has ended.",
+  exWeak: "Takrorlash kerak bo'lgan mavzular|Темы для повторения|Topics to review", exWeakSub: "Grammatika savollarida xato qilingan darslar — bosing va qoidani qayta o'qing.|Уроки, где были ошибки в грамматике — нажмите и повторите правило.|Lessons where you made grammar mistakes — tap to review the rule.",
+  exReview: "Javoblar tahlili|Разбор ответов|Answer review", exAgain: "Qayta ishlash|Пройти снова|Try again", exAll: "Barcha variantlar|Все варианты|All versions",
+  exNoW: "Schreiben yozilmagan — 0 ball.|Schreiben не написан — 0 баллов.|No Schreiben written — 0 points.", exPartT: "Test + Lesen|Тест + Lesen|Test + Lesen", exPct: "Natija: {p}%|Результат: {p}%|Result: {p}%", exText: "Matnni ko'rish|Показать текст|Show the text",
+  aiLeft: "AI tekshiruvi: {n}/{m} qoldi|Проверок AI: осталось {n}/{m}|AI checks left: {n}/{m}", aiCheck: "AI bilan tekshirish|Проверить с AI|Check with AI", aiWait: "AI tekshirmoqda… (10–30 soniya)|AI проверяет… (10–30 секунд)|AI is checking… (10–30 seconds)",
+  aiLimit: "24 soatlik limit tugadi (5/5). Keyingi tekshiruv: {t}. Matningiz saqlangan.|Лимит на 24 часа исчерпан (5/5). Следующая проверка: {t}. Текст сохранён.|The 24-hour limit is used up (5/5). Next check: {t}. Your text is saved.",
+  aiCap: "Bugun saytning umumiy AI limiti tugadi. Matningiz saqlandi — ertaga tekshiring.|Общий лимит AI сайта на сегодня исчерпан. Текст сохранён — проверьте завтра.|The site's AI limit for today is used up. Your text is saved — check it tomorrow.",
+  aiNoKey: "AI tekshiruvi hali ulanmagan. Matningiz saqlandi — ulangach tekshirasiz.|Проверка AI ещё не подключена. Текст сохранён.|AI checking is not connected yet. Your text is saved.",
+  aiFail: "AI javob bermadi. Keyinroq qayta urinib ko'ring — limit sarflanmadi.|AI не ответил. Попробуйте позже — лимит не потрачен.|The AI did not respond. Try again later — no check was used.",
+  aiShort: "Matn juda qisqa — avval ko'proq yozing.|Текст слишком короткий.|The text is too short.", aiBusy: "Bu matn hozir tekshirilmoqda.|Этот текст уже проверяется.|This text is already being checked.",
+  aiRes: "AI bahosi|Оценка AI|AI assessment", aiG: "Grammatika|Грамматика|Grammar", aiS: "Gap tuzilishi|Структура предложений|Sentence structure", aiV: "So'z boyligi|Лексика|Vocabulary", aiT: "Topshiriq|Задание|Task",
+  aiErrs: "Xatolar ({n})|Ошибки ({n})|Mistakes ({n})", aiWrong: "Xato|Ошибка|Mistake", aiRight: "To'g'risi|Правильно|Correct", aiNoErr: "Xato topilmadi!|Ошибок не найдено!|No mistakes found!",
+  aiCor: "To'g'rilangan matn|Исправленный текст|Corrected text", aiTips: "Maslahatlar|Советы|Tips", aiNote: "Bu avtomatik tekshiruv — o'qituvchi bahosi biroz farq qilishi mumkin.|Это автоматическая проверка — оценка преподавателя может немного отличаться.|This is an automatic check — a teacher's grade may differ slightly.",
+  wrNone: "Hali yozma ish yo'q.|Письменных работ пока нет.|No writing yet.", wrScore: "{s}/20", wrNotChecked: "Tekshirilmagan|Не проверено|Not checked",
+  brF: "Formal xat|Официальное письмо|Formal letter", brI: "Norasmiy xat|Неофициальное письмо|Informal letter",
+  brFsub: "Muassasa, ofis yoki notanish odamga: Sie, «Sehr geehrte…», «Mit freundlichen Grüßen».|Учреждению или незнакомому человеку: Sie, «Sehr geehrte…», «Mit freundlichen Grüßen».|To an office or a stranger: Sie, “Sehr geehrte…”, “Mit freundlichen Grüßen”.",
+  brIsub: "Do'st yoki oila a'zosiga: du, «Liebe…/Lieber…», «Viele Grüße».|Другу или родственнику: du, «Liebe…/Lieber…», «Viele Grüße».|To a friend or family member: du, “Liebe…/Lieber…”, “Viele Grüße”.",
+  brBest: "Eng yaxshi: {s}/20|Лучший: {s}/20|Best: {s}/20", brSend: "Saqlash va AI bilan tekshirish|Сохранить и проверить с AI|Save and check with AI", brOld: "Oldingi urinishlar|Прошлые попытки|Previous attempts",
+  phT: "Yordamchi iboralar|Полезные фразы|Useful phrases", phSub: "Bosing — ibora kursor turgan joyga qo'shiladi.|Нажмите — фраза вставится в текст.|Tap a phrase to insert it at the cursor.",
+  phA: "Murojaat|Обращение|Greeting", phE: "Kirish|Начало|Opening", phH: "Asosiy qism|Основная часть|Main part", phS: "Yakun|Завершение|Closing", phG: "Xayrlashuv|Прощание|Sign-off",
+  nyT: "Yangi yil muborak! 🎉|С Новым годом! 🎉|Happy New Year! 🎉", nySub: "Imtihonga tayyormisiz? Yangi bo'lim: 25 ta variant va AI bilan Schreiben tekshiruvi.|Готовы к экзамену? Новый раздел: 25 вариантов и проверка Schreiben с AI.|Ready for the exam? New section: 25 versions and AI-checked Schreiben.", nyGo: "Imtihonga tayyorgarlik|Подготовка к экзамену|Exam preparation",
   srsT: "Takrorlash|Повторение|Review", srsSub: "Har so'z o'z vaqtida qaytadi: yaxshi bilganlaringiz kamroq, qiynalganlaringiz tez-tez.|Каждое слово возвращается вовремя: знакомые реже, трудные чаще.|Each word comes back at the right time: known ones less often, hard ones more often.",
   srsDue: "Bugun takrorlash: {n} ta so'z|Сегодня повторить: {n} сл.|Due today: {n} words", srsNone: "Bugun hammasi takrorlangan. Ertaga: {n} ta|Сегодня всё повторено. Завтра: {n}|All done today. Tomorrow: {n}",
   srsBoxes: "So'zlaringiz qutilarda|Ваши слова по коробкам|Your words by box", srsD: " kun| дн.|d", srsHow: "To'g'ri javob — so'z keyingi qutiga o'tadi va kechroq qaytadi. Xato — 1-qutiga qaytadi.|Верно — слово переходит в следующую коробку и вернётся позже. Ошибка — обратно в 1-ю.|Correct moves a word to the next box (it comes back later). A mistake sends it back to box 1.",
@@ -364,9 +401,9 @@ const DB = {
     if (LS('mz_users', {})[u] !== await sha(p)) throw new Error(t('wrong'));
     localStorage.setItem('mz_me', u); ME = u;
   },
-  async signOut() { if (SB) await SB.auth.signOut(); localStorage.removeItem('mz_me'); ME = null; ADMIN = false; ATT = []; PROF = null; UID = null; ADM = null },
+  async signOut() { if (SB) await SB.auth.signOut(); localStorage.removeItem('mz_me'); ME = null; ADMIN = false; ATT = []; EXATT = []; EXR = null; WRS = null; AIQ = null; PROF = null; UID = null; ADM = null },
   async load() {
-    if (SB) { const r = await SB.from('attempts').select('*').eq('user_id', UID).order('created', { ascending: false }).limit(2000); ATT = (r.data || []).filter(a => a.mode != 'bonus') }
+    if (SB) { const r = await SB.from('attempts').select('*').eq('user_id', UID).order('created', { ascending: false }).limit(2000); const all = r.data || []; EXATT = all.filter(a => a.mode == 'exam'); ATT = all.filter(a => a.mode != 'bonus' && a.mode != 'exam') }
     else ATT = LS('mz_att', []).filter(a => a.username === ME).reverse();
   },
   async save(a) {
@@ -693,9 +730,9 @@ async function dailyCard() {
 }
 function home() {
   const sm = summary(mine()), m = mistakeIds().length, pc = Math.round(100 * sm.mastered / WORDS.length);
-  app.innerHTML = `<h1>${t('hello')}, ${esc(ME)}!</h1><p class="mute">${t('sub')}</p>
+  app.innerHTML = `${nyBanner()}<h1>${t('hello')}, ${esc(ME)}!</h1><p class="mute">${t('sub')}</p>
   <div class="tiles">${tile(sm.tests, t('tTests'))}${tile(sm.acc + '%', t('tAcc'))}${tile(sm.mastered + '/' + WORDS.length, t('tMastered'))}${tile(dur(totalSec(mine())), '⏱️ ' + t('tTime'))}<div class="tile" id="siteT"${ACTV ? '' : ' hidden'}><b>${ACTV ? dur(ACTV.site_seconds) : ''}</b><span>🌐 ${t('tSite')}</span></div></div>${streakHtml()}
-  ${instCard()}${srsCard()}
+  ${instCard()}<a class="card ex-card" href="#/exam"><div class="srs-ic">🎓</div><div><h2 style="margin:0">${t('exT')}</h2><p class="mute" style="margin:4px 0 0">${t('exCard', { n: EX.v.length })}</p></div><span class="srs-go">→</span></a>${srsCard()}
   <div class="dl-wrap">${SB ? '<div class="card dl" id="daily"><p class="mute" style="margin:0">…</p></div>' : ''}${kwCard()}</div>
   <div class="cards">${card('Wortschatz', t('vocab'), t('vocabSub', { n: WORDS.length, b: [...new Set(BOOKS.filter(b => !b.soon).map(b => b.name))].join(', ') }), '#/vocab', `<div class="bar" style="margin-top:8px"><i style="width:${pc}%"></i></div><small class="mute">${sm.mastered}/${WORDS.length} ${t('tMastered')}</small>`)}
   ${gramCard()}${lesenCard()}${card('Sätze', t('szT'), t('szCard', { n: SZL.length }), '#/saetze')}${card('Hören', t('hrT'), t('hrCard', { n: HRL.length }), '#/hoeren')}${card('Der · Die · Das', t('artGame'), t('artCardSub'), '#/artikel', '<div class="art-mini"><span class="a-der">der</span><span class="a-die">die</span><span class="a-das">das</span></div>')}${liveCard()}${card('Fehler', t('mistCard'), t('mistSub', { n: m }), '#/mistakes')}${card('Ergebnisse', t('results'), t('nTests', { n: sm.tests }), '#/results')}${ADMIN ? card('Verwaltung', t('admin'), 'Foydalanuvchilar, bloklash, parollar', '#/admin') : ''}</div><div id="lb"></div>`;
@@ -1561,7 +1598,7 @@ async function profile(name, goPw) {
 async function loadAdm() {
   const [p, a] = await Promise.all([SB.from('profiles').select('*').order('created', { ascending: false }), SB.from('attempts').select('*').order('created', { ascending: false }).limit(5000)]);
   if (p.error || a.error) throw new Error((p.error || a.error).message);
-  ADM = { profiles: p.data, attempts: (a.data || []).filter(x => x.mode != 'bonus') };
+  ADM = { profiles: p.data, attempts: (a.data || []).filter(x => x.mode != 'bonus' && x.mode != 'exam') };
 }
 const byUser = () => { const g = {}; ADM.attempts.forEach(a => (g[a.user_id] || (g[a.user_id] = [])).push(a)); return g };
 // Admin: foydalanuvchilar ro'yxati — qidiruv, saralash, filtr va betlar (har betda UL_N ta). Holat UL da saqlanadi:
@@ -2360,13 +2397,282 @@ async function tgCard(box) {
   await draw();
 }
 
+/* ---------- IMTIHONGA TAYYORGARLIK (#/exam) ----------
+   Ma'lumot: exam.js (window.EXAM): v — variantlar [{n, mix, q: [20 ta savol id], w: yozma vazifa id}], it — savollar, w — yozma vazifalar,
+   br — Brief mavzulari, ph — Brief iboralari. 60 daqiqa: 20 ball (test + Lesen) + 20 ball (Schreiben, AI baholaydi).
+   Natija: attempts (mode 'exam', direction 'v<n>'), yozma ish: writings (writing_save) + Edge Function ai-check (24 soatda 5 ta). */
+const EX = window.EXAM || { min: 60, v: [], it: {}, w: {}, br: [], ph: {} };
+const EXV = n => EX.v.find(v => v.n == n);
+const exName = n => n > 15 ? 'Mix ' + (n - 15) : 'Variant ' + n;
+let EXATT = [], EXR = null, EXTM = null, WRS = null, AIQ = null;
+const EXK = () => 'mz_exrun_' + (ME || '');
+const exGet = () => { if (!EXR) EXR = LS(EXK(), null); if (EXR && !EXV(EXR.n)) EXR = null; return EXR };
+const exPut = () => { try { EXR ? localStorage.setItem(EXK(), JSON.stringify(EXR)) : localStorage.removeItem(EXK()) } catch { } };
+const exWords = s => (String(s || '').match(/\p{L}[\p{L}'’-]*/gu) || []).length;
+const exR1 = x => Math.round(x * 10) / 10;
+const exInstr = { mc: 'Finden Sie die richtige Antwort.', gap: 'Ergänzen Sie den Text. Welches Wort passt?', read: 'Lesen Sie den Text und finden Sie die richtige Antwort.', rf: 'Lesen Sie den Text. Richtig oder falsch?' };
+const exKeys = it => it.k == 'gap' ? it.a : it.k == 'read' ? it.q.map(q => q[2]) : it.k == 'rf' ? it.s.map(s => s[1]) : [it.a];
+function exScore(it, a) {
+  if (it.k == 'mc') return a === it.a ? 1 : 0;
+  const ks = exKeys(it); let ok = 0; ks.forEach((c, i) => { if (a && a[i] != null && a[i] !== '' && a[i] === c) ok++ });
+  return Math.round(ok / ks.length * 100) / 100;
+}
+const exDone = (it, a) => it.k == 'mc' ? a != null : Array.isArray(a) && exKeys(it).every((_, i) => a[i] != null && a[i] !== '');
+const exPart = (it, a) => it.k != 'mc' && Array.isArray(a) && a.some(x => x != null && x !== '');
+const exTest = a => exR1((a.answers || []).reduce((s, x) => s + (+x.sc || 0), 0));
+async function exAIq() { if (!SB) return null; const r = await SB.rpc('ai_quota'); AIQ = r.data || null; return AIQ }
+async function exWrs(force) { if (!SB) return WRS = WRS || []; if (WRS && !force) return WRS; const r = await SB.rpc('my_writings'); WRS = (r.data || []).map(x => x.my_writings || x); return WRS }
+const aiLeft = () => AIQ ? Math.max(0, (AIQ.limit || 5) - (AIQ.used || 0)) : null;
+const aiChip = () => AIQ ? `<span class="chip${aiLeft() ? '' : ' bad'}">🤖 ${t('aiLeft', { n: aiLeft(), m: AIQ.limit || 5 })}</span>` : '';
+function exExpired() { const R = exGet(); if (R && Date.now() >= R.end) { exFinish(true); return true } return false }
+
+function examRoute(p, q) {
+  clearInterval(EXTM);
+  if (p != 'run' && exExpired()) return;
+  if (p == 'v') return examIntro(+q);
+  if (p == 'run') return examRun();
+  if (p == 'r') return examResult(q);
+  if (p == 'brief') return q ? briefPage(q) : examHome('b');
+  if (p == 'my') return examHome('w');
+  examHome('v');
+}
+async function examHome(tab = 'v') {
+  if (tab == 'b' && SB && WRS == null) { app.innerHTML = '<p class="mute">…</p>'; await exWrs(true).catch(() => { }); if (location.hash != '#/exam/brief') return }
+  const R = exGet(), best = {}, cnt = {};
+  EXATT.forEach(a => { const n = +(a.direction || '').slice(1); cnt[n] = (cnt[n] || 0) + 1; const s = exTest(a); if (best[n] == null || s > best[n]) best[n] = s });
+  const vs = n => { const v = EXV(n); if (!v) return ''; const b = best[n];
+    return `<a class="hc exv${v.mix ? ' mix' : ''}" href="#/exam/v/${n}"><span class="arr" aria-hidden="true">→</span><div class="de">${v.mix ? '🔀 ' : ''}${exName(n)}</div><b>${EX.w[v.w] ? esc(EX.w[v.w].t) : ''}</b>
+      ${b == null ? `<small class="mute">${t('gNot')}</small>` : `<div class="bar" style="margin-top:8px"><i style="width:${b / 20 * 100}%"></i></div><small class="${b >= 15 ? 'ok' : 'mute'}">${t('exBest', { s: b, n: cnt[n] })}</small>`}</a>` };
+  const tabs = `<div class="row extabs">${[['v', '📝 ' + t('exTabV')], ['b', '✉️ Brief'], ['w', '🗂️ ' + t('exTabW')]].map(([k, l]) => `<a class="pill${tab == k ? ' on' : ''}" href="#/exam${k == 'v' ? '' : k == 'b' ? '/brief' : '/my'}">${l}</a>`).join('')}</div>`;
+  const head = `<div class="ex-head"><div><h1>🎓 ${t('exT')}</h1><p class="mute">${t('exSub')}</p></div><div class="row" id="exQ">${aiChip()}</div></div>`;
+  const run = R ? `<div class="card ex-run"><div><b>⏳ ${t('exRunning', { v: exName(R.n) })}</b><div class="mute">${t('exLeftT', { m: Math.max(0, Math.ceil((R.end - Date.now()) / 60e3)) })}</div></div><a class="btn" href="#/exam/run">${t('exCont')}</a></div>` : '';
+  let body = '';
+  if (tab == 'v') body = `<div class="card ex-rules"><b>${t('exRulesT')}</b><ul>${['exR1', 'exR2', 'exR3', 'exR4'].map(k => `<li>${t(k)}</li>`).join('')}</ul></div>
+    <h2>${t('exBase')}</h2><div class="cards">${EX.v.filter(v => !v.mix).map(v => vs(v.n)).join('')}</div>
+    <h2>🔀 ${t('exMix')}</h2><p class="mute" style="margin-top:-6px">${t('exMixSub')}</p><div class="cards">${EX.v.filter(v => v.mix).map(v => vs(v.n)).join('')}</div>`;
+  else if (tab == 'b') body = ['f', 'i'].map(k => `<h2>${k == 'f' ? '🎩 ' + t('brF') : '👋 ' + t('brI')}</h2><p class="mute" style="margin-top:-6px">${t(k == 'f' ? 'brFsub' : 'brIsub')}</p>
+    <div class="cards">${EX.br.filter(b => b.id[0] == k).map(b => { const ws = (WRS || []).filter(w => w.kind == 'brief' && w.ref == b.id && w.status == 'done'), bs = ws.length ? Math.max(...ws.map(w => +w.score)) : null;
+      return `<a class="hc" href="#/exam/brief/${b.id}"><span class="arr" aria-hidden="true">→</span><div class="de" lang="de">${esc(b.t)}</div><b>${esc((b[LANG] || b.uz).split(/[.:]/)[0])}</b>${bs != null ? `<small class="ok">${t('brBest', { s: bs })}</small>` : ''}</a>` }).join('')}</div>`).join('');
+  else body = `<div id="wrList"><p class="mute">…</p></div>`;
+  app.innerHTML = head + run + tabs + body;
+  if (SB) { exAIq().then(() => { const q = $('#exQ'); if (q) q.innerHTML = aiChip() }).catch(() => { }) }
+  if (tab == 'w') { await exWrs(true).catch(() => { }); if (location.hash == '#/exam/my') wrList() }
+}
+function wrList() {
+  const box = $('#wrList'); if (!box) return;
+  if (!WRS || !WRS.length) { box.innerHTML = `<div class="card mute">${t('wrNone')}</div>`; return }
+  box.innerHTML = WRS.map(w => { const v = w.kind == 'exam' ? exName(+(w.ref || '').slice(1)) : 'Brief · ' + esc((EX.br.find(b => b.id == w.ref) || {})[LANG] || w.ref);
+    return `<details class="card wr"><summary><span><b>${v}</b> <small class="mute">${fmt(w.created)} · ${t('exWords', { n: w.words })}</small></span>${wrBadge(w)}</summary>
+      <p class="mute" lang="de" style="white-space:pre-wrap">${esc(w.topic || '')}</p><div class="wr-body" lang="de">${esc(w.body)}</div>${w.status == 'done' ? aiFeedback(w.result, w.score) : wrCheckBtn(w)}</details>` }).join('');
+}
+const wrBadge = w => w.status == 'done' ? `<span class="chip ${+w.score >= 14 ? 'ok' : +w.score >= 10 ? '' : 'bad'}">${t('wrScore', { s: +w.score })}</span>` : w.status == 'pending' ? `<span class="chip">⏳ ${t('aiWait')}</span>` : `<span class="chip">${t('wrNotChecked')}</span>`;
+const wrCheckBtn = w => `<p class="row" style="gap:8px;margin-bottom:0"><button type="button" data-aichk="${w.id}"${aiLeft() === 0 ? ' disabled' : ''}>🤖 ${t('aiCheck')}</button>${aiChip()}</p><div class="ai-msg" data-aimsg="${w.id}"></div>`;
+document.addEventListener('click', e => { const b = e.target.closest?.('[data-aichk]'); if (b) aiRun(+b.dataset.aichk, b) });
+
+/* ---------- AI tekshiruvi ---------- */
+const aiErr = (c, q) => c == 'ai_limit' ? t('aiLimit', { t: q?.next_at ? fmt(q.next_at) : '—' }) : t({ ai_cap: 'aiCap', no_key: 'aiNoKey', ai_fail: 'aiFail', too_short: 'aiShort', busy: 'aiBusy' }[c] || 'aiFail');
+async function aiRun(id, btn) {
+  const msg = document.querySelector(`[data-aimsg="${id}"]`) || $('#aiOut');
+  if (btn) btn.disabled = true; if (msg) msg.innerHTML = `<p class="mute">⏳ ${t('aiWait')}</p>`;
+  let r; try { r = await SB.functions.invoke('ai-check', { body: { id, lang: LANG } }) } catch (x) { r = { error: x } }
+  const d = r?.data || {}; if (r?.error && !d.error) d.error = 'ai_fail';
+  await exAIq().catch(() => { });
+  if (d.error) { if (msg) msg.innerHTML = `<p class="bad">${aiErr(d.error, AIQ)}</p>`; if (btn) btn.disabled = aiLeft() === 0; return null }
+  hap('ok'); const w = (WRS || []).find(x => x.id == id); if (w) Object.assign(w, { status: 'done', score: d.score, result: d.result });
+  if (msg) msg.innerHTML = aiFeedback(d.result, d.score); if (btn) btn.closest('p')?.remove();
+  const q = $('#exQ'); if (q) q.innerHTML = aiChip();
+  if (location.hash.startsWith('#/exam/r/')) exResSum();
+  return d;
+}
+function aiFeedback(r, sc) {
+  if (!r) return '';
+  const p = r.parts || {}, row = (ico, k, v) => v ? `<tr><td>${ico} ${t(k)}</td><td>${esc(v)}</td></tr>` : '';
+  return `<div class="aifb"><div class="aifb-h"><span class="ai-score">${+sc}<small>/20</small></span><div><b>🤖 ${t('aiRes')}</b><p style="margin:4px 0 0">${esc(r.summary)}</p></div></div>
+  <div class="tw"><table class="aitbl">${row('🧩', 'aiG', p.grammar)}${row('🏗️', 'aiS', p.structure)}${row('📚', 'aiV', p.vocabulary)}${row('🎯', 'aiT', p.task)}</table></div>
+  ${r.errors?.length ? `<h3>${t('aiErrs', { n: r.errors.length })}</h3><div class="tw"><table class="aierr"><tr><th>${t('aiWrong')}</th><th>${t('aiRight')}</th><th></th></tr>${r.errors.map(e => `<tr><td lang="de"><s>${esc(e.wrong)}</s></td><td lang="de"><b>${esc(e.right)}</b></td><td class="mute">${esc(e.why)}</td></tr>`).join('')}</table></div>` : `<p class="ok">✅ ${t('aiNoErr')}</p>`}
+  ${r.corrected ? `<details class="aicor"><summary>✍️ ${t('aiCor')}</summary><div class="wr-body" lang="de">${esc(r.corrected)}</div></details>` : ''}
+  ${r.tips?.length ? `<h3>💡 ${t('aiTips')}</h3><ul>${r.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+  <p class="mute" style="font-size:.8rem;margin-bottom:0">${t('aiNote')}</p></div>`;
+}
+
+/* ---------- imtihon: boshlash va ishlash ---------- */
+function examIntro(n) {
+  const v = EXV(n); if (!v) return examHome();
+  const R = exGet(), past = EXATT.filter(a => a.direction == 'v' + n);
+  app.innerHTML = `<p class="mute" style="margin:0">🎓 ${t('exT')}</p><h1>${v.mix ? '🔀 ' : ''}${exName(n)}</h1>
+  <div class="card ex-rules"><b>${t('exRulesT')}</b><ul>${['exR1', 'exR2', 'exR3', 'exR4'].map(k => `<li>${t(k)}</li>`).join('')}</ul>
+  <p class="mute" style="margin-bottom:0">✍️ Schreiben: <b lang="de">${esc(EX.w[v.w]?.t || '')}</b></p></div>
+  ${past.length ? `<div class="card"><h2>${t('exPast')}</h2><div class="tw"><table>${past.slice(0, 5).map(a => `<tr><td>${fmt(a.created)}</td><td><b>${exTest(a)}</b>/20</td><td><a href="#/exam/r/${a.id}">${t('view')}</a></td></tr>`).join('')}</table></div></div>` : ''}
+  <p class="row" style="gap:8px">${R && R.n == n ? `<a class="btn" href="#/exam/run">${t('exCont')}</a>` : `<button type="button" id="exGo">▶ ${t('exStart')}</button>`}<a class="btn alt" href="#/exam">${t('back')}</a></p>`;
+  if ($('#exGo')) $('#exGo').onclick = async () => {
+    if (R && R.n != n && !(await ask(t('exDrop', { v: exName(R.n) })))) return;
+    EXR = { n, t0: Date.now(), end: Date.now() + (EX.min || 60) * 60e3, ans: {}, w: '', cur: 0 }; exPut(); location.hash = '#/exam/run';
+  };
+}
+function exTimer() {
+  const R = EXR; if (!R) return; const s = Math.max(0, Math.round((R.end - Date.now()) / 1000)), el = $('#exT');
+  if (el) { el.textContent = `${Math.floor(s / 60)}:${p2(s % 60)}`; el.classList.toggle('bad', s < 300) }
+  if (s <= 0) { clearInterval(EXTM); exFinish(true) }
+}
+function examRun() {
+  const R = exGet(); if (!R) return location.hash = '#/exam';
+  if (Date.now() >= R.end) return exFinish(true);
+  const v = EXV(R.n), N = v.q.length, cur = Math.min(Math.max(R.cur | 0, 0), N);
+  const navB = (i, lbl, on, cls) => `<button type="button" class="exn${i == cur ? ' cur' : ''}${on ? ' on' : ''}${cls || ''}" data-go="${i}">${lbl}</button>`;
+  const nav = v.q.map((id, i) => { const it = EX.it[id], a = R.ans[id]; return navB(i, i + 1, exDone(it, a), exPart(it, a) && !exDone(it, a) ? ' half' : '') }).join('') + navB(N, '✍️', exWords(R.w) >= 50, exWords(R.w) && exWords(R.w) < 50 ? ' half' : '');
+  let main;
+  if (cur < N) { const id = v.q[cur], it = EX.it[id];
+    main = `<div class="card exq"><div class="exq-h"><b>${t('exQ')} ${cur + 1}</b><span class="chip${exDone(it, R.ans[id]) ? ' ok' : ''}">${exDone(it, R.ans[id]) ? t('exSaved') : t('exNoAns')}</span><small class="mute">${t('exPt1')}</small></div>
+      <p class="exq-i" lang="de">${exInstr[it.k]}</p>${exItem(it, R.ans[id], id)}</div>` }
+  else { const w = EX.w[v.w] || {};
+    main = `<div class="card exq"><div class="exq-h"><b>✍️ Schreiben</b><small class="mute">${t('exPt20')}</small></div>
+      <div class="ex-task" lang="de"><b>${esc(w.t)}</b><div style="white-space:pre-wrap;margin-top:6px">${esc(w.de)}</div></div>
+      ${w[LANG] ? `<details class="mute"><summary>${t('exTr')}</summary><p style="white-space:pre-wrap">${esc(w[LANG])}</p></details>` : ''}
+      <textarea id="exW" rows="10" lang="de" spellcheck="false" autocapitalize="sentences" placeholder="${t('exWph')}">${esc(R.w)}</textarea>${umBar(true)}
+      <p class="row" style="justify-content:space-between"><span id="exWc"></span><button type="button" id="exFin2">🏁 ${t('exFin')}</button></p></div>` }
+  app.innerHTML = `<div class="ex-top"><span><b>${exName(R.n)}</b></span><span class="row" style="gap:8px"><span class="chip ex-time">⏱ <b id="exT">--:--</b></span><button type="button" class="alt sm" id="exFin">🏁 ${t('exFin')}</button></span></div>
+  <div class="exnav">${nav}</div>${main}
+  <p class="row" style="justify-content:space-between"><button type="button" class="alt" data-go="${cur - 1}"${cur == 0 ? ' disabled' : ''}>← ${t('exPrev')}</button>${cur < N ? `<button type="button" data-go="${cur + 1}">${t('exNext')} →</button>` : ''}</p>`;
+  const wc = () => { const n = exWords(R.w), el = $('#exWc'); if (el) el.innerHTML = `<b class="${n >= 50 ? 'ok' : 'bad'}">${t('exWords', { n })}</b> <small class="mute">· ${t('exWmin')}</small>` };
+  if (cur == N) { wc(); let tm; $('#exW').oninput = e => { R.w = e.target.value; wc(); clearTimeout(tm); tm = setTimeout(exPut, 400) }; $('#exFin2').onclick = () => exAskFin() }
+  app.onclick = e => { const g = e.target.closest('[data-go]'); if (g && !g.disabled) { R.cur = +g.dataset.go; exPut(); examRun(); scrollTo(0, 0); return }
+    const o = e.target.closest('[data-mc]'); if (o) { R.ans[o.dataset.id] = +o.dataset.mc; exPut(); examRun(); return }
+    const rf = e.target.closest('[data-rf]'); if (rf) { const id = rf.dataset.id, a = R.ans[id] || []; a[+rf.dataset.i] = +rf.dataset.rf; R.ans[id] = a; exPut(); examRun(); return } };
+  app.onchange = e => { const s = e.target.closest('select[data-sel]'); if (!s) return; const id = s.dataset.id, a = R.ans[id] || [], it = EX.it[id];
+    a[+s.dataset.sel] = s.value === '' ? null : it.k == 'read' ? +s.value : s.value; R.ans[id] = a; exPut(); const y = scrollY; examRun(); scrollTo(0, y) };
+  $('#exFin').onclick = () => exAskFin();
+  clearInterval(EXTM); exTimer(); EXTM = setInterval(() => { if (!location.hash.startsWith('#/exam/run')) return clearInterval(EXTM); exTimer() }, 1000);
+}
+const exOpt = (i, txt) => `${String.fromCharCode(97 + i)}) ${txt}`;
+function exItem(it, a, id) {
+  if (it.k == 'mc') return `<p class="exq-q" lang="de">${esc(it.q).replace(/_{2,}/g, '<span class="gap">___</span>')}</p><div class="exopts">${it.o.map((o, i) => `<button type="button" class="exo${a === i ? ' on' : ''}" data-mc="${i}" data-id="${id}" lang="de"><span class="rad"></span>${esc(exOpt(i, o))}</button>`).join('')}</div>`;
+  if (it.k == 'gap') { const bank = it.b.slice().sort((x, y) => x.localeCompare(y, 'de'));
+    return `${it.h ? `<h3 lang="de">${esc(it.h)}</h3>` : ''}<div class="exbank">${bank.map(w => `<span class="exw${(a || []).includes(w) ? ' used' : ''}" lang="de">${esc(w)}</span>`).join('')}</div>
+      <p class="extext" lang="de">${esc(it.x).replace(/\{(\d+)\}/g, (_, k) => { const i = +k - 1, s = (a || [])[i];
+        return `<select data-sel="${i}" data-id="${id}" aria-label="${i + 1}"><option value="">${i + 1}. …</option>${bank.map(w => `<option value="${esc(w)}"${s === w ? ' selected' : ''}>${esc(w)}</option>`).join('')}</select>` })}</p>` }
+  if (it.k == 'read') return `${it.h ? `<h3 lang="de">${esc(it.h)}</h3>` : ''}<p class="extext" lang="de">${esc(it.x)}</p>${it.q.map((q, i) => { const s = (a || [])[i];
+    return `<div class="exrq" lang="de"><b>${esc(q[0])}</b><select data-sel="${i}" data-id="${id}"><option value="">${t('exPick')}</option>${q[1].map((o, j) => `<option value="${j}"${s === j ? ' selected' : ''}>${esc(exOpt(j, o))}</option>`).join('')}</select></div>` }).join('')}`;
+  if (it.k == 'rf') return `${it.h ? `<h3 lang="de">${esc(it.h)}</h3>` : ''}<p class="extext" lang="de">${esc(it.x)}</p><div class="tw"><table class="exrf"><tr><th></th><th>Richtig</th><th>Falsch</th></tr>${it.s.map((s, i) => { const v = (a || [])[i];
+    return `<tr><td lang="de">${esc(s[0])}</td>${[1, 0].map(x => `<td><button type="button" class="exo rb${v === x ? ' on' : ''}" data-rf="${x}" data-i="${i}" data-id="${id}" aria-label="${x ? 'Richtig' : 'Falsch'}"><span class="rad"></span></button></td>`).join('')}</tr>` }).join('')}</table></div>`;
+  return '';
+}
+async function exAskFin() {
+  const R = EXR, v = EXV(R.n), miss = v.q.filter(id => !exDone(EX.it[id], R.ans[id])).length, wn = exWords(R.w);
+  const msg = [t('exFinQ'), miss ? t('exMiss', { n: miss }) : '', wn < 50 ? t('exWlow', { n: wn }) : ''].filter(Boolean).join('\n');
+  if (await ask(msg)) exFinish(false);
+}
+async function exFinish(auto) {
+  const R = exGet(); if (!R || R.saving) return; R.saving = true; clearInterval(EXTM);
+  const v = EXV(R.n), ans = v.q.map(id => { const it = EX.it[id]; return { id, sc: exScore(it, R.ans[id]), g: R.ans[id] ?? null } });
+  const sc = exR1(ans.reduce((s, x) => s + x.sc, 0)), du = Math.round((Math.min(Date.now(), R.end) - R.t0) / 1000);
+  const a = { username: ME, units: `🎓 ${exName(R.n)}`, mode: 'exam', direction: 'v' + R.n, total: 20, correct: Math.round(sc), answers: ans, duration: du };
+  busy(1, t('exSaving'), true);
+  try {
+    let row = a;
+    if (SB) { const r = await SB.from('attempts').insert(a).select().single(); if (r.error) throw r.error; row = r.data }
+    else { row = { ...a, id: Date.now(), created: new Date().toISOString() } }
+    EXATT.unshift(row); LBT = 0;
+    let wid = null;
+    if (SB && R.w.trim()) { const w = EX.w[v.w] || {}, r = await SB.rpc('writing_save', { p_kind: 'exam', p_ref: 'v' + R.n, p_topic: `${w.t}\n${w.de}`, p_body: R.w, p_attempt: row.id }); if (r.error) throw r.error; wid = r.data; WRS = null }
+    EXR = null; exPut(); busy(0);
+    if (auto) toast(t('exTimeUp'), 'ok', 5000);
+    location.hash = '#/exam/r/' + row.id + (wid ? '/auto' : '');
+  } catch (x) { busy(0); R.saving = false; toast(errMsg ? errMsg(x) : String(x?.message || x)) }
+}
+
+/* ---------- natija ---------- */
+async function examResult(id) {
+  const a = EXATT.find(x => x.id == id); if (!a) return examHome();
+  const n = +(a.direction || '').slice(1), v = EXV(n); if (!v) return examHome();
+  const G = {}; (a.answers || []).forEach(x => G[x.id] = x);
+  app.innerHTML = `<p class="mute" style="margin:0">🎓 ${t('exT')} · ${fmt(a.created)}</p><h1>${v.mix ? '🔀 ' : ''}${exName(n)}</h1>
+  <div class="card" id="exSum"></div>${exWeak(v, G)}
+  <div class="card"><h2>✍️ Schreiben</h2><p class="mute" lang="de" style="white-space:pre-wrap">${esc(EX.w[v.w]?.t || '')}</p><div id="exWr"><p class="mute">…</p></div></div>
+  <h2>${t('exReview')}</h2>${v.q.map((qid, i) => exRev(EX.it[qid], G[qid], i)).join('')}
+  <p class="row" style="gap:8px"><a class="btn" href="#/exam/v/${n}">🔁 ${t('exAgain')}</a><a class="btn alt" href="#/exam">${t('exAll')}</a></p>`;
+  exResSum();
+  await Promise.all([exWrs(true), exAIq()]).catch(() => { });
+  if (!location.hash.startsWith('#/exam/r/' + id)) return;
+  const w = (WRS || []).find(x => x.attempt_id == a.id), box = $('#exWr');
+  if (!w) box.innerHTML = `<p class="bad">${t('exNoW')}</p>`;
+  else { box.innerHTML = `<div class="wr-body" lang="de">${esc(w.body)}</div><p class="mute">${t('exWords', { n: w.words })}</p>` + (w.status == 'done' ? aiFeedback(w.result, w.score) : `<div id="aiOut" data-aimsg="${w.id}"></div>` + wrCheckBtn(w).replace(`<div class="ai-msg" data-aimsg="${w.id}"></div>`, ''));
+    if (w.status != 'done' && location.hash.endsWith('/auto') && aiLeft() !== 0) { history.replaceState(null, '', '#/exam/r/' + a.id); aiRun(w.id, $(`[data-aichk="${w.id}"]`)) } }
+  exResSum();
+}
+// grammatikada xato qilingan mavzular → grammatika darsiga havola
+function exWeak(v, G) {
+  const bad = {}; v.q.forEach(id => { const it = EX.it[id]; if (it && it.k == 'mc' && !(G[id] && +G[id].sc >= 1)) bad[it.u] = (bad[it.u] || 0) + 1 });
+  const us = Object.keys(bad).map(Number).sort((a, b) => bad[b] - bad[a] || a - b); if (!us.length) return '';
+  const lk = u => { const b = u <= 12 ? 'a1.1' : 'a1.2', l = gLessons(b).find(x => x.u == u); return l ? `<a class="pill" href="#/grammar/${b}/${u}" lang="de">L${u} · ${esc(l.name)}${bad[u] > 1 ? ` <b>×${bad[u]}</b>` : ''}</a>` : '' };
+  return `<div class="card"><h2>📌 ${t('exWeak')}</h2><p class="mute" style="margin-top:-6px">${t('exWeakSub')}</p><div class="row exweak">${us.map(lk).join('')}</div></div>`;
+}
+function exResSum() {
+  const id = (location.hash.split('/')[3] || ''), a = EXATT.find(x => x.id == id), box = $('#exSum'); if (!a || !box) return;
+  const tp = exTest(a), w = (WRS || []).find(x => x.attempt_id == a.id), ws = w && w.status == 'done' ? +w.score : null, tot = exR1(tp + (ws || 0));
+  box.innerHTML = `<div class="ex-sum"><div class="ex-big">${ws == null ? tp : tot}<small>/${ws == null ? 20 : 40}</small></div><div>
+    <div>📝 ${t('exPartT')}: <b>${tp}</b>/20</div><div>✍️ Schreiben: <b>${ws == null ? (w ? t('wrNotChecked') : '0') : ws}</b>${ws == null && !w ? '' : '/20'}</div>
+    ${ws != null ? `<div class="mute">${t('exPct', { p: Math.round(tot / 40 * 100) })}</div>` : ''}<div class="mute">⏱ ${dur(a.duration)}</div></div></div>`;
+}
+function exRev(it, x, i) {
+  if (!it) return ''; const g = x ? x.g : null, sc = x ? +x.sc : 0, cls = sc >= 1 ? 'ok' : sc > 0 ? '' : 'bad';
+  let body = '';
+  if (it.k == 'mc') body = `<p lang="de">${esc(it.q).replace(/_{2,}/g, '<span class="gap">___</span>')}</p><div class="exopts">${it.o.map((o, j) => `<div class="exo rv${j === it.a ? ' good' : ''}${j === g && j !== it.a ? ' wrong' : ''}" lang="de">${esc(exOpt(j, o))}${j === it.a ? ' ✓' : j === g ? ' ✗' : ''}</div>`).join('')}</div>`;
+  else if (it.k == 'gap') body = `<p class="extext" lang="de">${esc(it.x).replace(/\{(\d+)\}/g, (_, k) => { const j = +k - 1, u = (g || [])[j], ok = u === it.a[j];
+    return `<span class="exfill ${ok ? 'ok' : 'bad'}">${ok ? esc(u) : `${u ? `<s>${esc(u)}</s> ` : ''}${esc(it.a[j])}`}</span>` })}</p>`;
+  else if (it.k == 'read') body = `<details><summary class="mute">${t('exText')}</summary><p class="extext" lang="de">${esc(it.x)}</p></details>${it.q.map((q, j) => { const u = (g || [])[j], ok = u === q[2];
+    return `<div class="exrq" lang="de"><b>${esc(q[0])}</b><span class="${ok ? 'ok' : 'bad'}">${ok ? '✓ ' + esc(q[1][q[2]]) : `${u != null ? `<s>${esc(q[1][u])}</s> → ` : ''}${esc(q[1][q[2]])}`}</span></div>` }).join('')}`;
+  else if (it.k == 'rf') body = `<details><summary class="mute">${t('exText')}</summary><p class="extext" lang="de">${esc(it.x)}</p></details><div class="tw"><table class="exrf">${it.s.map((s, j) => { const u = (g || [])[j], ok = u === s[1];
+    return `<tr><td lang="de">${esc(s[0])}</td><td class="${ok ? 'ok' : 'bad'}">${s[1] ? 'Richtig' : 'Falsch'}${ok ? ' ✓' : u == null ? '' : ' ✗'}</td></tr>` }).join('')}</table></div>`;
+  return `<div class="card exq rvw"><div class="exq-h"><b>${t('exQ')} ${i + 1}</b><span class="chip ${cls}">${sc}/1</span></div>${body}</div>`;
+}
+
+/* ---------- Brief (formal / informal xat) ---------- */
+function briefPage(id) {
+  const b = EX.br.find(x => x.id == id); if (!b) return examHome('b');
+  const k = id[0], key = 'mz_brief_' + (ME || '') + '_' + id, draft = LS(key, '');
+  const ph = (EX.ph[k] || []).map(([g, xs]) => `<div class="phg"><b>${esc(t(g) || g)}</b><div class="row">${xs.map(x => `<button type="button" class="pill sm ph" data-ph="${esc(x)}" lang="de">${esc(x)}</button>`).join('')}</div></div>`).join('');
+  app.innerHTML = `<p class="mute" style="margin:0">🎓 ${t('exT')} · Brief</p><h1>${k == 'f' ? '🎩 ' + t('brF') : '👋 ' + t('brI')}</h1>
+  <div class="card"><div class="ex-task" lang="de"><b>${esc(b.t)}</b><div style="white-space:pre-wrap;margin-top:6px">${esc(b.de)}</div></div><p class="mute" style="white-space:pre-wrap;margin-bottom:0">${esc(b[LANG] || b.uz)}</p></div>
+  <div class="card"><textarea id="brW" rows="12" lang="de" spellcheck="false" autocapitalize="sentences" placeholder="${t('exWph')}">${esc(draft)}</textarea>${umBar(true)}
+  <p class="row" style="justify-content:space-between"><span id="brWc"></span><button type="button" id="brGo">🤖 ${t('brSend')}</button></p>${aiChip() ? `<p style="margin:0">${aiChip()}</p>` : ''}<div id="aiOut"></div></div>
+  <div class="card"><h2>🧰 ${t('phT')}</h2><p class="mute" style="margin-top:-6px">${t('phSub')}</p>${ph}</div>
+  <div id="brOld"></div>`;
+  const ta = $('#brW'), wc = () => { const n = exWords(ta.value); $('#brWc').innerHTML = `<b class="${n >= 50 ? 'ok' : 'bad'}">${t('exWords', { n })}</b> <small class="mute">· ${t('exWmin')}</small>` };
+  let tm; ta.oninput = () => { wc(); clearTimeout(tm); tm = setTimeout(() => { try { localStorage.setItem(key, JSON.stringify(ta.value)) } catch { } }, 400) }; wc();
+  app.onclick = e => { const p = e.target.closest('[data-ph]'); if (!p) return; const s = p.dataset.ph, a = ta.selectionStart ?? ta.value.length, z = ta.selectionEnd ?? a;
+    const pre = ta.value.slice(0, a), sep = !pre || /[\s\n]$/.test(pre) ? '' : ' '; ta.value = pre + sep + s + ta.value.slice(z); const c = (pre + sep + s).length; ta.focus(); ta.setSelectionRange(c, c); ta.oninput() };
+  $('#brGo').onclick = async () => {
+    const txt = ta.value.trim(); if (!txt) return ta.focus(); if (!SB) return;
+    if (exWords(txt) < 50 && !(await ask(t('exWlow', { n: exWords(txt) })))) return;
+    const btn = $('#brGo'); btn.disabled = true;
+    const r = await SB.rpc('writing_save', { p_kind: 'brief', p_ref: id, p_topic: b.de, p_body: txt, p_attempt: null });
+    if (r.error) { btn.disabled = false; return toast(errMsg ? errMsg(r.error) : r.error.message) }
+    WRS = null; $('#aiOut').dataset.aimsg = r.data; await aiRun(r.data, null); btn.disabled = false; brOld(id);
+  };
+  if (SB) { exAIq().then(() => { }).catch(() => { }); brOld(id) }
+}
+async function brOld(id) {
+  await exWrs(true).catch(() => { }); const box = $('#brOld'); if (!box) return;
+  const ws = (WRS || []).filter(w => w.kind == 'brief' && w.ref == id); if (!ws.length) return box.innerHTML = '';
+  box.innerHTML = `<h2>${t('brOld')}</h2>` + ws.map(w => `<details class="card wr"><summary><span>${fmt(w.created)} <small class="mute">· ${t('exWords', { n: w.words })}</small></span>${wrBadge(w)}</summary><div class="wr-body" lang="de">${esc(w.body)}</div>${w.status == 'done' ? aiFeedback(w.result, w.score) : wrCheckBtn(w)}</details>`).join('');
+}
+
+/* ---------- Yangi yil banneri (o'chirish: NY_BANNER = false) ---------- */
+const NY_BANNER = true;
+function nyBanner() {
+  if (!NY_BANNER) return ''; try { if (localStorage.getItem('mz_ny27')) return '' } catch { }
+  return `<div class="nyb" id="nyb"><div class="nyb-ic" aria-hidden="true">🎄</div><div class="nyb-tx"><b>${t('nyT')}</b><span>${t('nySub')}</span></div>
+  <a class="btn nyb-go" href="#/exam">🎓 ${t('nyGo')}</a><span class="nyb-sn" aria-hidden="true">❄ ❄ ❄</span><button type="button" class="nyb-x" id="nybX" aria-label="✕">✕</button></div>`;
+}
+document.addEventListener('click', e => { if (e.target.closest?.('#nybX')) { try { localStorage.setItem('mz_ny27', '1') } catch { } $('#nyb')?.remove() } });
+
 function route() {
-  const [, r, p, q, q2] = (location.hash || '#/').split('/'); app.onclick = null; clearInterval(MSGT); if (HRA && r != 'hoeren') { HRA.pause(); HRA = null } if (ART && !ART.saving && !(r == 'artikel' && p == 'play')) { clearInterval(ART.tm); document.onkeydown = null; ART = null } closeModal(); $('#main').classList.toggle('wide', !ME || (r == 'live' && !!p)); nav(); window.scrollTo(0, 0);
+  const [, r, p, q, q2] = (location.hash || '#/').split('/'); app.onclick = null; app.onchange = null; if (r != 'exam') clearInterval(EXTM); clearInterval(MSGT); if (HRA && r != 'hoeren') { HRA.pause(); HRA = null } if (ART && !ART.saving && !(r == 'artikel' && p == 'play')) { clearInterval(ART.tm); document.onkeydown = null; ART = null } closeModal(); $('#main').classList.toggle('wide', !ME || (r == 'live' && !!p)); nav(); window.scrollTo(0, 0);
   invListen(); if (r == 'reset') { tgBack(); return resetPage(p) } if (!ME) { crumb(null); tgBack(); try { if (r && r != 'login' && r != 'register') sessionStorage.setItem('mz_next', location.hash) } catch { } return authView(r == 'register') }
   setTimeout(() => { roomBar(); tgBack() }, 0);
   const par = { vocab: p ? (q == 'm' ? '#/vocab/' + p : '#/vocab') : '#/', words: '#/vocab/' + (p || S.book), grammar: q ? '#/grammar/' + p : p ? '#/grammar' : '#/',
     lesen: q ? '#/lesen/' + p : p ? '#/lesen' : '#/', live: p ? '#/live' : '#/',
-    review: '#/', cards: CD?.o.from == 'review' ? '#/review' : '#/words/' + S.book,
+    exam: p ? (p == 'brief' && q ? '#/exam/brief' : '#/exam') : '#/', review: '#/', cards: CD?.o.from == 'review' ? '#/review' : '#/words/' + S.book,
     quiz: QZ?.o.kind == 'review' ? '#/review' : QZ?.o.kind == 'grammar' ? `#/grammar/${QZ.o.book}/${QZ.o.u}` : QZ?.o.kind == 'lesen' ? `#/lesen/${QZ.o.book}/${QZ.o.u}` : '#/vocab/' + S.book, result: '#/results', results: '#/', mistakes: '#/', me: '#/', u: '#/', msg: p ? '#/msg' : '#/', friends: '#/', artikel: p ? '#/artikel' : '#/', saetze: p ? '#/saetze' : '#/', hoeren: p ? '#/hoeren' : '#/', admin: p == 'user' || p == 'msgs' ? '#/admin' : p == 'chat' ? '#/admin/msgs' : '#/' };
   crumb(par[r] || null);
   const pickBook = (id, m) => { if (!BMAP[id] || BMAP[id].soon) return false; if (S.book != id) { S.book = id; S.units = new Set([unitsOf(id)[0]]) } S.onlyM = !!m; if (m) S.units = new Set(unitsOf(id)); return true };
@@ -2376,7 +2682,7 @@ function route() {
   else if (r == 'live') (p ? liveRoom(p) : liveHome());
   else if (r == 'artikel') (p == 'play' ? artPlay() : artikelHome());
   else if (r == 'saetze') (p == 'play' ? szPlay() : saetzeHome());
-  else if (r == 'review') reviewPage(); else if (r == 'cards') cardsPage();
+  else if (r == 'review') reviewPage(); else if (r == 'cards') cardsPage(); else if (r == 'exam') examRoute(p, q);
   else if (r == 'hoeren') (p == 'play' ? hrPlay() : hoerenHome());
   else if (r == 'grammar') { const ok = p && BMAP[p] && !BMAP[p].soon && gLessons(p).length; if (ok && q) grammarLesson(p, +q); else if (ok) grammarLessons(p); else grammarBooks() }
   else if (r == 'admin') (p == 'user' ? adminUser(q) : p == 'msgs' ? adminMsgs(q) : p == 'chat' ? adminChat(q, q2) : p == 'reports' ? adminReports(q == 'done') : admin());

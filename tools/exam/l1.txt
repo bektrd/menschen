@@ -1,0 +1,165 @@
+# Lesen — bo'shliq to'ldirish (gap). [so'z] — to'g'ri javob, "+" qatori — ortiqcha (chalg'ituvchi) so'zlar.
+@gap L1 | Neu im Deutschkurs
+Hallo! Mein [Name] ist Dilnoza. Ich komme aus Usbekistan, aus [Buchara]. Jetzt [wohne] ich in Taschkent. Ich lerne Deutsch, denn ich möchte in [Deutschland] studieren. Meine Lehrerin heißt Frau Becker. Sie kommt aus [Hamburg] und spricht auch ein bisschen [Russisch].
++ Russland ; komme
+
+@gap L2 | Familie Petrova
+Das sind Olga und Ivan. Sie [sind] verheiratet und haben zwei [Kinder]. Olga arbeitet als [Ärztin] in einem Krankenhaus. Ivan ist Ingenieur [bei] Siemens. Die Kinder sind noch klein. Ihr Sohn ist vier und die [Tochter] ist zwei Jahre alt. Am Wochenende hat die Familie [Zeit] und macht zusammen Ausflüge.
++ Arzt ; seid
+
+@gap L7 | Mein Wochenende
+Am Samstag stehe ich früh auf und gehe in den [Park]. Dort laufe ich eine Stunde. Danach frühstücke ich mit meiner Freundin in einer [Bäckerei]. Am Nachmittag gehen wir in die [Bibliothek], denn wir haben bald eine Prüfung. Am Abend sehen wir im [Kino] einen Film. Er ist sehr lustig. Danach essen wir Pizza in einem [Restaurant].
++ Bahnhof ; Apotheke
+
+@gap L12 | Feste in Usbekistan
+In Usbekistan feiern die Menschen viele [Feste]. Das wichtigste Fest im Frühling ist Navruz. Es ist am 21. [März]. Die Familien kochen zusammen Sumalak, das dauert die ganze [Nacht]. Am 1. September ist der Unabhängigkeitstag. Das ist ein [Nationalfeiertag]. Und am 31. Dezember feiern viele Leute Silvester. Um [Mitternacht] gibt es ein Feuerwerk und alle wünschen sich ein gutes neues [Jahr].
++ Geschenke ; Juli
+
+@gap L4 | Die neue Wohnung
+Meine neue Wohnung ist nicht groß, aber sie ist sehr [hell]. Im Wohnzimmer steht ein [Sofa]. Es ist grün und sehr bequem. Der [Schrank] ist alt, aber er ist praktisch. Den Tisch finde ich nicht so schön. Er ist aus Metall und sehr [kalt]. Die Lampe war ein Schnäppchen. Sie hat nur 15 Euro [gekostet].
++ Lampen ; kostet
+
+@gap L8 | Ein Tag von Herrn Weber
+Herr Weber steht jeden Tag um 6 Uhr [auf]. Dann frühstückt er und liest die [Zeitung]. Um 7 Uhr fährt er mit dem [Bus] zur Arbeit. Er arbeitet von 8 bis 17 Uhr. [Mittags] isst er in der Kantine. Am Abend sieht er gern [fern] oder telefoniert mit seiner Tochter.
++ an ; Straßenbahn
+
+@gap L9 | Im Restaurant
+Kellner: Guten Abend! Was möchten Sie [trinken]?
+Gast: Ein [Glas] Apfelsaft, bitte.
+Kellner: Und was möchten Sie essen?
+Gast: Ich nehme die [Gemüsesuppe] und danach den Fisch mit [Kartoffeln].
+Kellner: Möchten Sie auch ein [Dessert]?
+Gast: Nein, danke. Ich möchte dann gleich [bezahlen].
++ Tasse ; essen
+
+@gap L10 | Ein Anruf
+Hallo Jonas, hier ist Mia. Hast du heute Abend [Zeit]? Wir gehen ins Kino. Kommst du [mit]? Der Film [fängt] um 20 Uhr an. Wir treffen uns um Viertel vor acht [vor] dem Kino. Ruf mich bitte bis 17 Uhr [an]! Ich kaufe dann die [Karten]. Bis später!
++ auf ; Termin
+
+@gap L11 | Ein schöner Sonntag
+Am Sonntag habe ich lange [geschlafen]. Erst um 10 Uhr habe ich [gefrühstückt]. Danach habe ich meine Oma [besucht]. Wir haben zusammen Plov [gekocht] und viel geredet. Am Abend habe ich noch ein Buch [gelesen]. Das war ein schöner Tag!
++ gegangen ; gefahren
+
+@gap L12 | Urlaub in Chiwa
+Im August [sind] wir nach Chiwa gefahren. Die Fahrt hat zwölf Stunden [gedauert]. Wir haben in einem kleinen [Hotel] gewohnt. Es war sehr heiß, 42 [Grad]! Wir haben die Altstadt besichtigt und viele [Fotos] gemacht. Nach fünf Tagen sind wir wieder nach Hause [geflogen].
++ haben ; Wetter
+
+@gap L13 | Der Weg zur Bibliothek
+Entschuldigung, wo ist die Bibliothek? – Das ist nicht [weit]. Gehen Sie hier [geradeaus] bis zur Ampel. Dann gehen Sie nach [links]. Die Bibliothek ist [neben] der Post, gegenüber vom [Park]. Sie brauchen nur fünf [Minuten].
++ Stunden ; über
+
+@gap L6 | Im Büro
+Frau Novak arbeitet in einem kleinen Büro. Sie hat einen [Computer], aber keinen Drucker. Sie [braucht] einen Drucker, denn sie druckt viele Briefe. Heute schreibt sie eine [E-Mail] an ihren Chef. Ihr Chef antwortet: „Kein Problem! Wir [kaufen] morgen einen Drucker.“ Frau Novak ist [zufrieden].
++ kauft ; Handy
+
+@gap L3 | Meine Familie
+Ich heiße Timur und ich habe eine große [Familie]. Meine [Eltern] wohnen in Fergana. Ich habe zwei Schwestern und einen [Bruder]. Meine Schwester Malika ist verheiratet. Ihr Mann [heißt] Sardor. Sie haben einen Sohn, er ist mein [Neffe]. Er ist erst drei Jahre alt, aber er [spricht] schon sehr viel.
++ Onkel ; sprecht
+
+@gap L5 | Was ist in der Tasche?
+In meiner Tasche habe ich viele Sachen. Da ist mein [Handy] – es ist neu und sehr teuer. Ich habe auch einen [Schlüssel] für die Wohnung und ein [Wörterbuch] für den Deutschkurs. Meine Brille ist nicht da. Ich habe [keine] Brille, ich brauche keine. Und das hier? Das ist kein Kuli, das ist ein [Bleistift].
++ kein ; Lampe
+
+@gap L7 | Hobbys
+Mein Bruder Aziz ist sehr sportlich. Er [spielt] jeden Tag Fußball und [fährt] am Wochenende Fahrrad. Ich bin nicht so sportlich. Ich [lese] gern Bücher und höre Musik. Ich [kann] auch ein bisschen Gitarre spielen. Unsere Schwester [malt] gern. Ihre Bilder sind sehr schön.
++ lest ; kochen
+
+@gap L9 | Frühstück in Deutschland
+Viele Deutsche essen zum Frühstück [Brot] oder Brötchen mit Butter und Marmelade. Sie trinken eine Tasse [Kaffee] oder Tee. Manche essen auch ein [Ei] oder Müsli mit Milch. Am Sonntag frühstücken viele Familien [lange] und zusammen. Mittags essen die Deutschen oft [warm]. Am Abend gibt es wieder Brot mit Käse oder [Wurst].
++ kurz ; Saft
+
+@gap L8 | Termine
+Am [Montag] habe ich um 9 Uhr einen Deutschkurs. Am Dienstag muss ich zum Arzt, der Termin ist [um] halb elf. Am Mittwoch arbeite ich von 14 [bis] 20 Uhr. Am Donnerstag habe ich frei. Am Freitag [besuche] ich meine Freundin. Und am [Wochenende] schlafe ich lange.
++ am ; Januar
+
+@gap L11 | Eine E-Mail an Lisa
+Liebe Lisa, wie geht es dir? Ich habe lange nicht [geschrieben]. Am Wochenende war ich bei meinen Eltern. Wir haben zusammen [gegessen] und Fotos von früher [angesehen]. Mein Vater hat einen neuen Fernseher [gekauft], und wir haben einen Film [gesehen]. Viele Grüße, Nodira
++ geschreibt ; gegangen
+
+@gap L14 | Unsere Wohnung
+Wir wohnen im zweiten [Stock]. Die Wohnung hat drei [Zimmer], eine Küche und ein Bad. Das Kinderzimmer ist klein, aber es hat einen [Balkon]. Die [Miete] ist leider ziemlich hoch: 850 Euro im Monat. Aber die [Nachbarn] sind sehr nett. Und der Supermarkt ist nur 200 Meter [entfernt].
++ Garten ; teuer
+
+@gap L15 | Geschenke
+Morgen hat meine Mutter Geburtstag. Ich möchte [ihr] einen Schal schenken. Die Farbe Blau gefällt ihr sehr. Mein Vater [schenkt] ihr Blumen. Und mein kleiner Bruder? Er hat kein Geld. Ich [helfe] ihm. Wir backen zusammen einen [Kuchen]. Hoffentlich [schmeckt] er gut! Ich [gratuliere] meiner Mutter schon um 7 Uhr.
++ ihm ; gefällt
+
+@gap L13 | In der Stadt
+Ich wohne [im] Zentrum. Vor meinem Haus ist eine Haltestelle. Der Bus [fährt] alle zehn Minuten. Die Schule meiner Kinder ist [hinter] dem Park. Neben der Schule ist ein [Spielplatz]. Am Abend gehe ich oft [in] den Park und laufe eine Stunde.
++ unter ; am
+
+@gap L2 | Im Sprachkurs
+In unserem Kurs [sind] zwölf Personen. Wir kommen aus sechs [Ländern]. Ahmed ist Taxifahrer, Maria ist Verkäuferin und Paul arbeitet als [Kellner] in einem Restaurant. Ich bin [Studentin] und studiere Wirtschaft. Unsere Lehrerin fragt: „Woher [kommt] ihr?“ Und wir antworten: „Wir kommen aus Syrien, Spanien, Polen …“
++ Lehrer ; seid
+
+@gap L10 | Aufräumen
+Heute kommen Gäste. Ich muss die Wohnung [aufräumen]. Zuerst mache ich das [Fenster] auf. Dann kaufe ich im Supermarkt [ein]: Obst, Saft und Kekse. Um 16 Uhr rufe ich meine Freundin [an]. Sie [bringt] einen Kuchen mit. Um 18 Uhr [kommen] die Gäste.
++ aus ; Tür
+
+@gap L12 | Ein Geburtstag im Mai
+Mein Bruder hat [im] Mai Geburtstag. Dieses Jahr haben wir eine Party im Garten [gemacht]. Viele Freunde sind [gekommen]. Sie haben Geschenke [mitgebracht]. Wir haben gegrillt, getanzt und [gesungen]. Um zwei Uhr nachts sind alle nach [Hause] gegangen.
++ am ; gekommt
+
+@gap L5 | Auf dem Flohmarkt
+Auf dem Flohmarkt verkauft Frau Lang alte Sachen. Da ist eine [Lampe] aus Glas, sie kostet 8 Euro. Ein Buch kostet nur 50 [Cent]. Ein Mann fragt: „Ist der Teppich [neu]?“ – „Nein, er ist alt, aber sehr [schön].“ Der Mann kauft den Teppich. Er [bezahlt] 20 Euro.
++ Euro ; hässlich
+
+@gap L7 | Mein Freund kann alles
+Mein Freund Bobur [kann] sehr gut kochen. Er macht den besten Plov der Stadt. Er [spricht] drei Sprachen: Usbekisch, Russisch und Englisch. Jetzt lernt er [Deutsch]. Am Wochenende [trifft] er seine Freunde und sie spielen Volleyball. Nur [schwimmen] kann er nicht.
++ sprecht ; trefft
+
+@gap L11 | Der Deutschkurs
+Gestern hat der Deutschkurs um 9 Uhr [angefangen]. Die Lehrerin hat uns viele Fragen [gestellt]. Wir haben einen Text [gelesen] und neue Wörter [gelernt]. Am Ende haben wir ein Lied [gehört]. Der Kurs war um 12 Uhr [zu Ende].
++ gestellen ; gesprochen
+
+@gap L9 | Einkaufen auf dem Markt
+Auf dem Markt kaufe ich ein Kilo [Tomaten], zwei Gurken und ein Bund Petersilie. Das Obst ist heute sehr [frisch]. Ich nehme auch drei [Äpfel] und eine Melone. Die Verkäuferin fragt: „[Möchten] Sie noch etwas?“ – „Nein, danke. Was [kostet] das?“ – „Zusammen 45 000 Sum.“
++ alt ; kosten
+
+@gap L1 | Am Flughafen
+Ein Mann fragt: „Entschuldigung, [sind] Sie Frau Rahimova?“ – „Ja, das bin ich.“ – „Guten Tag! Ich [heiße] Tobias Krüger. Ich komme von der Firma Exportplus.“ – „Freut mich, Herr Krüger. [Wie] war Ihr Flug?“ – „Gut, danke. Ich bin nur ein bisschen [müde].“ – „Kein Problem. Das Auto steht [dort] rechts.“
++ heißt ; Wer
+
+@gap L6 | Die Party
+Morgen machen wir eine Party. Wir brauchen noch Gläser, [Teller] und Servietten. Wir haben zwei Tische, aber nur vier [Stühle]. Mein Nachbar hat [einen] Grill. Vielleicht kann er ihn uns [leihen]. Ich schreibe auch eine [Einladung] an alle Freunde.
++ ein ; Gabel
+
+@gap L3 | Das Familienfoto
+Hier siehst du ein Foto von [meiner] Familie. Das ist [mein] Vater, er ist 55 Jahre alt. Daneben ist meine Mutter. Der junge Mann ist mein Bruder Rustam. Er ist nicht [verheiratet], er hat aber eine Freundin. Die alte Frau ist [Rustams] Oma – und natürlich auch meine. Sie [ist] schon 80 Jahre alt.
++ meine ; hat
+
+@gap L13 | Mein Zimmer
+In meinem Zimmer ist nicht viel Platz. Die Lampe hängt [über] dem Tisch. Der Teppich liegt [unter] dem Tisch. Das Sofa steht [zwischen] dem Fenster und der Tür. Ein großes Bild hängt [an] der Wand. Meine Bücher sind alle [im] Regal.
++ nach ; aus
+
+@gap L14 | Nachbarn
+Herr Sander wohnt neben uns, zusammen mit [seiner] Frau. [Seine] Wohnung ist sehr groß. Er hat einen Hund. [Sein] Hund ist laut, aber freundlich. Frau Lehmann wohnt unten. [Ihre] Kinder spielen oft im Garten. [Ihr] Mann arbeitet in München und kommt nur am Wochenende nach Hause.
++ Seinen ; Ihrem
+
+@gap L15 | Neue Schuhe
+Gestern war ich mit meiner Freundin im Schuhgeschäft. Die roten Schuhe haben [mir] sofort gefallen, aber meiner Freundin nicht. Sie haben 120 Euro gekostet! Meine Freundin hat gesagt: „Die Farbe [passt] aber gut zu deinem Kleid.“ Die Verkäuferin war nett und hat [uns] beiden Tee gebracht. Ich habe [ihr] gedankt und die Schuhe gekauft. Jetzt [gehören] sie mir!
++ mich ; gefällt
+
+@gap L8 | Der Wecker
+Mein Wecker klingelt jeden Morgen um halb sieben. Dann bin ich noch sehr [müde]. Ich [dusche] schnell und trinke einen Kaffee. Um Viertel nach sieben fahre ich mit der U-Bahn zur [Universität]. Mein Unterricht beginnt [um] acht. Am [Nachmittag] arbeite ich in einem Café.
++ am ; wach
+
+@gap L10 | Ein Brief von Oma
+Liebe Kinder, ich komme am Samstag mit dem Zug [an]. Könnt ihr mich vom Bahnhof [abholen]? Mein Zug kommt um 14:20 Uhr. Ich [bringe] euch Äpfel aus meinem Garten mit. Am Sonntag möchte ich mit euch [spazieren] gehen. Ich [freue] mich schon! Eure Oma
++ aufstehen ; ein
+
+@gap L4 | Möbel im Angebot
+Im Möbelhaus gibt es heute viele [Angebote]. Ein Bett kostet nur 199 Euro, der Schreibtisch 89 Euro. Der Sessel ist sehr [bequem], aber leider auch [teuer]: 450 Euro! Die Stühle sind aus [Holz]. Ich finde sie modern und [schön]. Ich kaufe vier Stühle.
++ hässlich ; Papier
+
+@gap L11 | Krank
+Letzte Woche war ich krank. Ich habe viel [geschlafen] und Tee [getrunken]. Meine Mutter hat mir Suppe [gekocht]. Am Mittwoch habe ich den Arzt [angerufen]. Er hat gesagt: „Bleiben Sie zu Hause!“ Jetzt [bin] ich wieder gesund.
++ habe ; gekochen
+
+@gap L12 | Im Winter
+[Im] Winter ist es in Taschkent oft kalt und es schneit manchmal. Im Januar sind wir in die [Berge] gefahren. Wir [sind] Ski gefahren. Am Abend haben wir in einem kleinen Restaurant [gegessen]. Das [Wetter] war sonnig, aber sehr kalt: minus 10 Grad!
++ Am ; haben
+
+@gap L6 | Die Einkaufsliste
+Für das Wochenende brauchen wir viele Sachen. Wir haben keinen [Reis] mehr und auch keine [Milch]. Wir kaufen zwei [Flaschen] Wasser und ein [Kilo] Äpfel. Für das Frühstück am Sonntag brauchen wir noch [Brötchen]. Ach ja – hast du genug [Geld] dabei?
++ Kilos ; Tasse

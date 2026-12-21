@@ -1,0 +1,152 @@
+# Lesen — matn + savollar (read). "?" — savol | variantlar, to'g'risi * bilan
+@read L2 | Sara und Paul
+Das ist Sara. Sie ist 27 Jahre alt und kommt aus Italien, aus Rom. Seit drei Jahren lebt sie in Wien. Dort arbeitet sie als Krankenschwester. Sara ist nicht verheiratet, aber sie hat einen Freund. Er heißt Paul und kommt aus der Schweiz. Paul ist 31 und arbeitet als Koch in einem Hotel. Sie haben keine Kinder, aber eine Katze.
+? Sara kommt aus … | Wien ; der Schweiz ; *Italien ; Spanien
+? Sara arbeitet als … | Köchin ; *Krankenschwester ; Ärztin ; Lehrerin
+? Sara ist … | verheiratet ; geschieden ; *ledig ; 31 Jahre alt
+? Paul arbeitet … | in einem Krankenhaus ; *in einem Hotel ; in Rom ; in einer Schule
+? Sara und Paul haben … | zwei Kinder ; ein Kind ; einen Hund ; *eine Katze
+
+@read L3 | Familie Karimov
+Ich heiße Jasur und bin 20 Jahre alt. Ich studiere Informatik in Taschkent. Meine Familie wohnt in Samarkand. Mein Vater ist Busfahrer und meine Mutter ist Lehrerin. Ich habe zwei Geschwister: Meine Schwester Laylo ist 24 und schon verheiratet. Ihr Mann ist Arzt. Mein Bruder Doniyor ist 15 und geht noch zur Schule. Er spielt sehr gut Schach. Am Wochenende fahre ich oft nach Hause.
+? Wo wohnt Jasurs Familie? | In Taschkent. ; *In Samarkand. ; In Buchara. ; In Deutschland.
+? Was macht Jasurs Mutter? | Sie ist Ärztin. ; Sie ist Busfahrerin. ; *Sie ist Lehrerin. ; Sie studiert.
+? Wie viele Geschwister hat Jasur? | Eins. ; *Zwei. ; Drei. ; Keine.
+? Wer ist Arzt? | Jasurs Vater. ; Jasurs Bruder. ; *Laylos Mann. ; Jasur.
+? Was stimmt? | Doniyor ist verheiratet. ; *Doniyor ist Schüler. ; Laylo ist 15 Jahre alt. ; Jasur wohnt in Samarkand.
+
+@read L4 | Anzeige: Möbel zu verkaufen
+Wir ziehen um und verkaufen Möbel! Ein Sofa, grau, drei Jahre alt, sehr bequem – 150 Euro. Ein Esstisch aus Holz mit vier Stühlen – zusammen nur 120 Euro. Die Stühle verkaufen wir nicht einzeln. Ein Schrank, weiß, 2 Meter hoch – 80 Euro. Das Bett ist leider schon weg. Sie können die Möbel am Samstag von 10 bis 14 Uhr ansehen. Telefon: 0176 554 33 21.
+? Warum verkauft die Familie die Möbel? | Die Möbel sind kaputt. ; *Sie bekommt eine neue Wohnung. ; Sie braucht Geld. ; Sie mag die Farbe nicht.
+? Wie viel kostet das Sofa? | 120 Euro. ; 80 Euro. ; *150 Euro. ; 300 Euro.
+? Was stimmt über die Stühle? | Ein Stuhl kostet 30 Euro. ; *Man kann sie nur mit dem Tisch kaufen. ; Sie sind aus Metall. ; Es gibt sechs Stühle.
+? Was kann man nicht mehr kaufen? | Den Schrank. ; Das Sofa. ; Den Tisch. ; *Das Bett.
+? Wann kann man die Möbel ansehen? | Am Sonntag ab 10 Uhr. ; *Am Samstag bis 14 Uhr. ; Jeden Tag. ; Am Samstag ab 14 Uhr.
+
+@read L7 | Freizeit von Nilufar
+Nilufar ist 19 und studiert Germanistik. In ihrer Freizeit macht sie viel. Montags und mittwochs spielt sie Volleyball in der Universität. Am Dienstag hat sie Gitarrenunterricht. Sie spielt schon zwei Jahre Gitarre, aber sie kann noch nicht so gut singen. Am Wochenende liest sie gern Krimis oder trifft ihre Freundinnen. Schwimmen mag sie nicht – das Wasser ist ihr zu kalt.
+? Was studiert Nilufar? | Musik ; Sport ; *Germanistik ; Informatik
+? Wann spielt sie Volleyball? | Am Wochenende. ; *Am Montag und am Mittwoch. ; Am Dienstag. ; Jeden Tag.
+? Wie lange spielt sie schon Gitarre? | Ein Jahr. ; *Zwei Jahre. ; Drei Jahre. ; Seit gestern.
+? Was kann Nilufar nicht so gut? | Gitarre spielen. ; Lesen. ; *Singen. ; Volleyball spielen.
+? Warum schwimmt Nilufar nicht gern? | Sie kann nicht schwimmen. ; Sie hat keine Zeit. ; *Das Wasser ist zu kalt. ; Das Schwimmbad ist zu teuer.
+
+@read L8 | Der Tag von Frau Schulz
+Frau Schulz ist Bäckerin. Ihr Tag beginnt sehr früh: Sie steht schon um halb vier auf. Um Viertel nach vier ist sie in der Bäckerei. Dort backt sie Brot und Brötchen. Um sechs Uhr kommen die ersten Kunden. Um 13 Uhr hat sie frei und fährt nach Hause. Am Nachmittag schläft sie zwei Stunden. Am Abend sieht sie nicht fern, denn sie geht schon um 21 Uhr ins Bett.
+? Wann steht Frau Schulz auf? | Um 4:30 Uhr. ; *Um 3:30 Uhr. ; Um 4:15 Uhr. ; Um 6 Uhr.
+? Wann ist sie in der Bäckerei? | Um 3:45 Uhr. ; Um 6 Uhr. ; *Um 4:15 Uhr. ; Um 4:45 Uhr.
+? Wann kommen die ersten Kunden? | *Um sechs. ; Um vier. ; Um eins. ; Um halb sechs.
+? Was macht sie am Nachmittag? | Sie arbeitet. ; *Sie schläft. ; Sie sieht fern. ; Sie kauft ein.
+? Warum sieht sie am Abend nicht fern? | Sie hat keinen Fernseher. ; Sie arbeitet. ; *Sie geht früh schlafen. ; Sie liest.
+
+@read L9 | Essen in der Mensa
+In der Mensa gibt es jeden Tag drei Gerichte. Heute gibt es Hähnchen mit Reis für 4,50 Euro, Nudeln mit Tomatensoße für 3,20 Euro und eine Gemüsesuppe für 2,80 Euro. Ein Salat kostet 1,50 Euro extra. Getränke gibt es am Automaten. Kaffee kostet einen Euro. Studenten bezahlen mit der Mensakarte. Die Mensa ist von 11:30 bis 14:00 Uhr geöffnet. Am Wochenende ist sie geschlossen.
+? Wie viele Gerichte gibt es jeden Tag? | Zwei. ; *Drei. ; Vier. ; Fünf.
+? Was kostet die Suppe? | 1,50 Euro. ; 3,20 Euro. ; *2,80 Euro. ; 4,50 Euro.
+? Man nimmt Nudeln und einen Salat. Das kostet … | 3,20 Euro. ; *4,70 Euro. ; 4,50 Euro. ; 6,00 Euro.
+? Wo bekommt man Getränke? | An der Kasse. ; *Am Automaten. ; Im Café. ; Am Tisch.
+? Wann kann man in der Mensa nicht essen? | Am Montag um 12 Uhr. ; Am Freitag um 13 Uhr. ; *Am Samstag. ; Am Dienstag um 11:30 Uhr.
+
+@read L10 | Eine Nachricht von Kamola
+Hallo Aziza, hast du am Freitag Zeit? Ich ziehe am Samstag um und muss am Freitag noch viel einpacken. Kannst du mir helfen? Komm doch um 16 Uhr. Mein Bruder kommt auch, er bringt Kartons mit. Am Abend bestellen wir Pizza. Am Samstag hilft mir dann mein Vater mit dem Auto. Bitte ruf mich heute noch an oder schreib mir! Liebe Grüße, Kamola
+? Was macht Kamola am Samstag? | Sie hat Geburtstag. ; *Sie bekommt eine neue Wohnung. ; Sie bestellt Pizza. ; Sie besucht Aziza.
+? Was soll Aziza am Freitag machen? | Kartons kaufen. ; Pizza backen. ; *Beim Einpacken helfen. ; Mit dem Auto kommen.
+? Wer bringt die Kartons mit? | Kamolas Vater. ; Aziza. ; *Kamolas Bruder. ; Kamola.
+? Was gibt es am Freitagabend? | Plov. ; Kuchen. ; *Pizza. ; Nichts.
+? Was soll Aziza heute noch tun? | Kartons holen. ; *Kamola anrufen oder schreiben. ; Zu Kamola fahren. ; Den Vater anrufen.
+
+@read L11 | Ein Wochenende in Berlin
+Letztes Wochenende war Malika in Berlin. Sie ist am Freitagabend mit dem Zug von Leipzig nach Berlin gefahren. Am Samstag hat sie das Brandenburger Tor besichtigt und viele Fotos gemacht. Mittags hat sie Currywurst gegessen, aber sie hat ihr nicht so gut geschmeckt. Am Nachmittag hat sie ein Museum besucht. Am Sonntag hat sie ihre Freundin Julia getroffen. Sie haben zusammen gefrühstückt und sind dann an einen See gefahren.
+? Wie ist Malika nach Berlin gefahren? | Mit dem Auto. ; Mit dem Bus. ; *Mit dem Zug. ; Mit dem Flugzeug.
+? Wann ist sie nach Berlin gefahren? | Am Samstagmorgen. ; *Am Freitagabend. ; Am Sonntag. ; Am Donnerstag.
+? Wie hat Malika die Currywurst gefunden? | Sehr lecker. ; *Nicht so gut. ; Zu teuer. ; Zu scharf.
+? Was hat sie am Samstagnachmittag gemacht? | Sie hat Julia getroffen. ; *Sie war im Museum. ; Sie war am See. ; Sie hat geschlafen.
+? Was haben Malika und Julia am Sonntag gemacht? | Sie haben Fotos am Brandenburger Tor gemacht. ; *Sie haben gefrühstückt und einen Ausflug gemacht. ; Sie sind nach Leipzig gefahren. ; Sie haben Currywurst gegessen.
+
+@read L12 | Weihnachten bei Familie Braun
+Bei Familie Braun beginnt Weihnachten schon im November: Die Kinder backen mit ihrer Oma Plätzchen. Am 24. Dezember schmückt der Vater den Weihnachtsbaum. Am Abend singt die Familie Lieder und dann bekommen die Kinder ihre Geschenke. Am 25. Dezember kommen die Großeltern zum Mittagessen. Es gibt Gans mit Kartoffeln und Rotkohl. Am 26. Dezember besucht die Familie Onkel Peter in Hamburg.
+? Was machen die Kinder im November? | Sie schmücken den Baum. ; *Sie backen Plätzchen. ; Sie kaufen Geschenke. ; Sie fahren nach Hamburg.
+? Wer schmückt den Weihnachtsbaum? | Die Oma. ; Die Kinder. ; *Der Vater. ; Onkel Peter.
+? Wann bekommen die Kinder die Geschenke? | Am 25. Dezember morgens. ; *Am 24. Dezember abends. ; Am 26. Dezember. ; Im November.
+? Was isst die Familie am 25. Dezember? | Fisch mit Reis. ; *Gans mit Kartoffeln und Rotkohl. ; Plätzchen. ; Pizza.
+? Wo ist die Familie am 26. Dezember? | Bei den Großeltern. ; Zu Hause. ; *In Hamburg. ; In Berlin.
+
+@read L13 | Der Weg zum Sprachzentrum
+Liebe Kursteilnehmer, unser Sprachzentrum ist ab Montag in der Goethestraße 12. Mit der U-Bahn fahren Sie bis zur Haltestelle „Marktplatz“. Dort gehen Sie links und dann immer geradeaus. Nach 200 Metern sehen Sie eine Apotheke. Das Sprachzentrum ist direkt neben der Apotheke, im ersten Stock. Ihr Kursraum ist Raum 104. Der Unterricht beginnt wie immer um 9 Uhr.
+? Ab wann ist das Sprachzentrum in der Goethestraße? | Ab heute. ; *Ab Montag. ; Ab Freitag. ; Ab nächstem Monat.
+? Wo steigt man aus? | Am Bahnhof. ; In der Goethestraße. ; *Am Marktplatz. ; An der Apotheke.
+? Wohin geht man nach der Haltestelle? | Rechts. ; *Links und dann geradeaus. ; Zurück. ; Geradeaus und dann rechts.
+? Wo ist das Sprachzentrum? | Gegenüber der Apotheke. ; Hinter der Apotheke. ; *Neben der Apotheke. ; In der Apotheke.
+? In welchem Stock ist der Kursraum? | Im Erdgeschoss. ; *Im ersten Stock. ; Im zweiten Stock. ; Im vierten Stock.
+
+@read L14 | Wohnungssuche
+Ich heiße Bekzod und studiere in Leipzig. Bis jetzt wohne ich in einem Studentenwohnheim. Mein Zimmer ist nur 12 Quadratmeter groß und die Küche teile ich mit zehn Studenten. Das ist zu laut! Ich suche jetzt eine kleine Wohnung, nicht weit von der Universität. Sie soll einen Balkon haben und die Miete darf nicht mehr als 450 Euro kosten. Ich habe keine Möbel, deshalb suche ich eine Wohnung mit Küche.
+? Wo wohnt Bekzod jetzt? | In einer Wohnung. ; *In einem Studentenwohnheim. ; Bei seinen Eltern. ; In einem Hotel.
+? Wie groß ist sein Zimmer? | 10 Quadratmeter. ; *12 Quadratmeter. ; 45 Quadratmeter. ; 20 Quadratmeter.
+? Warum möchte Bekzod umziehen? | Das Zimmer ist zu teuer. ; *Es ist zu laut. ; Die Universität ist zu weit. ; Er hat keinen Balkon.
+? Wie viel Miete kann er höchstens bezahlen? | 400 Euro. ; *450 Euro. ; 540 Euro. ; 500 Euro.
+? Was ist für ihn wichtig? | Ein Garten. ; *Eine Küche in der Wohnung. ; Viele Zimmer. ; Neue Möbel.
+
+@read L15 | Ein Geschenk für Opa
+Nächste Woche hat mein Opa Geburtstag. Er wird 75. Was können wir ihm schenken? Meine Schwester sagt: „Ein Buch!“ Aber Opa kann nicht mehr so gut sehen. Mein Bruder möchte ihm einen Pullover kaufen. Aber Opa hat schon viele Pullover. Dann hatte meine Mutter eine Idee: Wir machen ein Fotobuch mit alten Familienfotos. Das gefällt Opa bestimmt! Wir helfen alle mit.
+? Wie alt wird Opa? | 57. ; *75. ; 70. ; 65.
+? Warum schenken sie Opa kein Buch? | Er liest nicht gern. ; Bücher sind zu teuer. ; *Er sieht nicht mehr so gut. ; Er hat schon viele Bücher.
+? Was hat Opa schon viele? | Bücher. ; *Pullover. ; Fotos. ; Geschenke.
+? Wer hatte die Idee mit dem Fotobuch? | Die Schwester. ; Der Bruder. ; *Die Mutter. ; Opa.
+? Was machen die Kinder? | Sie kaufen einen Pullover. ; *Sie helfen beim Fotobuch. ; Sie schreiben ein Buch. ; Sie besuchen Opa heute.
+
+@read L1 | Im Sprachkurs
+Unser Deutschkurs hat zehn Teilnehmer. Ana kommt aus Brasilien und spricht Portugiesisch und Englisch. Kenji kommt aus Japan. Er spricht noch nicht so gut Deutsch, aber er lernt sehr viel. Olga ist aus der Ukraine, sie wohnt schon zwei Jahre in Deutschland. Und ich? Ich heiße Rustam und komme aus Usbekistan. Ich spreche Usbekisch, Russisch und ein bisschen Englisch. Unser Lehrer heißt Herr Fuchs. Er kommt aus Österreich.
+? Wie viele Personen lernen im Kurs? | Fünf. ; *Zehn. ; Zwölf. ; Vier.
+? Woher kommt Ana? | Aus Portugal. ; *Aus Brasilien. ; Aus Spanien. ; Aus Japan.
+? Wer wohnt schon lange in Deutschland? | Kenji. ; Ana. ; *Olga. ; Rustam.
+? Welche Sprachen spricht Rustam? | Nur Usbekisch. ; *Usbekisch, Russisch und ein bisschen Englisch. ; Deutsch und Englisch. ; Portugiesisch.
+? Herr Fuchs ist … | ein Teilnehmer aus Japan. ; *der Lehrer aus Österreich. ; ein Student aus Deutschland. ; Olgas Mann.
+
+@read L6 | Das neue Büro
+Die Firma „Webstar“ hat ein neues Büro. Es ist groß und hell, aber es gibt noch nicht viel. Es gibt sechs Schreibtische, aber nur vier Stühle. Die Firma braucht also noch zwei Stühle. Es gibt drei Computer, aber keinen Drucker. Der Chef, Herr Roth, sagt: „Wir kaufen nächste Woche einen Drucker und zwei Lampen. Ein Kaffeeautomat? Den brauchen wir nicht. Wir haben ja eine Küche.“
+? Wie ist das neue Büro? | Klein und dunkel. ; *Groß und hell. ; Groß und dunkel. ; Klein und hell.
+? Wie viele Stühle fehlen? | Einer. ; *Zwei. ; Vier. ; Sechs.
+? Was gibt es im Büro nicht? | Computer. ; Schreibtische. ; *Einen Drucker. ; Stühle.
+? Was kauft die Firma nächste Woche? | Einen Kaffeeautomaten. ; Computer. ; *Einen Drucker und zwei Lampen. ; Sechs Stühle.
+? Warum braucht die Firma keinen Kaffeeautomaten? | Herr Roth trinkt keinen Kaffee. ; Er ist zu teuer. ; *Es gibt eine Küche. ; Es gibt schon zwei.
+
+@read L5 | Verloren!
+Gestern habe ich im Bus meine Tasche vergessen. Sie ist schwarz und aus Leder. In der Tasche sind mein Portemonnaie mit 30 Euro, eine Brille und ein Buch. Das Buch ist nicht von mir, es ist aus der Bibliothek! Mein Handy ist nicht in der Tasche, das habe ich zum Glück noch. Wer hat die Tasche gefunden? Bitte rufen Sie mich an: 0152 778 90 01. Danke! – Sevara
+? Wo war die Tasche? | Im Zug. ; *Im Bus. ; In der Bibliothek. ; Im Café.
+? Wie ist die Tasche? | Braun, aus Stoff. ; *Schwarz, aus Leder. ; Schwarz, aus Stoff. ; Rot, aus Leder.
+? Was ist nicht in der Tasche? | Das Portemonnaie. ; Die Brille. ; Das Buch. ; *Das Handy.
+? Wem gehört das Buch? | Sevara. ; Sevaras Freundin. ; *Der Bibliothek. ; Dem Busfahrer.
+? Was soll man machen? | Die Tasche zur Bibliothek bringen. ; *Sevara anrufen. ; Eine E-Mail schreiben. ; 30 Euro bezahlen.
+
+@read L9 | Einladung zum Abendessen
+Liebe Frau Hoffmann, vielen Dank für Ihre Einladung zum Abendessen am Freitag! Ich komme sehr gern. Leider kann ich erst um 19:30 Uhr kommen, denn ich habe bis 19 Uhr einen Deutschkurs. Ich esse kein Schweinefleisch, aber Gemüse, Fisch und Hähnchen esse ich sehr gern. Ich bringe einen Nachtisch mit – ich backe einen Apfelkuchen. Bis Freitag! Herzliche Grüße, Shahzoda
+? Wann ist das Abendessen? | Am Samstag. ; *Am Freitag. ; Am Donnerstag. ; Heute.
+? Wann kommt Shahzoda? | Um 19 Uhr. ; *Um halb acht. ; Um 18:30 Uhr. ; Um acht.
+? Warum kommt sie später? | Sie arbeitet. ; Sie backt einen Kuchen. ; *Sie hat einen Kurs. ; Sie fährt mit dem Bus.
+? Was isst Shahzoda nicht? | Fisch. ; Hähnchen. ; Gemüse. ; *Schweinefleisch.
+? Was bringt Shahzoda mit? | Blumen. ; Saft. ; *Einen Kuchen. ; Fisch.
+
+@read L12 | Ferien am Issyk-Kul
+Im Juli sind wir mit der ganzen Familie nach Kirgisistan gefahren, an den Issyk-Kul-See. Die Fahrt mit dem Auto hat zehn Stunden gedauert. Wir haben zwei Wochen in einem kleinen Gästehaus gewohnt. Das Wasser war kalt, aber wir sind trotzdem jeden Tag geschwommen. Mein Vater ist mit meinem Bruder in die Berge gewandert. Meine Mutter und ich haben auf dem Markt Honig und Äpfel gekauft. Am Ende war niemand müde – nur das Auto!
+? Wann war die Familie in Kirgisistan? | Im Juni. ; *Im Juli. ; Im August. ; Im Winter.
+? Wie lange war die Familie dort? | Zehn Tage. ; Eine Woche. ; *Zwei Wochen. ; Zehn Stunden.
+? Wie war das Wasser? | Warm. ; *Kalt. ; Schmutzig. ; Heiß.
+? Wer ist in die Berge gewandert? | Die Mutter und die Tochter. ; *Der Vater und der Bruder. ; Die ganze Familie. ; Niemand.
+? Was haben sie auf dem Markt gekauft? | Fisch und Brot. ; *Honig und Äpfel. ; Souvenirs. ; Gemüse.
+
+@read L8 | Öffnungszeiten
+Stadtbibliothek Neustadt. Öffnungszeiten: Montag geschlossen. Dienstag bis Freitag von 10 bis 19 Uhr, Samstag von 10 bis 14 Uhr. Am Sonntag und an Feiertagen ist die Bibliothek geschlossen. Bücher können Sie vier Wochen ausleihen, DVDs nur eine Woche. Das Lesecafé im Erdgeschoss ist von Dienstag bis Samstag ab 11 Uhr geöffnet. Neu: Jeden Mittwoch um 16 Uhr gibt es eine Lesestunde für Kinder.
+? An welchem Tag ist die Bibliothek nicht geöffnet? | Am Dienstag. ; *Am Montag. ; Am Samstag. ; Am Freitag.
+? Bis wann ist die Bibliothek am Samstag geöffnet? | Bis 19 Uhr. ; Bis 12 Uhr. ; *Bis 14 Uhr. ; Bis 16 Uhr.
+? Wie lange kann man eine DVD ausleihen? | Vier Wochen. ; *Eine Woche. ; Zwei Wochen. ; Einen Tag.
+? Wann öffnet das Lesecafé? | Um 10 Uhr. ; *Um 11 Uhr. ; Um 16 Uhr. ; Um 14 Uhr.
+? Was gibt es am Mittwoch für Kinder? | Ein Café. ; Filme. ; *Eine Lesestunde. ; Einen Sprachkurs.
+
+@read L3 | Mein Onkel Farhod
+Mein Onkel Farhod ist der Bruder von meiner Mutter. Er ist 45 und wohnt in Moskau. Dort hat er ein kleines Restaurant. Er kocht usbekische Gerichte, zum Beispiel Plov und Manti. Seine Frau Irina ist Russin. Sie spricht kein Usbekisch, aber sie versteht schon ein bisschen. Die beiden haben drei Kinder, das sind meine Cousins. Einmal im Jahr, im Sommer, besuchen sie uns in Andijon.
+? Wer ist Farhod? | Der Bruder von meinem Vater. ; *Der Bruder von meiner Mutter. ; Mein Cousin. ; Mein Opa.
+? Was hat Farhod in Moskau? | Eine Bäckerei. ; Einen Laden. ; *Ein Restaurant. ; Ein Hotel.
+? Was stimmt über Irina? | Sie spricht gut Usbekisch. ; *Sie versteht ein bisschen Usbekisch. ; Sie kommt aus Andijon. ; Sie kocht Plov.
+? Wie viele Kinder haben Farhod und Irina? | Zwei. ; Eins. ; *Drei. ; Keine.
+? Wann kommt die Familie nach Andijon? | Jeden Monat. ; *Im Sommer. ; Im Winter. ; Nie.

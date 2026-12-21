@@ -1,0 +1,199 @@
+@rf L12 | Ostern in Deutschland
+Ostern ist ein christliches Fest im Frühling, im März oder im April. Das Datum ist jedes Jahr anders. Die Kinder suchen am Ostersonntag bunte Eier und Schokoladenhasen im Garten. Viele Familien essen zusammen Lamm oder Fisch. Der Karfreitag und der Ostermontag sind Feiertage, dann arbeiten die meisten Menschen nicht und die Schulen haben Ferien.
+- Ostern ist immer am gleichen Tag.
++ Ostern feiert man im Frühling.
++ Die Kinder suchen Eier.
+- Am Ostermontag arbeiten alle Menschen.
+- Die Schulen sind zu Ostern geöffnet.
+
+@rf L13 | Ein Besuch im Zoo
+Am Samstag waren wir im Zoo. Der Eingang ist direkt neben der Straßenbahnhaltestelle. Zuerst haben wir die Elefanten gesehen, sie sind gleich links hinter dem Eingang. Die Affen wohnen in einem großen Haus in der Mitte vom Zoo. Zwischen dem Affenhaus und dem See gibt es ein Café. Dort haben wir eine Pause gemacht. Die Löwen haben wir leider nicht gesehen – sie haben geschlafen.
++ Der Zoo ist neben einer Haltestelle.
+- Die Elefanten sind rechts vom Eingang.
+- Die Affen wohnen am Eingang.
++ Das Café ist zwischen dem Affenhaus und dem See.
+- Die Familie hat die Löwen gesehen.
+
+@rf L14 | Mein Zimmer im Wohnheim
+Ich wohne seit Oktober im Studentenwohnheim. Mein Zimmer ist im fünften Stock. Ich habe ein Bett, einen Schreibtisch, einen Stuhl und einen kleinen Schrank. Die Küche teile ich mit drei Mitbewohnern: Lea aus Frankreich, Tom aus England und Jin aus Korea. Die Miete ist 290 Euro im Monat, mit Internet. Das ist günstig. Nur der Aufzug ist oft kaputt!
+- Die Person wohnt seit September im Wohnheim.
++ Das Zimmer ist im fünften Stock.
+- Die Küche teilt sie mit vier Personen.
++ Das Internet kostet nichts extra.
+- Der Aufzug funktioniert immer.
+
+@rf L15 | Beim Arzt
+Arzt: Was fehlt Ihnen? – Frau Ruzieva: Mir geht es nicht gut. Mir tut der Kopf weh und ich habe Fieber. – Arzt: Seit wann haben Sie Fieber? – Frau Ruzieva: Seit gestern Abend. – Arzt: Sie haben eine Grippe. Ich gebe Ihnen Tabletten. Nehmen Sie dreimal am Tag eine Tablette. Und bleiben Sie drei Tage im Bett. – Frau Ruzieva: Danke, Herr Doktor!
+- Frau Ruzieva geht es gut.
++ Ihr Kopf tut weh.
+- Sie hat seit drei Tagen Fieber.
++ Sie soll dreimal am Tag eine Tablette nehmen.
+- Sie soll morgen wieder arbeiten.
+
+@rf L3 | Wer ist wer?
+Auf dem Foto siehst du meine Familie beim Geburtstag von meinem Vater. Er ist der Mann mit der Brille. Neben ihm sitzt meine Mutter. Das Mädchen mit den langen Haaren ist meine Cousine Feruza, die Tochter von meiner Tante. Der Junge mit dem Ball ist mein kleiner Bruder. Ich bin nicht auf dem Foto – ich habe das Foto gemacht!
++ Auf dem Foto hat der Vater Geburtstag.
++ Der Vater trägt eine Brille.
+- Feruza ist die Schwester der Person.
+- Der Bruder ist älter als die Person.
+- Die Person ist auch auf dem Foto.
+
+@rf L5 | Ein Geschenk aus Holz
+Mein Opa ist Tischler. In seiner Werkstatt macht er schöne Sachen aus Holz: Tische, Stühle und Spielzeug. Zu meinem Geburtstag hat er mir eine kleine Kiste gemacht. Sie ist braun und hat meinen Namen auf dem Deckel. In der Kiste liegen jetzt meine Briefe und Fotos. Opa verkauft seine Sachen nicht, er schenkt sie seiner Familie.
++ Der Opa arbeitet mit Holz.
+- Der Opa macht nur Tische.
++ Auf der Kiste steht der Name.
+- In der Kiste liegt Spielzeug.
+- Der Opa verkauft viele Sachen.
+
+@rf L6 | Ein Büro sucht Möbel
+Wir sind eine kleine Firma und brauchen für unser neues Büro: drei Schreibtische, sechs Stühle, zwei Regale und einen großen Tisch für Besprechungen. Die Möbel können gebraucht sein, aber sie müssen gut aussehen. Wir holen die Möbel selbst ab. Haben Sie etwas? Schreiben Sie uns bitte eine E-Mail an buero@kleinfirma.de.
+- Die Firma braucht vier Schreibtische.
++ Die Firma braucht einen Tisch für Besprechungen.
++ Die Möbel müssen nicht neu sein.
+- Der Verkäufer muss die Möbel bringen.
+- Man soll die Firma anrufen.
+
+@rf L8 | Ein langer Tag
+Mittwoch ist mein langer Tag. Um 7:15 Uhr bringe ich meine Tochter in den Kindergarten. Von 8 bis 16:30 Uhr arbeite ich in der Bank. In der Mittagspause, von 12 bis 12:45 Uhr, gehe ich schnell einkaufen. Um 17 Uhr hole ich meine Tochter ab. Dann kochen wir zusammen. Um 19 Uhr habe ich noch einen Englischkurs. Um 21 Uhr bin ich endlich zu Hause.
++ Die Person arbeitet in einer Bank.
+- Die Mittagspause dauert eine Stunde.
++ In der Pause kauft sie ein.
+- Um 17 Uhr bringt sie ihre Tochter in den Kindergarten.
+- Der Englischkurs ist am Morgen.
+
+@rf L9 | Mein Lieblingsessen
+Mein Lieblingsessen ist Manti. Meine Mutter macht die besten Manti der Welt! Sie macht sie mit Fleisch und Zwiebeln, manchmal auch mit Kürbis. Man kocht Manti nicht in Wasser, sondern im Dampf. Das dauert etwa 40 Minuten. Wir essen sie mit Joghurt. Am Freitag kocht meine Mutter immer Plov, und am Sonntag gibt es oft Manti.
++ Die Mutter macht Manti.
++ Manti gibt es auch mit Kürbis.
+- Man kocht Manti in Wasser.
+- Man isst Manti mit Ketchup.
+- Am Freitag gibt es immer Manti.
+
+@rf L10 | Ein Wochenplan
+Diese Woche ist viel los! Am Montag rufe ich den Vermieter an, die Heizung ist kaputt. Am Dienstag hole ich meine Schwester vom Flughafen ab. Am Mittwoch räume ich das Gästezimmer auf, denn meine Schwester bleibt eine Woche bei mir. Am Donnerstag gehen wir zusammen einkaufen. Und am Freitag kommen Freunde zum Abendessen.
++ Am Montag telefoniert die Person mit dem Vermieter.
+- Die Schwester kommt mit dem Zug.
++ Die Schwester wohnt eine Woche bei der Person.
+- Am Mittwoch gehen sie einkaufen.
+- Am Freitag gehen sie ins Restaurant.
+
+@rf L11 | Der Ausflug
+Am Samstag hat unsere Klasse einen Ausflug in die Berge gemacht. Wir sind um 7 Uhr mit dem Bus losgefahren. Nach zwei Stunden sind wir angekommen. Dann sind wir drei Stunden gewandert. Mittags haben wir an einem Fluss gepicknickt. Unser Lehrer hat viele Fotos gemacht. Am Nachmittag hat es leider geregnet, deshalb sind wir früher nach Hause gefahren.
+- Die Klasse ist mit dem Zug gefahren.
++ Die Fahrt hat zwei Stunden gedauert.
+- Sie sind fünf Stunden gewandert.
++ Mittags haben sie an einem Fluss gegessen.
+- Das Wetter war den ganzen Tag schön.
+
+@rf L12 | Hochzeit in Usbekistan
+Eine usbekische Hochzeit ist oft sehr groß. Manchmal kommen 300 oder sogar 500 Gäste. Die Feier beginnt am Morgen mit dem Plov für die Männer. Am Abend feiern alle zusammen in einem großen Saal. Es gibt viel Musik und alle tanzen. Die Braut trägt ein weißes Kleid. Die Gäste bringen Geschenke oder Geld mit.
++ Zu einer Hochzeit kommen oft viele Gäste.
+- Der Morgen-Plov ist für die Frauen.
++ Am Abend feiern alle in einem Saal.
+- Die Braut trägt ein rotes Kleid.
+- Die Gäste bringen keine Geschenke mit.
+
+@rf L13 | Wegbeschreibung zur Party
+Hallo Leute! Hier der Weg zu meiner Party: Ihr nehmt die U-Bahn Linie 2 bis zur Haltestelle „Universität“. Dann geht ihr rechts in die Gartenstraße. Nach der Bäckerei geht ihr links. Mein Haus ist das dritte Haus auf der rechten Seite, es ist gelb. Ich wohne ganz oben, im vierten Stock. Klingelt bei „Yusupov“! Bis Samstag, Ulugbek
+- Man nimmt die U-Bahn Linie 3.
++ Man steigt an der Haltestelle „Universität“ aus.
+- Nach der Bäckerei geht man rechts.
++ Das Haus ist gelb.
+- Ulugbek wohnt im Erdgeschoss.
+
+@rf L14 | Zu Hause bei Familie Weber
+Familie Weber wohnt in einem Reihenhaus. Unten sind die Küche, das Wohnzimmer und eine Toilette. Oben sind drei Schlafzimmer und ein Bad. Die Kinder haben jeder ein eigenes Zimmer. Hinter dem Haus gibt es einen kleinen Garten. Dort spielen die Kinder oft. Das Auto steht nicht in einer Garage, sondern vor dem Haus.
+- Die Küche ist oben.
++ Oben gibt es drei Schlafzimmer.
++ Jedes Kind hat ein eigenes Zimmer.
+- Der Garten ist vor dem Haus.
+- Das Auto steht in der Garage.
+
+@rf L15 | Ein Gespräch im Geschäft
+Verkäufer: Kann ich Ihnen helfen? – Kundin: Ja, ich suche eine Jacke für meinen Mann. – Verkäufer: Welche Größe hat er? – Kundin: Größe L. – Verkäufer: Wie gefällt Ihnen diese hier? – Kundin: Die Farbe gefällt mir, aber die Jacke ist zu teuer. – Verkäufer: Hier ist eine andere, sie kostet nur 59 Euro. – Kundin: Die nehme ich. Und wenn sie meinem Mann nicht passt? – Verkäufer: Dann können Sie sie umtauschen.
++ Die Kundin sucht eine Jacke für ihren Mann.
+- Der Mann hat Größe M.
+- Die erste Jacke gefällt der Kundin gar nicht.
++ Die zweite Jacke kostet 59 Euro.
++ Man kann die Jacke umtauschen.
+
+@rf L2 | Ein Interview mit einer Pilotin
+Reporter: Frau Hamidova, Sie sind Pilotin. Wie lange machen Sie den Beruf schon? – Pilotin: Seit zwölf Jahren. – Reporter: Wohin fliegen Sie? – Pilotin: Meistens nach Europa, oft nach Frankfurt und Istanbul. – Reporter: Haben Sie Familie? – Pilotin: Ja, ich bin verheiratet und habe zwei Söhne. Mein Mann ist auch Pilot! – Reporter: Und wer passt auf die Kinder auf? – Pilotin: Meine Mutter. Sie wohnt bei uns.
++ Frau Hamidova arbeitet seit zwölf Jahren als Pilotin.
+- Sie fliegt meistens nach Asien.
++ Sie hat zwei Kinder.
+- Ihr Mann ist Lehrer.
+- Ihre Mutter wohnt allein.
+
+@rf L4 | Neue Küche
+Wir haben eine neue Küche! Die alte war 30 Jahre alt und sehr dunkel. Die neue Küche ist weiß und hell. Der Kühlschrank ist groß, und jetzt haben wir auch eine Spülmaschine. Der Herd ist modern, aber die Bedienung ist ein bisschen kompliziert. Die Küche hat 6000 Euro gekostet – das war teuer, aber wir sind sehr zufrieden.
+- Die alte Küche war hell.
++ Die neue Küche ist weiß.
++ Jetzt gibt es eine Spülmaschine.
+- Der Herd ist einfach.
+- Die Familie ist nicht zufrieden.
+
+@rf L7 | Am Wochenende
+Am Wochenende hat Kamila keine Uni. Am Samstagmorgen geht sie joggen, egal bei welchem Wetter. Dann trifft sie ihre Freundin und sie gehen zusammen in die Stadt. Kamila kauft gern Bücher, aber Kleidung kauft sie nicht gern. Am Sonntag kocht sie für ihre Familie. Ihre Spezialität ist Lagman. Am Abend sieht sie mit ihrem Vater Fußball im Fernsehen.
++ Kamila joggt auch bei Regen.
+- Kamila kauft gern Kleidung.
++ Am Sonntag kocht Kamila.
+- Kamila spielt am Abend Fußball.
++ Am Wochenende hat sie keine Uni.
+
+@rf L1 | Der Austauschstudent
+Hallo! Ich bin Lukas und komme aus Deutschland, aus Freiburg. Ich bin 21 Jahre alt. Ich studiere ein Semester in Taschkent, an der Universität für Weltsprachen. Ich lerne hier Russisch und Usbekisch. Usbekisch ist sehr schwer für mich, aber Russisch spreche ich schon ein bisschen. Ich wohne bei einer Gastfamilie. Die Familie ist sehr nett und das Essen ist super!
+- Lukas kommt aus Taschkent.
++ Er ist 21 Jahre alt.
+- Er studiert ein Jahr in Usbekistan.
+- Usbekisch findet er leicht.
++ Er wohnt bei einer Familie.
+
+@rf L3 | Familienfeier
+Am Sonntag hatte meine Oma Geburtstag. Sie ist 80 Jahre alt geworden. Die ganze Familie war da: ihre vier Kinder, zwölf Enkel und schon zwei Urenkel. Wir haben im Garten gefeiert. Mein Onkel hat Schaschlik gemacht und meine Tante hat einen großen Kuchen gebacken. Oma hat viel gelacht und gesagt: „Das ist mein schönster Geburtstag!“
++ Oma hatte am Sonntag Geburtstag.
+- Oma ist 70 Jahre alt geworden.
+- Oma hat zwölf Kinder.
++ Die Familie hat im Garten gefeiert.
+- Der Onkel hat den Kuchen gebacken.
+
+@rf L6 | Im Fundbüro
+Beamter: Guten Tag, was haben Sie verloren? – Frau Lang: Meinen Regenschirm. Ich habe ihn gestern im Bus Nummer 7 vergessen. – Beamter: Wie sieht er aus? – Frau Lang: Er ist grün und ziemlich groß. – Beamter: Hier haben wir einen grünen Schirm. Ist das Ihr Schirm? – Frau Lang: Nein, meiner ist größer. – Beamter: Dann kommen Sie bitte morgen noch einmal.
++ Frau Lang hat einen Regenschirm verloren.
+- Sie hat ihn heute vergessen.
+- Der Schirm ist blau.
+- Frau Lang bekommt ihren Schirm.
++ Sie soll morgen wiederkommen.
+
+@rf L8 | Ein Brief an den Lehrer
+Sehr geehrter Herr Braun, leider kann ich morgen nicht zum Deutschkurs kommen. Ich habe um 10 Uhr einen Termin beim Arzt. Den Kurs am Donnerstag besuche ich wieder. Können Sie mir bitte die Hausaufgaben per E-Mail schicken? Vielen Dank! Mit freundlichen Grüßen, Sitora Alimova
+- Sitora kommt morgen zum Kurs.
++ Sie hat einen Arzttermin.
+- Der Termin ist am Nachmittag.
++ Am Donnerstag kommt sie wieder.
+- Sie möchte die Hausaufgaben per Post bekommen.
+
+@rf L10 | Ein Abend im Theater
+Gestern Abend waren wir im Theater. Die Vorstellung hat um 19:30 Uhr angefangen. Wir sind leider zu spät angekommen, denn der Bus ist nicht gekommen. Wir haben ein Taxi genommen. Zum Glück durften wir nach zehn Minuten in den Saal. Das Stück war sehr lustig. In der Pause haben wir ein Glas Saft getrunken. Um 22 Uhr war die Vorstellung zu Ende.
+- Die Vorstellung hat um 20 Uhr angefangen.
++ Die Personen sind zu spät gekommen.
+- Sie sind mit dem Bus gefahren.
++ Das Stück war lustig.
+- Die Vorstellung hat bis Mitternacht gedauert.
+
+@rf L11 | Die Prüfung
+Letzte Woche hatte Javohir seine Deutschprüfung. Er hat vorher drei Wochen jeden Tag gelernt. Die Prüfung hat um 9 Uhr angefangen. Zuerst hat er einen Text gelesen und Fragen beantwortet. Dann hat er einen Brief geschrieben. Das Schreiben war schwer, aber das Lesen war leicht. Gestern hat er das Ergebnis bekommen: 82 Punkte von 100. Er hat sich sehr gefreut!
++ Javohir hat drei Wochen gelernt.
+- Die Prüfung hat am Nachmittag angefangen.
++ Er musste einen Brief schreiben.
+- Das Lesen war schwer.
+- Er hat 92 Punkte bekommen.
+
+@rf L9 | Der Wochenmarkt
+Jeden Dienstag und Freitag gibt es auf dem Marktplatz einen Wochenmarkt. Der Markt ist von 7 bis 13 Uhr geöffnet. Dort kann man frisches Obst und Gemüse, Käse, Eier und Blumen kaufen. Die Bauern kommen aus den Dörfern in der Nähe. Die Preise sind nicht billig, aber die Qualität ist sehr gut. Am Freitag gibt es auch Fisch.
+- Der Markt ist jeden Tag.
++ Der Markt ist am Nachmittag geschlossen.
++ Man kann dort Blumen kaufen.
+- Die Sachen auf dem Markt sind sehr billig.
+- Fisch gibt es am Dienstag.

@@ -1,0 +1,167 @@
+@read L2 | Neue Kollegen
+In unserer Firma arbeiten jetzt zwei neue Kollegen. Frau Demir ist 34 und kommt aus der Türkei. Sie ist Ingenieurin und arbeitet in der Abteilung „Technik“. Sie ist verheiratet und hat einen Sohn. Herr Lindner ist erst 23. Er kommt aus Dresden und macht eine Ausbildung als Kaufmann. Er ist ledig und wohnt noch bei seinen Eltern. Beide fahren mit dem Fahrrad zur Arbeit.
+? Wie viele neue Kollegen gibt es? | Einen. ; *Zwei. ; Drei. ; Vier.
+? Was ist Frau Demir von Beruf? | Kauffrau. ; Lehrerin. ; *Ingenieurin. ; Ärztin.
+? Was stimmt über Frau Demir? | Sie ist 23 Jahre alt. ; Sie ist ledig. ; *Sie hat ein Kind. ; Sie kommt aus Dresden.
+? Wo wohnt Herr Lindner? | Allein. ; Mit seiner Frau. ; *Bei seinen Eltern. ; In der Türkei.
+? Wie kommen die beiden zur Arbeit? | Mit dem Bus. ; Mit dem Auto. ; Zu Fuß. ; *Mit dem Fahrrad.
+
+@read L4 | Ein neues Zimmer
+Lena hat ein neues Zimmer im Studentenwohnheim. Es ist 15 Quadratmeter groß und hat ein großes Fenster. Das Bett ist alt, aber bequem. Der Schreibtisch steht am Fenster, das ist praktisch. Leider gibt es keinen Schrank. Lena kauft im Möbelhaus ein Regal für 39 Euro und eine Lampe für 12 Euro. Einen Schrank kauft sie nächsten Monat, denn jetzt hat sie nicht genug Geld.
+? Wie groß ist Lenas Zimmer? | 12 Quadratmeter. ; *15 Quadratmeter. ; 39 Quadratmeter. ; 50 Quadratmeter.
+? Wie findet Lena das Bett? | Neu und bequem. ; *Alt, aber bequem. ; Alt und unbequem. ; Zu klein.
+? Was fehlt im Zimmer? | Ein Bett. ; Ein Schreibtisch. ; *Ein Schrank. ; Ein Fenster.
+? Wie viel bezahlt Lena im Möbelhaus? | 39 Euro. ; 12 Euro. ; *51 Euro. ; 27 Euro.
+? Warum kauft sie den Schrank später? | Er ist kaputt. ; *Sie hat jetzt zu wenig Geld. ; Es gibt keinen Platz. ; Das Möbelhaus ist zu.
+
+@read L6 | Im Kaufhaus
+Am Samstag war Sherzod im Kaufhaus. Er braucht für sein neues Büro einen Rucksack, einen Kalender und Stifte. Im ersten Stock gibt es Taschen und Rucksäcke. Der schwarze Rucksack kostet 59 Euro – zu teuer! Er nimmt einen blauen für 35 Euro. Kalender gibt es im Erdgeschoss, aber sie sind schon alle verkauft. Stifte kauft er im Schreibwarenladen gegenüber, dort sind sie billiger.
+? Was braucht Sherzod nicht? | Einen Rucksack. ; Einen Kalender. ; Stifte. ; *Einen Laptop.
+? Wo gibt es im Kaufhaus Rucksäcke? | Im Erdgeschoss. ; *Im ersten Stock. ; Im zweiten Stock. ; Im Keller.
+? Welchen Rucksack kauft Sherzod? | Den schwarzen für 59 Euro. ; *Einen blauen für 35 Euro. ; Einen schwarzen für 35 Euro. ; Keinen.
+? Warum kauft er keinen Kalender? | Er braucht keinen. ; Sie sind zu teuer. ; *Es gibt keine mehr. ; Er hat schon einen.
+? Warum kauft er die Stifte im Schreibwarenladen? | *Dort sind sie billiger. ; Das Kaufhaus hat keine. ; Der Laden ist näher. ; Dort gibt es schöne Farben.
+
+@read L7 | Der Sportverein
+Der Sportverein „Blau-Weiß“ sucht neue Mitglieder! Wir haben Kurse für Kinder und Erwachsene. Fußball: Dienstag und Donnerstag, 17 bis 19 Uhr. Yoga: Montag, 18 Uhr. Schwimmen: Samstag, 9 bis 11 Uhr im Stadtbad. Der Beitrag kostet 15 Euro im Monat, für Kinder und Studenten nur 8 Euro. Die erste Stunde ist kostenlos – kommen Sie einfach vorbei!
+? Wann ist das Fußballtraining? | Montag und Mittwoch. ; *Dienstag und Donnerstag. ; Nur samstags. ; Jeden Tag.
+? Wo kann man schwimmen? | Im Verein. ; *Im Stadtbad. ; Im See. ; In der Schule.
+? Wie viel bezahlt ein Student im Monat? | 15 Euro. ; *8 Euro. ; Nichts. ; 23 Euro.
+? Wann beginnt der Yogakurs? | Um 17 Uhr. ; *Um 18 Uhr. ; Um 9 Uhr. ; Um 19 Uhr.
+? Was ist kostenlos? | Der Yogakurs. ; *Die erste Stunde. ; Das Schwimmen. ; Alles für Kinder.
+
+@read L8 | Ein Termin beim Zahnarzt
+Praxis Dr. Klein, guten Tag! – Hallo, hier ist Bauer. Ich brauche einen Termin, ich habe Zahnschmerzen. – Können Sie morgen um 8 Uhr kommen? – Nein, um 8 Uhr muss ich arbeiten. Geht es auch am Nachmittag? – Am Nachmittag ist die Praxis morgen geschlossen. Aber am Donnerstag um 15:30 Uhr ist noch ein Termin frei. – Gut, dann komme ich am Donnerstag. – Bitte bringen Sie Ihre Versichertenkarte mit.
+? Warum ruft Herr Bauer an? | Er möchte einen Termin absagen. ; *Er hat Zahnschmerzen. ; Er sucht Arbeit. ; Er hat seine Karte verloren.
+? Warum kann er morgen um 8 Uhr nicht kommen? | Er schläft. ; *Er muss arbeiten. ; Er ist krank. ; Er hat einen Kurs.
+? Was ist morgen Nachmittag? | Die Praxis ist geöffnet. ; *Die Praxis ist geschlossen. ; Der Arzt hat Zeit. ; Herr Bauer hat frei.
+? Wann ist sein Termin? | Morgen um 8 Uhr. ; Am Donnerstag um halb drei. ; *Am Donnerstag um halb vier. ; Am Freitag um 15:30 Uhr.
+? Was soll Herr Bauer mitbringen? | Geld. ; Ein Foto. ; *Seine Versichertenkarte. ; Seinen Ausweis.
+
+@read L9 | Kochkurs
+Am Mittwochabend hatte ich meinen ersten Kochkurs. Wir waren acht Personen. Wir haben eine Tomatensuppe, Hähnchen mit Gemüse und einen Schokoladenkuchen gekocht. Die Suppe war sehr gut, aber ein bisschen zu scharf. Das Hähnchen hat mir am besten geschmeckt. Den Kuchen konnte ich nicht essen, denn ich war schon satt! Der Kurs kostet 25 Euro pro Abend. Nächsten Mittwoch kochen wir italienisch.
+? Wie viele Personen waren im Kurs? | Sechs. ; *Acht. ; Zehn. ; Fünfundzwanzig.
+? Wie war die Suppe? | Zu salzig. ; Zu kalt. ; *Ein bisschen zu scharf. ; Nicht gut.
+? Was hat am besten geschmeckt? | Die Suppe. ; *Das Hähnchen. ; Der Kuchen. ; Das Gemüse.
+? Warum hat die Person keinen Kuchen gegessen? | Sie mag keine Schokolade. ; *Sie war schon satt. ; Der Kuchen war nicht fertig. ; Sie hatte keine Zeit.
+? Was kocht der Kurs nächste Woche? | Usbekisch. ; *Italienisch. ; Deutsch. ; Türkisch.
+
+@read L10 | Ein normaler Montag
+Am Montag klingelt mein Wecker um 6:30 Uhr, aber ich stehe erst um 7 Uhr auf. Ich dusche und ziehe mich an. Frühstück? Keine Zeit! Um Viertel nach sieben fährt mein Bus ab. Im Büro rufe ich zuerst meine Kunden an. Mittags kaufe ich mir im Supermarkt ein Sandwich. Um 17 Uhr ist Feierabend. Am Abend räume ich die Küche auf und sehe ein bisschen fern.
+? Wann steht die Person auf? | Um 6:30 Uhr. ; *Um 7 Uhr. ; Um 7:15 Uhr. ; Um 6 Uhr.
+? Was macht die Person am Morgen nicht? | Duschen. ; *Frühstücken. ; Sich anziehen. ; Bus fahren.
+? Wann fährt der Bus ab? | Um 7 Uhr. ; *Um 7:15 Uhr. ; Um 7:45 Uhr. ; Um 6:30 Uhr.
+? Was macht die Person zuerst im Büro? | Sie trinkt Kaffee. ; Sie schreibt E-Mails. ; *Sie telefoniert mit Kunden. ; Sie kauft ein Sandwich.
+? Was macht die Person am Abend? | Sie geht ins Kino. ; *Sie räumt auf und sieht fern. ; Sie kauft ein. ; Sie arbeitet.
+
+@read L11 | Mein erster Arbeitstag
+Gestern war mein erster Arbeitstag im Hotel „Seeblick“. Ich habe um 7 Uhr angefangen. Zuerst hat mir meine Chefin, Frau Wagner, das Hotel gezeigt. Dann habe ich an der Rezeption gearbeitet und viele Gäste begrüßt. Ein Gast aus Japan hat nur Englisch gesprochen – zum Glück spreche ich gut Englisch! Mittags habe ich mit den Kollegen in der Küche gegessen. Um 15 Uhr war ich fertig, aber sehr müde.
+? Wo arbeitet die Person? | In einem Restaurant. ; *In einem Hotel. ; In einer Schule. ; Am Flughafen.
+? Was hat Frau Wagner gemacht? | Sie hat Gäste begrüßt. ; *Sie hat das Hotel gezeigt. ; Sie hat gekocht. ; Sie hat Englisch gesprochen.
+? Wo hat die Person gearbeitet? | In der Küche. ; *An der Rezeption. ; Im Büro. ; Im Restaurant.
+? Welche Sprache hat der Gast aus Japan gesprochen? | Japanisch. ; Deutsch. ; *Englisch. ; Russisch.
+? Wie lange hat die Person gearbeitet? | Fünf Stunden. ; *Acht Stunden. ; Sieben Stunden. ; Zehn Stunden.
+
+@read L12 | Ein Brief aus dem Urlaub
+Hallo Oma! Viele Grüße aus Antalya! Wir sind am Montag hier angekommen. Das Hotel ist super und liegt direkt am Strand. Das Wetter ist toll, jeden Tag 30 Grad und Sonne. Am Dienstag sind wir mit dem Schiff gefahren, das war ein bisschen langweilig. Gestern war ich auf dem Markt und habe für dich einen Schal gekauft. Am Sonntag fliegen wir zurück. Dein Akmal
+? Wann ist Akmal in Antalya angekommen? | Am Sonntag. ; *Am Montag. ; Am Dienstag. ; Gestern.
+? Wo liegt das Hotel? | In der Stadt. ; In den Bergen. ; *Am Strand. ; Am Flughafen.
+? Wie war die Schifffahrt? | Super. ; *Ein bisschen langweilig. ; Zu kalt. ; Sehr teuer.
+? Was hat Akmal für Oma gekauft? | Einen Hut. ; *Einen Schal. ; Eine Tasche. ; Tee.
+? Wann fliegt die Familie nach Hause? | Am Samstag. ; Am Montag. ; *Am Sonntag. ; Heute.
+
+@read L13 | Wo ist was im Supermarkt?
+Kunde: Entschuldigung, wo finde ich Reis? – Verkäuferin: Reis ist in Gang 4, neben den Nudeln. – Kunde: Und Milch? – Verkäuferin: Milch und Käse sind hinten links, im Kühlregal. – Kunde: Danke. Haben Sie auch frisches Brot? – Verkäuferin: Brot gibt es vorne, gleich am Eingang, bei der Bäckerei. Aber heute ist leider kein Vollkornbrot mehr da. – Kunde: Kein Problem, dann nehme ich Brötchen.
+? Wo ist der Reis? | Im Kühlregal. ; *Neben den Nudeln. ; Am Eingang. ; In Gang 2.
+? Wo findet man Milch? | Vorne rechts. ; *Hinten links. ; Neben dem Reis. ; Bei der Bäckerei.
+? Wo ist die Bäckerei? | Hinten. ; In Gang 4. ; *Am Eingang. ; Neben dem Käse.
+? Was gibt es heute nicht mehr? | Brötchen. ; Reis. ; *Vollkornbrot. ; Milch.
+? Was kauft der Kunde statt Brot? | Nudeln. ; Käse. ; *Brötchen. ; Kuchen.
+
+@read L14 | Familie Novak zieht um
+Familie Novak wohnt in einer kleinen Wohnung im Zentrum. Sie hat nur zwei Zimmer, aber die Familie hat drei Kinder. Jetzt haben sie ein Haus gefunden, am Stadtrand. Das Haus hat fünf Zimmer, einen Garten und eine Garage. Herr Novak fährt dann mit dem Auto zur Arbeit, das dauert 30 Minuten. Die Kinder freuen sich auf ihre eigenen Zimmer. Nur Oma ist traurig: Ihre Wohnung ist im Zentrum, jetzt wohnt die Familie weit weg.
+? Warum zieht Familie Novak um? | Die Miete ist zu hoch. ; *Die Wohnung ist zu klein. ; Herr Novak hat eine neue Arbeit. ; Sie möchten im Zentrum wohnen.
+? Wo ist das neue Haus? | Im Zentrum. ; *Am Stadtrand. ; Neben Omas Wohnung. ; In einer anderen Stadt.
+? Wie viele Zimmer hat das Haus? | Zwei. ; Drei. ; *Fünf. ; Sechs.
+? Worauf freuen sich die Kinder? | Auf den Garten. ; *Auf eigene Zimmer. ; Auf das Auto. ; Auf eine neue Schule.
+? Warum ist Oma traurig? | Sie mag das Haus nicht. ; Sie hat kein Zimmer. ; *Die Familie wohnt jetzt weit weg. ; Sie muss umziehen.
+
+@read L15 | Nachricht an die Nachbarin
+Liebe Frau Schröder, vielen Dank für Ihre Hilfe! Die Blumen haben Sie super gegossen, und meiner Katze geht es gut. Ich bringe Ihnen aus dem Urlaub Tee aus Usbekistan mit – ich hoffe, er schmeckt Ihnen. Darf ich Sie am Samstag zum Kaffee einladen? Mein Sohn hat Geburtstag, und ich backe einen Kuchen. Er wird zehn Jahre alt. Bitte sagen Sie mir Bescheid. Viele Grüße, Nargiza Valieva
+? Was hat Frau Schröder gemacht? | Sie hat einen Kuchen gebacken. ; *Sie hat die Blumen gegossen. ; Sie ist in Urlaub gefahren. ; Sie hat Tee gekauft.
+? Wie geht es der Katze? | Sie ist krank. ; *Gut. ; Sie ist weg. ; Schlecht.
+? Was bringt Nargiza mit? | Blumen. ; Kuchen. ; *Tee. ; Kaffee.
+? Warum lädt Nargiza Frau Schröder ein? | Frau Schröder hat Geburtstag. ; *Ihr Sohn hat Geburtstag. ; Sie zieht um. ; Sie kommt aus dem Urlaub.
+? Wie alt wird der Sohn? | Neun. ; *Zehn. ; Elf. ; Zwölf.
+
+@read L1 | Eine E-Mail an die Sprachschule
+Sehr geehrte Damen und Herren, mein Name ist Akbar Nazarov. Ich komme aus Usbekistan und wohne seit einem Monat in Köln. Ich spreche Usbekisch, Russisch und Englisch, aber nur ein bisschen Deutsch. Ich möchte gern einen Deutschkurs am Abend machen, denn am Tag arbeite ich in einer Autowerkstatt. Wann beginnt der nächste Kurs und was kostet er? Mit freundlichen Grüßen, Akbar Nazarov
+? Wie lange wohnt Akbar schon in Köln? | Ein Jahr. ; *Einen Monat. ; Eine Woche. ; Drei Monate.
+? Welche Sprache spricht Akbar nicht gut? | Russisch. ; Englisch. ; *Deutsch. ; Usbekisch.
+? Wann möchte er den Kurs machen? | Am Morgen. ; Am Wochenende. ; *Am Abend. ; Am Mittag.
+? Wo arbeitet Akbar? | In einer Sprachschule. ; *In einer Autowerkstatt. ; In einem Büro. ; Er arbeitet nicht.
+? Was möchte Akbar wissen? | Wo die Schule ist. ; *Wann der Kurs beginnt und was er kostet. ; Wer der Lehrer ist. ; Wie viele Teilnehmer es gibt.
+
+@read L3 | Zwillinge
+Aziza und Zarina sind Zwillinge. Sie sind 22 Jahre alt, aber sie sind sehr verschieden. Aziza ist Ärztin, sie arbeitet viel und hat wenig Freizeit. Zarina studiert noch Kunst. Sie malt gern und spricht vier Sprachen. Aziza spricht nur Usbekisch und Englisch. Zarina ist verheiratet und hat eine kleine Tochter. Aziza hat noch keine Kinder. Aber beide lieben Musik und gehen oft zusammen ins Konzert.
+? Wie alt sind die Schwestern? | 20. ; *22. ; 24. ; 32.
+? Was ist Aziza von Beruf? | Studentin. ; Malerin. ; *Ärztin. ; Lehrerin.
+? Wer spricht vier Sprachen? | Aziza. ; *Zarina. ; Beide. ; Keine.
+? Was stimmt? | Aziza hat eine Tochter. ; *Zarina hat ein Kind. ; Beide sind verheiratet. ; Zarina arbeitet viel.
+? Was machen die beiden zusammen? | Sie malen. ; Sie studieren. ; *Sie gehen ins Konzert. ; Sie arbeiten im Krankenhaus.
+
+@read L5 | Das Fundbüro
+Im Fundbüro der Universität liegen diese Sachen: ein Regenschirm (rot), eine Brille mit braunem Rahmen, zwei Schlüssel an einem Schlüsselring, ein Handy (ohne Akku) und ein Wörterbuch Deutsch–Russisch. Haben Sie etwas verloren? Das Fundbüro ist im Hauptgebäude, Raum 012, im Erdgeschoss. Öffnungszeiten: Montag bis Donnerstag, 9 bis 12 Uhr. Bitte bringen Sie Ihren Studentenausweis mit.
+? Welche Farbe hat der Regenschirm? | Braun. ; Schwarz. ; *Rot. ; Blau.
+? Was liegt nicht im Fundbüro? | Ein Handy. ; Eine Brille. ; *Eine Tasche. ; Ein Wörterbuch.
+? Wo ist das Fundbüro? | Im ersten Stock. ; *Im Erdgeschoss. ; In der Bibliothek. ; In Raum 102.
+? Wann kann man nicht ins Fundbüro gehen? | Am Montag um 10 Uhr. ; *Am Freitag um 10 Uhr. ; Am Mittwoch um 11 Uhr. ; Am Dienstag um 9 Uhr.
+? Was muss man mitbringen? | Geld. ; Ein Foto. ; *Den Studentenausweis. ; Den Schlüssel.
+
+@read L7 | Ein Interview
+Reporter: Herr Lee, Sie sind Pianist. Wie viele Stunden spielen Sie am Tag? – Herr Lee: Sechs bis sieben Stunden. – Reporter: Haben Sie auch Hobbys? – Herr Lee: Ja, ich koche gern und ich fahre Fahrrad. Fußball spiele ich nicht, das ist zu gefährlich für meine Hände. – Reporter: Können Sie auch singen? – Herr Lee: Leider nicht, ich singe wirklich schlecht! – Reporter: Und was machen Sie am Sonntag? – Herr Lee: Am Sonntag spiele ich nie Klavier. Da schlafe ich lange.
+? Was ist Herr Lee von Beruf? | Koch. ; Sänger. ; *Pianist. ; Reporter.
+? Wie lange spielt er pro Tag? | Zwei Stunden. ; *Sechs bis sieben Stunden. ; Acht Stunden. ; Er spielt nicht jeden Tag gern.
+? Warum spielt er nicht Fußball? | Er hat keine Zeit. ; Er mag keinen Sport. ; *Es ist gefährlich für seine Hände. ; Er kann nicht laufen.
+? Was kann Herr Lee nicht gut? | Kochen. ; *Singen. ; Fahrrad fahren. ; Klavier spielen.
+? Was macht er am Sonntag? | Er spielt Klavier. ; Er fährt Fahrrad. ; *Er schläft lange. ; Er kocht für Freunde.
+
+@read L11 | Ein Praktikum
+Im Sommer hat Dilshod ein Praktikum bei einer Zeitung in München gemacht. Das Praktikum hat acht Wochen gedauert. Er hat Artikel gelesen, Fotos gemacht und Interviews geführt. Am Anfang hat er nicht alles verstanden, denn die Kollegen haben sehr schnell gesprochen. Aber nach drei Wochen war es besser. Am Wochenende hat er die Alpen besucht. Das Praktikum hat ihm sehr gut gefallen, nur die Miete in München war sehr teuer.
+? Wo hat Dilshod das Praktikum gemacht? | Bei einer Bank. ; *Bei einer Zeitung. ; In einem Hotel. ; In einer Schule.
+? Wie lange hat das Praktikum gedauert? | Drei Wochen. ; *Zwei Monate. ; Ein Jahr. ; Acht Tage.
+? Warum hat er am Anfang nicht alles verstanden? | Er hat kein Deutsch gesprochen. ; *Die Kollegen haben schnell gesprochen. ; Die Artikel waren zu lang. ; Er war krank.
+? Was hat er am Wochenende gemacht? | Er hat gearbeitet. ; *Er hat die Alpen besucht. ; Er hat Interviews geführt. ; Er hat eine Wohnung gesucht.
+? Was hat ihm nicht gefallen? | Die Arbeit. ; Die Kollegen. ; *Die hohe Miete. ; Die Stadt.
+
+@read L12 | Navruz
+Navruz ist das Neujahrsfest im Frühling. In Usbekistan feiert man es am 21. März. Schon Tage vorher putzen die Familien ihre Häuser. In der Nacht kochen die Frauen zusammen Sumalak. Das dauert fast 24 Stunden, und dabei singen sie Lieder. Am Feiertag besuchen die Menschen ihre Verwandten und Nachbarn. Es gibt Konzerte im Park, und die Kinder bekommen oft neue Kleidung. Viele Leute sagen: „Navruz muborak!“
+? Wann feiert man Navruz in Usbekistan? | Am 1. Januar. ; *Am 21. März. ; Am 1. September. ; Am 21. Mai.
+? Was machen die Familien schon vorher? | Sie kaufen Geschenke. ; *Sie putzen ihre Häuser. ; Sie fahren in den Urlaub. ; Sie backen Kuchen.
+? Wie lange kocht man Sumalak? | Eine Stunde. ; Zwei Tage. ; *Fast einen Tag. ; Eine Woche.
+? Wen besuchen die Menschen am Feiertag? | Nur die Eltern. ; *Verwandte und Nachbarn. ; Kollegen. ; Lehrer.
+? Was bekommen die Kinder oft? | Geld. ; Spielzeug. ; *Neue Kleidung. ; Bücher.
+
+@read L13 | Ein Stadtplan erklärt
+Unser Hotel liegt in der Bahnhofstraße. Vom Hotel gehen Sie nach rechts bis zur Kreuzung. Dort sehen Sie das Rathaus. Hinter dem Rathaus ist der Marktplatz. Am Marktplatz gibt es viele Cafés. Das Museum ist links neben der Kirche, nur fünf Minuten vom Marktplatz entfernt. Die Kirche erkennen Sie sofort: Sie hat einen sehr hohen Turm. Der Bahnhof ist nicht weit vom Hotel – Sie gehen nur 300 Meter nach links.
+? In welcher Straße ist das Hotel? | In der Marktstraße. ; *In der Bahnhofstraße. ; In der Kirchstraße. ; Am Rathaus.
+? Was sieht man an der Kreuzung? | Den Bahnhof. ; *Das Rathaus. ; Das Museum. ; Die Kirche.
+? Wo ist der Marktplatz? | Vor dem Rathaus. ; *Hinter dem Rathaus. ; Neben dem Hotel. ; Am Bahnhof.
+? Wo ist das Museum? | Hinter der Kirche. ; *Neben der Kirche. ; Im Rathaus. ; Am Bahnhof.
+? Wie kommt man vom Hotel zum Bahnhof? | 300 Meter nach rechts. ; *300 Meter nach links. ; Fünf Minuten geradeaus. ; Mit dem Bus.
+
+@read L8 | Die Woche von Shahlo
+Shahlo ist Studentin und arbeitet in einem Café. Am Montag und Mittwoch hat sie Vorlesungen von 9 bis 15 Uhr. Am Dienstag und Donnerstag arbeitet sie im Café, von 14 bis 22 Uhr. Am Freitag hat sie nur eine Vorlesung, um 10 Uhr. Am Freitagabend trifft sie ihre Freunde. Am Samstag schläft sie lange und am Sonntag lernt sie für die Uni.
+? Wann arbeitet Shahlo im Café? | Am Montag und Mittwoch. ; *Am Dienstag und Donnerstag. ; Am Wochenende. ; Jeden Tag.
+? Wie lange arbeitet sie am Dienstag? | Sechs Stunden. ; *Acht Stunden. ; Zehn Stunden. ; Vier Stunden.
+? Wann ist die Vorlesung am Freitag? | Um 9 Uhr. ; *Um 10 Uhr. ; Um 14 Uhr. ; Am Nachmittag.
+? Was macht sie am Freitagabend? | Sie arbeitet. ; Sie lernt. ; *Sie trifft Freunde. ; Sie schläft.
+? Wann lernt Shahlo für die Uni? | Am Samstag. ; *Am Sonntag. ; Am Freitagabend. ; Nie.
+
+@read L6 | Das Geburtstagsgeschenk
+Mein Freund Anvar hat am Mittwoch Geburtstag. Ich möchte ihm etwas schenken, aber was? Er hat schon ein Handy, einen Laptop und viele Bücher. Er braucht aber einen neuen Rucksack, sein Rucksack ist kaputt. Im Geschäft gibt es einen schönen Rucksack für 45 Euro. Ich habe aber nur 30 Euro. Deshalb kaufen meine Schwester und ich den Rucksack zusammen. Sie bezahlt 15 Euro.
+? Wann hat Anvar Geburtstag? | Am Montag. ; *Am Mittwoch. ; Am Freitag. ; Am Sonntag.
+? Was hat Anvar nicht? | Ein Handy. ; Einen Laptop. ; Bücher. ; *Einen neuen Rucksack.
+? Warum braucht Anvar einen Rucksack? | Er hat keinen. ; *Sein Rucksack ist kaputt. ; Er geht in eine neue Schule. ; Er macht eine Reise.
+? Wie viel kostet der Rucksack? | 30 Euro. ; 15 Euro. ; *45 Euro. ; 54 Euro.
+? Wer kauft den Rucksack? | Nur die Person. ; Nur die Schwester. ; *Die Person und ihre Schwester. ; Anvar.

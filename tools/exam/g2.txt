@@ -1,0 +1,107 @@
+# Lektion 6: Plural, Akkusativ (einen/eine/ein, keinen, den), haben/brauchen/suchen
+L6 | Ich brauche ___ Drucker für mein Büro. | ein ; einer ; *einen ; eine
+L6 | Hast du ___ Computer? – Nein, ich habe nur ein Tablet. | ein ; *einen ; eine ; keiner
+L6 | Wir haben ___ Kalender. Wir brauchen einen. | kein ; keine ; *keinen ; nicht
+L6 | Siehst du ___ Mann dort? Das ist mein Chef. | der ; *den ; dem ; ein
+L6 | Ich suche ___ Schlüssel. Wo ist er? | mein ; meine ; *meinen ; meiner
+L6 | Frau Müller schreibt ___ E-Mail an den Kunden. | ein ; einen ; *eine ; einer
+L6 | Der Plural von „das Buch“ ist: | die Buchs ; die Buche ; *die Bücher ; die Büchen
+L6 | Der Plural von „der Stuhl“ ist: | die Stuhle ; *die Stühle ; die Stühlen ; die Stuhls
+L6 | Der Plural von „die Lampe“ ist: | die Lampe ; die Lampes ; *die Lampen ; die Lämpe
+L6 | Der Plural von „das Handy“ ist: | die Handye ; die Handyen ; die Händy ; *die Handys
+L6 | Der Plural von „der Tisch“ ist: | die Tischen ; die Tischs ; *die Tische ; die Tischer
+L6 | Ich habe zwei ___ – einen Bruder und eine Schwester. | Geschwistern ; *Geschwister ; Geschwisters ; Geschwiste
+L6 | Wir brauchen noch ___ Stühle für die Party. | einen ; ein ; *zwei ; keinen
+L6 | Möchtest du den Laptop kaufen? – Nein, ich finde ___ zu teuer. | er ; *ihn ; es ; sie
+L6 | Wie findest du die Brille? – Ich finde ___ super. | ihn ; er ; *sie ; ihr
+L6 | Das Wörterbuch ist gut. Ich nehme ___. | ihn ; sie ; er ; *es
+L6 | Hast du einen Kuli für mich? – Nein, ich habe ___. | kein ; keine ; *keinen ; keins
+L6 | Ich kaufe ___ Tisch und ___ Lampe. | einen – einen ; ein – eine ; *einen – eine ; einer – eine
+L6 | Wir haben im Büro drei ___. | Computers ; *Computer ; Computeren ; Computern
+L6 | Herr Lang braucht ___ Termin beim Arzt. | ein ; eine ; *einen ; keine
+L6 | Welcher Satz ist richtig? | Ich habe ein Hund. ; *Ich habe einen Hund. ; Ich habe eine Hund. ; Ich habe einer Hund.
+L6 | Ich lese ___ Zeitung jeden Morgen. | der ; den ; *die ; dem
+# Lektion 7: können, Satzklammer, Hobbys, Vokalwechsel
+L7 | ___ du schwimmen? – Ja, sehr gut. | Könnt ; Können ; *Kannst ; Kann
+L7 | Meine Schwester kann sehr gut ___. | singt ; singst ; *singen ; gesingen
+L7 | Ich ___ leider nicht Gitarre ___. | kann – spiele ; *kann – spielen ; spiele – können ; kannst – spielen
+L7 | Welcher Satz ist richtig? | Ich kann spielen gut Tennis. ; Ich spielen kann gut Tennis. ; *Ich kann gut Tennis spielen. ; Ich kann gut spielen Tennis.
+L7 | Peter ___ am Wochenende gern Fahrrad. | fahrt ; *fährt ; fahren ; fährst
+L7 | ___ du gern Romane? – Nein, ich lese lieber Comics. | Lest ; Lese ; *Liest ; Lesen
+L7 | Wir ___ leider nicht kommen. Wir haben keine Zeit. | kann ; könnt ; *können ; kannst
+L7 | Ihr ___ sehr gut tanzen! | kann ; kannst ; können ; *könnt
+L7 | Er ___ seine Freunde jeden Freitag im Café. | treffen ; *trifft ; trefft ; triffst
+L7 | Was ___ du gern in deiner Freizeit? | machen ; mache ; *machst ; macht du
+L7 | ___ Sie Klavier spielen? – Nein, leider nicht. | Kannst ; *Können ; Könnt ; Kann
+L7 | Meine Oma ___ jeden Abend fern. | sehen ; seht ; siehst ; *sieht
+L7 | Ich spiele nicht gern Fußball. Ich finde Fußball ___. | toll ; super ; *langweilig ; interessant
+L7 | Kann Mia gut kochen? – Nein, ___ nicht gut kochen. | sie kann es ; *sie kann ; kann sie ; sie können
+L7 | Du ___ sehr schnell! Bist du Sportler? | läuft ; laufst ; *läufst ; lauft
+L7 | Am Sonntag ___ ich gern lange. | schläfst ; schläft ; *schlafe ; schlafen
+L7 | ___ ihr Englisch sprechen? – Ja, ein bisschen. | Kann ; Kannst ; *Könnt ; Können
+L7 | Welcher Satz ist richtig? | Kannst du mir helfen heute? ; *Kannst du mir heute helfen? ; Kannst helfen du mir heute? ; Du kannst heute mir helfen?
+L7 | Ali ist sehr sportlich. Er ___ jeden Tag fünf Kilometer. | lauft ; laufen ; *läuft ; läufst
+L7 | Was ist dein Hobby? – Ich ___ gern Fotos. | mache gern ; macht ; *mache ; machen
+# Lektion 8: Uhrzeit, Verbposition, am/um, Wochentage
+L8 | ___ Montag habe ich einen Deutschkurs. | Um ; Im ; *Am ; In
+L8 | Der Film beginnt ___ 20 Uhr. | am ; im ; *um ; in
+L8 | Welcher Satz ist richtig? | Am Abend ich lerne Deutsch. ; *Am Abend lerne ich Deutsch. ; Am Abend lerne Deutsch ich. ; Ich am Abend lerne Deutsch.
+L8 | Wie spät ist es? – 7:45 Uhr. Es ist ___. | Viertel nach acht ; Viertel vor sieben ; *Viertel vor acht ; halb acht
+L8 | Wie spät ist es? – 9:30 Uhr. Es ist ___. | halb neun ; *halb zehn ; neun halb ; Viertel nach neun
+L8 | Wann stehst du auf? – Ich stehe ___ halb sieben auf. | am ; *um ; im ; an
+L8 | ___ Wochenende besuche ich meine Eltern. | Um ; Im ; In ; *Am
+L8 | Heute ___ ich keine Zeit. | bin ; *habe ; hast ; hat
+L8 | ___ Nachmittag gehe ich ins Fitnessstudio. | Um ; *Am ; Im ; In der
+L8 | Welcher Satz ist richtig? | Morgen ich habe frei. ; Morgen habe frei ich. ; *Morgen habe ich frei. ; Ich morgen habe frei.
+L8 | Es ist 14:10 Uhr. Das heißt: | zehn vor zwei ; *zehn nach zwei ; zwei nach zehn ; zehn nach vier
+L8 | Wann hast du Zeit? – ___ Dienstag ___ 17 Uhr. | Um – am ; Am – am ; *Am – um ; Im – um
+L8 | Der Tag nach Mittwoch ist ___. | Dienstag ; Freitag ; *Donnerstag ; Samstag
+L8 | Wie lange arbeitest du heute? – ___ 18 Uhr. | Um ; Am ; *Bis ; Von
+L8 | Um 8 Uhr ___ der Unterricht. | beginnen ; beginnst ; *beginnt ; beginne
+L8 | Wann ___ du morgen? – Um sieben. | frühstückt ; frühstücken ; *frühstückst ; frühstücke
+L8 | Am Freitagabend ___ wir ins Kino. | geht ; gehst ; *gehen ; geh
+L8 | Es ist 23:45 Uhr. Das heißt: | Viertel nach zwölf ; *Viertel vor zwölf ; halb zwölf ; Viertel vor elf
+L8 | ___ Abend sehe ich fern. | Um ; Im ; *Am ; In
+L8 | Wann beginnt der Deutschkurs? – ___ Viertel nach neun. | Am ; Im ; *Um ; In
+# Lektion 9: mögen, möchte, Essen, Komposita
+L9 | Was ___ du trinken? – Einen Tee, bitte. | möchte ; *möchtest ; möchtet ; mögen
+L9 | Ich ___ keinen Fisch. Ich esse lieber Fleisch. | möchtet ; *mag ; magst ; mögt
+L9 | ___ ihr Pizza? – Ja, sehr gern! | Mag ; Magst ; *Mögt ; Möchte
+L9 | Meine Kinder ___ Schokolade. | mag ; *mögen ; mögt ; magst
+L9 | Was möchten Sie? – Ich ___ ein Glas Wasser, bitte. | mag ; möchtest ; *möchte ; mögen
+L9 | Kaffee + die Tasse = ___ | die Tassekaffee ; der Kaffeetasse ; *die Kaffeetasse ; das Kaffeetasse
+L9 | der Apfel + der Saft = ___ | die Apfelsaft ; das Apfelsaft ; *der Apfelsaft ; der Saftapfel
+L9 | das Obst + der Salat = ___ | die Obstsalat ; *der Obstsalat ; das Obstsalat ; der Salatobst
+L9 | Was isst du zum Frühstück? – Ich esse ___ Brot mit Käse. | eine ; einen ; *ein ; einer
+L9 | Möchtest du noch ___ Kaffee? – Nein danke, ich bin satt. | eine ; *einen ; ein ; keine
+L9 | Isst du gern Gemüse? – Ja, ich esse ___ Gemüse. | keinen ; *gern ; nicht gern ; kein
+L9 | Was ___ Sie zum Mittagessen? | essen Sie ; esst ; isst ; *essen
+L9 | Mein Vater ___ jeden Tag Reis. | esst ; essen ; *isst ; ist
+L9 | Trinkst du gern Tee? – Ja, aber Kaffee trinke ich noch ___. | gern ; *lieber ; mehr gern ; gerner
+L9 | Wir ___ zwei Kilo Tomaten, bitte. | mögen ; *möchten ; möchtet ; möchte
+L9 | Ich habe Hunger. Ich möchte etwas ___. | trinken ; *essen ; schlafen ; kochen gern
+L9 | Welches Lebensmittel ist Obst? | Kartoffel ; Zwiebel ; *Banane ; Gurke
+L9 | Magst du Tee? – Nein, ich ___ lieber Kaffee. | trinkst ; *trinke ; trinken ; trinkt
+# Lektion 10: trennbare Verben, Modalverb + trennbares Verb
+L10 | Maja, rufst du mich heute Abend ___? | ein ; *an ; auf ; mit
+L10 | Wann ___ du morgen ___? | aufstehst – ; stehst – an ; *stehst – auf ; auf – stehst
+L10 | Ich ___ jeden Samstag im Supermarkt ___. | kaufe – ab ; einkaufe – ; *kaufe – ein ; kaufe – an
+L10 | Welcher Satz ist richtig? | Ich rufe an dich morgen. ; *Ich rufe dich morgen an. ; Ich anrufe dich morgen. ; Ich rufe morgen an dich.
+L10 | Der Zug ___ um 9:15 Uhr in München ___. | kommt – auf ; *kommt – an ; ankommt – ; kommt – ein
+L10 | Kannst du bitte das Fenster ___? Es ist kalt. | zumachst ; machen zu ; *zumachen ; macht zu
+L10 | Ich möchte am Wochenende ___. | fern sehe ; sehe fern ; *fernsehen ; fernsehe
+L10 | ___ du mit? Wir gehen ins Kino. | Kommt ; Mitkommst ; *Kommst ; Komm
+L10 | Wann fängt der Kurs an? – Er ___ um 10 Uhr ___. | beginnt – an ; *fängt – an ; anfängt – ; fängt – auf
+L10 | Ich muss heute die Wohnung ___. | räume auf ; *aufräumen ; aufräume ; räumen auf
+L10 | Wann ___ das Geschäft? – Um 8 Uhr. | aufmacht ; macht zu ; *macht auf ; aufmachen
+L10 | Er ___ seine Freundin zum Essen ___. | lädt – an ; *lädt – ein ; einlädt – ; ladet – ein
+L10 | Herr Braun ___ heute Nachmittag seine Tochter von der Schule ___. | holt – auf ; *holt – ab ; abholt – ; holt – an
+L10 | Welches Verb ist trennbar? | besuchen ; bezahlen ; verstehen ; *einkaufen
+L10 | Welches Verb ist NICHT trennbar? | aufstehen ; anrufen ; *bekommen ; mitkommen
+L10 | Kannst du mich morgen ___? | anrufst ; rufst an ; *anrufen ; an rufen
+L10 | Wir ___ heute Abend ___ und gehen tanzen. | gehen – mit ; *gehen – aus ; ausgehen – ; gehen – an
+L10 | Wann ___ ihr ___? – Um halb acht. | steht – an ; aufsteht – ; *steht – auf ; stehen – auf
+L10 | Der Film fängt gleich an. Ich ___ mein Handy ___. | mache – an ; *mache – aus ; ausmache – ; machen – aus
+L10 | Sie möchte mit ihrer Freundin ___. | telefoniert ; *telefonieren ; telefonierst ; telefoniere
+L10 | Am Montag muss ich früh ___. | aufstehe ; stehe auf ; *aufstehen ; auf stehe
+L10 | Was ___ du heute Abend ___? – Ich weiß noch nicht. | machst – an ; *hast – vor ; vorhast – ; hast – an

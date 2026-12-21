@@ -1,0 +1,99 @@
+# Grammatika savollari: L<dars> | savol (bo'shliq ___) | variantlar ; bilan, to'g'risi * bilan
+# Lektion 1: Konjugation Singular, W-Fragen, aus/in
+L1 | ___ heißt du? – Ich heiße Mira. | Was ; *Wie ; Wer ; Woher
+L1 | ___ kommen Sie? – Aus Usbekistan. | Wo ; Wie ; *Woher ; Wohin
+L1 | Und du, Daniel? Woher ___ du? | kommt ; kommen ; *kommst ; komme
+L1 | Das ist Herr Klein. Er ___ in Wien. | wohnst ; wohnen ; wohne ; *wohnt
+L1 | ___ ist das? – Das ist Frau Schmidt. | Was ; *Wer ; Wie ; Wo
+L1 | Ich komme ___ Samarkand und wohne jetzt ___ Taschkent. | in – aus ; aus – aus ; *aus – in ; in – in
+L1 | Wie ___ Sie? – Mein Name ist Bauer. | heißt ; heiße ; *heißen ; heiß
+L1 | Woher kommt Ana? – ___ kommt aus Spanien. | Er ; Es ; *Sie ; Du
+L1 | Hallo, ich ___ Tom. Und wer bist du? | heißt ; *bin ; ist ; bist
+L1 | ___ wohnst du? – In Buchara. | Woher ; Wie ; *Wo ; Wer
+L1 | Guten Tag, Frau Weber! Wie ___ es Ihnen? | gehen ; geht's ; *geht ; gehst
+L1 | Du ___ Lisa, oder? – Ja, genau. | bin ; ist ; sind ; *bist
+L1 | Welche Antwort passt? – Wie geht's? | Ich komme aus Polen. ; Ich heiße Paul. ; *Danke, gut. Und dir? ; In Berlin.
+L1 | Welche Frage passt? – „Ich wohne in Namangan.“ | Woher kommst du? ; *Wo wohnst du? ; Wie heißt du? ; Wer bist du?
+L1 | Paul und ich, wir ___ aus Österreich. | kommt ; kommst ; *kommen ; komme
+# Lektion 2: Konjugation Plural, sein, nicht, als/bei/in, Zahlen, -in
+L2 | Was ___ ihr beruflich? | macht du ; machen ; *macht ; machst
+L2 | Wir ___ Studenten und studieren in Taschkent. | seid ; ist ; *sind ; bist
+L2 | ___ ihr auch aus Andijon? – Nein, aus Fergana. | Sind ; *Seid ; Bist ; Ist
+L2 | Sie arbeitet ___ Ärztin ___ einem Krankenhaus in Köln. | bei – in ; *als – in ; in – als ; als – bei der
+L2 | Herr Kaya arbeitet als Ingenieur ___ Siemens. | in ; als ; *bei ; aus
+L2 | Ich bin ___ verheiratet. Ich bin ledig. | kein ; keine ; *nicht ; nein
+L2 | Peter ist Lehrer. Und seine Frau? Sie ist auch ___. | Lehrer ; *Lehrerin ; Lehrerinnen ; Lehre
+L2 | Wie alt ___ Ihre Kinder? – Vier und sieben. | ist ; seid ; *sind ; haben
+L2 | 74 auf Deutsch: | siebzigvier ; vierundsiebzehn ; *vierundsiebzig ; siebenundvierzig
+L2 | Meine Eltern ___ in Chiwa. | lebt ; *leben ; lebst ; lebe
+L2 | Habt ihr Kinder? – Ja, wir ___ zwei Söhne. | habt ; hat ; *haben ; hast
+L2 | Welches Wort ist die Frauenform? | Arzt ; *Verkäuferin ; Student ; Kellner
+L2 | Sie ___ 26 Jahre alt und studiert Medizin. | hat ; *ist ; sind ; bist
+L2 | Ihr ___ in Hamburg, oder? – Ja, wir wohnen in der Altstadt. | wohnen ; wohnst ; *wohnt ; wohne
+L2 | Ich arbeite ___. Ich bin Student. | kein ; keine ; *nicht ; nein
+L2 | 38 auf Deutsch: | dreiundachtzig ; *achtunddreißig ; achtunddreizig ; dreißigacht
+L2 | Wo arbeiten Sie? – Ich arbeite ___ Firma „Uzbektelecom“. | bei die ; in die ; *bei der ; als der
+L2 | Lena und Tim ___ geschieden, aber sie haben ein Kind. | ist ; *sind ; seid ; haben
+# Lektion 3: Ja/Nein-Fragen, ja/nein/doch, mein/dein/Ihr, sprechen, Genitiv bei Namen
+L3 | Ist das deine Schwester? – ___, das ist meine Cousine. | Ja ; Doch ; *Nein ; Nicht
+L3 | Hast du keine Geschwister? – ___, ich habe einen Bruder. | Ja ; Nein ; *Doch ; Nicht
+L3 | Sprichst du nicht Englisch? – ___, ich spreche nur Deutsch und Usbekisch. | Doch ; Ja ; *Nein ; Kein
+L3 | Das ist Anna. Und das ist ___ Mutter. | Annas' ; Anna ; *Annas ; der Anna's
+L3 | ___ Sie Russisch? – Ja, ein bisschen. | Sprecht ; Sprichst ; Spricht ; *Sprechen
+L3 | Mein Vater ___ drei Sprachen. | sprecht ; *spricht ; sprechen ; sprichst
+L3 | Wie heißt ___ Bruder, Ali? | deine ; *dein ; mein ; Ihre
+L3 | Frau Lang, ist das ___ Tochter? | dein ; deine ; Ihr ; *Ihre
+L3 | Das sind ___ Eltern. Sie wohnen in Termiz. | mein ; *meine ; meinen ; meiner
+L3 | Kommst du aus Russland? – Nein, ___. | ich komme aus Russland ; *ich komme aus Kasachstan ; ich komme nicht aus Kasachstan ; doch
+L3 | Welche Frage ist eine Ja/Nein-Frage? | Woher kommst du? ; Wie alt bist du? ; *Bist du verheiratet? ; Wer ist das?
+L3 | ___ du Kinder? – Ja, eine Tochter. | Bist ; Hat ; *Hast ; Habt
+L3 | Ist das nicht dein Handy? – ___, das ist mein Handy. Danke! | Ja ; Nein ; *Doch ; Nicht
+L3 | Der Bruder von meinem Vater ist mein ___. | Neffe ; Cousin ; *Onkel ; Opa
+L3 | Die Tochter von meiner Schwester ist meine ___. | Tante ; Cousine ; *Nichte ; Enkelin
+L3 | Max ist Peters Sohn. Peter ist ___ Vater. | Max ; *Max' ; Maxs ; von Max'
+L3 | Sprecht ihr Deutsch? – Ja, wir ___ Deutsch und Englisch. | sprecht ; spricht ; *sprechen ; sprichst
+L3 | ___ ihr Geschwister? – Nein, wir sind Einzelkinder. | Hast ; Haben ; Seid ; *Habt
+L3 | Wohnt dein Opa nicht in Taschkent? – ___, er wohnt in Taschkent. | Nein ; *Doch ; Ja ; Kein
+L3 | Wer ist das auf dem Foto? – Das ist Lisas Freund. Das heißt: | *der Freund von Lisa ; Lisa von Freund ; die Freundin von Lisa ; Lisa ist sein Freund
+# Lektion 4: der/das/die, er/es/sie, Möbel, Preise, Zahlen bis 1000
+L4 | Das ist ein Sofa. ___ Sofa ist sehr bequem. | Der ; Die ; *Das ; Den
+L4 | Wie findest du die Lampe? – ___ ist schön, aber teuer. | Er ; Es ; *Sie ; Die ist
+L4 | Der Schrank ist praktisch. Aber ___ ist zu groß. | sie ; es ; *er ; ihr
+L4 | Wie viel kostet das Regal? – ___ kostet 129 Euro. | Er ; Sie ; *Es ; Das Regal es
+L4 | 437 auf Deutsch: | vierhundertdreiundsiebzig ; *vierhundertsiebenunddreißig ; siebenhundertvierunddreißig ; viertausendsiebenunddreißig
+L4 | Welches Wort hat den Artikel „der“? | Bett ; Lampe ; *Tisch ; Sofa
+L4 | Welches Wort hat den Artikel „die“? | Stuhl ; Regal ; Teppich ; *Kommode
+L4 | Wie ___ du den Stuhl? – Ich finde ihn modern. | findet ; *findest ; finden ; finde
+L4 | Das Bett kostet nur 99 Euro. Das ist sehr ___. | teuer ; *günstig ; hässlich ; groß
+L4 | 760 Euro – das sind: | siebenhundertsechszig Euro ; *siebenhundertsechzig Euro ; sechshundertsiebzig Euro ; siebzighundertsechzig Euro
+L4 | Die Stühle sind schön. Wie viel kosten ___? | er ; es ; *sie ; ihr
+L4 | Schau mal, ___ Teppich! Der ist toll! | die ; das ; *der ; den
+L4 | Ich finde die Sessel ___. Sie sind alt und hässlich. | toll ; *nicht schön ; super ; praktisch
+L4 | Das ist die Küche. ___ ist klein, aber hell. | Er ; Es ; Ihr ; *Sie
+L4 | Der Tisch ist aus Holz. Das Gegenteil von „alt“ ist: | groß ; billig ; *neu ; hell
+L4 | 1000 auf Deutsch: | einhundert ; *tausend ; zehnhundert ; eintausendzehn
+L4 | Was kostet die Kommode? – ___ 85 Euro. | Er kostet ; Es kostet ; *Sie kostet ; Sie kosten
+L4 | Welcher Satz ist richtig? | Das Lampe ist schön. ; Der Bett ist bequem. ; *Der Schreibtisch ist neu. ; Die Regal ist teuer.
+# Lektion 5: ein/eine, kein/keine, Gegenstände, Farben, Materialien
+L5 | Ist das ein Kuli? – Nein, das ist ___ Kuli. Das ist ein Bleistift. | keine ; keinen ; *kein ; nicht
+L5 | Was ist das? – Das ist ___ Tasche. | ein ; einen ; *eine ; kein
+L5 | Ist das eine Uhr? – Nein, das ist ___ Uhr, das ist ein Handy. | kein ; *keine ; nicht ; nein
+L5 | Mein Bruder isst gern Fleisch, aber ich esse ___ Fleisch. | keine ; keinen ; *kein ; nicht
+L5 | Das ist ___ Handy. Es ist neu und sehr teuer. | eine ; einen ; *ein ; keine
+L5 | Ist die Tasche aus Leder? – Nein, ___ ist aus Stoff. | er ; es ; *sie ; die Tasche ist
+L5 | Wie heißt das auf Deutsch? – Das ist ___ Schlüssel. | eine ; *ein ; einen ; keine
+L5 | Hast du ___ Feuerzeug? – Nein, ich rauche nicht. | einen ; eine ; *ein ; keinen
+L5 | Das Buch ist nicht neu. Es ist ___. | modern ; *alt ; billig ; schwer
+L5 | Welche Farbe hat der Himmel? Er ist ___. | grün ; rot ; *blau ; schwarz
+L5 | Das ist kein Brief. Das ist ___ Postkarte. | ein ; keine ; *eine ; einen
+L5 | Ist das ___ Kamera? – Ja, das ist meine Kamera. | ein ; *eine ; einen ; kein
+L5 | Die Flasche ist aus ___. | Holz ; Leder ; *Glas ; Papier
+L5 | Was ist das? – Ich weiß nicht. Ist das ___ Brille? | ein ; *eine ; einen ; keine
+L5 | Das ist ein Wörterbuch. ___ Wörterbuch ist dick. | Der ; Die ; *Das ; Ein
+L5 | Ist das ein Stift? – Nein, das ist ___ Stift. | keine ; *kein ; nicht ; keinen
+L5 | Entschuldigung, haben Sie eine Briefmarke? – Nein, leider habe ich ___ Briefmarke. | kein ; keinen ; *keine ; nicht
+L5 | Welches Wort steht im Plural? | Lampe ; *Bücher ; Tisch ; Uhr
+L5 | Ein Fenster ist aus ___. | Leder ; Stoff ; *Glas ; Papier
+L5 | Wie findest du das Portemonnaie? – ___ ist super! | Er ; Sie ; *Es ; Das ist
+L5 | Frau Koch, ist das ___ Fahrrad? – Ja, das ist mein Fahrrad. | dein ; deine ; *Ihr ; Ihre
+L5 | Welche Antwort passt? – „Ist das ein Laptop?“ | *Nein, das ist kein Laptop, das ist ein Tablet. ; Nein, das ist keine Laptop. ; Doch, das ist ein Laptop. ; Nein, das ist nicht Laptop.

@@ -1,0 +1,144 @@
+# Brief mavzulari: @f — formal, @i — informal. Sarlavha | keyin nemischa vazifa, keyin uz/ru/en (" / " — yangi qator)
+@f1 | Anmeldung zum Deutschkurs
+Sie möchten einen Deutschkurs machen. Schreiben Sie an die Sprachschule „Lingua“.
+– Stellen Sie sich kurz vor.
+– Welchen Kurs möchten Sie machen (Tag/Uhrzeit)?
+– Fragen Sie nach dem Preis.
+uz: «Lingua» til maktabiga yozing: o'zingizni qisqa tanishtiring, qaysi kursni (kun/soat) xohlaysiz, narxini so'rang.
+ru: Напишите в языковую школу «Lingua»: кратко представьтесь, какой курс хотите (день/время), спросите о цене.
+en: Write to the “Lingua” language school: introduce yourself briefly, say which course you want (day/time), ask about the price.
+
+@f2 | Termin absagen
+Sie haben morgen einen Termin bei Ihrem Lehrer, Herrn Schulz, aber Sie können nicht kommen. Schreiben Sie ihm.
+– Entschuldigen Sie sich.
+– Warum können Sie nicht kommen?
+– Bitten Sie um einen neuen Termin.
+uz: Ertaga o'qituvchingiz janob Schulz bilan uchrashuvingiz bor, lekin bora olmaysiz. Unga yozing: uzr so'rang, sababini ayting, yangi vaqt so'rang.
+ru: Завтра у вас встреча с преподавателем, господином Шульцем, но вы не можете прийти. Напишите ему: извинитесь, объясните причину, попросите новую встречу.
+en: Tomorrow you have an appointment with your teacher, Mr Schulz, but you can't come. Write to him: apologise, explain why, ask for a new appointment.
+
+@f3 | Eine Wohnung mieten
+Sie haben eine Anzeige gelesen: „2-Zimmer-Wohnung, 450 Euro“. Schreiben Sie an die Vermieterin, Frau Krause.
+– Sie interessieren sich für die Wohnung.
+– Fragen Sie: Gibt es einen Balkon? Ist die Wohnung ruhig?
+– Wann können Sie die Wohnung ansehen?
+uz: «2 xonali uy, 450 yevro» e'lonini o'qidingiz. Uy egasi Krause xonimga yozing: qiziqishingizni bildiring, balkon bormi va tinchmi deb so'rang, qachon ko'ra olishingizni ayting.
+ru: Вы прочитали объявление «2-комнатная квартира, 450 евро». Напишите хозяйке, госпоже Краузе: вы заинтересованы, спросите про балкон и тишину, когда можно посмотреть.
+en: You read an ad: “2-room flat, 450 euros”. Write to the landlady, Mrs Krause: say you are interested, ask about a balcony and noise, say when you can view it.
+
+@f4 | Im Hotel reservieren
+Sie möchten im Sommer mit Ihrer Familie nach Wien fahren. Schreiben Sie an das Hotel „Am Park“.
+– Für wie viele Personen und wie viele Nächte?
+– Sie möchten ein Zimmer mit Frühstück.
+– Fragen Sie nach dem Preis und nach Parkplätzen.
+uz: Yozda oilangiz bilan Venaga bormoqchisiz. «Am Park» mehmonxonasiga yozing: necha kishi, necha kecha; nonushta bilan xona; narxi va avtoturargoh haqida so'rang.
+ru: Летом вы хотите поехать с семьёй в Вену. Напишите в отель «Am Park»: сколько человек и ночей, номер с завтраком, спросите о цене и парковке.
+en: In summer you want to go to Vienna with your family. Write to the hotel “Am Park”: how many people and nights, a room with breakfast, ask about the price and parking.
+
+@f5 | Krankmeldung
+Sie sind krank und können diese Woche nicht zur Arbeit kommen. Schreiben Sie an Ihre Chefin, Frau Meier.
+– Was haben Sie?
+– Wie lange bleiben Sie zu Hause?
+– Wer kann Ihre Arbeit machen?
+uz: Kasalsiz va bu hafta ishga bora olmaysiz. Rahbaringiz Meier xonimga yozing: nima bo'ldi, qancha uyda qolasiz, ishingizni kim qila oladi.
+ru: Вы заболели и не можете на этой неделе прийти на работу. Напишите начальнице, госпоже Майер: что с вами, сколько будете дома, кто может выполнить вашу работу.
+en: You are ill and can't come to work this week. Write to your boss, Mrs Meier: what is wrong, how long you will stay at home, who can do your work.
+
+@f6 | Information über einen Sportkurs
+Sie haben im Internet einen Schwimmkurs gesehen. Schreiben Sie an das Schwimmbad „Aqua“.
+– Sie möchten den Kurs besuchen.
+– Fragen Sie: Wann ist der Kurs? Was kostet er?
+– Was müssen Sie mitbringen?
+uz: Internetda suzish kursini ko'rdingiz. «Aqua» basseyniga yozing: kursga qatnashmoqchisiz, qachon va qancha turishini so'rang, nima olib kelish kerakligini so'rang.
+ru: Вы увидели в интернете курс плавания. Напишите в бассейн «Aqua»: хотите посещать курс, спросите, когда он и сколько стоит, что нужно взять с собой.
+en: You saw a swimming course online. Write to the “Aqua” pool: you want to join, ask when it is and how much it costs, ask what you need to bring.
+
+@f7 | Eine Beschwerde
+Sie haben im Online-Shop eine Jacke gekauft. Die Jacke ist zu klein und die Farbe ist falsch. Schreiben Sie an den Shop.
+– Was haben Sie gekauft und wann?
+– Was ist das Problem?
+– Was möchten Sie jetzt (eine neue Jacke, Ihr Geld zurück)?
+uz: Internet do'kondan kurtka sotib oldingiz, u kichik va rangi boshqa. Do'konga yozing: nima va qachon sotib oldingiz, muammo nima, endi nima xohlaysiz.
+ru: Вы купили куртку в интернет-магазине. Она мала, и цвет не тот. Напишите в магазин: что и когда купили, в чём проблема, чего вы хотите теперь.
+en: You bought a jacket online. It is too small and the colour is wrong. Write to the shop: what and when you bought, what the problem is, what you want now.
+
+@f8 | Praktikum in einer Firma
+Sie möchten im Sommer ein Praktikum bei der Firma „TechNord“ machen. Schreiben Sie an Herrn Wolf.
+– Stellen Sie sich vor (Name, Alter, Studium).
+– Welche Sprachen sprechen Sie? Was können Sie gut?
+– Wann haben Sie Zeit?
+uz: Yozda «TechNord» firmasida amaliyot o'tamoqchisiz. Janob Volfga yozing: o'zingizni tanishtiring, qaysi tillarni bilasiz va nimani yaxshi qila olasiz, qachon vaqtingiz bor.
+ru: Летом вы хотите пройти практику в фирме «TechNord». Напишите господину Вольфу: представьтесь, какие языки знаете и что умеете, когда у вас есть время.
+en: You want to do an internship at “TechNord” in summer. Write to Mr Wolf: introduce yourself, say which languages you speak and what you are good at, when you are available.
+
+@i1 | Einladung zum Geburtstag
+Sie haben bald Geburtstag. Schreiben Sie an Ihre Freundin Anna.
+– Laden Sie Anna ein.
+– Wann und wo ist die Party?
+– Was soll Anna mitbringen?
+uz: Tez orada tug'ilgan kuningiz. Dugonangiz Annaga yozing: uni taklif qiling, bazm qachon va qayerda, nima olib kelishi kerak.
+ru: Скоро ваш день рождения. Напишите подруге Анне: пригласите её, когда и где праздник, что ей принести.
+en: Your birthday is coming. Write to your friend Anna: invite her, say when and where the party is, what she should bring.
+
+@i2 | Danke für das Geschenk
+Ihr Freund Max hat Ihnen zum Geburtstag ein Buch geschenkt. Schreiben Sie ihm.
+– Bedanken Sie sich.
+– Wie finden Sie das Buch?
+– Erzählen Sie: Wie haben Sie Geburtstag gefeiert?
+uz: Do'stingiz Maks tug'ilgan kuningizga kitob sovg'a qildi. Unga yozing: rahmat ayting, kitob haqida fikringiz, tug'ilgan kunni qanday nishonladingiz.
+ru: Ваш друг Макс подарил вам на день рождения книгу. Напишите ему: поблагодарите, как вам книга, как вы отпраздновали.
+en: Your friend Max gave you a book for your birthday. Write to him: thank him, say what you think of the book, tell how you celebrated.
+
+@i3 | Grüße aus dem Urlaub
+Sie sind im Urlaub. Schreiben Sie eine Postkarte an Ihre Familie.
+– Wo sind Sie? Wie ist das Hotel?
+– Wie ist das Wetter?
+– Was haben Sie schon gemacht?
+uz: Siz ta'tildasiz. Oilangizga otkritka yozing: qayerdasiz, mehmonxona qanday, ob-havo qanday, nimalar qildingiz.
+ru: Вы в отпуске. Напишите открытку семье: где вы, какой отель, какая погода, что вы уже делали.
+en: You are on holiday. Write a postcard to your family: where you are, what the hotel is like, the weather, what you have done so far.
+
+@i4 | Absage
+Ihr Freund Jonas hat Sie am Samstag zum Fußballspiel eingeladen. Sie können nicht kommen. Schreiben Sie ihm.
+– Danken Sie für die Einladung.
+– Warum können Sie nicht kommen?
+– Machen Sie einen neuen Vorschlag.
+uz: Do'stingiz Yonas sizni shanba kuni futbol o'yiniga taklif qildi, lekin bora olmaysiz. Unga yozing: taklif uchun rahmat ayting, nega bora olmasligingizni tushuntiring, boshqa taklif kiriting.
+ru: Друг Йонас пригласил вас в субботу на футбол. Вы не можете. Напишите ему: поблагодарите, объясните причину, предложите другое.
+en: Your friend Jonas invited you to a football match on Saturday. You can't come. Write to him: thank him, explain why, suggest something else.
+
+@i5 | Neue Wohnung
+Sie wohnen jetzt in einer neuen Stadt. Schreiben Sie an Ihre Freundin Lena.
+– Wie ist Ihre neue Wohnung?
+– Wie gefällt Ihnen die Stadt?
+– Laden Sie Lena ein.
+uz: Endi yangi shaharda yashaysiz. Dugonangiz Lenaga yozing: yangi uyingiz qanday, shahar yoqdimi, Lenani mehmonga chaqiring.
+ru: Вы теперь живёте в новом городе. Напишите подруге Лене: какая у вас квартира, как вам город, пригласите Лену в гости.
+en: You now live in a new city. Write to your friend Lena: describe your new flat, say how you like the city, invite Lena.
+
+@i6 | Ein Wochenende zusammen
+Ihr Cousin Tom kommt am Wochenende zu Besuch. Schreiben Sie ihm.
+– Was können Sie zusammen machen?
+– Wo kann er schlafen?
+– Wann und wo holen Sie ihn ab?
+uz: Amakivachchangiz Tom dam olish kunlari mehmonga keladi. Unga yozing: birga nima qilish mumkin, u qayerda uxlaydi, uni qachon va qayerdan kutib olasiz.
+ru: Ваш двоюродный брат Том приезжает на выходные. Напишите ему: что можно делать вместе, где он будет спать, когда и где вы его встретите.
+en: Your cousin Tom is visiting at the weekend. Write to him: what you can do together, where he can sleep, when and where you will pick him up.
+
+@i7 | Gute Besserung
+Ihre Freundin Sara ist krank und liegt zu Hause im Bett. Schreiben Sie ihr.
+– Wünschen Sie gute Besserung.
+– Was ist im Deutschkurs passiert?
+– Bieten Sie Hilfe an (einkaufen, Hausaufgaben …).
+uz: Dugonangiz Sara kasal, uyda yotibdi. Unga yozing: tezroq tuzalishini tilang, nemis tili kursida nima bo'lganini ayting, yordam taklif qiling (xarid, uy vazifasi …).
+ru: Ваша подруга Сара заболела и лежит дома. Напишите ей: пожелайте выздоровления, расскажите, что было на курсе немецкого, предложите помощь.
+en: Your friend Sara is ill in bed. Write to her: wish her a quick recovery, tell her what happened in the German course, offer help.
+
+@i8 | Mein neuer Job
+Sie haben einen neuen Job (oder ein neues Semester an der Uni). Schreiben Sie an Ihren Freund Ali.
+– Was machen Sie jetzt?
+– Wie sind die Kollegen oder die Kommilitonen?
+– Was gefällt Ihnen, was gefällt Ihnen nicht?
+uz: Sizda yangi ish (yoki universitetda yangi semestr) boshlandi. Do'stingiz Aliga yozing: hozir nima qilyapsiz, hamkasblar yoki kursdoshlar qanday, nima yoqadi, nima yoqmaydi.
+ru: У вас новая работа (или новый семестр в университете). Напишите другу Али: чем вы занимаетесь, какие коллеги или однокурсники, что нравится, а что нет.
+en: You have a new job (or a new semester at university). Write to your friend Ali: what you are doing now, what your colleagues or classmates are like, what you like and don't like.

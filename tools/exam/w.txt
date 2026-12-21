@@ -1,0 +1,251 @@
+# Schreiben vazifalari. @w<raqam> th=<mavzu 1-9> | sarlavha (PDF dagi mavzu nomi)
+# keyingi qatorlar: nemischa vazifa; "uz:", "ru:", "en:" — tarjima (bitta qatorda, " / " — yangi qator)
+@w1 th=1 | Meine Wohnung / Mein Haus
+Beschreiben Sie Ihre Wohnung oder Ihr Haus (mindestens 50 Wörter).
+– Wo wohnen Sie? Wie groß ist die Wohnung?
+– Welche Zimmer gibt es?
+– Welche Möbel haben Sie in Ihrem Zimmer?
+– Was gefällt Ihnen, was gefällt Ihnen nicht?
+uz: Uyingiz yoki xonadoningizni tasvirlab bering (kamida 50 so'z). / – Qayerda yashaysiz? Uy qanchalik katta? / – Qanday xonalar bor? / – Xonangizda qanday mebel bor? / – Nima yoqadi, nima yoqmaydi?
+ru: Опишите свою квартиру или дом (минимум 50 слов). / – Где вы живёте? Какого размера квартира? / – Какие есть комнаты? / – Какая мебель у вас в комнате? / – Что вам нравится, а что нет?
+en: Describe your flat or house (at least 50 words). / – Where do you live? How big is it? / – Which rooms are there? / – What furniture is in your room? / – What do you like and what don't you like?
+
+@w2 th=2 | Essen und Trinken
+Schreiben Sie über Ihr Essen an einem normalen Tag (mindestens 50 Wörter).
+– Was essen und trinken Sie zum Frühstück?
+– Was essen Sie zu Mittag und zu Abend?
+– Was essen Sie am Wochenende?
+– Was ist Ihr Lieblingsessen?
+uz: Oddiy kundagi ovqatlanishingiz haqida yozing (kamida 50 so'z). / – Nonushtada nima yeysiz va ichasiz? / – Tushlik va kechki ovqatda nima yeysiz? / – Dam olish kunlari-chi? / – Sevimli taomingiz qaysi?
+ru: Напишите, что вы едите в обычный день (минимум 50 слов). / – Что вы едите и пьёте на завтрак? / – Что на обед и ужин? / – Что вы едите в выходные? / – Какое ваше любимое блюдо?
+en: Write about what you eat on a normal day (at least 50 words). / – What do you eat and drink for breakfast? / – What do you have for lunch and dinner? / – What do you eat at the weekend? / – What is your favourite food?
+
+@w3 th=3 | Mein Wochenende (Perfekt)
+Was haben Sie letztes Wochenende gemacht? Schreiben Sie im Perfekt (mindestens 50 Wörter).
+– Was haben Sie am Samstag gemacht?
+– Was haben Sie am Sonntag gemacht?
+– Wen haben Sie getroffen?
+– Wie war das Wochenende?
+uz: O'tgan dam olish kunlari nima qildingiz? Perfekt zamonida yozing (kamida 50 so'z). / – Shanba kuni nima qildingiz? / – Yakshanba kuni-chi? / – Kim bilan uchrashdingiz? / – Dam olish kunlari qanday o'tdi?
+ru: Что вы делали в прошлые выходные? Пишите в Perfekt (минимум 50 слов). / – Что вы делали в субботу? / – А в воскресенье? / – С кем вы встретились? / – Как прошли выходные?
+en: What did you do last weekend? Write in the Perfekt (at least 50 words). / – What did you do on Saturday? / – And on Sunday? / – Who did you meet? / – How was the weekend?
+
+@w4 th=4 | Mein Tag (Präsens)
+Beschreiben Sie Ihren Alltag von morgens bis abends (mindestens 50 Wörter). Schreiben Sie im Präsens.
+– Wann stehen Sie auf? Was machen Sie am Morgen?
+– Wann beginnt Ihr Unterricht oder Ihre Arbeit?
+– Was machen Sie am Nachmittag und am Abend?
+– Wann gehen Sie ins Bett?
+uz: Kundalik hayotingizni ertalabdan kechgacha tasvirlang (kamida 50 so'z), hozirgi zamonda. / – Qachon turasiz? Ertalab nima qilasiz? / – Darsingiz yoki ishingiz qachon boshlanadi? / – Tushdan keyin va kechqurun nima qilasiz? / – Qachon uxlaysiz?
+ru: Опишите свой обычный день с утра до вечера (минимум 50 слов), в Präsens. / – Когда вы встаёте? Что делаете утром? / – Когда начинаются занятия или работа? / – Что делаете днём и вечером? / – Когда ложитесь спать?
+en: Describe your daily routine from morning to evening (at least 50 words) in the present tense. / – When do you get up? What do you do in the morning? / – When do your classes or work start? / – What do you do in the afternoon and evening? / – When do you go to bed?
+
+@w5 th=5 | Mein Lieblingsfest
+Schreiben Sie über Ihr Lieblingsfest (mindestens 50 Wörter).
+– Wie heißt das Fest und wann feiert man es?
+– Mit wem feiern Sie?
+– Was macht man an diesem Tag? Was isst man?
+– Warum ist das Fest Ihr Lieblingsfest?
+uz: Sevimli bayramingiz haqida yozing (kamida 50 so'z). / – Bayram nomi nima va qachon nishonlanadi? / – Kim bilan nishonlaysiz? / – Bu kuni nima qilinadi, nima yeyiladi? / – Nega aynan shu bayramni yaxshi ko'rasiz?
+ru: Напишите о своём любимом празднике (минимум 50 слов). / – Как называется праздник и когда его празднуют? / – С кем вы празднуете? / – Что делают в этот день? Что едят? / – Почему это ваш любимый праздник?
+en: Write about your favourite celebration (at least 50 words). / – What is it called and when is it? / – Who do you celebrate with? / – What do people do and eat on this day? / – Why is it your favourite?
+
+@w6 th=6 | Ich und meine Familie
+Stellen Sie sich und Ihre Familie vor (mindestens 50 Wörter).
+– Wie heißen Sie, wie alt sind Sie, woher kommen Sie?
+– Wer gehört zu Ihrer Familie?
+– Was machen Ihre Eltern und Geschwister beruflich?
+– Was machen Sie gern zusammen?
+uz: O'zingizni va oilangizni tanishtiring (kamida 50 so'z). / – Ismingiz, yoshingiz, qayerdansiz? / – Oilangizda kimlar bor? / – Ota-onangiz va aka-uka/opa-singillaringiz kim bo'lib ishlaydi? / – Birga nima qilishni yoqtirasiz?
+ru: Представьте себя и свою семью (минимум 50 слов). / – Как вас зовут, сколько вам лет, откуда вы? / – Кто входит в вашу семью? / – Кем работают родители, братья и сёстры? / – Что вы любите делать вместе?
+en: Introduce yourself and your family (at least 50 words). / – Name, age, where you are from? / – Who is in your family? / – What do your parents and siblings do? / – What do you like to do together?
+
+@w7 th=7 | Meine Freizeit
+Schreiben Sie über Ihre Freizeit (mindestens 50 Wörter).
+– Was machen Sie in Ihrer Freizeit gern?
+– Was können Sie gut, was können Sie nicht so gut?
+– Wie oft und mit wem machen Sie das?
+– Was möchten Sie noch lernen?
+uz: Bo'sh vaqtingiz haqida yozing (kamida 50 so'z). / – Bo'sh vaqtda nima qilishni yoqtirasiz? / – Nimani yaxshi qila olasiz, nimani unchalik emas? / – Qanchalik tez-tez va kim bilan? / – Yana nimani o'rganmoqchisiz?
+ru: Напишите о своём свободном времени (минимум 50 слов). / – Чем вы любите заниматься? / – Что вы умеете хорошо, а что не очень? / – Как часто и с кем? / – Чему вы хотите ещё научиться?
+en: Write about your free time (at least 50 words). / – What do you like doing? / – What can you do well, and what not so well? / – How often and with whom? / – What would you like to learn?
+
+@w8 th=8 | Mein bester Freund / meine beste Freundin
+Schreiben Sie über Ihren besten Freund oder Ihre beste Freundin (mindestens 50 Wörter).
+– Wie heißt er/sie, wie alt ist er/sie, was macht er/sie?
+– Wie sieht er/sie aus? Wie ist er/sie?
+– Seit wann kennen Sie sich?
+– Was machen Sie zusammen?
+uz: Eng yaqin do'stingiz haqida yozing (kamida 50 so'z). / – Ismi, yoshi, nima bilan shug'ullanadi? / – Tashqi ko'rinishi va xarakteri qanday? / – Qachondan beri tanishsiz? / – Birga nima qilasiz?
+ru: Напишите о своём лучшем друге или лучшей подруге (минимум 50 слов). / – Как его/её зовут, сколько лет, чем занимается? / – Как он/она выглядит? Какой у него/неё характер? / – С какого времени вы знакомы? / – Что вы делаете вместе?
+en: Write about your best friend (at least 50 words). / – Name, age, what he/she does? / – What does he/she look like? What is he/she like? / – How long have you known each other? / – What do you do together?
+
+@w9 th=9 | Meine Heimatstadt
+Schreiben Sie über Ihre Heimatstadt (mindestens 50 Wörter).
+– Wie heißt die Stadt und wo liegt sie?
+– Wie viele Menschen wohnen dort?
+– Was gibt es dort? Was kann man dort machen?
+– Was gefällt Ihnen in Ihrer Stadt besonders?
+uz: Ona shahringiz haqida yozing (kamida 50 so'z). / – Shahar nomi va qayerda joylashgan? / – U yerda qancha odam yashaydi? / – U yerda nimalar bor, nima qilish mumkin? / – Shahringizda ayniqsa nima yoqadi?
+ru: Напишите о своём родном городе (минимум 50 слов). / – Как называется город и где он находится? / – Сколько там жителей? / – Что там есть? Что можно делать? / – Что вам особенно нравится в городе?
+en: Write about your home town (at least 50 words). / – What is it called and where is it? / – How many people live there? / – What is there and what can you do there? / – What do you like most about it?
+
+@w10 th=1 | Meine Wohnung / Mein Haus
+Sie sind umgezogen. Schreiben Sie einer Freundin über Ihre neue Wohnung (mindestens 50 Wörter).
+– Wo ist die neue Wohnung? In welchem Stock?
+– Wie viele Zimmer hat sie? Wie sind die Zimmer?
+– Was ist anders als in der alten Wohnung?
+– Laden Sie die Freundin ein.
+uz: Siz yangi uyga ko'chdingiz. Dugonangizga yangi uyingiz haqida yozing (kamida 50 so'z). / – Yangi uy qayerda, nechanchi qavatda? / – Nechta xona bor, xonalar qanday? / – Eski uydan nimasi bilan farq qiladi? / – Dugonangizni mehmonga taklif qiling.
+ru: Вы переехали. Напишите подруге о новой квартире (минимум 50 слов). / – Где новая квартира, на каком этаже? / – Сколько комнат, какие они? / – Чем она отличается от старой? / – Пригласите подругу в гости.
+en: You have moved. Write to a friend about your new flat (at least 50 words). / – Where is it, on which floor? / – How many rooms, what are they like? / – What is different from your old flat? / – Invite your friend.
+
+@w11 th=2 | Essen und Trinken
+In Ihrer Familie gibt es heute ein großes Abendessen. Schreiben Sie darüber (mindestens 50 Wörter).
+– Wer kocht? Wer kommt zum Essen?
+– Was gibt es zu essen und zu trinken?
+– Was essen Sie gern, was essen Sie nicht gern?
+– Was kochen Sie selbst gern?
+uz: Bugun oilangizda katta kechki ziyofat. Bu haqda yozing (kamida 50 so'z). / – Kim ovqat pishiradi, kimlar keladi? / – Qanday taom va ichimliklar bor? / – Nimani yeyishni yoqtirasiz, nimani yoqtirmaysiz? / – O'zingiz nimani pishirishni yoqtirasiz?
+ru: Сегодня в вашей семье большой ужин. Напишите об этом (минимум 50 слов). / – Кто готовит? Кто приходит? / – Что едят и пьют? / – Что вы любите, а что нет? / – Что вы сами любите готовить?
+en: Today your family is having a big dinner. Write about it (at least 50 words). / – Who cooks? Who is coming? / – What is there to eat and drink? / – What do you like and not like? / – What do you like to cook yourself?
+
+@w12 th=3 | Mein Wochenende (Perfekt)
+Schreiben Sie eine E-Mail an einen Freund: Was haben Sie am Wochenende in der Stadt gemacht? Schreiben Sie im Perfekt (mindestens 50 Wörter).
+– Wohin sind Sie gegangen oder gefahren?
+– Was haben Sie dort gesehen und gekauft?
+– Was haben Sie gegessen?
+– Wann sind Sie nach Hause gekommen?
+uz: Do'stingizga e-mail yozing: dam olish kunlari shaharda nima qildingiz? Perfekt zamonida (kamida 50 so'z). / – Qayerga bordingiz? / – U yerda nimani ko'rdingiz va sotib oldingiz? / – Nima yedingiz? / – Uyga qachon qaytdingiz?
+ru: Напишите письмо другу: что вы делали в выходные в городе? В Perfekt (минимум 50 слов). / – Куда вы ходили или ездили? / – Что видели и купили? / – Что ели? / – Когда вернулись домой?
+en: Write an e-mail to a friend: what did you do in town at the weekend? Use the Perfekt (at least 50 words). / – Where did you go? / – What did you see and buy? / – What did you eat? / – When did you get home?
+
+@w13 th=4 | Mein Tag (Präsens)
+Beschreiben Sie Ihren Montag (mindestens 50 Wörter). Schreiben Sie im Präsens und nennen Sie Uhrzeiten.
+– Was machen Sie am Montagmorgen?
+– Wie kommen Sie zur Universität oder zur Arbeit?
+– Wo essen Sie zu Mittag?
+– Was machen Sie am Montagabend?
+uz: Dushanba kuningizni tasvirlang (kamida 50 so'z), hozirgi zamonda, soatlarni ko'rsating. / – Dushanba ertalab nima qilasiz? / – Universitetga yoki ishga qanday borasiz? / – Tushlikni qayerda qilasiz? / – Dushanba kechqurun nima qilasiz?
+ru: Опишите свой понедельник (минимум 50 слов), в Präsens, с указанием времени. / – Что вы делаете утром? / – Как добираетесь до университета или работы? / – Где обедаете? / – Что делаете вечером?
+en: Describe your Monday (at least 50 words) in the present tense, with times. / – What do you do in the morning? / – How do you get to university or work? / – Where do you have lunch? / – What do you do in the evening?
+
+@w14 th=5 | Mein Lieblingsfest
+Ein deutscher Freund fragt: „Wie feiert ihr Navruz (oder ein anderes Fest)?“ Antworten Sie ihm (mindestens 50 Wörter).
+– Wann ist das Fest?
+– Was machen die Menschen vorher?
+– Was macht Ihre Familie an diesem Tag?
+– Was gefällt Ihnen besonders?
+uz: Nemis do'stingiz so'rayapti: «Navro'zni (yoki boshqa bayramni) qanday nishonlaysizlar?» Unga javob yozing (kamida 50 so'z). / – Bayram qachon? / – Odamlar oldindan nima qilishadi? / – Oilangiz shu kuni nima qiladi? / – Sizga ayniqsa nima yoqadi?
+ru: Немецкий друг спрашивает: «Как вы празднуете Навруз (или другой праздник)?» Ответьте ему (минимум 50 слов). / – Когда праздник? / – Что люди делают заранее? / – Что делает ваша семья в этот день? / – Что вам особенно нравится?
+en: A German friend asks: "How do you celebrate Navruz (or another holiday)?" Answer him (at least 50 words). / – When is it? / – What do people do beforehand? / – What does your family do on that day? / – What do you like most?
+
+@w15 th=6 | Ich und meine Familie
+Schreiben Sie über ein Familienfoto (mindestens 50 Wörter).
+– Wer ist auf dem Foto?
+– Wie alt sind die Personen, was machen sie beruflich?
+– Wo und wann haben Sie das Foto gemacht?
+– Wer aus der Familie wohnt nicht bei Ihnen?
+uz: Oilaviy rasm haqida yozing (kamida 50 so'z). / – Rasmda kimlar bor? / – Ular necha yoshda, kim bo'lib ishlaydi? / – Rasm qayerda va qachon olingan? / – Oilangizdan kim siz bilan yashamaydi?
+ru: Напишите о семейной фотографии (минимум 50 слов). / – Кто на фото? / – Сколько им лет, кем работают? / – Где и когда сделано фото? / – Кто из семьи живёт не с вами?
+en: Write about a family photo (at least 50 words). / – Who is in the photo? / – How old are they, what are their jobs? / – Where and when was it taken? / – Who in your family doesn't live with you?
+
+@w16 th=7 | Meine Freizeit
+Ein Sportverein fragt: „Was machen Sie in Ihrer Freizeit?“ Schreiben Sie einen kurzen Text (mindestens 50 Wörter).
+– Welchen Sport machen Sie oder möchten Sie machen?
+– Wann haben Sie Zeit (Tage, Uhrzeiten)?
+– Was machen Sie am Wochenende gern?
+– Was machen Sie nicht gern?
+uz: Sport klubi so'rayapti: «Bo'sh vaqtingizda nima qilasiz?» Qisqa matn yozing (kamida 50 so'z). / – Qaysi sport bilan shug'ullanasiz yoki shug'ullanmoqchisiz? / – Qachon vaqtingiz bor (kunlar, soatlar)? / – Dam olish kunlari nima qilishni yoqtirasiz? / – Nimani yoqtirmaysiz?
+ru: Спортивный клуб спрашивает: «Чем вы занимаетесь в свободное время?» Напишите короткий текст (минимум 50 слов). / – Каким спортом вы занимаетесь или хотите заниматься? / – Когда у вас есть время? / – Что любите делать в выходные? / – Что не любите?
+en: A sports club asks: "What do you do in your free time?" Write a short text (at least 50 words). / – Which sport do you do or want to do? / – When do you have time (days, times)? / – What do you like to do at the weekend? / – What don't you like?
+
+@w17 th=8 | Mein bester Freund / meine beste Freundin
+Ihr bester Freund / Ihre beste Freundin hat Geburtstag. Schreiben Sie über ihn/sie und über den Geburtstag (mindestens 50 Wörter).
+– Wie haben Sie ihn/sie kennengelernt?
+– Was mögen Sie an ihm/ihr?
+– Was schenken Sie ihm/ihr? Warum?
+– Wie feiern Sie zusammen?
+uz: Eng yaqin do'stingizning tug'ilgan kuni. U va tug'ilgan kun haqida yozing (kamida 50 so'z). / – U bilan qanday tanishgansiz? / – Unda nimani yoqtirasiz? / – Unga nima sovg'a qilasiz, nega? / – Qanday nishonlaysizlar?
+ru: У вашего лучшего друга / подруги день рождения. Напишите о нём/ней и о празднике (минимум 50 слов). / – Как вы познакомились? / – Что вам в нём/ней нравится? / – Что вы подарите и почему? / – Как вы будете праздновать?
+en: Your best friend has a birthday. Write about him/her and the birthday (at least 50 words). / – How did you meet? / – What do you like about him/her? / – What will you give him/her and why? / – How will you celebrate?
+
+@w18 th=9 | Meine Heimatstadt
+Ein Tourist aus Deutschland besucht Ihre Heimatstadt. Schreiben Sie ihm Tipps (mindestens 50 Wörter).
+– Was muss er unbedingt sehen?
+– Wo kann er gut essen? Was soll er probieren?
+– Wie kommt er in der Stadt von A nach B?
+– Wann ist das Wetter am schönsten?
+uz: Germaniyadan sayyoh ona shahringizga kelmoqda. Unga maslahatlar yozing (kamida 50 so'z). / – Albatta nimani ko'rishi kerak? / – Qayerda yaxshi ovqatlanish mumkin, nimani tatib ko'rsin? / – Shahar ichida qanday yuradi? / – Ob-havo qachon eng yaxshi?
+ru: Турист из Германии приезжает в ваш город. Дайте ему советы (минимум 50 слов). / – Что он обязательно должен увидеть? / – Где можно вкусно поесть, что попробовать? / – Как передвигаться по городу? / – Когда лучшая погода?
+en: A tourist from Germany is visiting your home town. Write him some tips (at least 50 words). / – What must he see? / – Where can he eat well and what should he try? / – How can he get around? / – When is the weather best?
+
+@w19 th=1 | Meine Wohnung / Mein Haus
+Sie suchen eine neue Wohnung. Beschreiben Sie Ihre Traumwohnung (mindestens 50 Wörter).
+– Wo soll die Wohnung sein?
+– Wie viele Zimmer braucht sie? Braucht sie einen Balkon oder einen Garten?
+– Wie viel Miete können Sie bezahlen?
+– Was ist in der Nähe wichtig (Supermarkt, Bus …)?
+uz: Siz yangi uy qidiryapsiz. Orzuingizdagi uyni tasvirlang (kamida 50 so'z). / – Uy qayerda bo'lishi kerak? / – Nechta xona kerak, balkon yoki bog' kerakmi? / – Qancha ijara to'lay olasiz? / – Yaqinida nima bo'lishi muhim (do'kon, avtobus …)?
+ru: Вы ищете новую квартиру. Опишите квартиру мечты (минимум 50 слов). / – Где она должна быть? / – Сколько комнат нужно, балкон или сад? / – Сколько вы можете платить? / – Что важно рядом (магазин, автобус …)?
+en: You are looking for a new flat. Describe your dream flat (at least 50 words). / – Where should it be? / – How many rooms, a balcony or garden? / – How much rent can you pay? / – What should be nearby (supermarket, bus …)?
+
+@w20 th=2 | Essen und Trinken
+Sie waren gestern in einem Restaurant. Schreiben Sie darüber im Perfekt (mindestens 50 Wörter).
+– Mit wem waren Sie dort?
+– Was haben Sie gegessen und getrunken?
+– Wie hat es geschmeckt? Wie viel hat es gekostet?
+– Möchten Sie noch einmal dorthin gehen? Warum (nicht)?
+uz: Kecha restoranda bo'ldingiz. Bu haqda Perfekt zamonida yozing (kamida 50 so'z). / – U yerda kim bilan bo'ldingiz? / – Nima yeb-ichdingiz? / – Ta'mi qanday edi, qancha turdi? / – Yana bormoqchimisiz, nega?
+ru: Вчера вы были в ресторане. Напишите об этом в Perfekt (минимум 50 слов). / – С кем вы там были? / – Что ели и пили? / – Как было на вкус, сколько стоило? / – Хотите пойти туда снова? Почему (нет)?
+en: Yesterday you were at a restaurant. Write about it in the Perfekt (at least 50 words). / – Who were you with? / – What did you eat and drink? / – How did it taste, how much was it? / – Would you go again? Why (not)?
+
+@w21 th=3 | Mein Wochenende (Perfekt)
+Sie haben am Wochenende einen Ausflug gemacht. Schreiben Sie im Perfekt (mindestens 50 Wörter).
+– Wohin sind Sie gefahren? Mit wem?
+– Wie sind Sie dorthin gekommen?
+– Was haben Sie dort gemacht?
+– Wie war das Wetter?
+uz: Dam olish kunlari sayohatga chiqdingiz. Perfekt zamonida yozing (kamida 50 so'z). / – Qayerga bordingiz, kim bilan? / – U yerga qanday bordingiz? / – U yerda nima qildingiz? / – Ob-havo qanday edi?
+ru: В выходные вы ездили на экскурсию. Пишите в Perfekt (минимум 50 слов). / – Куда вы ездили? С кем? / – Как вы туда добрались? / – Что вы там делали? / – Какая была погода?
+en: You went on a trip at the weekend. Write in the Perfekt (at least 50 words). / – Where did you go and with whom? / – How did you get there? / – What did you do there? / – What was the weather like?
+
+@w22 th=4 | Mein Tag (Präsens)
+Beschreiben Sie den Tag von einer Person aus Ihrer Familie (Mutter, Vater, Bruder …). Schreiben Sie im Präsens (mindestens 50 Wörter).
+– Wann steht die Person auf?
+– Was macht sie am Vormittag und am Nachmittag?
+– Wann hat sie frei?
+– Was macht sie am Abend?
+uz: Oilangizdagi bir kishining (ona, ota, aka …) kunini tasvirlang, hozirgi zamonda (kamida 50 so'z). / – U qachon turadi? / – Kunning birinchi va ikkinchi yarmida nima qiladi? / – Qachon bo'sh? / – Kechqurun nima qiladi?
+ru: Опишите день человека из вашей семьи (мама, папа, брат …) в Präsens (минимум 50 слов). / – Когда он/она встаёт? / – Что делает до обеда и после? / – Когда свободен/свободна? / – Что делает вечером?
+en: Describe the day of someone in your family (mother, father, brother …) in the present tense (at least 50 words). / – When does he/she get up? / – What does he/she do in the morning and afternoon? / – When is he/she free? / – What does he/she do in the evening?
+
+@w23 th=5 | Mein Lieblingsfest
+Sie haben letztes Jahr ein schönes Fest gefeiert (Geburtstag, Hochzeit, Neujahr …). Erzählen Sie im Perfekt (mindestens 50 Wörter).
+– Welches Fest war das? Wann war es?
+– Wer war da?
+– Was haben Sie gegessen, getrunken und gemacht?
+– Welche Geschenke gab es?
+uz: O'tgan yili chiroyli bayramni nishonladingiz (tug'ilgan kun, to'y, Yangi yil …). Perfekt zamonida hikoya qiling (kamida 50 so'z). / – Qanday bayram edi, qachon? / – Kimlar bor edi? / – Nima yedingiz, ichdingiz, nima qildingiz? / – Qanday sovg'alar bo'ldi?
+ru: В прошлом году вы отметили красивый праздник (день рождения, свадьба, Новый год …). Расскажите в Perfekt (минимум 50 слов). / – Что это был за праздник, когда? / – Кто был? / – Что ели, пили, делали? / – Какие были подарки?
+en: Last year you celebrated a nice occasion (birthday, wedding, New Year …). Tell about it in the Perfekt (at least 50 words). / – What and when was it? / – Who was there? / – What did you eat, drink and do? / – What presents were there?
+
+@w24 th=6 | Ich und meine Familie
+Schreiben Sie über Ihre Großeltern oder eine andere Person aus Ihrer Familie (mindestens 50 Wörter).
+– Wie heißt die Person, wie alt ist sie, wo wohnt sie?
+– Was macht sie gern?
+– Wie oft sehen Sie sie?
+– Was machen Sie zusammen?
+uz: Bobo-buvingiz yoki oilangizdagi boshqa bir kishi haqida yozing (kamida 50 so'z). / – Ismi, yoshi, qayerda yashaydi? / – Nimani yaxshi ko'radi? / – Uni qanchalik tez-tez ko'rasiz? / – Birga nima qilasiz?
+ru: Напишите о бабушке с дедушкой или другом члене семьи (минимум 50 слов). / – Как зовут, сколько лет, где живёт? / – Что любит делать? / – Как часто вы видитесь? / – Что делаете вместе?
+en: Write about your grandparents or another family member (at least 50 words). / – Name, age, where he/she lives? / – What does he/she like doing? / – How often do you see him/her? / – What do you do together?
+
+@w25 th=7 | Meine Freizeit
+Schreiben Sie über ein Hobby von früher und ein Hobby von heute (mindestens 50 Wörter).
+– Was haben Sie als Kind gern gemacht? (Perfekt)
+– Was machen Sie heute gern? (Präsens)
+– Was können Sie gut?
+– Was möchten Sie in Zukunft ausprobieren?
+uz: Bolalikdagi va hozirgi sevimli mashg'ulotingiz haqida yozing (kamida 50 so'z). / – Bolaligingizda nima qilishni yoqtirgansiz? (Perfekt) / – Hozir nima qilishni yoqtirasiz? (Präsens) / – Nimani yaxshi qila olasiz? / – Kelajakda nimani sinab ko'rmoqchisiz?
+ru: Напишите о хобби в детстве и сейчас (минимум 50 слов). / – Что вы любили делать в детстве? (Perfekt) / – Что любите делать сейчас? (Präsens) / – Что вы умеете хорошо? / – Что хотите попробовать в будущем?
+en: Write about a hobby from your childhood and one from today (at least 50 words). / – What did you like doing as a child? (Perfekt) / – What do you like doing now? (present) / – What are you good at? / – What would you like to try in the future?

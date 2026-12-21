@@ -1,0 +1,100 @@
+# Lektion 11: Perfekt mit haben, von … bis, ab
+L11 | Gestern ___ ich Fußball gespielt. | bin ; *habe ; hat ; hast
+L11 | Was hast du am Wochenende ___? | machen ; gemachen ; *gemacht ; macht
+L11 | Wir haben im Restaurant Pizza ___. | geesst ; *gegessen ; gegesst ; essen
+L11 | Hast du das Buch schon ___? | gelest ; geliest ; *gelesen ; lesen
+L11 | Am Sonntag hat Lena lange ___. | geschlaft ; *geschlafen ; schlafen ; geschliefen
+L11 | Ich habe meine Oma ___. | gebesucht ; besuchen ; *besucht ; besuchte
+L11 | Um wie viel Uhr hast du heute ___? | *gefrühstückt ; frühstückt ; frühgestückt ; frühstücken
+L11 | Wir haben gestern Abend lange ___. | geteleft ; *telefoniert ; getelefoniert ; telefonieren
+L11 | Er hat seine Freundin im Park ___. | getreffen ; getrifft ; *getroffen ; treffen
+L11 | Habt ihr den Film schon ___? | geseht ; *gesehen ; gesieht ; sehen
+L11 | Mein Bruder hat mir eine E-Mail ___. | geschreibt ; *geschrieben ; schreibt ; geschrieft
+L11 | Welcher Satz ist richtig? | Ich habe gestern gekauft ein Kleid. ; *Ich habe gestern ein Kleid gekauft. ; Ich gestern habe ein Kleid gekauft. ; Gestern ich habe ein Kleid gekauft.
+L11 | Was hat dein Vater gestern ___? – Er hat im Garten gearbeitet. | gemachen ; *gemacht ; machten ; macht
+L11 | Ich habe den Text nicht ___. Kannst du helfen? | geversteht ; *verstanden ; verstehen ; gestanden
+L11 | Du hast die Hausaufgaben ___, oder? | gemacht hast ; *gemacht ; machen ; gemachen
+L11 | Die Bäckerei ist ___ 7 ___ 19 Uhr geöffnet. | ab – bis ; *von – bis ; von – ab ; um – bis
+L11 | Der Supermarkt hat ___ 8 Uhr geöffnet. | von ; *ab ; bis um ; am
+L11 | Wann hast du Deutschunterricht? – ___ 9 ___ 12 Uhr. | Ab – bis ; Am – um ; *Von – bis ; Um – von
+L11 | Gestern ___ wir einen Kuchen gebacken. | sind ; *haben ; habt ; hat
+L11 | Wo hast du gestern ___? – In der Bibliothek. | lernen ; gelernen ; *gelernt ; lernt
+L11 | Hast du schon ___? – Ja, ich habe 20 Euro bezahlt. | gebezahlt ; *bezahlt ; bezahlen ; bezahlte
+L11 | Ich habe am Samstag Musik ___ und ___. | gehört – getanzen ; *gehört – getanzt ; gehören – tanzen ; gehört – tanzt
+L11 | Wann hat der Kurs ___? – Um 9 Uhr. | gefangen an ; angefangen hat ; *angefangen ; anfangen
+L11 | Welcher Satz ist richtig? | Ich habe eingekauft heute schon. ; *Heute habe ich schon eingekauft. ; Heute ich habe schon eingekauft. ; Ich eingekauft habe heute.
+L11 | Habt ihr am Wochenende ___? – Ja, wir haben Freunde getroffen. | *etwas gemacht ; etwas machen ; etwas gemachen ; etwas macht
+L11 | Wer hat das Fenster ___? Es ist so kalt! | aufmachen ; geaufmacht ; *aufgemacht ; aufgemachen
+# Lektion 12: Perfekt mit sein, im + Monat/Jahreszeit, Feste
+L12 | Am Wochenende ___ wir nach Samarkand gefahren. | haben ; *sind ; seid ; ist
+L12 | Wann bist du gestern nach Hause ___? | gekommt ; kommen ; *gekommen ; gekamen
+L12 | Mein Opa ist im Sommer nach Deutschland ___. | geflogt ; *geflogen ; gefliegen ; fliegen
+L12 | ___ ihr gestern ins Kino gegangen? | Habt ; Seid ihr ; Sind ; *Seid
+L12 | Ich bin heute sehr früh ___. | aufgestanden habe ; aufgesteht ; *aufgestanden ; aufgestehen
+L12 | Welcher Satz ist richtig? | Ich habe nach Berlin gefahren. ; *Ich bin nach Berlin gefahren. ; Ich bin nach Berlin gefahrt. ; Ich habe nach Berlin gefahrt.
+L12 | Welches Verb bildet das Perfekt mit „sein“? | essen ; kaufen ; *gehen ; lesen
+L12 | Welches Verb bildet das Perfekt mit „haben“? | fahren ; kommen ; fliegen ; *trinken
+L12 | Mein Geburtstag ist ___ März. | am ; um ; *im ; in der
+L12 | ___ Winter ist es in Taschkent kalt. | Am ; *Im ; Um ; In der
+L12 | Weihnachten feiert man ___ 24. bis zum 26. Dezember. | im ; am ; *vom ; von
+L12 | Silvester ist ___ 31. Dezember. | im ; *am ; um ; in
+L12 | In der Nacht von Silvester auf Neujahr gibt es um ___ ein Feuerwerk. | Mittag ; *Mitternacht ; Morgen ; Nachmittag
+L12 | Am 24. Dezember liegen die ___ unter dem Weihnachtsbaum. | Ostereier ; *Geschenke ; Kerzen ; Feuerwerke
+L12 | Was sagt man zum Geburtstag? | Frohe Ostern! ; Guten Rutsch! ; *Herzlichen Glückwunsch! ; Frohe Weihnachten!
+L12 | Was sagt man am 31. Dezember? | Herzlichen Glückwunsch zum Geburtstag! ; *Guten Rutsch ins neue Jahr! ; Frohe Ostern! ; Gute Besserung!
+L12 | Wir sind im Juli ans Meer ___ und haben viel ___. | gefahren – geschwimmt ; gefahrt – geschwommen ; *gefahren – gebadet ; fahren – gebadet
+L12 | Was ist passiert? – Tom ___ vom Fahrrad gefallen. | hat ; *ist ; habe ; war es
+L12 | Wie lange bist du in Berlin ___? – Zwei Wochen. | gebleibt ; *geblieben ; bleiben ; gebliebt
+L12 | Sie ___ um 22 Uhr ins Bett gegangen. | hat ; haben ; *ist ; bin
+L12 | Der dritte Monat im Jahr heißt ___. | Mai ; April ; *März ; Februar
+L12 | Wann hast du Geburtstag? – ___ Mai. | Am ; Um ; *Im ; In der
+L12 | Ostern feiert man ___. | im Winter ; *im Frühling ; im Herbst ; im Dezember
+L12 | Am Samstag ___ ich ins Theater gegangen und ___ Freunde getroffen. | habe – bin ; bin – bin ; *bin – habe ; habe – habe
+# Lektion 13: lokale Präpositionen + Dativ (Wo?), Weg
+L13 | Die Bank ist ___ Post und dem Supermarkt. | neben der ; *zwischen der ; zwischen die ; neben die
+L13 | Das Café ist direkt ___ Bahnhof. | neben der ; *neben dem ; neben den ; neben das
+L13 | Wo ist die Apotheke? – ___ Ecke, links. | An die ; Auf der ; *An der ; In der
+L13 | Ich warte ___ Kino auf dich. | vor das ; *vor dem ; vor der ; vor den
+L13 | Das Auto steht ___ Haus. | hinter das ; hinter die ; *hinter dem ; hinter der
+L13 | Wo ist mein Handy? – Es liegt ___ Tisch. | auf den ; *auf dem ; auf der ; auf das
+L13 | Die Katze schläft ___ Bett. | unter das ; *unter dem ; unter der ; unter den
+L13 | Wo ist das Bild? – Es hängt ___ Wand. | an die ; an dem ; *an der ; auf die
+L13 | Entschuldigung, wo ist der Bahnhof? – Gehen Sie hier ___ und dann die zweite Straße rechts. | *geradeaus ; gerade ; links rechts ; zurück nach
+L13 | Wir wohnen ___ Stadtzentrum. | in der ; im dem ; *im ; in das
+L13 | Mein Büro ist ___ dritten Stock. | in ; *im ; am ; auf dem
+L13 | Die Lampe hängt ___ Tisch. | *über dem ; über den ; über der ; über das
+L13 | Die Kinder spielen ___ Garten. | in die ; in der ; *im ; in den
+L13 | Wo ist die Haltestelle? – Sie ist ___ Schule. | vor dem ; vor die ; *vor der ; vor den
+L13 | „Wo?“ – Welche Antwort passt? | In den Park. ; Nach Hause. ; *Im Park. ; Zum Park.
+L13 | Der Schlüssel ist ___ Tasche. | *in der ; in dem ; in die ; im
+L13 | Das Hotel liegt ___ Fluss. | an den ; an die ; *am ; an der
+L13 | Die Post? Gehen Sie die erste Straße ___. | *links ; nach links gehen ; linke ; zu links
+# Lektion 14: Possessivartikel sein / ihr, Genitiv bei Namen, Wohnen
+L14 | Das ist Herr Kim. Und das ist ___ Frau. | ihre ; *seine ; sein ; ihr
+L14 | Das ist Laura. Und das ist ___ Bruder. | sein ; seine ; *ihr ; ihre
+L14 | Max und Anna haben eine Wohnung. ___ Wohnung ist klein, aber schön. | Seine ; *Ihre ; Ihr ; Sein
+L14 | Frau Berg sucht ___ Schlüssel. | sein ; seinen ; ihr ; *ihren
+L14 | Tim wohnt mit ___ Freundin zusammen. | seine ; *seiner ; seinen ; sein
+L14 | Das Zimmer von Ali ist groß. Das heißt: | *Alis Zimmer ist groß. ; Ali's Zimmer ist groß. ; Alis' Zimmer ist groß. ; Zimmer Alis ist groß.
+L14 | Wo ist Leas Handy? – ___ Handy liegt auf dem Tisch. | Sein ; Seine ; *Ihr ; Ihre
+L14 | Das ist Thomas. ___ Kinder gehen in die Schule. | Ihre ; *Seine ; Sein ; Ihr
+L14 | Wo schläft man? Im ___. | Badezimmer ; *Schlafzimmer ; Küche ; Flur
+L14 | Die Wohnung hat drei Zimmer, eine Küche und ein ___. | Garage ; *Bad ; Balkonen ; Hause
+L14 | Die Miete ist sehr ___. Ich muss 900 Euro im Monat bezahlen. | billig ; *hoch ; günstig ; klein
+L14 | Herr und Frau Lang verkaufen ___ Haus. | sein ; seine ; *ihr ; ihre
+# Lektion 15: Verben mit Dativ, Personalpronomen im Dativ
+L15 | Wie gefällt ___ die Wohnung? – Sehr gut! | dich ; *dir ; du ; dein
+L15 | Das Kleid gefällt ___ (= meiner Schwester) sehr. | sie ; ihn ; *ihr ; ihm
+L15 | Kannst du ___ helfen? Ich verstehe die Aufgabe nicht. | mich ; *mir ; ich ; mein
+L15 | Wem gehört das Buch? – Es gehört ___ (= Peter). | ihn ; *ihm ; ihr ; er
+L15 | Die Suppe schmeckt ___ nicht. Sie ist zu salzig. | mich ; *mir ; ich ; meine
+L15 | Wir gratulieren ___ (= dir und Ali) zur Hochzeit! | ihr ; dich ; *euch ; uns
+L15 | Passt ___ der Termin am Montag, Frau Schulz? | Sie ; *Ihnen ; Ihr ; ihnen
+L15 | Ich danke ___ für die Hilfe, Tom! | dich ; *dir ; du ; dein
+L15 | Die Kinder sind müde. Der Ausflug hat ___ aber gefallen. | sie ; *ihnen ; ihr ; Ihnen
+L15 | Wie geht es ___? – Danke, uns geht es gut. | dich ; *euch ; ihr ; euer
+L15 | Gefällt ___ das Hemd, Herr Wolf? | dir ; *Ihnen ; Sie ; Ihr
+L15 | Welcher Satz ist richtig? | Das Auto gehört mich. ; Das Auto gehört ich. ; *Das Auto gehört mir. ; Das Auto gehört mein.
+L15 | Die Schuhe passen ___ nicht. Sie sind zu klein. | mich ; ich ; *mir ; meine
+L15 | Ich habe ___ (= meiner Mutter) Blumen gekauft. | sie ; *ihr ; ihm ; ihnen
+L15 | Was schenkst du ___ (= deinem Vater) zum Geburtstag? | ihn ; ihr ; *ihm ; er

@@ -1,0 +1,201 @@
+# Lesen — Richtig/Falsch (rf). "+" — richtig, "-" — falsch
+@rf L12 | Karneval in Köln
+Der Karneval ist in Köln sehr wichtig. Er beginnt jedes Jahr am 11. November um 11:11 Uhr. Die großen Feste sind aber erst im Februar oder im März, an den letzten sechs Tagen vor der Fastenzeit. Dann tragen viele Menschen lustige Kostüme. Am Rosenmontag gibt es einen großen Umzug durch die Stadt. Mehr als eine Million Menschen sehen ihn auf der Straße.
++ Der Karneval beginnt am 11. November.
+- Die großen Feste sind im November.
+- Die großen Feste dauern zehn Tage.
++ Am Rosenmontag gibt es einen Umzug.
+- Den Umzug sehen nur hunderttausend Menschen.
+
+@rf L1 | Neue Nachbarn
+Hallo, wir sind eure neuen Nachbarn! Wir heißen Erik und Marta. Erik kommt aus Schweden, Marta kommt aus Polen. Wir wohnen jetzt im dritten Stock, Wohnung 7. Erik spricht Schwedisch, Englisch und ein bisschen Deutsch. Marta spricht schon sehr gut Deutsch, sie lebt seit sechs Jahren in Deutschland. Am Samstag machen wir eine kleine Party. Ihr seid herzlich eingeladen!
+- Erik und Marta kommen aus Polen.
++ Sie wohnen im dritten Stock.
+- Erik spricht sehr gut Deutsch.
++ Marta lebt schon lange in Deutschland.
+- Die Party ist am Sonntag.
+
+@rf L2 | Berufe in der Familie
+In meiner Familie haben alle interessante Berufe. Mein Vater ist Pilot und fliegt oft nach Asien. Meine Mutter arbeitet als Journalistin bei einer Zeitung. Mein älterer Bruder ist Koch in einem Restaurant in Paris. Ich bin 19 und studiere noch. Ich möchte Lehrerin werden. Nur meine kleine Schwester weiß noch nicht, was sie machen möchte – sie ist erst acht.
++ Der Vater fliegt oft nach Asien.
+- Die Mutter arbeitet in einem Restaurant.
++ Der Bruder arbeitet in Paris.
+- Die Person arbeitet schon als Lehrerin.
+- Die Schwester möchte Köchin werden.
+
+@rf L3 | Großeltern
+Meine Großeltern wohnen auf dem Land, in einem kleinen Dorf bei Namangan. Opa ist 78, Oma ist 74. Sie haben sechs Kinder und vierzehn Enkel. Opa hat einen großen Garten. Dort wachsen Äpfel, Aprikosen und Weintrauben. Oma kocht jeden Freitag für die ganze Familie. Opa spricht kein Russisch, aber Oma spricht es sehr gut, denn sie war früher Russischlehrerin.
+- Die Großeltern wohnen in der Stadt Namangan.
++ Oma ist jünger als Opa.
+- Die Großeltern haben vierzehn Kinder.
++ Im Garten gibt es Obst.
+- Opa war früher Russischlehrer.
+
+@rf L4 | Im Möbelhaus
+Familie Huber braucht neue Möbel für das Wohnzimmer. Im Möbelhaus gefällt Frau Huber ein rotes Sofa. Es kostet 899 Euro. Herr Huber findet die Farbe zu laut. Er möchte lieber ein graues Sofa. Das graue Sofa ist auch billiger: Es kostet 649 Euro. Am Ende kaufen sie das graue Sofa und einen roten Sessel. Der Sessel kostet 249 Euro.
+- Die Familie braucht Möbel für die Küche.
++ Frau Huber findet das rote Sofa schön.
+- Das graue Sofa ist teurer als das rote.
++ Die Familie kauft ein graues Sofa.
+- Die Familie bezahlt zusammen 899 Euro.
++ Der Sessel ist rot.
+
+@rf L5 | Auf dem Flohmarkt
+Jeden Sonntag gehe ich auf den Flohmarkt. Dort gibt es viele alte Sachen: Lampen, Bücher, Kleidung und Geschirr. Letzte Woche habe ich eine Kamera aus den 70er Jahren gefunden. Sie kostet nur 15 Euro und funktioniert noch! Meine Frau mag den Flohmarkt nicht. Sie sagt: „Wir haben schon zu viele alte Sachen zu Hause.“
++ Die Person geht jede Woche auf den Flohmarkt.
+- Auf dem Flohmarkt gibt es nur Bücher.
++ Die Kamera ist alt.
+- Die Kamera ist kaputt.
+- Die Frau geht auch gern auf den Flohmarkt.
+
+@rf L6 | Ein Brief vom Chef
+Liebe Kolleginnen und Kollegen, am Montag bekommen wir neue Computer. Bitte speichern Sie bis Freitag alle Dokumente auf dem Server. Die alten Computer holt am Montagmorgen eine Firma ab. Am Montag können Sie erst ab 11 Uhr arbeiten. Die neuen Drucker kommen leider erst im nächsten Monat. Bei Fragen rufen Sie bitte Herrn Ost an, Telefon 245. Ihr Peter Krämer
++ Am Montag kommen neue Computer.
+- Man soll die Dokumente bis Montag speichern.
++ Am Montag beginnt die Arbeit später.
+- Die neuen Drucker kommen auch am Montag.
+- Herr Ost ist der Chef.
+
+@rf L7 | Mein Hobby: Fotografieren
+Ich heiße Otabek und mein Hobby ist Fotografieren. Ich fotografiere seit fünf Jahren. Am liebsten mache ich Fotos von Menschen auf der Straße. Landschaften finde ich nicht so interessant. Meine Kamera war ein Geschenk von meinem Onkel. Am Wochenende fahre ich oft mit dem Fahrrad in die Altstadt und mache dort Fotos. Meine besten Bilder zeige ich auf Instagram.
+- Otabek fotografiert seit drei Jahren.
++ Er fotografiert gern Menschen.
+- Er findet Landschaften sehr interessant.
++ Die Kamera hat er von seinem Onkel bekommen.
+- Er fährt mit dem Auto in die Altstadt.
+
+@rf L8 | Der Stundenplan
+Mein Stundenplan an der Universität ist nicht leicht. Am Montag habe ich von 8 bis 13 Uhr Unterricht. Am Dienstag beginnt der Unterricht erst um 10 Uhr, dafür dauert er bis 16 Uhr. Am Mittwochnachmittag habe ich Deutsch, das ist mein Lieblingsfach. Am Donnerstag habe ich nur zwei Stunden, und am Freitag habe ich frei. Dann arbeite ich in einem Café.
++ Am Montag ist der Unterricht um 13 Uhr zu Ende.
+- Am Dienstag beginnt der Unterricht um 8 Uhr.
++ Der Deutschunterricht ist am Mittwoch.
+- Am Donnerstag hat die Person viel Unterricht.
++ Am Freitag arbeitet die Person.
+
+@rf L9 | Was isst Familie Schmidt?
+Bei Familie Schmidt gibt es am Morgen Müsli mit Milch und Obst. Herr Schmidt trinkt nur einen Kaffee, er isst morgens nichts. Mittags essen die Kinder in der Schule. Am Abend kocht die Familie zusammen: Oft gibt es Nudeln oder Kartoffeln mit Gemüse. Fleisch essen sie nur am Wochenende. Die Tochter Lisa isst gar kein Fleisch, sie ist Vegetarierin.
+- Herr Schmidt isst Müsli zum Frühstück.
++ Die Kinder essen mittags in der Schule.
++ Am Abend kochen alle zusammen.
+- Die Familie isst jeden Tag Fleisch.
+- Lisa isst nur am Wochenende Fleisch.
+
+@rf L10 | Umzug
+Am Samstag ziehen Jamshid und Gulnora um. Ihre neue Wohnung ist im vierten Stock, und es gibt keinen Aufzug. Deshalb helfen fünf Freunde. Sie fangen um 8 Uhr morgens an. Zuerst tragen sie die schweren Möbel, dann die Kartons. Am Mittag bringt Gulnoras Mutter Essen mit. Um 17 Uhr ist alles fertig. Am Abend laden Jamshid und Gulnora alle zum Essen ins Restaurant ein.
+- Die neue Wohnung hat einen Aufzug.
++ Fünf Freunde helfen beim Umzug.
+- Zuerst tragen sie die Kartons.
++ Gulnoras Mutter bringt das Mittagessen.
+- Am Abend kochen sie zu Hause.
+
+@rf L11 | Eine Reise nach Samarkand
+Letzten Monat bin ich mit dem Schnellzug Afrosiyob von Taschkent nach Samarkand gefahren. Die Fahrt hat nur zwei Stunden gedauert. In Samarkand habe ich den Registan besichtigt. Am Abend gab es dort eine Lichtshow, sie war wunderschön. Ich habe in einem Gästehaus übernachtet. Die Besitzerin hat mir ein tolles Frühstück gemacht. Am nächsten Tag habe ich auf dem Markt Brot und Süßigkeiten gekauft.
++ Die Person ist mit dem Zug gefahren.
+- Die Fahrt hat vier Stunden gedauert.
++ Am Abend hat sie eine Lichtshow gesehen.
+- Sie hat in einem großen Hotel übernachtet.
+- Sie hat auf dem Markt Kleidung gekauft.
+
+@rf L12 | Silvester in Berlin
+Silvester ist der letzte Abend im Jahr. Man feiert in der Nacht vom 31. Dezember auf den 1. Januar. In Berlin gibt es eine große Party am Brandenburger Tor. Sie findet seit über 25 Jahren statt. Hunderttausende Menschen kommen jedes Jahr. Es gibt Musik, Essen und um Mitternacht ein großes Feuerwerk. Der 1. Januar ist in Deutschland ein Feiertag, die meisten Geschäfte sind geschlossen.
++ Silvester feiert man in der Nacht vom 31. Dezember auf den 1. Januar.
+- Die Party ist am Alexanderplatz.
+- Die Party gibt es erst seit fünf Jahren.
++ Um Mitternacht gibt es ein Feuerwerk.
+- Am 1. Januar sind alle Geschäfte geöffnet.
+
+@rf L13 | Mein Weg zur Arbeit
+Ich wohne in einem Vorort und arbeite im Zentrum. Jeden Morgen gehe ich zu Fuß zur Bushaltestelle, das dauert fünf Minuten. Mit dem Bus fahre ich zehn Minuten bis zum Bahnhof. Dort nehme ich die U-Bahn. Nach drei Stationen steige ich am Rathaus aus. Mein Büro ist gleich gegenüber vom Rathaus. Insgesamt brauche ich ungefähr 30 Minuten.
+- Die Person wohnt im Zentrum.
++ Sie geht zu Fuß zur Bushaltestelle.
+- Mit dem Bus fährt sie bis zum Rathaus.
++ Das Büro ist gegenüber vom Rathaus.
+- Der Weg dauert eine Stunde.
+
+@rf L14 | Eine Wohnungsanzeige
+Schöne 2-Zimmer-Wohnung in Leipzig-Süd, 55 m², 2. Stock, mit Balkon. Küche und Bad sind neu. Die Wohnung ist hell und ruhig. Miete: 520 Euro plus 120 Euro Nebenkosten. Haustiere sind leider nicht erlaubt. Supermarkt und Straßenbahn in der Nähe. Frei ab 1. März. Besichtigung am Mittwoch, 17 Uhr. Kontakt: Frau Engel, 0341 555 12 70.
++ Die Wohnung hat zwei Zimmer.
+- Die Wohnung ist im Erdgeschoss.
+- Die Miete kostet insgesamt 520 Euro.
+- Man darf eine Katze haben.
++ Man kann die Wohnung am Mittwoch ansehen.
+
+@rf L15 | Ein Dankeschön
+Liebe Tante Dilfuza, vielen Dank für das schöne Geschenk! Der Pullover gefällt mir sehr gut, und er passt mir perfekt. Die Farbe Grün mag ich besonders. Meine Mutter sagt, der Pullover steht mir gut. Auch das Buch hat mir gefallen, ich habe es schon gelesen. Ich hoffe, wir sehen uns im Sommer. Dann komme ich mit meinen Eltern zu dir nach Buchara. Deine Madina
++ Madina hat einen Pullover bekommen.
+- Der Pullover ist zu klein.
++ Madina mag die Farbe Grün.
+- Madina hat das Buch noch nicht gelesen.
+- Die Tante kommt im Sommer zu Madina.
+
+@rf L1 | Ein Steckbrief
+Name: Emma Wagner. Alter: 24 Jahre. Wohnort: Graz, Österreich. Geboren in: Salzburg. Sprachen: Deutsch, Englisch, ein bisschen Italienisch. Beruf: Studentin (Medizin). Hobbys: Bergsteigen, Lesen. Familienstand: ledig.
+- Emma wohnt in Salzburg.
++ Sie kommt aus Österreich.
+- Sie spricht sehr gut Italienisch.
++ Emma studiert Medizin.
+- Emma ist verheiratet.
+
+@rf L2 | Im Krankenhaus arbeiten
+Nodir arbeitet als Krankenpfleger im Krankenhaus in Taschkent. Er arbeitet manchmal am Tag und manchmal in der Nacht. Die Arbeit ist anstrengend, aber er mag seinen Beruf. Seine Frau ist Ärztin, sie arbeiten im gleichen Krankenhaus. Ihre zwei Kinder gehen in den Kindergarten. Am Wochenende hat die Familie oft Zeit für Ausflüge.
++ Nodir arbeitet im Krankenhaus.
+- Er arbeitet nur am Tag.
++ Er mag seine Arbeit.
+- Seine Frau arbeitet in einem anderen Krankenhaus.
+- Die Kinder gehen schon zur Schule.
+
+@rf L4 | Das Kinderzimmer
+Das Kinderzimmer von Timo ist klein, aber gemütlich. Am Fenster steht sein Schreibtisch. Das Bett ist blau und hat die Form von einem Auto. Timo liebt Autos! An der Wand hängt ein großes Poster von einem Fußballspieler. Der Schrank ist weiß und sehr alt, er war früher von Timos Papa. Auf dem Boden liegt ein bunter Teppich.
+- Das Zimmer ist groß.
++ Der Schreibtisch steht am Fenster.
++ Das Bett sieht aus wie ein Auto.
+- An der Wand hängt ein Bild von einem Auto.
++ Der Schrank war früher von Timos Vater.
+
+@rf L6 | Schulsachen
+Morgen beginnt die Schule wieder. Mama kauft für Sardor neue Schulsachen: zwei Hefte, einen Füller, drei Bleistifte und einen Radiergummi. Einen Rucksack braucht er nicht, sein alter Rucksack ist noch gut. Er braucht aber neue Schuhe. Im Schreibwarenladen kosten die Sachen zusammen 12 Euro. Die Schuhe kaufen sie am Samstag.
++ Die Schule beginnt morgen.
+- Sardor bekommt drei Hefte.
+- Sardor braucht einen neuen Rucksack.
++ Die Schulsachen kosten 12 Euro.
+- Die Schuhe kaufen sie heute.
+
+@rf L7 | Das Konzert
+Am Freitag spielt die Band „Sterne“ in der Stadthalle. Das Konzert beginnt um 20 Uhr, Einlass ist ab 19 Uhr. Karten kosten 25 Euro, für Studenten 18 Euro. Man kann die Karten online oder an der Kasse kaufen. Fotos und Videos sind im Konzert nicht erlaubt. Nach dem Konzert gibt es eine Party im Club „Mond“ – mit der Karte ist der Eintritt frei.
+- Das Konzert ist am Samstag.
++ Man kann ab 19 Uhr in die Halle.
+- Studenten bezahlen 25 Euro.
+- Man darf im Konzert fotografieren.
++ Mit der Karte kostet die Party nichts.
+
+@rf L8 | Mein Sonntag
+Am Sonntag stehe ich nie vor 10 Uhr auf. Dann frühstücke ich lange mit meiner Familie. Um 12 Uhr gehe ich mit meinem Hund spazieren. Am Nachmittag besuche ich meistens meine Großeltern, sie wohnen nicht weit von uns. Um 18 Uhr bin ich wieder zu Hause und mache meine Hausaufgaben für Montag. Um 22 Uhr gehe ich ins Bett.
+- Am Sonntag steht die Person früh auf.
++ Sie frühstückt mit der Familie.
++ Sie geht mit dem Hund spazieren.
+- Die Großeltern wohnen weit weg.
+- Sie macht die Hausaufgaben am Samstag.
+
+@rf L9 | Im Café
+Kellnerin: Guten Tag! Was darf es sein? – Gast: Ich hätte gern einen Cappuccino und ein Stück Apfelkuchen. – Kellnerin: Tut mir leid, Apfelkuchen haben wir heute nicht mehr. Wir haben noch Käsekuchen oder Schokoladenkuchen. – Gast: Dann nehme ich Käsekuchen. – Kellnerin: Mit Sahne? – Gast: Nein, danke. – Kellnerin: Das macht zusammen 6,40 Euro.
++ Der Gast möchte einen Cappuccino.
+- Es gibt heute Apfelkuchen.
++ Der Gast nimmt Käsekuchen.
+- Der Gast möchte Sahne.
+- Der Gast bezahlt 4,60 Euro.
+
+@rf L10 | Einladung zum Grillen
+Hallo zusammen! Am Sonntag grillen wir im Garten von Bobur. Wir fangen um 14 Uhr an. Bitte bringt etwas mit: Salat, Getränke oder Brot. Das Fleisch kauft Bobur. Wer kein Fleisch isst, bekommt Gemüse vom Grill. Bei Regen machen wir die Party in Boburs Wohnung. Bitte sagt bis Freitag Bescheid, ob ihr kommt! Viele Grüße, Sanjar
+- Die Party ist am Samstag.
++ Sie beginnt um 14 Uhr.
+- Alle sollen Fleisch mitbringen.
++ Bei Regen feiern sie in der Wohnung.
+- Man soll bis Sonntag Bescheid sagen.
+
+@rf L11 | Ein Unfall
+Gestern hatte Herr Weiß einen kleinen Unfall. Er ist mit dem Fahrrad zur Arbeit gefahren. Es hat geregnet und die Straße war nass. An einer Kreuzung ist er gefallen. Ein Mann hat ihm geholfen und den Krankenwagen gerufen. Im Krankenhaus hat der Arzt gesagt: Der Arm ist nicht gebrochen. Herr Weiß muss aber eine Woche zu Hause bleiben.
++ Herr Weiß ist mit dem Fahrrad gefahren.
+- Das Wetter war schön.
++ Ein Mann hat den Krankenwagen gerufen.
+- Der Arm ist gebrochen.
+- Herr Weiß muss einen Monat zu Hause bleiben.

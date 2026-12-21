@@ -251,3 +251,16 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 
 - `_tg_task` endi `timeout_milliseconds := 120000` bilan chaqiradi (ko'p xabar yuborilganda 5 s yetmasdi).
 - Bot deploy: `texts.ts` ni fayl havolasi bilan yuborish mumkin; `index.ts` ni deploy vositasi "kalitga o'xshash" deb havola bilan qabul qilmaydi (unda faqat `Deno.env` bor) — matnini to'g'ridan-to'g'ri yuboring. Deploydan keyin `get_edge_function` bilan repodagi fayl bilan solishtiring.
+
+## Imtihonga tayyorgarlik (2026-12-22)
+Universitet yakuniy nazorati shaklida (Moodle demo varianti asosida): 60 daqiqa, 20 savol (14 grammatika + 6 Lesen) = 20 ball, Schreiben = 20 ball (AI baholaydi), jami 40.
+| Nima | Qayerda | Qisqacha |
+|---|---|---|
+| Ma'lumot | `exam.js` (avtomatik), manba `tools/exam/*.txt`, yig'ish `python3 tools/exam/build_exam.py` | `g1–g3.txt` grammatika (290, Menschen A1.1 L1–12 + A1.2 L13–15), `l1.txt` gap (40), `l2–l3.txt` read (40), `l4–l5.txt` rf (50), `w.txt` 25 ta Schreiben vazifasi (PDF dagi 9 mavzu, vazifa matni takrorlanmaydi), `br.txt` 16 ta Brief (8 formal, 8 informal). Skript xatolarni tekshiradi (bitta to'g'ri javob, takror variant, bo'shliqlar soni) |
+| Variantlar | `EXAM.v` | 1–15 — yangi savollar; 16–25 «Mix» — 8 ta (40%) savol 1–15 dan (6 grammatika + 1 gap + 1 read), qolgani yangi. Savol tartibi: `SLOTS` (build_exam.py) |
+| Id | `g001…`, `l001…` | Fayldagi tartib bo'yicha. Natijalar shu id bilan saqlanadi — **chop etilgandan keyin savolni o'chirmang/surmang**, faqat matndagi xatoni tuzating yoki oxiriga qo'shing |
+| Sahifalar | app.js `examRoute` | `#/exam` (variantlar), `#/exam/v/<n>` (boshlash), `#/exam/run` (imtihon, holat `localStorage.mz_exrun_<login>`, vaqt `EXR.end` — sahifa yopilsa ham davom etadi), `#/exam/r/<attempt id>` (natija, xato mavzular → grammatika darsi), `#/exam/brief[/<id>]` (xat + yordamchi iboralar `EXAM.ph`), `#/exam/my` (yozma ishlar) |
+| Natija | `attempts`: `mode 'exam'`, `direction 'v<n>'`, `answers [{id, sc 0..1, g}]` | `ATT` ga kirmaydi (`EXATT` alohida). Reyting balli: `_score_exam` = 3 × test balli, variant qayta ishlansa 0.6/0.4/0.2, 5 daqiqadan tez — ×0.3 |
+| Yozma ish | `exam.sql`: `writings`, `writing_save`, `writing_claim`, `writing_finish`, `ai_quota`, `my_writings` | AI limiti: 24 soatda 5 ta (faqat muvaffaqiyatli tekshiruv sanaladi), sayt bo'yicha kuniga `site_settings.ai_daily_cap` (300) |
+| AI | Edge Function `ai-check` (`supabase/functions/ai-check/index.ts`, Verify JWT o'chiq, foydalanuvchi `/auth/v1/user` bilan tekshiriladi) | Google Gemini, Secret `GEMINI_API_KEY`; modellar `GEMINI_MODEL` (standart `gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite`, biri ishlamasa keyingisi). Baho 0–20 (0.5 qadam), <30 so'z — ≤8. Javob: summary, parts, errors, corrected, tips (foydalanuvchi tilida) |
+| Banner | app.js `NY_BANNER`, `nyBanner()` | Bosh sahifadagi Yangi yil banneri → `#/exam`. O'chirish: `NY_BANNER = false`. Yopilgani `localStorage.mz_ny27` |
