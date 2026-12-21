@@ -288,6 +288,11 @@ Object.assign(T, {
   hrFillQ: "Eshitgan so'zingizni yozing:|Напишите услышанное слово:|Type the word you hear:", hrScript: "Audio matni|Текст аудио|Transcript",
   hrAudioErr: "Audio yuklanmadi. Internetni tekshiring.|Аудио не загрузилось. Проверьте интернет.|The audio didn't load. Check your connection.",
   // --- kunlik vazifalar ---
+  repBtn: "Xato bormi?|Есть ошибка?|Something wrong?", repT: "Savolda xato bormi?|Ошибка в вопросе?|Report a problem",
+  rep_tr: "Tarjima xato|Неверный перевод|Wrong translation", rep_two: "Ikkita to'g'ri javob bor|Два правильных ответа|Two correct answers", rep_audio: "Audio xato|Ошибка в аудио|Audio problem", rep_other: "Boshqa|Другое|Other",
+  repPh: "Izoh (ixtiyoriy): to'g'risi qanday bo'lishi kerak?|Комментарий (необязательно): как правильно?|Comment (optional): what should it be?", repSend: "Yuborish|Отправить|Send",
+  repThx: "Rahmat! Admin tekshirib chiqadi.|Спасибо! Админ проверит.|Thanks! An admin will check it.", e_report_rate: "Bugun juda ko'p xabar yubordingiz.|Сегодня слишком много сообщений.|Too many reports today.",
+  artWrongA: "So'z to'g'ri, lekin artikl xato:|Слово верное, но артикль неверный:|The word is right, but the article is wrong:", artMissA: "So'z to'g'ri, artiklni ham yozing:|Слово верное, допишите артикль:|The word is right, add the article:",
   qzPrev: "← Oldingi|← Назад|← Previous", qzReview: "ko'rish|просмотр|review",
   kwT: "Kun so'zi|Слово дня|Word of the day", kwEx: "Misol|Пример|Example",
   dT: "Bugungi vazifalar|Задания на сегодня|Today's tasks", dSub: "3 ta vazifani bajaring va mukofot oling|Выполните 3 задания и получите награду|Finish 3 tasks to get a reward",
@@ -421,7 +426,7 @@ const nameHtml = p => `${pfx(p)}${GOLD && p.username == GOLD ? `<span class="gol
 const avatarUrl = p => SB && p?.avatar_v ? `${SUPABASE_URL}/storage/v1/object/public/avatars/${p.id}/avatar.jpg?v=${p.avatar_v}` : '';
 const tgOk = u => /^https:\/\/t\.me\/[A-Za-z0-9_]{5,32}$/.test(u || '');
 const errMsg = e => { const m = String(e?.message || e); const w = m.match(/username_wait:(\S+)/); if (w) return t('e_username_wait', { d: fmt(w[1]) }); if (m.includes('username_invalid')) return t('badLogin');
-  for (const k of ['prefix_limit', 'prefix_reserved', 'prefix_too_long', 'telegram_invalid', 'bio_too_long', 'username_taken', 'msg_rate', 'msg_long', 'msg_self', 'user_not_found', 'friend_self', 'friend_rate', 'daily_not_done', 'daily_claimed']) if (m.includes(k)) return t('e_' + k);
+  for (const k of ['prefix_limit', 'prefix_reserved', 'prefix_too_long', 'telegram_invalid', 'bio_too_long', 'username_taken', 'msg_rate', 'msg_long', 'msg_self', 'user_not_found', 'report_rate', 'friend_self', 'friend_rate', 'daily_not_done', 'daily_claimed']) if (m.includes(k)) return t('e_' + k);
   if (/send_message|get_thread|my_threads|unread_count|admin_conversation/.test(m) && /not find|does not exist|schema cache/i.test(m)) return t('e_noSql'); return t('e_generic') + m };
 const totalSec = att => att.reduce((n, a) => n + (a.duration || 0), 0);
 const tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`;
@@ -826,7 +831,7 @@ function quiz() {
   if (r0) {   // ko'rish rejimi: o'sha savoldagi javobni qayta chizish
     if (q.opts) document.querySelectorAll('#opts button').forEach(b => { b.disabled = true; if (b.textContent == q.a) { b.style.background = 'var(--ok)'; b.style.color = '#fff' } else if (!r0.ok && b.textContent == r0.g) { b.style.background = 'var(--bad)'; b.style.color = '#fff' } });
     else { $('#ti').value = r0.g ?? ''; $('#ti').disabled = true; $('#tf button').disabled = true }
-    $('#fb').className = r0.ok ? 'ok' : 'bad'; $('#fb').textContent = r0.ok ? t('right') : t('wrongA') + q.a;
+    $('#fb').className = r0.ok ? 'ok' : 'bad'; $('#fb').textContent = r0.ok ? t('right') : t('wrongA') + q.a; qzRep(q, r0.g); if (!r0.ok && !q.opts && to == 'de') artFb(q, r0.g ?? '');
     const nx = $('#next'); nx.style.display = 'inline-block'; nx.focus();
     nx.onclick = () => { if (rv < QZ.i) { QZ.rv = rv + 1; if (QZ.rv == QZ.i && !QZ.res[QZ.i]) QZ.rv = null; quiz() } else { QZ.rv = null; next() } };
     return;
@@ -836,12 +841,22 @@ function quiz() {
     if (QZ.done) return; QZ.done = true; hap(ok ? 'ok' : 'bad'); QZ.res.push(q.dir == 'g' ? { id: q.id, d: 'g', g, ok, q: q.q, a: q.a } : { id: q.id, d: q.dir, g, ok, ...(q.opts ? {} : { t: 1 }) });
     if (q.opts) document.querySelectorAll('#opts button').forEach(b => { b.disabled = true; if (b.textContent == q.a) { b.style.background = 'var(--ok)'; b.style.color = '#fff' } });
     if (btn && !ok) { btn.style.background = 'var(--bad)'; btn.style.color = '#fff' }
-    $('#fb').className = ok ? 'ok' : 'bad'; $('#fb').textContent = ok ? t('right') : t('wrongA') + q.a;
+    $('#fb').className = ok ? 'ok' : 'bad'; $('#fb').textContent = ok ? t('right') : t('wrongA') + q.a; qzRep(q, g);
     if ($('#ti')) $('#ti').disabled = true; $('#next').style.display = 'inline-block'; $('#next').focus();
   };
   if (q.opts) document.querySelectorAll('#opts button').forEach(b => b.onclick = () => answer(b.textContent, b.textContent == q.a, b));
-  else { $('#tf').onsubmit = e => { e.preventDefault(); const g = $('#ti').value; answer(g, q.acc.some(a => norm(a) == norm(g))) }; $('#ti').focus() }
+  else { $('#tf').onsubmit = e => { e.preventDefault(); const g = $('#ti').value; if (!g.trim()) return; const ok = q.acc.some(a => norm(a) == norm(g)); answer(g, ok); if (!ok && to == 'de') artFb(q, g) }; $('#ti').focus() }
   $('#next').onclick = next;
+}
+// yozma javob: so'z to'g'ri, faqat artikl xato yoki tushib qolgan bo'lsa — alohida aytamiz (javob baribir xato hisoblanadi)
+function artFb(q, g) {
+  const gm = norm(g).match(/^(der|die|das|den|dem|des) (.+)$/), gn = gm ? gm[2] : norm(g);
+  for (const a of q.acc) { const m = norm(a).match(/^(der|die|das) (.+)$/); if (!m || m[2] != gn) continue;
+    $('#fb').innerHTML = `<span class="bad">${gm ? t('artWrongA') : t('artMissA')}</span> <b lang="de">${artHtml(a)}</b>`; return }
+}
+function qzRep(q, g) {   // test savoli ostida "Xato bormi?"
+  const kind = QZ.o.kind == 'grammar' ? 'grammar' : QZ.o.kind == 'lesen' ? 'lesen' : 'vocab';
+  $('#fb').insertAdjacentHTML('afterend', `<div class="rep-wrap">${repLink(q.id, kind, { q: String(q.q).slice(0, 300), a: String(q.a).slice(0, 300), g: String(g ?? '').slice(0, 200), dir: q.dir, opts: q.opts || null })}</div>`);
 }
 setInterval(() => { const el = document.getElementById('qzT'); if (el && QZ && QZ.ts) el.textContent = '⏱ ' + mmss(Math.round(((QZ.ms || 0) + Math.min(Date.now() - QZ.ts, 180000)) / 1000)) }, 1000);
 async function next() {
@@ -1444,8 +1459,32 @@ function uList(rows) {
   <div style="overflow-x:auto"><table id="ut"><tr><th>Login</th><th>Oxirgi faollik</th><th>Ro'yxatdan o'tgan</th><th>Test</th><th>Vaqt</th><th>Aniqlik</th><th>Xato</th><th></th></tr>
   ${part.map(({ p, sm, sec }) => `<tr><td>${onDot(p.last_active)}<a href="#/admin/user/${p.id}" style="color:var(--ink)">${nameHtml(p)}</a>${p.blocked ? '<span class="tag" style="background:var(--bad)">bloklangan</span>' : ''}</td><td>${ago(p.last_active)}</td><td>${fmtD(p.created)}</td><td>${sm.tests}</td><td>${dur(sec)}</td><td>${sm.acc}%</td><td>${sm.mistakes}</td><td style="white-space:nowrap"><a href="#/u/${encodeURIComponent(p.username)}">Profil</a> · <a href="#/admin/user/${p.id}">Statistika</a></td></tr>`).join('')}</table></div>${pager}`;
 }
+let REPC = 0;
+const REPR = { tr: 'Tarjima xato', two: "Ikkita to'g'ri javob", audio: 'Audio xato', other: 'Boshqa' };
+const repItemInfo = (kind, item) => {   // xabar qilingan savolning hozirgi holati (tuzatish uchun)
+  if (kind == 'vocab' && WMAP[item]) { const w = WMAP[item]; return `<b lang="de">${esc(w.de)}</b> · ${esc(w.uz)} · ${esc(w.ru)} · ${esc(w.en)} <span class="mute">(id ${w.id}, ${esc(bookName(bookOf(w)))} L${w.u})</span>` }
+  if (kind == 'saetze' && SZM[item]) { const x = SZM[item]; return `<b lang="de">${esc(x.de)}</b> · ${esc(x.uz)} <span class="mute">(${esc(item)})</span>` }
+  return `<span class="mute">${esc(kind)} · ${esc(item)}</span>`;
+};
+async function adminReports(done) {
+  if (!ADMIN) return location.hash = '#/';
+  app.innerHTML = `<h1>🚩 Savollardagi xatolar</h1><div class="row" style="gap:8px"><a class="pill${done ? '' : ' on'}" href="#/admin/reports">Ochiq</a><a class="pill${done ? ' on' : ''}" href="#/admin/reports/done">Hal qilingan</a></div><div id="repL"><p class="mute">…</p></div>`;
+  const { data, error } = await SB.rpc('admin_reports', { p_open: !done }); if (!$('#repL')) return;
+  if (error) return $('#repL').innerHTML = `<p class="bad">${esc(error.message)}</p>`;
+  if (!data.length) return $('#repL').innerHTML = `<div class="card"><p class="mute" style="margin:0">${done ? "Hali hech narsa hal qilinmagan." : "Ochiq xabar yo'q 🎉"}</p></div>`;
+  const grp = new Map(); data.forEach(r => { const k = r.kind + ':' + r.item; if (!grp.has(k)) grp.set(k, []); grp.get(k).push(r) });
+  $('#repL').innerHTML = [...grp.values()].map(rs => { const r = rs[0], c = r.ctx || {};
+    return `<div class="card rep-card"><div class="row" style="justify-content:space-between;gap:8px"><span class="chip">${esc(r.kind)}</span><span class="mute" style="font-size:.85rem">${rs.length} ta xabar · ${fmt(r.created)}</span></div>
+    <p style="margin:8px 0">${repItemInfo(r.kind, r.item)}</p>
+    ${c.q ? `<p class="mute" style="margin:4px 0;font-size:.9rem">Savol: <span lang="de">${esc(c.q)}</span>${c.a ? ` → to'g'ri: <b>${esc(c.a)}</b>` : ''}${c.g ? ` · javobi: ${esc(c.g)}` : ''}</p>` : ''}
+    ${c.opts ? `<p class="mute" style="margin:4px 0;font-size:.85rem">Variantlar: ${c.opts.map(esc).join(' · ')}</p>` : ''}
+    <ul class="rep-ul">${rs.map(x => `<li><b>${esc(REPR[x.reason] || x.reason)}</b> — <a href="#/u/${encodeURIComponent(x.username || '')}">${esc(x.username || '?')}</a>${x.note ? `: “${esc(x.note)}”` : ''} <span class="mute" style="font-size:.8rem">${fmt(x.created)}</span></li>`).join('')}</ul>
+    ${done ? '' : `<p style="margin:8px 0 0"><button type="button" class="alt sm" data-res="${r.id}">✓ Hal qilindi</button></p>`}</div>` }).join('');
+  $('#repL').onclick = async e => { const b = e.target.closest('[data-res]'); if (!b) return; b.disabled = true; const { error } = await SB.rpc('admin_resolve_report', { p_id: +b.dataset.res, p_all: true }); if (error) { b.disabled = false; return toast(esc(error.message)) } b.closest('.rep-card').remove(); toast('✓', 'ok') };
+}
 async function admin() {
   if (!ADMIN) return location.hash = '#/';
+  SB.rpc('admin_report_count').then(({ data }) => { REPC = data || 0; const e = $('#repCnt'); if (e) { e.textContent = REPC || ''; e.hidden = !REPC } });
   app.innerHTML = '<p class="mute">Yuklanmoqda…</p>';
   try { await withBusy(loadAdm()) } catch (e) { return app.innerHTML = `<div class="card bad">Xato: ${esc(e.message)}. profiles.sql ishga tushirilganmi?</div>` }
   const g = byUser(), all = summary(ADM.attempts), now = Date.now();
@@ -1453,7 +1492,7 @@ async function admin() {
   const rows = ADM.profiles.map(p => { const at = g[p.id] || []; return { p, at, sm: summary(at), sec: totalSec(at) } });
   const st0 = await withBusy(SB.from('site_settings').select('key,value').in('key', ['support_telegram', 'report_telegram'])), stv = Object.fromEntries((st0.data || []).map(x => [x.key, x.value]));
   const ur = await SB.rpc('unread_count'), un = ur.error ? 0 : +ur.data;
-  app.innerHTML = `<h1>Admin panel</h1><p class="row" style="gap:8px"><a class="btn" href="#/msg">🛟 Yordam so'rovlari${un ? ` <span class="nbadge">${un}</span>` : ''}</a><a class="btn alt" href="#/admin/msgs">💬 Barcha xabarlar</a></p><div class="tiles">${tile(ADM.profiles.length, 'foydalanuvchi')}${tile(on, 'hozir onlayn')}${tile(all.tests, 'test')}${tile(dur(totalSec(ADM.attempts)), "umumiy vaqt")}${tile(all.acc + '%', "o'rtacha aniqlik")}${tile(ADM.profiles.filter(p => p.blocked).length, 'bloklangan')}</div>
+  app.innerHTML = `<h1>Admin panel</h1><p class="row" style="gap:8px"><a class="btn" href="#/msg">🛟 Yordam so'rovlari${un ? ` <span class="nbadge">${un}</span>` : ''}</a><a class="btn alt" href="#/admin/msgs">💬 Barcha xabarlar</a><a class="btn alt" href="#/admin/reports">🚩 Savollardagi xatolar <span class="nbadge" id="repCnt"${REPC ? '' : ' hidden'}>${REPC || ''}</span></a></p><div class="tiles">${tile(ADM.profiles.length, 'foydalanuvchi')}${tile(on, 'hozir onlayn')}${tile(all.tests, 'test')}${tile(dur(totalSec(ADM.attempts)), "umumiy vaqt")}${tile(all.acc + '%', "o'rtacha aniqlik")}${tile(ADM.profiles.filter(p => p.blocked).length, 'bloklangan')}</div>
   <div class="card" id="uCard"><h2>Foydalanuvchilar</h2><div class="row ufl"><input type="text" id="q" placeholder="🔎 Login bo'yicha qidirish" value="${esc(UL.q)}">
   <select id="uSort" aria-label="Saralash">${[['act', 'Oxirgi faollik'], ['new', "Yangi ro'yxatdan o'tganlar"], ['old', "Eski ro'yxatdan o'tganlar"], ['tests', "Eng ko'p test"], ['name', 'Login (A–Z)']].map(([k, l]) => `<option value="${k}"${UL.sort == k ? ' selected' : ''}>${l}</option>`).join('')}</select>
   <select id="uFlt" aria-label="Filtr">${[['all', 'Hammasi'], ['on', 'Hozir onlayn'], ['day', 'Bugun faol'], ['blk', 'Bloklanganlar'], ['adm', 'Adminlar']].map(([k, l]) => `<option value="${k}"${UL.f == k ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
@@ -1557,6 +1596,21 @@ async function adminUser(id) {
   };
 }
 /* ---------- oyna (modal) ---------- */
+/* ---------- "Xato bormi?" — savoldagi xatoni adminga bildirish (reports.sql) ---------- */
+const REP = new Map(); let REPN = 0;
+const repLink = (item, kind, ctx) => { if (!SB || !ME) return ''; const k = ++REPN; REP.set(String(k), { item: String(item), kind, ctx }); if (REP.size > 200) REP.delete(REP.keys().next().value); return `<button type="button" class="rep" data-rep="${k}">🚩 ${t('repBtn')}</button>` };
+function repOpen(r) {
+  if (!r) return; let reason = r.kind == 'hoeren' ? 'audio' : 'tr';
+  const rs = ['tr', 'two', ...(r.kind == 'hoeren' || r.kind == 'vocab' ? ['audio'] : []), 'other'];
+  modal(`<h2 style="margin-top:0">🚩 ${t('repT')}</h2><div class="rep-q"><span lang="de">${esc(r.ctx.q || '')}</span>${r.ctx.a ? ` → <b>${esc(r.ctx.a)}</b>` : ''}</div>
+  <div class="row" id="repR" style="gap:6px;margin:10px 0">${rs.map(x => `<button type="button" class="pill${x == reason ? ' on' : ''}" data-r="${x}">${t('rep_' + x)}</button>`).join('')}</div>
+  <textarea id="repN" rows="3" maxlength="500" placeholder="${t('repPh')}" style="width:100%"></textarea>
+  <p class="row" style="gap:8px;margin-bottom:0"><button type="button" id="repGo">${t('repSend')}</button></p>`);
+  $('#repR').onclick = e => { const b = e.target.closest('[data-r]'); if (!b) return; reason = b.dataset.r; $('#repR').querySelectorAll('[data-r]').forEach(x => x.classList.toggle('on', x == b)) };
+  $('#repGo').onclick = async () => { $('#repGo').disabled = true; const { error } = await SB.rpc('report_item', { p_item: r.item, p_kind: r.kind, p_reason: reason, p_ctx: r.ctx, p_note: $('#repN').value.trim() });
+    if (error) { $('#repGo').disabled = false; return toast(esc(errMsg(error))) } closeModal(); toast(t('repThx'), 'ok'); hap('ok') };
+}
+document.addEventListener('click', e => { const b = e.target.closest?.('[data-rep]'); if (b) { e.preventDefault(); repOpen(REP.get(b.dataset.rep)) } });
 function modal(html) {
   let m = $('#modal'); if (!m) { m = document.createElement('div'); m.id = 'modal'; document.body.appendChild(m) }
   m.innerHTML = `<div class="md-bg" data-x></div><div class="md card" role="dialog" aria-modal="true">${html}<button type="button" class="md-x" data-x aria-label="${t('trClose')}">✕</button></div>`;
@@ -1798,7 +1852,7 @@ function szPlay() {
     if (Z.done) return; Z.done = true; hap(good ? 'ok' : 'bad');
     Z.res.push({ id: q.id, d: 's', k: q.k, q: q.prompt, a: q.a, g, ok: good });
     const deLine = `<div class="sz-de" lang="de">${esc(q.s.de)} <button type="button" class="say" data-sayw="${esc(q.s.de)}" aria-label="🔊">🔊</button></div>`;
-    $('#szFb').innerHTML = (good ? `<div class="ok"><b>✓ ${t('right')}</b></div>` : `<div class="bad"><b>✗ ${t('szWrong')}</b> <span lang="${q.k == 'fde' ? '' : 'de'}">${esc(q.a)}</span></div>`) + (q.k == 'fde' || good ? '' : '') + (q.k != 'tde' && q.k != 'ord' && q.k != 'wr' ? deLine : '') + extra;
+    $('#szFb').innerHTML = (good ? `<div class="ok"><b>✓ ${t('right')}</b></div>` : `<div class="bad"><b>✗ ${t('szWrong')}</b> <span lang="${q.k == 'fde' ? '' : 'de'}">${esc(q.a)}</span></div>`) + (q.k == 'fde' || good ? '' : '') + (q.k != 'tde' && q.k != 'ord' && q.k != 'wr' ? deLine : '') + extra + `<div class="rep-wrap">${repLink(q.id, 'saetze', { q: q.prompt, a: q.a, g: String(g).slice(0, 200), de: q.s.de, k: q.k })}</div>`;
     $('#szNext').disabled = false; $('#szNext').focus();
     if (good && $('#szAuto').checked) setTimeout(() => { if (SZ === Z && Z.done && location.hash == '#/saetze/play') szNext() }, 900);
   };
@@ -1900,7 +1954,7 @@ function hrPlay() {
   const left = new Set(qs.map((_, j) => j));
   const finish = () => {
     Z.answered = true; ui(); $('#hrNext').disabled = false;
-    $('#hrTx').hidden = false; $('#hrTx').innerHTML = `<small class="mute">${t('hrScript')}</small>${h.lines.map(([k, s]) => `<div class="hr-line"><b class="hr-sp ${k}">${k == 'M' ? '👨' : '👩'}</b><span lang="de">${esc(s)}</span></div>`).join('')}`;
+    $('#hrTx').hidden = false; $('#hrTx').innerHTML = `<small class="mute">${t('hrScript')}</small>${h.lines.map(([k, s]) => `<div class="hr-line"><b class="hr-sp ${k}">${k == 'M' ? '👨' : '👩'}</b><span lang="de">${esc(s)}</span></div>`).join('')}<div class="rep-wrap">${repLink(h.id, 'hoeren', { q: h.lines.map(x => x[1]).join(' ').slice(0, 300), a: '' })}</div>`;
     $('#hrNext').focus();
   };
   const record = (q, g, good) => { Z.res.push({ id: hrQid(h, q.i), d: 'h', k: q.t, q: q.t == 'mc' ? (q.q[L] || q.q.uz) : q.s, a: q.t == 'mc' ? q.o[q.a] : q.a[0], g, ok: good }); hap(good ? 'ok' : 'bad') };
@@ -2195,7 +2249,7 @@ function route() {
   else if (r == 'saetze') (p == 'play' ? szPlay() : saetzeHome());
   else if (r == 'hoeren') (p == 'play' ? hrPlay() : hoerenHome());
   else if (r == 'grammar') { const ok = p && BMAP[p] && !BMAP[p].soon && gLessons(p).length; if (ok && q) grammarLesson(p, +q); else if (ok) grammarLessons(p); else grammarBooks() }
-  else if (r == 'admin') (p == 'user' ? adminUser(q) : p == 'msgs' ? adminMsgs(q) : p == 'chat' ? adminChat(q, q2) : admin());
+  else if (r == 'admin') (p == 'user' ? adminUser(q) : p == 'msgs' ? adminMsgs(q) : p == 'chat' ? adminChat(q, q2) : p == 'reports' ? adminReports(q == 'done') : admin());
   else if (r == 'msg') (p == 's' ? msgThread('support') : p == 'u' && q ? msgThread('dm', q) : p == 'a' && q && ADMIN ? msgThread('inbox', q) : msgInbox()); else if (r == 'u') profile(p); else if (r == 'friends') friendsPage(); else if (r == 'me') profile(ME, p == 'pw'); else home();
 }
 window.addEventListener('hashchange', route);
