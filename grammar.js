@@ -1337,7 +1337,7 @@ window.GRAMMAR['a1.2'] = [
   for (const b in X) for (const l of window.GRAMMAR[b] || []) { const x = X[b][l.u]; if (x) { l.mc.push(...x.mc); l.fill.push(...x.fill) } }
 })();
 
-/* ---------- Momente A1: grammatika Momente darslari bo'yicha ----------
+/* ---------- Momente A1: darslar → mos Menschen darslari (Gaplar uchun) ----------
    Momente va Menschen A1 grammatikasi bir xil mavzulardan iborat, faqat tartibi boshqa. Har Momente darsiga
    mavzusi mos Menschen grammatikasi biriktiriladi (qoida, misollar va savollar banki o'sha yerdan olinadi).
    MOMENTE_MAP saetze (Gaplar) uchun ham ishlatiladi. Moslikni o'zgartirish — faqat shu jadvalda. */
@@ -1347,9 +1347,4 @@ window.MOMENTE_MAP = {
   'm1.2': { 13: [['a1.2', 19]], 14: [['a1.2', 13]], 15: [['a1.2', 14]], 16: [['a1.2', 15], ['a1.2', 16]], 17: [['a1.2', 17]], 18: [['a1.2', 18]],
             19: [['a1.2', 20]], 21: [['a1.2', 21]], 22: [['a1.2', 22]], 23: [['a1.2', 23]], 24: [['a1.2', 24]] },
 };
-for (const [bk, map] of Object.entries(window.MOMENTE_MAP)) {
-  window.GRAMMAR[bk] = Object.entries(map).map(([u, refs]) => {
-    const src = refs.map(([b, n]) => window.GRAMMAR[b].find(l => l.u == n)).filter(Boolean);
-    return { u: +u, name: src.map(l => l.name).join(' · '), points: src.flatMap(l => l.points), mc: src.flatMap(l => l.mc), fill: src.flatMap(l => l.fill), ref: refs };
-  });
-}
+// Momente grammatikasi hozircha yo'q (Bekzod kitobni keyingi yangilanishda yuboradi). MOMENTE_MAP faqat Gaplar uchun ishlatiladi.
