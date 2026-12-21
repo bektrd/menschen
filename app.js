@@ -730,7 +730,7 @@ function reviewPage() {
   const nx = Object.values(st).filter(x => x.b > 0 && srsDueAt(x) > Date.now()).map(srsDueAt).sort((a, b) => a - b)[0];
   const RP = (txt, on, k, v) => `<button type="button" class="pill${on ? ' on' : ''}" data-rk="${k}" data-v="${v}">${txt}</button>`;
   app.innerHTML = `<h1>🔁 ${t('srsT')}</h1><p class="mute">${t('srsSub')}</p>
-  <div class="card"><h2>${t('srsBoxes')}</h2><div class="srs-boxes">${box.map((n, i) => `<div class="srs-b"><div class="srs-bar">${n ? `<i style="height:${Math.max(4, Math.round(100 * n / mx))}%"></i>` : ''}</div><b>${n}</b><small>${i + 1}${i == 5 ? '★' : ''} · ${SRS_D[i + 1]}${t('srsD')}</small></div>`).join('')}</div>
+  <div class="card"><h2>${t('srsBoxes')}</h2><div class="srs-boxes">${box.map((n, i) => `<div class="srs-b"><div class="srs-bar">${n ? `<i style="height:${Math.max(4, Math.round(100 * n / mx))}%"></i>` : ''}</div><b>${n}</b><small>${i == 5 ? '★' : '#' + (i + 1)}<br>${SRS_D[i + 1]}${t('srsD')}</small></div>`).join('')}</div>
   <p class="mute" style="font-size:.88rem;margin:8px 0 0">${t('srsHow')}</p></div>
   <div class="card">${due.length ? `<h2>${t('srsDue', { n: due.length })}</h2>
   <h3>${t('s2').replace(/^\d+\.\s*/, '')}</h3><div class="row">${RP("O'zbek", RV.lang == 'uz', 'lang', 'uz')}${RP('Русский', RV.lang == 'ru', 'lang', 'ru')}${RP('English', RV.lang == 'en', 'lang', 'en')}</div>

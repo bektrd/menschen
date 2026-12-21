@@ -31,7 +31,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 | `ball.sql` | **Ball tizimi**: `attempts.points/kind` (trigger hisoblaydi), `item_progress`, `vocab_units`, `leaderboard2(kind, period, scope)`, `profile_stats`, `gold_user`, `rescore_all()`. `reyting.sql` dan keyin |
 | `friends.sql` | Do'stlar: `friendships`, `friend_request/accept/remove`, `people(q)`, `friend_in_count`. `ball.sql` dan keyin |
 | `tgbot.sql` | Telegram: akkaunt ulash (`tg_link_start`, `my_tg`), parol tiklash (`pw_resets`, `tg_pw_*`), bildirishnoma navbati (`tg_outbox` + triggerlar), kunlik eslatma (pg_cron 15:00 UTC). `friends.sql` dan keyin |
-| `supabase/functions/tg-bot` | Bot (Supabase'da nomi **`quick-endpoint`**, webhook shu yerda): /start, /parol, /stop, /on, /help, admin tasdiqlash tugmalari, navbatni yuborish |
+| `supabase/functions/tg-bot` | Bot (`index.ts` + matnlar `texts.ts`; Supabase'da nomi **`quick-endpoint`**, webhook shu yerda): /start, /parol, /stop, /on, /help, admin tasdiqlash tugmalari, navbatni yuborish |
 | `supabase/functions/tg-site` | Saytdan chaqiriladi: Mini App initData tekshirib akkauntni ulash (`link`), kod bilan parolni yangilash (`reset`) |
 
 ## Qoidalar
@@ -236,3 +236,18 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Tarjimalarga nemischa misol yoki "—" bilan izoh yozmang: to'g'ri javob boshqalardan ajralib qoladi.
 - Wortschatz testida "← Oldingi" (`#prevQ`): oldingi savollarni ko'rish rejimi (`QZ.rv`), javob o'zgarmaydi. "Keyingi" yoki Enter oldinga qaytaradi.
 - Momente tarjimalari 2026-12-21 da qo'lda tekshirildi (≈300 tuzatish: jarrang→jigarrang, olmoq→qila olmoq, zakuska→ishtaha ochar taom va h.k.).
+
+## 2026-12-21 (2): 8 ta yangilik
+| Nima | Qayerda | Qisqacha |
+|---|---|---|
+| **Emoji** | `vocab.js` | 2115 so'zning hammasida `e` bor (Menschen'dagi 403 tasi to'ldirildi) |
+| **"Xato bormi?"** | `reports.sql`, app.js `repLink/repOpen/qzRep`, admin `#/admin/reports[/done]` | Savol ostidagi 🚩 tugma → `report_item(p_item, p_kind, p_reason, p_ctx, p_note)` (kuniga 30 ta, bir savolga bitta qator). Sabablar: tr / two / audio / other. Adminga bot xabari (`_tg_push(..., 'report')`, tugma `admin/reports`). Admin: `admin_reports`, `admin_resolve_report(p_id, p_all)`, `admin_report_count` |
+| **Artikl tekshiruvi** | app.js `artFb` | Yozma javob …→DE: so'z to'g'ri, artikl xato/yo'q bo'lsa — alohida izoh. Javob baribir xato hisoblanadi |
+| **Aqlli takrorlash** | app.js `srsState/srsDue/reviewPage/startReview`, `#/review`, bosh sahifa `srsCard` | Leitner: 6 quti, muddat 1/2/4/8/16/32 kun. Wortschatz testlaridan (`ATT`) hisoblanadi, bazada alohida jadval yo'q. To'g'ri — keyingi quti (muddatning yarmidan oldin qayta to'g'ri topilsa oshmaydi), xato — 1-quti. Natija `attempts`: `units: '🔁 Takrorlash · N'`, `mode: choice|type`, `direction: '<til>:<yo'nalish>'` |
+| **Kartochkalar** | app.js `startCards/cardsPage`, `#/cards` | So'zlar ro'yxatidan (🃏) yoki Takrorlashdan. O'ngga surish — bilaman, chapga — bilmayman, bosish — aylantirish, klaviatura ← → Probel. Oxirida bilmaganlarni qayta yoki test. Natija saqlanmaydi |
+| **Momente grammatika va Gaplar** | `grammar.js` oxiri `MOMENTE_MAP` | Har Momente darsiga mos Menschen grammatika mavzusi (qoida + savollar umumiy, sahifada ℹ️ izoh). Moslik dars mavzusi bo'yicha tanlangan, rasmiy jadvaldan emas — kerak bo'lsa faqat `MOMENTE_MAP` ni o'zgartiring. Arena'da bu nusxalar (`l.ref`) qayta qo'shilmaydi. Gaplar: `szPick(lv, units)` Momente darsi uchun mos Menschen gaplarini oladi |
+| **PWA** | `manifest.json`, `sw.js`, `assets/icon-*.png`, app.js `canInstall/doInstall/instCard` | SW: HTML — tarmoq, keyin kesh; `?v=` skriptlar va `@versiya` CDN — kesh; `audio/` — kesh (≤1500 fayl, Range so'rovlariga 206). Telegram ichida SW ro'yxatdan o'tmaydi va o'rnatish taklifi chiqmaydi. **SW o'zgarsa `VER` ni oshiring.** Playwright testlarida `service_workers='block'` qo'ying, aks holda mock ishlamaydi |
+| **Haftalik hisobot** | `weekly.sql` (`tg_weekly_targets`, `tg_users.last_weekly`), bot `weekly()` | Yakshanba 19:00 Toshkent (pg_cron `tg-weekly`, `0 14 * * 0`). Faqat ulangan va oxirgi 4 haftada mashq qilganlarga: testlar, aniqlik, ball (o'tgan hafta bilan), faol kunlar, seriya, haftalik o'rin. Tugmalar: Takrorlash, Mashq |
+
+- `_tg_task` endi `timeout_milliseconds := 120000` bilan chaqiradi (ko'p xabar yuborilganda 5 s yetmasdi).
+- Bot deploy: `texts.ts` ni fayl havolasi bilan yuborish mumkin; `index.ts` ni deploy vositasi "kalitga o'xshash" deb havola bilan qabul qilmaydi (unda faqat `Deno.env` bor) — matnini to'g'ridan-to'g'ri yuboring. Deploydan keyin `get_edge_function` bilan repodagi fayl bilan solishtiring.
