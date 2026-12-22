@@ -265,3 +265,11 @@ Universitet yakuniy nazorati shaklida (Moodle demo varianti asosida): 60 daqiqa,
 | AI | Edge Function `ai-check` (`supabase/functions/ai-check/index.ts`, Verify JWT o'chiq, foydalanuvchi `/auth/v1/user` bilan tekshiriladi) | Google Gemini, Secret `GEMINI_API_KEY`; modellar `GEMINI_MODEL` (standart `gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite`, biri ishlamasa keyingisi). Baho 0–20 (0.5 qadam), <30 so'z — ≤8. Javob: summary, parts, errors, corrected, tips (foydalanuvchi tilida) |
 | Banner | app.js `NY_BANNER`, `nyBanner()` | Bosh sahifadagi Yangi yil banneri → `#/exam`. O'chirish: `NY_BANNER = false`. Yopilgani `localStorage.mz_ny27` |
 - AI ulanishini tekshirish (sayt foydalanuvchisiz): `select public._ai_selftest('{"text":"…","topic":"…","lang":"uz"}');` → bir necha soniyadan keyin `select content from net._http_response where id = <qaytgan id>;`. Limitga kirmaydi, `writings` ga yozmaydi. Model band bo'lsa (503) bir marta qayta urinadi, keyin keyingi modelga o'tadi (2026-12-22 sinovida `gemini-3.8-flash` va `3.6-flash` band edi, `3.5-flash-lite` javob berdi).
+
+## O'sish (2026-12-22)
+| Nima | Qayerda | Qisqacha |
+|---|---|---|
+| Mehmon rejimi | app.js `tryPage`, `quickQuiz`, `guestPut/guestFlush`, `tryBox` | Kirish sahifasi tepasida «Ro'yxatdan o'tmasdan sinab ko'ring»: `#/try/q` (10 ta oson so'z, Menschen A1.1 L1–3), demo imtihon `#/exam/v/1`. Natija `localStorage.mz_guest`; ro'yxatdan o'tgach/kirgach `guestFlush()` bazaga yozadi, demo imtihonning Schreiben'i avtomatik AI tekshiruviga ketadi (`#/exam/r/<id>/auto`). `route()` da mehmonga faqat `try`, `quiz` (QZ.o.guest), `exam/v/1`, `exam/run`, `exam/r/g…` ochiq |
+| Birinchi test | `firstCard()` (bosh sahifa) | Hali test ishlamaganga «Birinchi testingiz — 1 daqiqa» → `#/try/q` (5 ta savol, sozlamasiz) |
+| Voronka | `growth.sql`: `admin_funnel(p_days)`; admin sahifasi `#grow` (`adminGrowth`) | Ro'yxatdan o'tgan / ≥1 test / 2+ kun / 5+ kun / haftalik faol, 21 kunlik grafik |
+| Eslatma | `admin_nudge_inactive(p_days, p_send)`, bot `comeback` matni (`texts.ts`) | Admin tugmasi: Telegram ulangan, 3 kundan beri test ishlamaganlarga bot xabari, «Imtihonga tayyorlanish» tugmasi bilan; har odamga 7 kunda 1 marta. Bot `flush`: `data.go` bo'lsa umumiy tugma (`TX[<kind>Btn]`) |

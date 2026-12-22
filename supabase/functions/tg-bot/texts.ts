@@ -54,6 +54,8 @@ export const TX: Record<string, Record<L, string>> = {
   wordEx: { uz: '\n\n💬 <i>{de}</i>\n{tr}', ru: '\n\n💬 <i>{de}</i>\n{tr}', en: '\n\n💬 <i>{de}</i>\n{tr}' },
   bWords: { uz: "📚 So'zlarni takrorlash", ru: '📚 Повторить слова', en: '📚 Review words' },
   report: { uz: "🚩 <b>{from}</b> savolda xato topdi:\n\n{q}\n\n💬 {note}", ru: '🚩 <b>{from}</b> сообщил(а) об ошибке в вопросе:\n\n{q}\n\n💬 {note}', en: '🚩 <b>{from}</b> reported a problem in a question:\n\n{q}\n\n💬 {note}' },
+  comeback: { uz: "👋 Salom, {u}! Anchadan beri ko'rinmayapsiz.\n\n🎓 Saytda yangi bo'lim ochildi — <b>Imtihonga tayyorgarlik</b>: universitet yakuniy nazorati shaklida 25 ta variant, Schreiben'ni esa AI tekshiradi.\n\nBugun 10 daqiqa ajrating — imtihonda o'zingizga rahmat aytasiz! 💪", ru: '👋 Привет, {u}! Давно вас не было.\n\n🎓 На сайте открыт новый раздел — <b>Подготовка к экзамену</b>: 25 вариантов в формате итогового контроля, а Schreiben проверяет AI.\n\nУделите сегодня 10 минут — на экзамене скажете себе спасибо! 💪', en: "👋 Hi {u}! We haven't seen you for a while.\n\n🎓 There's a new section on the site — <b>Exam preparation</b>: 25 versions in the final-exam format, and AI checks your Schreiben.\n\nSpend 10 minutes today — you'll thank yourself at the exam! 💪" },
+  comebackBtn: { uz: "🎓 Imtihonga tayyorlanish", ru: '🎓 Готовиться к экзамену', en: '🎓 Prepare for the exam' },
   bReports: { uz: "🚩 Xatolar ro'yxati", ru: '🚩 Список ошибок', en: '🚩 Reports list' },
   weekly: {
     uz: "📊 <b>Haftalik hisobot</b> · {u}\n\n📝 Testlar: <b>{tests}</b>\n✅ To'g'ri javoblar: <b>{c}/{q}</b>{acc}\n⭐ Ball: <b>{pts}</b>{diff}\n📅 Faol kunlar: <b>{days}/7</b>{time}{streak}{rank}\n\n{tip}",

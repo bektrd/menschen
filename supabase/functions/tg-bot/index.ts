@@ -141,6 +141,7 @@ async function flush() {
       else if (x.kind === 'friend_req' || x.kind === 'friend_ok') kb = [[{ text: TX.bFriends[l], web_app: { url: go('friends') } }]];
       else if (x.kind === 'invite') kb = [[{ text: TX.bJoin[l], web_app: { url: go('live/' + d.code) } }]];
       else if (x.kind === 'report') { kb = [[{ text: TX.bReports[l], web_app: { url: go('admin/reports') } }]]; d.note = d.note || '—'; d.q = String(d.q ?? d.item ?? '').slice(0, 300) }
+      else if (d.go) kb = [[{ text: (TX[x.kind + 'Btn'] ?? TX.open)[l], web_app: { url: go(String(d.go)) } }]];   // umumiy: data.go — ochiladigan sahifa
       if (!TX[x.kind]) continue;
       const r = await send(x.tg_id, tx(x.kind, l, d), kb);
       if (r.status === 403) await save({ id: x.tg_id }, { blocked: true });
