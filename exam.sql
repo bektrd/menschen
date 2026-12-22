@@ -147,3 +147,17 @@ $$;
 
 revoke all on function public.ai_quota(), public.writing_save(text, text, text, text, bigint), public.writing_claim(bigint), public.my_writings() from public, anon;
 grant execute on function public.ai_quota(), public.writing_save(text, text, text, text, bigint), public.writing_claim(bigint), public.my_writings() to authenticated;
+
+-- AI ulanishini tekshirish (faqat baza egasi): select public._ai_selftest('{"text":"...","topic":"...","lang":"uz"}');
+-- natija: select status_code, content from net._http_response order by id desc limit 1;
+create or replace function public._ai_selftest(p_body jsonb) returns bigint
+language plpgsql security definer set search_path = public as $$
+declare s text; rid bigint;
+begin
+  select decrypted_secret into s from vault.decrypted_secrets where name = 'notify_secret';
+  if s is null then raise exception 'no notify_secret'; end if;
+  select net.http_post(url := 'https://vgejkqblgeolqspevods.supabase.co/functions/v1/ai-check', body := p_body,
+    headers := jsonb_build_object('content-type', 'application/json', 'x-notify-secret', s), timeout_milliseconds := 90000) into rid;
+  return rid;
+end $$;
+revoke all on function public._ai_selftest(jsonb) from public, anon, authenticated;
