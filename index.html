@@ -349,7 +349,39 @@ img.mav{object-fit:cover;padding:0}.fr-acts{display:flex;gap:6px;flex-wrap:wrap;
 .dl-row.ok .dl-bar i{background:var(--ok)}.dl-row.ok .dl-n{color:var(--ok);font-weight:700}.dl-n{font-weight:600;font-size:.9rem}
 
 /* --- kun so'zi --- */
-.dl-wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin:14px 0}.dl-wrap>.card{margin:0}
+.dl-wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin:14px 0}.dl-wrap>.card{margin:0}.dl-wrap.one{grid-template-columns:1fr}
+/* 0 dan o'rganish */
+.ln-card{display:flex;align-items:center;gap:18px;border:1.5px solid var(--acc);background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 10%,var(--card)),var(--card))}
+.ln-ic{flex:none;width:72px;height:72px;border-radius:18px;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font:600 2.4rem 'Noto Serif',serif}
+.ln-ic.sm{width:48px;height:48px;font-size:1.3rem;border-radius:12px}
+.ln-mid{flex:1;min-width:0}.ln-mid h2{margin:0}.ln-mid p{margin:4px 0 8px}
+.ln-chips{display:flex;flex-wrap:wrap;gap:6px}.ln-chip{font:700 .78rem 'Plus Jakarta Sans',sans-serif;padding:4px 9px;border-radius:8px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);text-decoration:none}.ln-chip.ok{background:var(--ok,#2e9b5e);color:#fff}
+.ln-go{flex:none;white-space:nowrap}
+.ln-alpha{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}.ln-alpha>span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:2px}
+.ln-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ln-t{position:relative;display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;color:var(--ink);contain:paint}
+.ln-t:hover{border-color:var(--acc)}.ln-t.done{border-color:var(--ok,#2e9b5e)}
+.ln-n{flex:none;width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--acc);font:600 1.5rem 'Noto Serif',serif}
+.ln-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.ln-b b{padding-right:64px}.ln-b .bar{margin:4px 0 0}
+.ln-vb{position:absolute;top:10px;right:10px;background:var(--acc);color:#fff;font:700 .72rem 'Plus Jakarta Sans',sans-serif;padding:3px 8px;border-radius:999px}.ln-t.done .ln-vb{background:var(--ok,#2e9b5e)}
+.ln-k{margin:0;color:var(--acc);font-weight:700}
+.ln-vw{border-radius:12px;overflow:hidden;background:#000;aspect-ratio:16/9;position:relative}.ln-vw video{width:100%;height:100%;display:block}.ln-novid{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;color:#ccc}
+.ln-novid[hidden]{display:none}.ln-vw video[hidden]{display:none}
+.ln-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:10px}
+.ln-gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.ln-gg .card{margin:0}.ln-gt{margin:0 0 6px;color:var(--acc)}
+.ln-say{flex:none;border:0;background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:8px;width:32px;height:32px;padding:0;cursor:pointer;font-size:.95rem;margin-right:8px;vertical-align:middle}
+.ln-gg .gex li,.ln-det .gex li,.ln-snd li{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:2px 6px}.ln-gg .gex li .mute,.ln-det .gex li .mute,.ln-snd li .mute{flex-basis:100%;padding-left:40px}
+.ln-det summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;list-style:none}.ln-det summary::-webkit-details-marker{display:none}.ln-det[open] summary{margin-bottom:10px}
+.ln-wl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px 14px}.ln-wl li{display:flex;align-items:center;gap:6px}.ln-wl .e{width:1.4em;text-align:center}.ln-wl .mute{margin-left:auto;text-align:right;font-size:.88rem}
+.ln-pr{display:flex;flex-wrap:wrap;gap:8px}
+.ln-prog .ln-pl{display:flex;flex-wrap:wrap;gap:8px 20px}.ln-prog.done{border-color:var(--ok,#2e9b5e)}
+.ab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.ab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
+.ab b{font:600 1.5rem 'Noto Serif',serif;color:var(--acc)}.ab small{font-size:.8rem}.ab em{font-style:normal;font-size:.72rem;color:var(--mute);text-align:center;line-height:1.2}
+.ln-snd li b{min-width:64px;color:var(--acc)}
+.lq-o .pill.good{background:var(--ok,#2e9b5e);color:#fff;border-color:transparent}.lq-o .pill.bad{background:var(--bad);color:#fff;border-color:transparent}
+@media (max-width:560px){.ln-card{flex-wrap:wrap}.ln-ic{width:56px;height:56px;font-size:1.8rem}.ln-go{width:100%;text-align:center}.ln-alpha{flex-wrap:wrap}.ln-alpha .btn{width:100%;text-align:center}.ln-wl .mute{margin-left:0}}
+
 @media(max-width:760px){.dl-wrap{grid-template-columns:1fr}}
 .kw-w{font-family:'Noto Serif',serif;font-size:1.6rem;margin:8px 0 2px;line-height:1.25}.kw-tr{font-weight:600;margin-bottom:10px}
 .kw-ex{border-top:1px solid var(--line);padding-top:10px;font-size:.95rem}
@@ -434,7 +466,7 @@ a.pill{text-decoration:none;color:var(--ink)}a.pill.on{color:#fff}.rep-ul{margin
 <nav id="nav"></nav><main id="main"><div id="crumb"></div><div id="app"></div><footer id="foot"></footer></main>
 <div class="um-menu" id="umMenu" role="menu" hidden></div>
 <div id="loader" role="status" aria-live="polite"><div class="ld-card"><div class="ld-de" lang="de">Moment …</div><div class="ld-bar"><i></i></div><small id="ldTxt">Yuklanmoqda…</small><small id="ldSlow" class="ld-slow" hidden></small></div></div>
-<script src="bg.js?v=20261222b"></script>
-<script src="config.js?v=20261222b"></script><script src="vocab.js?v=20261222b"></script><script src="grammar.js?v=20261222b"></script><script src="saetze.js?v=20261222b"></script><script src="exam.js?v=20261222b"></script><script src="hoeren.js?v=20261222b"></script><script src="lesen.js?v=20261222b"></script>
+<script src="bg.js?v=20261224"></script>
+<script src="config.js?v=20261224"></script><script src="vocab.js?v=20261224"></script><script src="grammar.js?v=20261224"></script><script src="saetze.js?v=20261224"></script><script src="exam.js?v=20261224"></script><script src="learn.js?v=20261224"></script><script src="hoeren.js?v=20261224"></script><script src="lesen.js?v=20261224"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-<script src="app.js?v=20261222b"></script></body></html>
+<script src="app.js?v=20261224"></script></body></html>

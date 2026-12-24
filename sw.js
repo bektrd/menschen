@@ -4,7 +4,7 @@
    • audio/ (mp3)               — kesh (bir marta yuklanadi, keyin internetsiz ham eshitiladi);
    • boshqa fayllar (rasmlar)   — keshdan darhol, orqada yangilanadi.
    Supabase, Telegram, tarjimon va boshqa tashqi so'rovlarga tegilmaydi. SW o'zgarsa, VER ni oshiring. */
-const VER = 'mz-20261221e', CORE = 'core-' + VER, AUD = 'mz-audio', AUD_MAX = 1500;
+const VER = 'mz-20261224', CORE = 'core-' + VER, AUD = 'mz-audio', AUD_MAX = 1500;
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CORE).then(c => c.addAll(['./', 'manifest.json', 'assets/icon-192.png'])).catch(() => { }).then(() => self.skipWaiting()));
 });

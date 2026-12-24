@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:M;src:url(fonts/node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:M;src:url(fonts/node_modules/@fontsource/manrope/files/manrope-latin-ext-800-normal.woff2);font-weight:800;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:M;src:url(fonts/node_modules/@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2);font-weight:800;unicode-range:U+0400-04FF}
+@font-face{font-family:M;src:url(fonts/node_modules/@fontsource/manrope/files/manrope-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:M;src:url(fonts/node_modules/@fontsource/manrope/files/manrope-latin-ext-700-normal.woff2);font-weight:700;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:M;src:url(fonts/node_modules/@fontsource/manrope/files/manrope-cyrillic-700-normal.woff2);font-weight:700;unicode-range:U+0400-04FF}
+@font-face{font-family:M;src:url(fonts/node_modules/@fontsource/manrope/files/manrope-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:M;src:url(fonts/node_modules/@fontsource/manrope/files/manrope-latin-ext-500-normal.woff2);font-weight:500;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:M;src:url(fonts/node_modules/@fontsource/manrope/files/manrope-cyrillic-500-normal.woff2);font-weight:500;unicode-range:U+0400-04FF}
+@font-face{font-family:S;src:url(fonts/node_modules/@fontsource/noto-serif/files/noto-serif-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:S;src:url(fonts/node_modules/@fontsource/noto-serif/files/noto-serif-latin-ext-600-normal.woff2);font-weight:600;unicode-range:U+0100-024F}
+*{box-sizing:border-box;margin:0}
+html,body{width:1280px;height:720px;overflow:hidden}
+body{font-family:M,sans-serif;color:#1d1f27;background:#fbf6ef;position:relative}
+body:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#efe6da 1px,transparent 1px),linear-gradient(90deg,#efe6da 1px,transparent 1px);background-size:40px 40px;opacity:.55}
+body:after{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(#f6d9cf,transparent 70%);opacity:.7}
+.top{position:absolute;left:44px;top:34px;display:flex;align-items:center;gap:12px;z-index:2}
+.top img{width:44px;height:44px;border-radius:10px}.top b{font-weight:800;font-size:22px;letter-spacing:.5px}
+.chip{background:#1d1f27;color:#fff;font-weight:700;font-size:16px;padding:5px 12px;border-radius:999px}
+.wrap{position:absolute;inset:110px 60px 130px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:2;gap:18px}
+.k{font-weight:700;font-size:20px;color:#d4443c;text-transform:uppercase;letter-spacing:2px}
+h1{font-weight:800;font-size:74px;line-height:1.05}
+h1 .de,.rule .de{font-family:S;color:#d4443c}
+.sub{font-weight:500;font-size:26px;color:#6b6f7b}
+.rule{font-weight:800;font-size:54px}.rule small{display:block;font-weight:500;font-size:24px;color:#8a8e99;margin-top:6px}
+.boxes{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.bx{display:flex;flex-direction:column;align-items:center;gap:8px}
+.bx span{font-family:S;font-weight:600;font-size:52px;background:#fde7b0;border-radius:14px;padding:6px 18px;box-shadow:0 3px 0 #e8c97a}
+.bx.v span{background:#dbe7ff;color:#2f5fd0;box-shadow:0 3px 0 #9fb8f0;outline:3px solid #2f5fd0}
+.bx i{font-style:normal;font-weight:800;font-size:20px;color:#9aa0ab;width:38px;height:38px;border-radius:50%;border:2px solid #d6d9df;display:flex;align-items:center;justify-content:center;background:#fff}
+.bx.v i{color:#fff;background:#2f5fd0;border-color:#2f5fd0}
+.tr{font-weight:800;font-style:italic;font-size:30px}
+.note{font-weight:700;font-size:24px;color:#2f5fd0;background:#eaf0ff;border-radius:12px;padding:8px 18px}
+.emo{font-size:84px;line-height:1}
+.subt{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);max-width:1100px;background:rgba(20,21,28,.86);color:#fff;font-weight:700;font-size:26px;line-height:1.3;padding:10px 22px;border-radius:12px;text-align:center;z-index:3}
+.subt:empty{display:none}.subt .de{font-family:S;color:#ffd27a}
+.tbl{border-collapse:collapse;font-size:30px;margin-top:6px}.tbl td{padding:6px 22px;border-bottom:2px solid #efe6da;text-align:left}.tbl td:first-child{font-weight:700;color:#6b6f7b}.tbl td.de{font-family:S;font-weight:600}.tbl td.de b{color:#d4443c}
+.list{display:flex;flex-direction:column;gap:10px;font-size:32px;text-align:left}.list div{background:#fff;border:2px solid #efe6da;border-radius:14px;padding:8px 20px}.list .de{font-family:S;font-weight:600}.list .x{color:#8a8e99;font-weight:500;font-size:24px;margin-left:12px}
+.exw{display:flex;flex-direction:column;gap:14px;align-items:center}.exl{display:flex;align-items:center;gap:14px}.exl span{font-family:S;font-weight:600;font-size:50px;background:#fde7b0;border-radius:16px;padding:8px 24px;box-shadow:0 3px 0 #e8c97a;line-height:1.25}
+.exl i{font-style:normal;font-weight:800;font-size:20px;width:40px;height:40px;border-radius:50%;background:#1d1f27;color:#fff;display:flex;align-items:center;justify-content:center}.exl:nth-child(2) span{background:#dbe7ff;box-shadow:0 3px 0 #9fb8f0}
+.note.big{font-size:34px;padding:16px 30px;line-height:1.4}.note .de{font-family:S;color:#2f5fd0}
+.chips{display:flex;gap:12px;margin-top:10px}.chips span{background:#fff;border:2px solid #efe6da;border-radius:999px;padding:8px 18px;font-weight:700;font-size:22px}
+.tbl{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 0 #efe6da}.tbl th{font-weight:700;color:#8a8e99;font-size:.75em;padding:8px 22px;text-align:left;border-bottom:2px solid #efe6da;background:#fcf8f2}
+.tbl td.de b{color:#d4443c}.tbl td.c0{font-family:S;font-weight:600;color:#6b6f7b}
+.rule{max-width:1100px}
+</style></head><body>
+<div class="top"><img src="fonts/logo-s.png"><b>diePerspektive</b><span class="chip" id="chip"></span></div>
+<div class="wrap" id="w"></div>
+<div class="subt" id="st"></div>
+<script>
+window.show = s => {
+  document.getElementById('chip').textContent = s.chip || '';
+  document.getElementById('w').innerHTML = s.html || '';
+  document.getElementById('st').innerHTML = s.sub || '';
+  return document.fonts.ready.then(() => true);
+};
+</script></body></html>

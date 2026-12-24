@@ -210,7 +210,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 | **Gaplar (Sätze)** | `saetze.js`, `#/saetze` | 600 gap (24 dars × 25). Turlar: tde/fde/ord/gap/wr. Qator: `de [bo'shliq] {izoh} ¦ 3 xato variant ¦ uz ¦ ru ¦ en`. id `s<u>-<n>` — faqat oxiriga qo'shing. Tekshiruv: `tools/saetze/build_s.py` |
 | **Hören** | `hoeren.js`, `audio/h/*.mp3`, `#/hoeren` | 120 audio (A1.1/A1.2 × ⭐/⭐⭐/⭐⭐⭐ × 20), mc + so'z to'ldirish. Ovoz: Piper (thorsten M, kerstin F). Har audio Whisper bilan tekshirilgan. Yaratish: `tools/hoeren/build_h.py` (matn `a11_*.txt`, `a12_*.txt`) |
 | **So'z audiosi** | `audio/w/<id>.mp3` (`tools/build_w.py`) | Har so'z 5 tagacha variantda (thorsten/kerstin) yasaladi va Whisper eng to'g'ri tanigani olinadi. 🔊 tugmalarida `data-wid` bo'lsa mp3, bo'lmasa qurilma ovozi (`sayWord`, `speak`). Yangi so'z qo'shsangiz `build_w.py` ni qayta ishga tushiring |
-| **Kunlik vazifalar** | `daily.sql`, bosh sahifa `#daily` | Har kuni 3 ta vazifa (foydalanuvchi+kun bo'yicha doimiy), progress serverda `attempts` dan. `claim_daily()` → `attempts` ga `mode: 'bonus'` (30 + 5×seriya, ≤60 ball). Bonus qatorlar sayt statistikasiga kirmaydi (`ATT`, `ADM` filtrlaydi) |
+| **Kunlik vazifalar** | `daily.sql` | **2026-12-24 da saytdan olib tashlangan** (Bekzodning qarori). SQL funksiyalari bazada qolgan, eski `mode: 'bonus'` qatorlar statistikaga kirmaydi |
 | **Kun so'zi** | app.js `dayWord/dayExample/kwCard`, bot `word()` | Toshkent sanasidan FNV-hash bilan so'z + `saetze.js` dan misol. Bot 08:00 da (pg_cron `tg-word`, 03:00 UTC) audio bilan yuboradi (`tg_word_targets`). **Sayt va botdagi funksiyalar bir xil bo'lishi kerak** |
 | **Arena** | `live.sql` | `types` ga `saetze`, `artikel`, `hoeren` qo'shildi |
 | **Reyting** | `ball.sql` | Tablar: Umumiy, Wortschatz, Grammatik, Lesen, Sätze, Hören, Artikel, Arena. Bo'lim koeffitsiyenti: artikel 0.5, saetze 1.2, hoeren 1.4 (⭐⭐ ×1.3, ⭐⭐⭐ ×1.6) |
@@ -273,3 +273,30 @@ Universitet yakuniy nazorati shaklida (Moodle demo varianti asosida): 60 daqiqa,
 | Birinchi test | `firstCard()` (bosh sahifa) | Hali test ishlamaganga «Birinchi testingiz — 1 daqiqa» → `#/try/q` (5 ta savol, sozlamasiz) |
 | Voronka | `growth.sql`: `admin_funnel(p_days)`; admin sahifasi `#grow` (`adminGrowth`) | Ro'yxatdan o'tgan / ≥1 test / 2+ kun / 5+ kun / haftalik faol, 21 kunlik grafik |
 | Eslatma | `admin_nudge_inactive(p_days, p_send)`, bot `comeback` matni (`texts.ts`) | Admin tugmasi: Telegram ulangan, 3 kundan beri test ishlamaganlarga bot xabari, «Imtihonga tayyorlanish» tugmasi bilan; har odamga 7 kunda 1 marta. Bot `flush`: `data.go` bo'lsa umumiy tugma (`TX[<kind>Btn]`) |
+
+
+## Admin darajalari (levels.sql, 2026-12-24)
+Rollar: `user` · `admin` (🛡️ Admin, 1) · `super` (💎 Maxsus admin, 2) · `owner` (👑 Bosh admin, 3 — faqat **bektrd**, bazada bitta, `profiles_one_owner`).
+| Imkoniyat | Admin | Maxsus | Bosh |
+|---|---|---|---|
+| Foydalanuvchilar, profil, natijalarni ko'rish; yordam xabarlari; «Xato bormi?» | ✅ | ✅ | ✅ |
+| Oddiy foydalanuvchini bloklash (`admin_set_blocked`, faqat o'zidan past darajani) | ✅ | ✅ | ✅ |
+| Barcha suhbatlar, xabar o'chirish; parol, login, natija/akkaunt o'chirish; prefiks/belgi/premium; sayt sozlamalari; O'sish voronkasi | — | ✅ | ✅ |
+| Admin tayinlash/olish (`admin_set_role`) | — | ✅ | ✅ |
+| Maxsus admin tayinlash/olish | — | — | ✅ |
+| Telegram: bot orqali xabar (`tg_targets`, `tg_stats`, `tg_mark_blocked`), eslatma (`admin_nudge_inactive`); bot orqali parol tasdiqlash | — | — | ✅ (parol tasdiqlash: Maxsus ham) |
+- SQL: `_lvl(uid)`, `admin_level()`, `is_admin()` (= daraja ≥ 1), `_adm_over(uid)` (chaqiruvchi maqsaddan yuqorimi). Hech kim o'ziga teng yoki yuqori darajaga tegolmaydi.
+- Rolni faqat `admin_set_role` o'zgartiradi: `profiles_role_guard` triggeri to'g'ridan-to'g'ri jadval orqali rol o'zgarishini taqiqlaydi. `admin_update_profile` endi rolga tegmaydi.
+- Sayt: `ALV` (0–3), `lvlOf`, `roleTag` (rangli belgi), `RIGHTS` (admin paneldagi «Darajalar va huquqlar» jadvali) — **SQL bilan bir xil bo'lishi kerak**. Admin panelda «👥 Jamoa» kartochkasi.
+- Mock testlari: `/home/claude/work/mock5/sb.js` (`localStorage.mockRole = owner|super|admin`), `t_lv.py`.
+
+## 0 dan o'rganish (learn.js, 2026-12-24)
+| Nima | Qayerda | Qisqacha |
+|---|---|---|
+| Bosh sahifa | `learnCard()` | «Ä» kartochka, mavzu chiplari (Aa, 1▶…12▶), «Davom ettirish: N-mavzu» |
+| Yo'llar | `learnRoute` | `#/learn` (mavzular), `#/learn/0` (alifbo, `alphaPage`), `#/learn/<1–12>` (`learnLesson`). **Mehmonga ham ochiq** (mashqlar — ro'yxatdan keyin) |
+| Mavzu sahifasi | `learnLesson` | Video (UI tilida, `video/l<u>-<til>.mp4` + `.vtt`; til, tezlik 0.75–1.5×, CC tugmalari — `mz_vlang`, `mz_vrate`, `mz_vcc`), grammatika (`GRAMMAR['a1.1']`), lug'at (`VOCAB` u), misol gaplar (`SAETZE`), foydali iboralar (`LEARN.phrases`), mashqlar (so'zlar testi, gaplar testi, grammatika, kartochkalar, der·die·das), progress |
+| Progress | `lnState` | Mavzu o'tildi = video ≥80% ko'rilgan (`localStorage.mz_lv_<login>`) + so'zlarning yarmi o'zlashtirilgan + grammatika testi ≥ 80% |
+| Ma'lumot | `learn.js` | `phrases` (12×8, `"de|uz|ru|en"`), `alpha` (30 harf), `sounds` (12 birikma), `quiz` («Eshiting va toping», 16 ta) |
+| Audio | `audio/l/*.mp3`, `tools/learn/build_audio.py` | id: `p<u>-<n>` ibora, `g<u>-<k>-<j>` grammatika misoli, `a<k>`/`ae<k>` harf/misol, `s<k>`, `q<k>`. Piper variantlari + Whisper tanlovi. Iboralarni o'zgartirsangiz — `python3 tools/learn/build_audio.py p3-*` |
+| Video | `tools/learn/script.py` (ssenariy, 3 til), `make_videos.py`, `slide.html`, `cbuz.py`, `de_tts.py` | Slaydlar Playwright bilan, hikoya — Bekzodning ovozi klonlanadi (Chatterbox: uz — Abduqayum LoRA, ru/en — multilingual, MIT), nemischa — Piper. `--draft` — tez qoralama ovoz. Hikoyada `{so'z}` — nemis ovozi, `[[A|B]]` — A ko'rinadi, B o'qiladi |
