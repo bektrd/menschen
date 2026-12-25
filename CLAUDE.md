@@ -325,3 +325,13 @@ Rollar: `user` · `admin` (🛡️ Admin, 1) · `super` (💎 Maxsus admin, 2) �
 | Hero | `home()` `.hero` | «Willkommen zurück» + login + statistika (`#siteT` shu yerda). Eski `.hi`/`.htiles` ishlatilmaydi |
 | Banner | `learnCard()` `.lnb`, `learnHome()` `.ln-alpha.ill`, `.ln-t.ill.lt-<u>` | 0 dan o'rganish — g'isht rang + darvoza; mavzular — rangli kartochkalar rasm bilan |
 - Yangi bo'lim qo'shsangiz: `illus.js` ga `I.<k>` rasm, CSS ga `.bt-<k>{--bc:#…}` (oq matn kontrasti ≥4.5), `home()` da `bt('<k>', …)`.
+
+## 2-bosqich: bo'lim ichlari (2026-12-25)
+| Nima | Qayerda | Qisqacha |
+|---|---|---|
+| Bo'lim banneri | app.js `sHead(k, de, ttl, sub, side)` | Wortschatz, Grammatik (+ lektionlar), Lesen (+ lektionlar), Sätze, Hören, Der·Die·Das, Arena, Imtihon, Xatolar, Natijalar, Takrorlash sahifalari tepasida. Rang `.bt-<k>`, rasm `ILL[k]`. Banner ostidagi `.cards .hc` shu rangga bo'yaladi (`.sbn.bt-<k>~*{--bc}`) |
+| Natija sahifasi | `result()` `.rsh` | Foiz halqasi, 4 daraja (≥90 / ≥70 / ≥50 / <50: `rsT1–4`, `rsS1–4`, rasm `results / medal / sprout`). Test endigina tugagan bo'lsa (`FRESH` = saqlangan id) — ball sanog'i, halqa to'ladi, ≥80% da `confetti()` |
+| Test ichida | `quiz()` `answer` | To'g'ri — `fx-ok` (pop), xato — `fx-bad` (titrash); ketma-ket to'g'ri ≥3 — `#qzS` 🔥 N (`qzRun()`), har 5 tada `qzRun` matni. Sätze/Hören/Artikel tugmalari `.right/.wrong/.ok-b/.bad-b` ham shu animatsiyani oladi |
+| Bo'sh holat | `emptyBox(k, txt, href, btn)` | Hozir Xatolar sahifasida |
+| Seriya olovi | `streakHtml()` `.stk-fire.lit` | Bugun hisoblanganda olov yonib turadi |
+- Yangi rasmlar: `medal`, `sprout`, `review` (`illus.js`).

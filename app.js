@@ -110,6 +110,11 @@ const T = {
   gExamples: "Misollar|Примеры|Examples", gExercises: "Mashqlar|Упражнения|Exercises",
   gMC: "A · To'g'ri variantni tanlang|A · Выберите правильный вариант|A · Choose the correct option",
   secH: "Bo'limlar|Разделы|Sections",
+  rsT4: "Ajoyib natija!|Великолепный результат!|Excellent result!", rsS4: "Deyarli hammasi to'g'ri. Shunday davom eting!|Почти всё верно. Так держать!|Almost everything is right. Keep it up!",
+  rsT3: "Juda yaxshi!|Очень хорошо!|Very good!", rsS3: "Oz qoldi — xatolarni ko'rib chiqing va yana urinib ko'ring.|Совсем немного — посмотрите ошибки и попробуйте ещё.|Almost there — check your mistakes and try again.",
+  rsT2: "Yaxshi boshlanish!|Хорошее начало!|Good start!", rsS2: "Xatolarni takrorlang — keyingi safar natija oshadi.|Повторите ошибки — в следующий раз будет лучше.|Review your mistakes — next time you'll score higher.",
+  rsT1: "Hech gap emas!|Ничего страшного!|No worries!", rsS1: "Xatolar — o'rganishning bir qismi. Ularni birga takrorlaymiz!|Ошибки — часть учёбы. Давайте их повторим!|Mistakes are part of learning. Let's review them together!",
+  rsOk: "{n}/{m} to'g'ri|Верно: {n}/{m}|{n}/{m} correct", qzRun: "{n} ta ketma-ket to'g'ri!|{n} подряд верно!|{n} in a row!",
   gTblL: "Jadval (yonga suring)|Таблица (листайте вбок)|Table (scroll sideways)",
   umHint: "Klaviaturada umlaut yo'qmi? Tugmani bosing yoki ä → ae, ö → oe, ü → ue, ß → ss deb yozing — javob baribir to'g'ri hisoblanadi.|Нет умлаутов на клавиатуре? Нажмите кнопку или пишите ä → ae, ö → oe, ü → ue, ß → ss — ответ всё равно засчитается.|No umlaut keys? Tap a button or type ä → ae, ö → oe, ü → ue, ß → ss — your answer still counts.",
   gRound: "🔄 {n}-urinish. Bu mavzuda {b} ta savol bor: har safar boshqa savollar chiqadi.|🔄 Попытка {n}. В теме {b} вопросов: каждый раз новые.|🔄 Attempt {n}. This topic has {b} questions: you get new ones each time.",
@@ -460,7 +465,7 @@ const wdn = () => t('wdays').split(',');
 function streakHtml() {
   const a = ACTV; if (!a) return '<div id="stk"></div>';
   const m = Math.min(5, Math.floor((a.today_sec || 0) / 60)), done = a.today_sec >= 300, wd = wdn(), today = (new Date().getDay() + 6) % 7;
-  return `<div class="card stk" id="stk"><div class="stk-main"><span class="stk-fire${a.streak ? ' on' : ''}" aria-hidden="true">🔥</span><div><b class="stk-n">${a.streak}</b> <span>${t('stkDays')}</span>
+  return `<div class="card stk" id="stk"><div class="stk-main"><span class="stk-fire${a.streak ? ' on' : ''}${done ? ' lit' : ''}" aria-hidden="true">🔥</span><div><b class="stk-n">${a.streak}</b> <span>${t('stkDays')}</span>
     <div class="stk-today">${done ? `<span class="ok">${t('stkDone')}</span>` : `<span>${t('stkToday', { m })}</span><div class="bar"><i style="width:${m * 20}%"></i></div>`}</div></div></div>
   <div class="stk-week">${(a.week || []).map((on, i) => `<span class="wd${on ? ' on' : ''}${i == today ? ' td' : ''}"><i>${on ? '✓' : ''}</i>${wd[i]}</span>`).join('')}</div>
   <div class="stk-x"><span>🏅 ${t('stkBest')}: <b>${a.best}</b> ${t('stkD')}</span>${done ? '' : `<small class="mute">${t('stkHint')}</small>`}</div></div>`;
@@ -692,6 +697,20 @@ function authView(reg) {
   };
 }
 const bt = (k, de, ttl, sub, href, extra = '') => `<a class="bt ill bt-${k}" href="${href}"><span class="bt-tx"><b class="bt-de" lang="de">${de}</b><span class="bt-t">${ttl}</span><small class="bt-s">${sub}</small>${extra}</span><span class="bt-il" aria-hidden="true">${(window.ILL || {})[k] || ''}</span></a>`;
+// Bo'lim sahifasi banneri: rangi va rasmi bosh sahifadagi kartochka bilan bir xil (k = ILL kaliti, CSS .bt-<k>)
+const sHead = (k, de, ttl, sub = '', side = '') => `<section class="sbn ill bt-${k}"><div class="sbn-tx"><small lang="de">${de}</small><h1>${ttl}</h1>${sub ? `<p>${sub}</p>` : ''}${side ? `<div class="sbn-st">${side}</div>` : ''}</div><span class="sbn-il" aria-hidden="true">${(window.ILL || {})[k] || ''}</span></section>`;
+// Bo'sh holat: rasm + matn + bitta tugma
+const emptyBox = (k, txt, href, btn) => `<div class="card empty ill"><span class="empty-il" aria-hidden="true">${(window.ILL || {})[k] || ''}</span><p>${txt}</p>${href ? `<a class="btn" href="${href}">${btn}</a>` : ''}</div>`;
+// Konfetti (faqat yaxshi natijada, bir marta)
+function confetti(n = 70) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = document.createElement('div'); box.className = 'cft'; box.setAttribute('aria-hidden', 'true');
+  const cs = ['#f2c230', '#d4443c', '#2f6fd6', '#2e9b5e', '#ff8a7a', '#8fd3ff', '#ffffff'];
+  for (let i = 0; i < n; i++) { const s = document.createElement('i'); const x = Math.random() * 100, dx = (Math.random() - .5) * 40, r = Math.random() * 720 - 360, d = 1.6 + Math.random() * 1.4;
+    s.style.cssText = `left:${x}vw;background:${cs[i % cs.length]};--dx:${dx}vw;--r:${r}deg;animation-duration:${d}s;animation-delay:${Math.random() * .35}s;${i % 3 ? '' : 'border-radius:50%;'}`; box.appendChild(s) }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 3600);
+}
+let FRESH = null;   // hozirgina saqlangan natija id si — natija sahifasi shunda animatsiya bilan ochiladi
 // Telefonda (hover yo'q) rasmli kartochka ekranga chiqqanda animatsiya bir marta o'ynaydi
 const ILLIO = ('IntersectionObserver' in window && matchMedia('(hover: none)').matches) ? new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; ILLIO.unobserve(el); el.classList.add('play'); setTimeout(() => el.classList.remove('play'), 2600) }), { threshold: .6 }) : null;
 if (ILLIO) new MutationObserver(() => document.querySelectorAll('#app .ill:not([data-io])').forEach(el => { el.dataset.io = 1; ILLIO.observe(el) })).observe(app, { childList: true });
@@ -813,7 +832,7 @@ function reviewPage() {
   const box = [1, 2, 3, 4, 5, 6].map(b => ids.filter(id => st[id].b == b).length), mx = Math.max(1, ...box);
   const nx = Object.values(st).filter(x => x.b > 0 && srsDueAt(x) > Date.now()).map(srsDueAt).sort((a, b) => a - b)[0];
   const RP = (txt, on, k, v) => `<button type="button" class="pill${on ? ' on' : ''}" data-rk="${k}" data-v="${v}">${txt}</button>`;
-  app.innerHTML = `<h1>🔁 ${t('srsT')}</h1><p class="mute">${t('srsSub')}</p>
+  app.innerHTML = `${sHead('review', 'Wiederholen', t('srsT'), t('srsSub'))}
   <div class="card"><h2>${t('srsBoxes')}</h2><div class="srs-boxes">${box.map((n, i) => `<div class="srs-b"><div class="srs-bar">${n ? `<i style="height:${Math.max(4, Math.round(100 * n / mx))}%"></i>` : ''}</div><b>${n}</b><small>${i == 5 ? '★' : '#' + (i + 1)}<br>${SRS_D[i + 1]}${t('srsD')}</small></div>`).join('')}</div>
   <p class="mute" style="font-size:.88rem;margin:8px 0 0">${t('srsHow')}</p></div>
   <div class="card">${due.length ? `<h2>${t('srsDue', { n: due.length })}</h2>
@@ -1029,7 +1048,7 @@ function quiz() {
   // QZ.rv — oldingi (javob berilgan) savolni ko'rish rejimi: javoblar o'zgarmaydi, faqat ko'rsatiladi
   const rv = QZ.rv != null && QZ.res[QZ.rv] ? QZ.rv : null; if (rv == null) QZ.rv = null;
   const qi = rv ?? QZ.i, q = QZ.qs[qi], o = QZ.o, to = q.dir.split('-')[1], g = q.dir == 'g', r0 = rv != null ? QZ.res[rv] : null;
-  app.innerHTML = `<div class="card" style="text-align:center"><div class="mute row" style="justify-content:space-between"><span>${qi + 1} / ${QZ.qs.length}${r0 ? ` · <b>${t('qzReview')}</b>` : ''}</span><span id="qzT">⏱ ${mmss(Math.round((QZ.ms || 0) / 1000))}</span></div><div class="bar"><i style="width:${QZ.i / QZ.qs.length * 100}%"></i></div>
+  app.innerHTML = `<div class="card" style="text-align:center"><div class="mute row" style="justify-content:space-between"><span>${qi + 1} / ${QZ.qs.length}${r0 ? ` · <b>${t('qzReview')}</b>` : ''}</span>${(n => `<span id="qzS" class="qz-st"${!r0 && n >= 3 ? '' : ' hidden'}>🔥 ${n}</span>`)(qzRun())}<span id="qzT">⏱ ${mmss(Math.round((QZ.ms || 0) / 1000))}</span></div><div class="bar"><i style="width:${QZ.i / QZ.qs.length * 100}%"></i></div>
   <div style="font-size:3rem;margin-top:14px">${q.emoji}</div><div class="${g ? 'qg' : ''}" style="font-size:${g ? '1.35rem' : '1.6rem'};margin:8px 0 18px" lang="${g ? 'de' : ''}">${g ? esc(q.q).replace('___', '<span class="gap">___</span>') : q.dir.startsWith('de-') ? artHtml(q.q) + ` <button type="button" class="say"${typeof q.id == 'number' ? ` data-wid="${q.id}"` : ''} data-sayw="${esc(String(q.q).split(/,| \/ /)[0])}" aria-label="🔊">🔊</button>` : esc(q.q)}</div><div class="mute">${g ? t('gHint') : to == 'de' ? t('findDe') : t('findTr')}</div>
   ${q.opts ? `<div class="opts" id="opts">${q.opts.map(x => `<button class="alt">${to == 'de' ? artHtml(x) : esc(x)}</button>`).join('')}</div>` : `<form id="tf"><input type="text" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false"${to == 'de' ? ' lang="de"' : ''} placeholder="${t('typePh')}"><button>${t('check')}</button></form>${to == 'de' ? umBar() : ''}`}
   <p id="fb" style="min-height:2em;font-size:1.1rem"></p><div class="row qz-nav" style="justify-content:center">${qi > 0 ? `<button type="button" class="alt" id="prevQ">${t('qzPrev')}</button>` : ''}<button id="next" style="display:none">${t('next')}</button></div></div>`;
@@ -1047,7 +1066,11 @@ function quiz() {
     if (QZ.done) return; QZ.done = true; hap(ok ? 'ok' : 'bad'); QZ.res.push(q.dir == 'g' ? { id: q.id, d: 'g', g, ok, q: q.q, a: q.a } : { id: q.id, d: q.dir, g, ok, ...(q.opts ? {} : { t: 1 }) });
     if (q.opts) document.querySelectorAll('#opts button').forEach(b => { b.disabled = true; if (b.textContent == q.a) { b.style.background = 'var(--ok-fill)'; b.style.color = '#fff' } });
     if (btn && !ok) { btn.style.background = 'var(--bad-fill)'; btn.style.color = '#fff' }
-    $('#fb').className = ok ? 'ok' : 'bad'; $('#fb').textContent = ok ? t('right') : t('wrongA') + q.a; qzRep(q, g);
+    (btn || $('#ti'))?.classList.add(ok ? 'fx-ok' : 'fx-bad');
+    $('#fb').className = ok ? 'ok' : 'bad'; $('#fb').textContent = ok ? t('right') : t('wrongA') + q.a;
+    const run = qzRun(), sEl = $('#qzS'); if (sEl) { sEl.hidden = run < 3; sEl.textContent = '🔥 ' + run; sEl.classList.remove('bump'); void sEl.offsetWidth; if (run >= 3) sEl.classList.add('bump') }
+    if (ok && run >= 5 && run % 5 == 0) $('#fb').insertAdjacentHTML('beforeend', ` <span class="qz-run">🔥 ${t('qzRun', { n: run })}</span>`);
+    qzRep(q, g);
     if ($('#ti')) $('#ti').disabled = true; $('#next').style.display = 'inline-block'; $('#next').focus();
   };
   if (q.opts) document.querySelectorAll('#opts button').forEach(b => b.onclick = () => answer(b.textContent, b.textContent == q.a, b));
@@ -1055,6 +1078,7 @@ function quiz() {
   $('#next').onclick = next;
 }
 // yozma javob: so'z to'g'ri, faqat artikl xato yoki tushib qolgan bo'lsa — alohida aytamiz (javob baribir xato hisoblanadi)
+const qzRun = () => { let n = 0; for (let i = (QZ?.res || []).length - 1; i >= 0 && QZ.res[i].ok; i--) n++; return n };
 function artFb(q, g) {
   const gm = norm(g).match(/^(der|die|das|den|dem|des) (.+)$/), gn = gm ? gm[2] : norm(g);
   for (const a of q.acc) { const m = norm(a).match(/^(der|die|das) (.+)$/); if (!m || m[2] != gn) continue;
@@ -1072,31 +1096,42 @@ async function next() {
   const o = QZ.o, a = o.kind == 'review' ? { units: '🔁 ' + t('srsT') + ' · ' + QZ.res.length, mode: o.mode, direction: o.lang + ':' + o.dir } : o.kind == 'grammar' ? { units: `${BMAP[o.book].level} · L${o.u}`, mode: 'grammar', direction: o.book } : o.kind == 'lesen' ? { units: `${lbName(o.book)} · L${o.u}`, mode: 'lesen', direction: o.book } : { units: bookTag(o.book) + ': ' + [...o.units].sort((x, y) => x - y).join(','), mode: o.mode, direction: o.lang + ':' + o.dir };
   Object.assign(a, { total: QZ.res.length, correct: QZ.res.filter(r => r.ok).length, answers: QZ.res, duration: Math.round((QZ.ms || 0) / 1000) });
   if (o.guest && !ME) { a.id = 'g' + Date.now(); a.created = new Date().toISOString(); guestPut('q', a); QZ = null; location.hash = '#/try/r'; return }
-  QZ = null; try { const s = await withBusy(DB.save(a)); Object.keys(LBC).forEach(k => delete LBC[k]); location.hash = '#/result/' + s.id } catch (e) { $('#fb').textContent = t('saveErr') + e.message }
+  QZ = null; try { const s = await withBusy(DB.save(a)); Object.keys(LBC).forEach(k => delete LBC[k]); FRESH = String(s.id); location.hash = '#/result/' + s.id } catch (e) { $('#fb').textContent = t('saveErr') + e.message }
 }
 function result(id) {
   const a = [...ATT, ...(ADM?.attempts || [])].find(x => String(x.id) == id); if (!a) return location.hash = '#/';
   const row = (x, c) => { if (x.d == 'g' || x.q != null) return `<tr><td lang="de">${esc(x.q)}</td>${c ? `<td class="bad">${esc(x.g) || '—'}</td>` : ''}<td class="${c ? 'ok' : ''}">${esc(x.a)}</td></tr>`; const w = WMAP[x.id] || LWMAP[x.id] || {}, [f, to] = (x.d || 'uz-de').split('-'); return `<tr><td>${w.e || ''} ${esc(w[f])}</td>${c ? `<td class="bad">${esc(x.g) || '—'}</td>` : ''}<td class="${c ? 'ok' : ''}">${esc(w[to])}</td></tr>` };
   const gm = a.mode == 'grammar' && (a.units || '').match(/L(\d+)/), lm = a.mode == 'lesen' && (a.units || '').match(/L(\d+)$/), xm = ['artikel', 'saetze', 'hoeren'].includes(a.mode), again = gm ? `#/grammar/${a.direction}/${gm[1]}` : lm ? `#/lesen/${a.direction}/${lm[1]}` : xm ? '#/' + a.mode : (a.units || '').startsWith('🔁') ? '#/review' : (bk => bk ? '#/vocab/' + bk.id : '#/vocab')(BOOKS.find(b => (a.units || '').startsWith(bookTag(b.id) + ':')));
   const wr = a.answers.filter(x => !x.ok), rt = a.answers.filter(x => x.ok);
-  app.innerHTML = `<h1>${t('result')}: ${a.correct} / ${a.total} (${pct(a)}%)${a.points != null ? ` <span class="ptag">⭐ ${t('ptsPlus', { n: fmtN(a.points) })}</span>` : ''}</h1><p><a class="btn" href="${again}">${t('newTest')}</a> ${wr.length && !gm && !lm && !xm ? `<a class="btn alt" href="#/mistakes">${t('reviewM')}</a>` : ''}</p>
+  const p = pct(a), tr = p >= 90 ? 4 : p >= 70 ? 3 : p >= 50 ? 2 : 1, fresh = FRESH == String(id); FRESH = null;
+  const il = (window.ILL || {})[tr == 4 ? 'results' : tr == 3 ? 'medal' : 'sprout'] || '', de = ['', 'Weiter so!', 'Gut gemacht!', 'Sehr gut!', 'Super gemacht!'][tr];
+  app.innerHTML = `<section class="rsh ill rs-${tr}${fresh ? ' play' : ''}"><div class="rs-ring" style="--p:${fresh ? 0 : p}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" class="rs-bg"/><circle cx="50" cy="50" r="42" class="rs-fg" pathLength="100"/></svg><div class="rs-v"><b id="rsN">${fresh ? 0 : p}</b><small>%</small></div></div>
+  <div class="rs-tx"><small lang="de">${de}</small><h1>${t('rsT' + tr)}</h1><p>${t('rsS' + tr)}</p><div class="rs-chips"><span>✔ ${t('rsOk', { n: a.correct, m: a.total })}</span>${a.duration ? `<span>⏱ ${mmss(a.duration)}</span>` : ''}${a.points != null ? `<span class="rs-pt">⭐ ${t('ptsPlus', { n: fmtN(a.points) })}</span>` : ''}</div>
+  <div class="rs-btns"><a class="btn" href="${again}">${t('newTest')}</a>${wr.length && !gm && !lm && !xm ? `<a class="btn alt" href="#/mistakes">${t('reviewM')}</a>` : ''}</div></div><span class="rs-il" aria-hidden="true">${il}</span></section>
   ${wr.length ? `<div class="card"><h2 class="bad">${t('mistakes')} (${wr.length})</h2><div class="tw"><table><tr><th>${t('qCol')}</th><th>${t('yourA')}</th><th>${t('corrA')}</th></tr>${wr.map(x => row(x, 1)).join('')}</table></div></div>` : `<div class="card">${t('allRight')}</div>`}
   ${rt.length ? `<div class="card"><h2 class="ok">${t('correctA')} (${rt.length})</h2><div class="tw"><table>${rt.map(x => row(x, 0)).join('')}</table></div></div>` : ''}`;
+  if (fresh) {   // ball sanog'i va halqa to'lishi; yaxshi natijada konfetti
+    const ring = $('.rs-ring'), num = $('#rsN'), t0 = performance.now(), D = 1100;
+    requestAnimationFrame(() => requestAnimationFrame(() => ring && ring.style.setProperty('--p', p)));
+    const step = now => { const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3); if (num) num.textContent = Math.round(p * e); if (k < 1) requestAnimationFrame(step) };
+    requestAnimationFrame(step); if (p >= 80) { setTimeout(() => confetti(p >= 95 ? 110 : 70), 500); hap('ok') }
+    setTimeout(() => $('.rsh')?.classList.remove('play'), 2800);
+  }
 }
 function mistakes() {
   const ids = new Set(mistakeIds()), parts = BOOKS.filter(b => !b.soon).map(b => {
     const ws = bookWords(b.id).filter(w => ids.has(w.id)).sort((x, y) => x.u - y.u); if (!ws.length) return '';
     return `<div class="card"><h2>${bookName(b.id)}</h2><div class="tw"><table>${ws.map(w => `<tr><td>L${w.u}</td><td>${w.e} ${esc(w.de)}</td><td>${esc(w[LANG])}</td></tr>`).join('')}</table></div><p><a class="btn" href="#/vocab/${b.id}/m">${t('practiceOnly')}</a></p></div>`;
   }).join('');
-  app.innerHTML = `<h1>${t('mistCard')}</h1>` + (parts || `<div class="card">${t('noMist')}</div>`);
+  app.innerHTML = sHead('fehler', 'Fehler', t('mistCard'), parts ? t('mistSub', { n: ids.size }) : '') + (parts || emptyBox('results', t('noMist'), '#/vocab', t('start')));
 }
 function results() {
-  app.innerHTML = `<h1>${t('results')}</h1>${BOOKS.filter(b => !b.soon).map(b => `<div class="card"><h2>${bookName(b.id)} — ${t('unitProg')}</h2><div class="tw"><table>${UHf()}${unitRows(mine(), b.id)}</table></div></div>`).join('')}
+  app.innerHTML = `${sHead('results', 'Ergebnisse', t('results'), t('nTests', { n: mine().length }))}${BOOKS.filter(b => !b.soon).map(b => `<div class="card"><h2>${bookName(b.id)} — ${t('unitProg')}</h2><div class="tw"><table>${UHf()}${unitRows(mine(), b.id)}</table></div></div>`).join('')}
   ${mine().length ? `<div class="card"><h2>${t('recent')}</h2><div class="tw"><table><tr><th>${t('hDate')}</th><th>${t('hType')}</th><th>${t('hRes')}</th><th></th></tr>${histRows(mine())}</table></div></div>` : ''}`;
 }
 function books() {
   const s = stats(mine());
-  app.innerHTML = `<h1>Wortschatz</h1><p class="mute">${t('booksSub')}</p><div class="cards">${BOOKS.map(b => {
+  app.innerHTML = `${sHead('vocab', 'Wortschatz', t('vocab'), t('booksSub'))}<div class="cards">${BOOKS.map(b => {
     const ws = bookWords(b.id), us = unitsOf(b.id), m = ws.filter(w => { const r = s[w.id]; return r && r.r >= 2 && r.r > r.w }).length, pc = ws.length ? Math.round(100 * m / ws.length) : 0;
     const range = us.length ? t('lessonsN', { a: us[0], b: us[us.length - 1], w: ws.length }) : '';
     return b.soon ? `<div class="hc soon" aria-disabled="true"><span class="tag" style="position:absolute;top:14px;right:16px">${t('soon')}</span><div class="de" lang="de">${esc(b.name)} ${esc(b.level)}</div><b>Wortschatz</b><span class="mute">${t('soon')}</span></div>`
@@ -1117,7 +1152,7 @@ function gramCard() {
   return bt('grammar', 'Grammatik', t('grammar'), t('grammarSub', { b: bookName(b.id), n }), '#/grammar', `<div class="bar" style="margin-top:8px"><i style="width:${Math.round(100 * p / m)}%"></i></div><small class="mute">${t('gPassed', { n: p, m })}</small>`);
 }
 function grammarBooks() {
-  app.innerHTML = `<h1>Grammatik</h1><p class="mute">${t('booksSub')}</p><div class="cards">${BOOKS.map(b => {
+  app.innerHTML = `${sHead('grammar', 'Grammatik', t('grammar'), t('booksSub'))}<div class="cards">${BOOKS.map(b => {
     const ls = gLessons(b.id);
     if (b.soon || !ls.length) return `<div class="hc soon" aria-disabled="true"><span class="tag" style="position:absolute;top:14px;right:16px">${t('soon')}</span><div class="de" lang="de">${esc(b.name)} ${esc(b.level)}</div><b>Grammatik</b><span class="mute">${t('soon')}</span></div>`;
     const p = gPassed(mine(), b.id);
@@ -1125,7 +1160,7 @@ function grammarBooks() {
   }).join('')}</div>`;
 }
 function grammarLessons(b) {
-  app.innerHTML = `<h1>${bookName(b)} · Grammatik</h1><p class="mute">${t('gLessonsSub')}</p><div class="cards">${gLessons(b).map(l => {
+  app.innerHTML = `${sHead('grammar', 'Grammatik', esc(bookName(b)), t('gLessonsSub'))}<div class="cards">${gLessons(b).map(l => {
     const best = gBestOf(mine(), b, l.u);
     return `<a class="hc" href="#/grammar/${b}/${l.u}"><span class="arr" aria-hidden="true">→</span><div class="de" lang="de">Lektion ${l.u}</div><b lang="de">${esc(l.name)}</b><span class="mute">${l.points.map(p => lx(p.t)).join(' · ')}</span>
     ${best == null ? `<small class="mute" style="margin-top:8px">${t('gNot')}</small>` : `<div class="bar" style="margin-top:8px"><i style="width:${best}%"></i></div><small class="${best >= 80 ? 'ok' : 'mute'}">${t('gBest', { p: best })}</small>`}</a>`;
@@ -1233,7 +1268,7 @@ function lesenCard() {
   return bt('lesen', 'Lesen', t('lesen'), t('lesenSub', { b: lbName(b.id), n: ls.length }), '#/lesen', `<div class="bar" style="margin-top:8px"><i style="width:${Math.round(100 * done / ls.length)}%"></i></div><small class="mute">${t('gPassed', { n: done, m: ls.length })}</small>`);
 }
 function lesenBooks() {
-  app.innerHTML = `<h1>Lesen</h1><p class="mute">${t('booksSub')}</p><div class="cards">${LB.map(b => {
+  app.innerHTML = `${sHead('lesen', 'Lesen', t('lesen'), t('booksSub'))}<div class="cards">${LB.map(b => {
     const ls = LLS(b.id);
     if (b.soon || !ls.length) return `<div class="hc soon" aria-disabled="true"><span class="tag" style="position:absolute;top:14px;right:16px">${t('soon')}</span><div class="de" lang="de">${esc(b.name)} ${esc(b.level)}</div><b>Lesen</b><span class="mute">${t('soonSub')}</span></div>`;
     const done = ls.filter(l => (lBest(mine(), b.id, l.u) ?? 0) >= 80).length;
@@ -1241,7 +1276,7 @@ function lesenBooks() {
   }).join('')}</div>`;
 }
 function lesenLessons(b) {
-  app.innerHTML = `<h1>${lbName(b)} · Lesen</h1><p class="mute">${t('lLessonsSub')}</p><div class="cards">${LLS(b).map(l => {
+  app.innerHTML = `${sHead('lesen', 'Lesen', esc(lbName(b)), t('lLessonsSub'))}<div class="cards">${LLS(b).map(l => {
     const best = lBest(mine(), b, l.u), first = l.text.split(/[.!?]/)[0];
     return `<a class="hc" href="#/lesen/${b}/${l.u}"><span class="arr" aria-hidden="true">→</span><div class="de" lang="de">Lektion ${l.u}</div><b lang="de">${esc(l.title)}</b><span class="mute" lang="de">„${esc(cut(first, 60))}…“ · ${l.words.length} ${t('wordsN')}</span>
     ${best == null ? `<small class="mute" style="margin-top:8px">${t('gNot')}</small>` : `<div class="bar" style="margin-top:8px"><i style="width:${best}%"></i></div><small class="${best >= 80 ? 'ok' : 'mute'}">${t('gBest', { p: best })}</small>`}</a>`;
@@ -1317,7 +1352,7 @@ const ltx = x => x == null ? '' : typeof x == 'string' ? x : (x[LANG] || x.uz ||
 const liveErr = e => { const m = String(e?.message || e || ''); if (/live_|function .*live|schema cache/.test(m) && /not find|does not exist|schema cache/i.test(m)) { LIVEOK = false; return t('e_noLive') } const k = (m.match(/live_[a-z0-9_]+/) || [])[0]; return k && T['e_' + k] ? t('e_' + k) : errMsg(e) };
 function liveHome() {
   if (!SB) return app.innerHTML = `<div class="card">${t('localOnly')}</div>`;
-  app.innerHTML = `<h1>🎮 Arena <span class="mute" style="font-weight:500">· Live battle</span></h1><p class="mute">${t('liveIntro')}</p>
+  app.innerHTML = `${sHead('arena', 'Live battle', 'Arena', t('liveIntro'))}
   <p><button type="button" id="lvNew" class="big">🎮 ${t('liveNew')}</button></p>
   <div class="card lv-join"><div><h2 style="margin:0">🔑 ${t('liveJoinT')}</h2><p class="mute" style="margin:4px 0 0;font-size:.9rem">${t('liveJoinSub')}</p></div>
   <form id="lvJ" class="row" style="gap:8px;flex-wrap:nowrap"><input type="text" id="lvCode" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="123456" class="lv-code-in"><button>${t('liveJoin')}</button></form><p id="lvE" class="bad" style="grid-column:1/-1;margin:0;min-height:1em"></p></div>
@@ -1940,7 +1975,7 @@ function artikelHome() {
   const o = ARTS(), P2 = (k, v, l) => `<button type="button" class="pill${o[k] == v ? ' on' : ''}" data-ao="${k}" data-v="${v}">${l}</button>`;
   const M = (m, ico, l, d) => `<button type="button" class="qt${o.mode == m ? ' on' : ''}" data-ao="mode" data-v="${m}"><b>${ico} ${l}</b><small>${d}</small>${artBest(m) ? `<small class="mute">🏆 ${t('artBest')}: ${artBest(m)}</small>` : ''}</button>`;
   const n = artWords(o.lv).length;
-  app.innerHTML = `<h1>🎯 Der · Die · Das</h1><p class="mute">${t('artSubL')}</p>
+  app.innerHTML = `${sHead('artikel', 'Der · Die · Das', t('artGame'), t('artSubL'))}
   <div class="card art-legend"><span class="a-der">der</span> ${t('artM')} · <span class="a-die">die</span> ${t('artF')} · <span class="a-das">das</span> ${t('artN')}</div>
   <div class="card"><h2>${t('artLv')}</h2><div class="row">${P2('lv', '', t('all'))}${BOOKS.filter(b => !b.soon).map(b => P2('lv', b.id, bookName(b.id))).join('')}</div>
   <h2>${t('artMode')}</h2><div class="qtg">${M('blitz', '⏱', t('artBlitz'), t('artBlitzD'))}${M('lives', '❤️', t('artLives'), t('artLivesD'))}${M('calm', '📝', t('artCalm'), t('artCalmD'))}</div>
@@ -1980,7 +2015,7 @@ async function artEnd() {
   if (!A.res.length) { ART = null; return location.hash = '#/artikel' }
   const k = 'mz_artbest_' + ME + '_' + A.o.mode; if (A.score > artBest(A.o.mode)) localStorage.setItem(k, A.score);
   const a = { units: (A.o.lv ? bookTag(A.o.lv) : 'A1') + ' · Der·Die·Das', mode: 'artikel', direction: A.o.mode, total: A.res.length, correct: A.res.filter(r => r.ok).length, answers: A.res, duration: Math.round((Date.now() - A.t0) / 1000) };
-  ART = null; try { const s = await withBusy(DB.save(a)); Object.keys(LBC).forEach(x => delete LBC[x]); location.hash = '#/result/' + s.id } catch (e) { toast(t('saveErr') + e.message); location.hash = '#/artikel' }
+  ART = null; try { const s = await withBusy(DB.save(a)); Object.keys(LBC).forEach(x => delete LBC[x]); FRESH = String(s.id); location.hash = '#/result/' + s.id } catch (e) { toast(t('saveErr') + e.message); location.hash = '#/artikel' }
 }
 
 /* ---------- GAPLAR (Sätze) — saetze.js ----------
@@ -2016,7 +2051,7 @@ function saetzeHome() {
   const T2 = (k, ico, l, d) => `<button type="button" class="qt${o.types.includes(k) ? ' on' : ''}" data-szt="${k}"><b>${ico} ${l}</b><small>${d}</small></button>`;
   const seg = (k, vals, lbl) => `<div class="seg2">${vals.map(v => `<button type="button" class="${o[k] == v ? 'on' : ''}" data-szk="${k}" data-v="${v}">${lbl ? lbl(v) : v}</button>`).join('')}</div>`;
   const nS = szPick(o.lv, [...sel]).length;
-  app.innerHTML = `<div class="sz-head"><div><h1>Gaplar · <span lang="de">Sätze</span></h1><p class="mute">${t('szSub2')}</p></div><div class="tiles">${tile(`${mastered}<small>/${all}</small>`, t('pMast2'))}${tile(acc + '%', t('pAcc'))}</div></div>
+  app.innerHTML = `${sHead('saetze', 'Sätze', t('szT'), t('szSub2'), `${tile(`${mastered}<small>/${all}</small>`, t('pMast2'))}${tile(acc + '%', t('pAcc'))}`)}
   ${mist.length ? `<div class="card sz-mist"><div><b>${t('mistCard')}</b><div class="mute">${t('szMistN', { n: mist.length })}</div></div><button type="button" id="szM">${t('start')}</button></div>` : ''}
   <div class="card"><h2>1. ${t('artLv')}</h2><div class="row">${BOOKS.filter(b => !b.soon && szUnits(b.id).length).map(b => `<button type="button" class="pill${o.lv == b.id ? ' on' : ''}" data-szlv="${b.id}">${b.name} ${b.level}</button>`).join('')}</div>
   <h2 class="row" style="justify-content:space-between">2. ${t('szTopics')}<span><button type="button" class="pill sm" data-szall="1">${t('all')}</button> <button type="button" class="pill sm" data-szall="0">${t('szClear')}</button></span></h2>
@@ -2106,7 +2141,7 @@ async function szSave() {
   if (!Z.res.length) { SZ = null; return location.hash = '#/saetze' }
   const us = SZMAP[Z.o.lv] ? Z.o.units.slice().sort((a, b) => a - b) : [...new Set(Z.res.map(r => SZM[r.id].u))].sort((a, b) => a - b);
   const a = { units: `${SZMAP[Z.o.lv] ? BMAP[Z.o.lv].name + ' ' : ''}${BMAP[Z.o.lv]?.level || ''} · ${Z.o.mist ? t('mistCard') : 'L' + us.join(',')}`, mode: 'saetze', direction: Z.o.lv, total: Z.res.length, correct: Z.res.filter(r => r.ok).length, answers: Z.res, duration: Math.round((Date.now() - Z.t0) / 1000) };
-  SZ = null; try { const s = await withBusy(DB.save(a)); Object.keys(LBC).forEach(x => delete LBC[x]); location.hash = '#/result/' + s.id } catch (e) { toast(t('saveErr') + e.message); location.hash = '#/saetze' }
+  SZ = null; try { const s = await withBusy(DB.save(a)); Object.keys(LBC).forEach(x => delete LBC[x]); FRESH = String(s.id); location.hash = '#/result/' + s.id } catch (e) { toast(t('saveErr') + e.message); location.hash = '#/saetze' }
 }
 
 /* ---------- HÖREN (tinglash) — hoeren.js + audio/h/<id>.mp3 ----------
@@ -2126,7 +2161,7 @@ function hoerenHome() {
   const mist = HRL.filter(bad), pool = hrPool(o);
   const D = (d, l, s) => `<button type="button" class="qt${o.d.includes(d) ? ' on' : ''}" data-hd="${d}"><b class="hr-stars">${'★'.repeat(d)}<span>${'★'.repeat(3 - d)}</span></b><b>${l}</b><small>${s}</small></button>`;
   const K = (k, ico, l, s) => `<button type="button" class="qt${o.types.includes(k) ? ' on' : ''}" data-hk="${k}"><b>${ico} ${l}</b><small>${s}</small></button>`;
-  app.innerHTML = `<div class="sz-head"><div><h1>Hören · <span class="mute" style="font-weight:500">${t('hrT')}</span></h1><p class="mute">${t('hrSub')}</p></div><div class="tiles">${tile(`${HRL.filter(done).length}<small>/${HRL.length}</small>`, t('pMast2'))}${tile(acc + '%', t('pAcc'))}</div></div>
+  app.innerHTML = `${sHead('hoeren', 'Hören', t('hrT'), t('hrSub'), `${tile(`${HRL.filter(done).length}<small>/${HRL.length}</small>`, t('pMast2'))}${tile(acc + '%', t('pAcc'))}`)}
   ${mist.length ? `<div class="card sz-mist"><div><b>${t('mistCard')}</b><div class="mute">${t('hrMistN', { n: mist.length })}</div></div><button type="button" id="hrM">${t('start')}</button></div>` : ''}
   <div class="card"><h2>1. ${t('artLv')}</h2><div class="row">${BOOKS.filter(b => !b.soon && HRL.some(h => h.lv == b.id)).map(b => `<button type="button" class="pill${o.lv == b.id ? ' on' : ''}" data-hlv="${b.id}">${b.level}</button>`).join('')}</div>
   <h2>2. ${t('hrDiff')}</h2><div class="qtg hr-diff">${D(1, t('hrD1'), t('hrD1s'))}${D(2, t('hrD2'), t('hrD2s'))}${D(3, t('hrD3'), t('hrD3s'))}</div>
@@ -2201,7 +2236,7 @@ async function hrSave() {
   if (!Z.res.length) { HR = null; return location.hash = '#/hoeren' }
   const ds = [...new Set(Z.res.map(r => HRM[r.id.split('q')[0]].d))].sort();
   const a = { units: `${BMAP[Z.o.lv]?.level || ''} · Hören ${Z.o.mist ? '· ' + t('mistCard') : ds.map(d => '★'.repeat(d)).join(' ')}`, mode: 'hoeren', direction: Z.o.lv, total: Z.res.length, correct: Z.res.filter(r => r.ok).length, answers: Z.res, duration: Math.round((Date.now() - Z.t0) / 1000) };
-  HR = null; try { const s = await withBusy(DB.save(a)); Object.keys(LBC).forEach(x => delete LBC[x]); location.hash = '#/result/' + s.id } catch (e) { toast(t('saveErr') + e.message); location.hash = '#/hoeren' }
+  HR = null; try { const s = await withBusy(DB.save(a)); Object.keys(LBC).forEach(x => delete LBC[x]); FRESH = String(s.id); location.hash = '#/result/' + s.id } catch (e) { toast(t('saveErr') + e.message); location.hash = '#/hoeren' }
 }
 
 const TR = (() => {
@@ -2507,7 +2542,7 @@ async function examHome(tab = 'v') {
     return `<a class="hc exv${v.mix ? ' mix' : ''}" href="#/exam/v/${n}"><span class="arr" aria-hidden="true">→</span><div class="de">${v.mix ? '🔀 ' : ''}${exName(n)}</div><b>${EX.w[v.w] ? esc(EX.w[v.w].t) : ''}</b>
       ${b == null ? `<small class="mute">${t('gNot')}</small>` : `<div class="bar" style="margin-top:8px"><i style="width:${b / 20 * 100}%"></i></div><small class="${b >= 15 ? 'ok' : 'mute'}">${t('exBest', { s: b, n: cnt[n] })}</small>`}</a>` };
   const tabs = `<div class="row extabs">${[['v', '📝 ' + t('exTabV')], ['b', '✉️ Brief'], ['w', '🗂️ ' + t('exTabW')]].map(([k, l]) => `<a class="pill${tab == k ? ' on' : ''}" href="#/exam${k == 'v' ? '' : k == 'b' ? '/brief' : '/my'}">${l}</a>`).join('')}</div>`;
-  const head = `<div class="ex-head"><div><h1>🎓 ${t('exT')}</h1><p class="mute">${t('exSub')}</p></div><div class="row" id="exQ">${aiChip()}</div></div>`;
+  const head = sHead('exam', 'Prüfung', t('exT'), t('exSub'), `<span class="row" id="exQ">${aiChip()}</span>`);
   const run = R ? `<div class="card ex-run"><div><b>⏳ ${t('exRunning', { v: exName(R.n) })}</b><div class="mute">${t('exLeftT', { m: Math.max(0, Math.ceil((R.end - Date.now()) / 60e3)) })}</div></div><a class="btn" href="#/exam/run">${t('exCont')}</a></div>` : '';
   let body = '';
   if (tab == 'v') body = `<div class="card ex-rules"><b>${t('exRulesT')}</b><ul>${['exR1', 'exR2', 'exR3', 'exR4'].map(k => `<li>${t(k)}</li>`).join('')}</ul></div>

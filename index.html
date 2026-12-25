@@ -597,7 +597,7 @@ button.say:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)}
 .bt-t{font-size:.82rem;font-weight:600;color:rgba(255,255,255,.88)}
 .bt-s{font-size:.75rem;line-height:1.35;color:rgba(255,255,255,.82);margin-top:4px}
 .bt .bar{background:rgba(255,255,255,.2);height:5px;margin-top:auto!important}.bt .bar i{background:#fff}
-.bt-tx small.mute,.bt-tx small.ok{color:rgba(255,255,255,.85)!important;font-size:.72rem;margin-top:3px}
+.bt-tx small.mute,.bt-tx small.ok{color:rgba(255,255,255,.85)!important;font-size:.75rem;margin-top:3px}
 .bt-tx .art-mini span{color:#fff!important;background:rgba(255,255,255,.16)}
 .bt-il{position:absolute;right:-8px;bottom:-10px;width:52%;max-width:126px;aspect-ratio:1;transition:transform .5s var(--ease,cubic-bezier(.2,.8,.2,1));filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
 .bt:hover .bt-il,.bt:focus-visible .bt-il,.bt.play .bt-il{transform:translate(-3px,-5px) scale(1.08) rotate(-3deg)}
@@ -698,12 +698,76 @@ button.say:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)}
 @media(max-width:600px){.bt{min-height:178px}.bt-tx{max-width:100%}.bt-s{-webkit-line-clamp:2}.bt .bar,.bt-tx>small.mute,.bt-tx>small.ok{max-width:48%}.bt-il{width:54%}
  .hero::before{background:linear-gradient(180deg,rgba(8,10,30,.55),rgba(8,10,30,.3) 55%,rgba(8,10,30,.6))}.ln-t.ill .ln-b{max-width:64%}}
 /* ===== /RASMLI KARTOCHKALAR ===== */
+/* ===== 2-BOSQICH: bo'lim bannerlari, natija, test effektlari (2026-12-25) ===== */
+.bt-review{--bc:#2d5560}
+.sbn{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;min-height:138px;margin:2px 0 16px;padding:18px 20px;border-radius:18px;color:#fff;
+ background:radial-gradient(130% 120% at 0% 0%,color-mix(in srgb,var(--bc,#3b4a5e) 78%,#fff 22%) 0%,var(--bc,#3b4a5e) 55%,color-mix(in srgb,var(--bc,#3b4a5e) 85%,#000 15%) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 14px 30px -18px rgba(0,0,0,.6);contain:paint}
+.sbn-tx{position:relative;z-index:1;max-width:calc(100% - 150px);min-width:0}
+.sbn-tx small{font:700 .76rem 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ffd98a}
+.sbn-tx h1{margin:2px 0 4px;color:#fff;font-size:1.75rem;line-height:1.15}
+.sbn-tx p{margin:0;color:rgba(255,255,255,.88);font-size:.92rem;line-height:1.45}
+.sbn-st{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sbn-st .tile{background:rgba(10,12,34,.35)!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:none!important;color:#fff;padding:6px 12px;min-width:0;border-radius:12px}
+.sbn-st .tile b{color:#fff;font-size:1.15rem}.sbn-st .tile span{color:rgba(255,255,255,.85)}.sbn-st .tile small{color:rgba(255,255,255,.7)}
+.sbn-st .pill,.sbn-st .chip{background:rgba(10,12,34,.35);color:#fff;border-color:rgba(255,255,255,.2)}
+.sbn-il{position:absolute;right:6px;bottom:-8px;width:140px;height:140px;transition:transform .5s var(--ease);filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.sbn:hover .sbn-il,.sbn.play .sbn-il{transform:translate(-3px,-5px) scale(1.06) rotate(-3deg)}
+.sbn.bt-exam~*{--bc:#1f4f6b}.sbn.bt-vocab~*{--bc:#4b3a6e}.sbn.bt-grammar~*{--bc:#6e4a22}.sbn.bt-lesen~*{--bc:#284b66}.sbn.bt-saetze~*{--bc:#3b5a24}.sbn.bt-hoeren~*{--bc:#7a5413}.sbn.bt-artikel~*{--bc:#1d5a52}.sbn.bt-arena~*{--bc:#2c3760}.sbn.bt-fehler~*{--bc:#8a3529}.sbn.bt-results~*{--bc:#56511a}.sbn.bt-admin~*{--bc:#5b4552}.sbn.bt-review~*{--bc:#2d5560}
+.sbn~.cards .hc{background:linear-gradient(160deg,color-mix(in srgb,var(--bc) 24%,var(--card)) 0%,var(--card) 72%);border-color:color-mix(in srgb,var(--bc) 42%,var(--line))}
+.sbn~.cards .hc .de{color:color-mix(in srgb,var(--bc) 30%,var(--ink))}
+.sbn~.cards .hc::after{background:var(--bc);opacity:.35}
+.sbn~.cards .hc:hover,.sbn~.cards .hc:focus-visible{border-color:color-mix(in srgb,var(--bc) 70%,#fff 10%);box-shadow:0 14px 30px -14px color-mix(in srgb,var(--bc) 80%,#000)}
+.sbn~.cards .hc .bar i{background:color-mix(in srgb,var(--bc) 55%,var(--acc))}
+@media(max-width:600px){.sbn{min-height:120px;padding:14px 14px;border-radius:16px}.sbn-tx{max-width:calc(100% - 92px)}.sbn-tx h1{font-size:1.4rem}.sbn-tx p{font-size:.85rem}.sbn-il{width:104px;height:104px;right:-6px}}
+/* natija */
+.rsh{--bc:#2c4f73;position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:20px;padding:22px 22px;margin:2px 0 16px;border-radius:20px;color:#fff;min-height:190px;
+ background:radial-gradient(130% 120% at 0% 0%,color-mix(in srgb,var(--bc) 75%,#fff 25%) 0%,var(--bc) 55%,color-mix(in srgb,var(--bc) 85%,#000 15%) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 18px 36px -18px rgba(0,0,0,.6);contain:paint}
+.rs-4{--bc:#2f6b45}.rs-3{--bc:#2c4f73}.rs-2{--bc:#7a5413}.rs-1{--bc:#5b4552}
+.rs-ring{position:relative;flex:none;width:128px;height:128px;z-index:1}
+.rs-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.rs-ring circle{fill:none;stroke-width:9}.rs-bg{stroke:rgba(255,255,255,.18)}
+.rs-fg{stroke:#fff;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p));transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+.rs-4 .rs-fg{stroke:#ffd166}
+.rs-v{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:1px}.rs-v b{font:800 2.2rem 'Plus Jakarta Sans',sans-serif;color:#fff;font-variant-numeric:tabular-nums}.rs-v small{font-weight:700;color:rgba(255,255,255,.8)}
+.rs-tx{position:relative;z-index:1;flex:1;min-width:0;padding-right:110px}
+.rs-tx small{font:700 .78rem 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ffd98a}
+.rs-tx h1{margin:2px 0 4px;color:#fff;font-size:1.7rem}.rs-tx p{margin:0;color:rgba(255,255,255,.88)}
+.rs-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.rs-chips span{padding:5px 11px;border-radius:999px;background:rgba(10,12,34,.35);border:1px solid rgba(255,255,255,.16);font-size:.82rem;font-weight:600}
+.rs-chips .rs-pt{background:#ffd166;color:#3a2a00;border-color:#ffd166}
+.rs-btns{display:flex;flex-wrap:wrap;gap:8px}.rsh .btn{background:#fff!important;color:color-mix(in srgb,var(--bc) 80%,#000)!important;border-color:#fff!important}.rsh .btn.alt{background:transparent!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.6)!important}
+.rs-il{position:absolute;right:8px;bottom:-6px;width:130px;height:130px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.rsh.play .rs-tx,.rsh.play .rs-il{animation:rsIn .6s cubic-bezier(.2,.8,.2,1) both}.rsh.play .rs-il{animation-delay:.25s}
+@keyframes rsIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:600px){.rsh{flex-direction:column;align-items:flex-start;gap:12px;padding:18px 16px}.rs-ring{width:104px;height:104px}.rs-v b{font-size:1.8rem}.rs-tx{padding-right:0}.rs-tx h1{font-size:1.4rem}.rs-il{width:110px;height:110px;top:10px;bottom:auto;right:4px}}
+.cft{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.cft i{position:absolute;top:-14px;width:9px;height:14px;animation:cftFall 2.2s cubic-bezier(.3,.6,.5,1) forwards}
+@keyframes cftFall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),105vh) rotate(var(--r));opacity:.9}}
+/* test ichida */
+.opts button.fx-ok,#ti.fx-ok{animation:fxPop .42s cubic-bezier(.3,1.6,.5,1)}
+.opts button.fx-bad,#ti.fx-bad{animation:fxShake .42s ease-in-out}
+button.right,.sz-o.right,.pill.ok-b{animation:fxPop .42s cubic-bezier(.3,1.6,.5,1)}
+button.wrong,.sz-o.wrong,.pill.bad-b{animation:fxShake .42s ease-in-out}
+@keyframes fxPop{0%{transform:scale(1)}45%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes fxShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+#fb.ok,#fb.bad{animation:fbIn .3s ease-out}@keyframes fbIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.qz-st{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;background:linear-gradient(135deg,#ff9a3c,#e0533f);color:#fff;font-weight:800;font-size:.85rem}.qz-st[hidden]{display:none}
+.qz-st.bump{animation:fxBump .5s cubic-bezier(.3,1.8,.5,1)}@keyframes fxBump{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(1)}}
+.qz-run{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,#ff9a3c 22%,transparent);color:inherit;font-size:.9rem;font-weight:700;animation:fxBump .5s}
+/* bo'sh holat */
+.card.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:24px 18px}
+.empty-il{width:120px;height:120px;display:block}.card.empty p{margin:4px 0 8px;max-width:420px}
+/* seriya olovi */
+.stk-fire.on.lit{animation:flame 1.8s ease-in-out infinite!important;transform-origin:50% 90%;display:inline-block}
+@keyframes flame{0%,100%{transform:scale(1) rotate(0)}25%{transform:scale(1.08,1.12) rotate(-3deg)}50%{transform:scale(.97,1.03) rotate(2deg)}75%{transform:scale(1.05,1.08) rotate(-1deg)}}
+@media(prefers-reduced-motion:reduce){.sbn-il,.rsh *,.qz-st,.qz-run,.stk-fire,.opts button,#fb{animation:none!important;transition:none!important}}
+/* ===== /2-BOSQICH ===== */
+
 
 </style></head><body>
 <nav id="nav"></nav><main id="main"><div id="crumb"></div><div id="app"></div><footer id="foot"></footer></main>
 <div class="um-menu" id="umMenu" role="menu" hidden></div>
 <div id="loader" role="status" aria-live="polite"><div class="ld-card"><div class="ld-de" lang="de">Moment …</div><div class="ld-bar"><i></i></div><small id="ldTxt">Yuklanmoqda…</small><small id="ldSlow" class="ld-slow" hidden></small></div></div>
-<script src="bg.js?v=20261225b"></script><script src="illus.js?v=20261225b"></script>
-<script src="config.js?v=20261225b"></script><script src="vocab.js?v=20261225b"></script><script src="grammar.js?v=20261225b"></script><script src="saetze.js?v=20261225b"></script><script src="exam.js?v=20261225b"></script><script src="learn.js?v=20261225b"></script><script src="hoeren.js?v=20261225b"></script><script src="lesen.js?v=20261225b"></script>
+<script src="bg.js?v=20261225c"></script><script src="illus.js?v=20261225c"></script>
+<script src="config.js?v=20261225c"></script><script src="vocab.js?v=20261225c"></script><script src="grammar.js?v=20261225c"></script><script src="saetze.js?v=20261225c"></script><script src="exam.js?v=20261225c"></script><script src="learn.js?v=20261225c"></script><script src="hoeren.js?v=20261225c"></script><script src="lesen.js?v=20261225c"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-<script src="app.js?v=20261225b"></script></body></html>
+<script src="app.js?v=20261225c"></script></body></html>

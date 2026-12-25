@@ -171,6 +171,25 @@
    <g class="ax-hop d3" style="transform-origin:50% 100%"><rect x="84" y="90" width="20" height="16" rx="2" fill="#d4443c"/><rect x="92" y="90" width="4" height="16" fill="#f2c230"/><path d="M94 90 C88 82 84 88 94 90 C104 88 100 82 94 90" stroke="#f2c230" stroke-width="2" fill="none"/></g>
    <g class="ax-hop d1" style="transform-origin:50% 100%"><rect x="14" y="94" width="18" height="12" rx="2" fill="#2f6fd6"/><rect x="21" y="94" width="4" height="12" fill="#fff"/></g>`);
 
+
+  /* ---------- NATIJA va BO'LIM BANNERLARI (2-bosqich) ---------- */
+  // Medal (natija 70–89%)
+  I.medal = S(`${sh()}<path d="M44 14 L58 50 L48 54 L32 20 Z" fill="#2f6fd6"/><path d="M76 14 L62 50 L72 54 L88 20 Z" fill="#d4443c"/><path d="M44 14 L50 14 L62 46 L58 50 Z" fill="#5a8ee6"/>
+   <g class="ax-swing" style="transform-origin:50% 0%"><circle cx="60" cy="74" r="28" fill="#e6a915"/><circle cx="60" cy="74" r="22" fill="#f5c542"/><circle cx="60" cy="74" r="22" fill="none" stroke="#d99a1e" stroke-width="2" stroke-dasharray="3 3"/>
+    <path d="M60 60 L64 69 L74 70 L66.5 76.5 L69 86 L60 81 L51 86 L53.5 76.5 L46 70 L56 69 Z" fill="#fff6cf"/><path class="ax-shine" d="M44 64 L50 62 L46 88 L42 82 Z" fill="#fff" opacity=".45"/></g>
+   <g fill="#fff3b0"><path class="ax-tw d1" d="M20 40 L22 46 L28 48 L22 50 L20 56 L18 50 L12 48 L18 46 Z"/><path class="ax-tw d3" d="M100 44 L101.5 48.5 L106 50 L101.5 51.5 L100 56 L98.5 51.5 L94 50 L98.5 48.5 Z"/></g>`);
+  // Nihol (natija <70%): o'sish
+  I.sprout = S(`${sh()}<path d="M36 82 H84 L78 106 C77 109 74 110 71 110 H49 C46 110 43 109 42 106 Z" fill="#c2643a"/><rect x="32" y="76" width="56" height="10" rx="3" fill="#d9774a"/><ellipse cx="60" cy="80" rx="24" ry="3.5" fill="#5a3a24"/>
+   <g class="ax-sway" style="transform-origin:50% 100%"><path d="M60 80 C60 64 60 52 60 40" stroke="#4d9a4a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g class="ax-pop d1" style="transform-origin:100% 100%"><path d="M60 58 C48 58 38 50 36 38 C50 36 60 44 60 58 Z" fill="#6cc070"/><path d="M60 58 C52 52 46 46 40 40" stroke="#4d9a4a" stroke-width="1.5" fill="none"/></g>
+    <g class="ax-pop d2" style="transform-origin:0% 100%"><path d="M60 48 C72 48 84 40 86 26 C70 24 60 34 60 48 Z" fill="#7fd37f"/><path d="M60 48 C68 42 76 34 82 28" stroke="#4d9a4a" stroke-width="1.5" fill="none"/></g></g>
+   <g class="ax-rise d2"><path d="M92 62 C92 56 98 50 98 50 C98 50 104 56 104 62 C104 66 101 68 98 68 C95 68 92 66 92 62 Z" fill="#8fd3ff"/></g><g class="ax-rise d3"><path d="M18 52 C18 47 23 42 23 42 C23 42 28 47 28 52 C28 55 26 57 23 57 C20 57 18 55 18 52 Z" fill="#8fd3ff"/></g>`);
+  // Takrorlash: kartochkalar + aylanma o'q
+  I.review = S(`${sh()}<g class="ax-spinslow" style="transform-origin:50% 50%"><path d="M60 18 A42 42 0 0 1 100 48" stroke="#ffd166" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M104 40 L101 54 L90 46 Z" fill="#ffd166"/>
+    <path d="M60 102 A42 42 0 0 1 20 72" stroke="#8fd3ff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M16 80 L19 66 L30 74 Z" fill="#8fd3ff"/></g>
+   <g transform="rotate(-10 60 62)"><rect x="34" y="38" width="44" height="54" rx="6" fill="#e9e1cf"/></g><g class="ax-bob"><g transform="rotate(6 62 60)"><rect x="40" y="34" width="44" height="54" rx="6" fill="#fbf6ea"/>
+    <text x="62" y="62" text-anchor="middle" font-family="Noto Serif,Georgia,serif" font-size="13" font-weight="700" fill="#d4443c">die</text><text x="62" y="76" text-anchor="middle" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-size="9" font-weight="700" fill="#555">Katze</text><text x="62" y="50" text-anchor="middle" font-size="11">🐱</text></g></g>`);
+
   /* ---------- HERO: tungi Alp + qal'a + ko'l, 900×260 ---------- */
   const stars = [[60, 30], [140, 60], [220, 22], [300, 48], [380, 18], [460, 40], [520, 70], [600, 26], [680, 52], [760, 20], [830, 44], [110, 96], [250, 88], [420, 80], [560, 104], [870, 90]]
     .map(([x, y], i) => `<circle class="hs-st" cx="${x}" cy="${y}" r="${i % 3 ? 1.3 : 2}" style="animation-delay:${(i * .37 % 3).toFixed(2)}s"/>`).join('');
