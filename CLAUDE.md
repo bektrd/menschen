@@ -300,3 +300,18 @@ Rollar: `user` · `admin` (🛡️ Admin, 1) · `super` (💎 Maxsus admin, 2) �
 | Ma'lumot | `learn.js` | `phrases` (12×8, `"de|uz|ru|en"`), `alpha` (30 harf), `sounds` (12 birikma), `quiz` («Eshiting va toping», 16 ta) |
 | Audio | `audio/l/*.mp3`, `tools/learn/build_audio.py` | id: `p<u>-<n>` ibora, `g<u>-<k>-<j>` grammatika misoli, `a<k>`/`ae<k>` harf/misol, `s<k>`, `q<k>`. Piper variantlari + Whisper tanlovi. Iboralarni o'zgartirsangiz — `python3 tools/learn/build_audio.py p3-*` |
 | Video | `tools/learn/script.py` (ssenariy, 3 til), `make_videos.py`, `slide.html`, `cbuz.py`, `de_tts.py` | Slaydlar Playwright bilan, hikoya — Bekzodning ovozi klonlanadi (Chatterbox: uz — Abduqayum LoRA, ru/en — multilingual, MIT), nemischa — Piper. `--draft` — tez qoralama ovoz. Hikoyada `{so'z}` — nemis ovozi, `[[A|B]]` — A ko'rinadi, B o'qiladi |
+
+## Dizayn 2.0 (2026-12-25)
+| Nima | Qayerda | Qisqacha |
+|---|---|---|
+| Ranglar | `index.html` oxirida `DIZAYN 2.0` bloki | `--acc` — matn/chiziq uchun (kunduz `#c0392f`, kechasi `#f26b62`), `--acc-fill` — oq matnli tugma foni (`#c0392f` / `#c8423a`), `--ok-fill`/`--bad-fill` — to'g'ri/xato javob foni. **Oq matnli fon uchun doim `-fill` ishlating** (kontrast ≥4.5). `bg.js` dagi `C.acc` ham shunga mos |
+| Fokus | CSS `:focus-visible` | Hamma joyda aniq halqa (`--ring`). `outline:none` qo'ymang |
+| Ikonkalar | app.js `NICO`, `ic(k)`, `fxIc()` | Nav va menyuda Lucide SVG (emoji o'rniga). `ICO` — boshqa narsa (kirish ikonkalari) |
+| Fokus rejimi | `route()` boshida `body.focus` | Test, kartochka, imtihon, Der·Die·Das o'yini, Arena xonasida: qor to'xtaydi, tarjimon tugmasi yashirinadi |
+| Sahifa animatsiyasi | `#app.pg` (`pgIn`) | Har sahifa almashganda yengil chiqish; `prefers-reduced-motion` da o'chadi |
+| Bosh sahifa | `home()` | Salomlashuv `.hi`, statistika `.htiles` (auto-fit), tartib: seriya → Takrorlash → 0 dan → «Bo'limlar» (`secH`) → imtihon kartochkasi → kun so'zi → reyting |
+| Tarjimon tugmasi | `#trFab.hid` | Pastga scroll qilinganda yashirinadi, 1.4 s dan keyin qaytadi |
+| Grammatika jadvali | `.gtw` (`gTblL`) | `tabindex=0`, yonga scroll soyasi, birinchi ustun yopishqoq |
+| Oy | `bg.js` `scene()` | O'ng yuqori burchakda (`W*.9`), sarlavhalarga tegmaydi |
+| O'lchamlar | CSS | Bosish maydoni ≥40–44 px (nav, menyu, chiplar, 🔊, futer), shrift ≥12 px, body 16 px. Telefonda nav bitta qatorda |
+- Tekshiruv: `/tmp/ux2.py` (axe-core + 4 rejim skrinshot + kichik maydonlar). 2026-12-25 natija: kontrast xatosi 173 → 0.

@@ -16,12 +16,12 @@
   // ---------- ranglar (MIRAI uslubi: kechasi to'q ko'mir, kunduzi iliq krem, aksent — nemis qizili) ----------
   const C = {
     dark: {
-      acc: '#e0524a', sky: ['#0c0d12', '#14151c', '#1d1f29'], stars: 1, moon: '#ece3cf', halo: 'rgba(236,227,207,.13)',
+      acc: '#f26b62', sky: ['#0c0d12', '#14151c', '#1d1f29'], stars: 1, moon: '#ece3cf', halo: 'rgba(236,227,207,.13)',
       far: '#24262f', farSnow: '#3a3d49', mid: '#1b1c25', midSnow: '#2e303b', hill: '#15161d', castle: '#111218', win: '#f2a54a',
       lake: ['#1a1c25', '#12131a'], fir1: '#181922', fir2: '#101117', mist: 'rgba(190,196,215,.07)', vig: 'rgba(5,5,8,.55)'
     },
     light: {
-      acc: '#d4443c', sky: ['#f1ece4', '#f6f3ee', '#efe8de'], stars: 0, moon: '#f3a08b', halo: 'rgba(243,160,139,.22)',
+      acc: '#c0392f', sky: ['#f1ece4', '#f6f3ee', '#efe8de'], stars: 0, moon: '#f3a08b', halo: 'rgba(243,160,139,.22)',
       far: '#dfd8cc', farSnow: '#f5f2ec', mid: '#d0c8ba', midSnow: '#ebe6dc', hill: '#c6beb0', castle: '#b5ad9f', win: '#8d8577',
       lake: ['#e8e2d8', '#ddd6ca'], fir1: '#c3c2b2', fir2: '#b0ae9d', mist: 'rgba(255,255,255,.55)', vig: 'rgba(120,105,85,.10)'
     }
@@ -82,7 +82,7 @@
   }
   function scene(aspect) {
     const c = C[theme], W = Math.round(1000 * Math.min(2.2, Math.max(.45, aspect))), R = rnd(11), port = aspect < .85;
-    const mx = port ? W * .72 : W * .8, my = port ? 170 : 175, cx = port ? W * .62 : W * .7, cBase = port ? 640 : 655, cs = port ? .72 : .95;
+    const mx = port ? W * .9 : W * .9, my = port ? 92 : 150, cx = port ? W * .62 : W * .7, cBase = port ? 640 : 655, cs = port ? .72 : .95;
     let stars = '';
     if (c.stars) { const S = rnd(5); for (let i = 0; i < Math.round(W * .11); i++) { const x = S() * W, y = S() * 560, r = S() < .9 ? .7 + S() * .8 : 1.4 + S(); stars += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill-opacity="${f1(.25 + S() * .6)}"/>` } }
     const far = ridge(W, 620, 300, 120, R, true), mid = ridge(W, 700, 450, 150, R, true), near = ridge(W, 760, 560, 210, R, false);
@@ -103,8 +103,8 @@
 </defs>
 <rect width="${W}" height="1000" fill="url(#sk)"/>
 ${stars ? `<g fill="#f2f0ea">${stars}</g>` : ''}
-<circle cx="${f1(mx)}" cy="${my}" r="300" fill="url(#ha)"/>
-<g filter="url(#b1)"><circle cx="${f1(mx)}" cy="${my}" r="${port ? 58 : 72}" fill="${c.moon}" fill-opacity="${theme == 'dark' ? .95 : .8}"/>${theme == 'dark' ? `<circle cx="${f1(mx - 20)}" cy="${my - 14}" r="13" fill="#000" fill-opacity=".05"/><circle cx="${f1(mx + 22)}" cy="${my + 18}" r="9" fill="#000" fill-opacity=".05"/>` : ''}</g>
+<circle cx="${f1(mx)}" cy="${my}" r="${port ? 160 : 260}" fill="url(#ha)"/>
+<g filter="url(#b1)"><circle cx="${f1(mx)}" cy="${my}" r="${port ? 34 : 62}" fill="${c.moon}" fill-opacity="${theme == 'dark' ? (port ? .7 : .9) : (port ? .55 : .75)}"/>${theme == 'dark' ? `<circle cx="${f1(mx - (port ? 9 : 17))}" cy="${my - (port ? 6 : 12)}" r="${port ? 6 : 11}" fill="#000" fill-opacity=".05"/><circle cx="${f1(mx + (port ? 10 : 19))}" cy="${my + (port ? 8 : 15)}" r="${port ? 4 : 8}" fill="#000" fill-opacity=".05"/>` : ''}</g>
 <ellipse cx="${f1(W * .28)}" cy="300" rx="${f1(W * .3)}" ry="40" fill="url(#ms)" filter="url(#b9)"/>
 <g filter="url(#b3)"><path d="${pathOf(far, 1)}" fill="${c.far}"/><path d="${snowCaps(far, 110)}" fill="${c.farSnow}"/></g>
 <ellipse cx="${f1(W * .55)}" cy="610" rx="${f1(W * .6)}" ry="60" fill="url(#ms)" filter="url(#b9)"/>
@@ -159,7 +159,7 @@ ${theme == 'dark' ? `<circle cx="${f1(cx)}" cy="${f1(cBase - 70 * cs)}" r="${f1(
   addEventListener('scroll', () => { scrolling = performance.now() }, { passive: true });
   function tick(ts) {
     requestAnimationFrame(tick);
-    if (!fx || document.hidden) { if (!cleared) { ctx.clearRect(0, 0, cv.width, cv.height); cleared = true } last = 0; return }
+    if (!fx || document.hidden || document.body.classList.contains('focus')) { if (!cleared) { ctx.clearRect(0, 0, cv.width, cv.height); cleared = true } last = 0; return }
     // ~30 kadr/s; sahifa aylantirilayotganda ~20 kadr/s — scroll silliq bo'lishi uchun
     if (last && ts - drawn < (ts - scrolling < 200 ? 48 : 31)) return;
     const dt = Math.min(3, last ? (ts - last) / 16.67 : 1); if (last) judge(ts - last); last = ts; drawn = ts; cleared = false;

@@ -18,7 +18,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .rolepick{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}.rolepick button.on{outline:2px solid var(--acc);outline-offset:1px}.team{display:flex;flex-wrap:wrap;gap:8px}.team a{display:inline-flex;align-items:center;gap:4px;background:var(--bg2,rgba(127,127,127,.08));border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink);text-decoration:none}
 .tiles{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:110px}.tile b{display:block;font-size:1.4rem}.tile span{color:var(--mute);font-size:.8rem}
 .pill{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 14px;margin:3px 4px 3px 0;font:inherit;cursor:pointer}
-.pill.on{background:var(--sage);color:var(--on-acc);border-color:var(--sage)}.pill.sm{padding:3px 10px;font-size:.85rem}
+.pill.on{background:var(--acc-fill);color:var(--on-acc);border-color:var(--sage)}.pill.sm{padding:3px 10px;font-size:.85rem}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:2px}.seg{display:inline-flex;gap:2px}.seg .pill{margin:0}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
 .qtg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
@@ -109,6 +109,8 @@ const T = {
   gPassed: "{n}/{m} lektion o'tildi|Пройдено уроков: {n}/{m}|{n}/{m} lessons passed", gBest: "Eng yaxshi test: {p}%|Лучший тест: {p}%|Best test: {p}%", gNot: "Test hali ishlanmagan|Тест ещё не пройден|Test not taken yet",
   gExamples: "Misollar|Примеры|Examples", gExercises: "Mashqlar|Упражнения|Exercises",
   gMC: "A · To'g'ri variantni tanlang|A · Выберите правильный вариант|A · Choose the correct option",
+  secH: "Bo'limlar|Разделы|Sections",
+  gTblL: "Jadval (yonga suring)|Таблица (листайте вбок)|Table (scroll sideways)",
   umHint: "Klaviaturada umlaut yo'qmi? Tugmani bosing yoki ä → ae, ö → oe, ü → ue, ß → ss deb yozing — javob baribir to'g'ri hisoblanadi.|Нет умлаутов на клавиатуре? Нажмите кнопку или пишите ä → ae, ö → oe, ü → ue, ß → ss — ответ всё равно засчитается.|No umlaut keys? Tap a button or type ä → ae, ö → oe, ü → ue, ß → ss — your answer still counts.",
   gRound: "🔄 {n}-urinish. Bu mavzuda {b} ta savol bor: har safar boshqa savollar chiqadi.|🔄 Попытка {n}. В теме {b} вопросов: каждый раз новые.|🔄 Attempt {n}. This topic has {b} questions: you get new ones each time.",
   gFill: "B · Bo'sh joyni to'ldiring|B · Заполните пропуски|B · Fill in the gaps", gFillHint: "Qavs ichidagi fe'l yoki ko'rsatmaga qarang.|Смотрите на глагол или подсказку в скобках.|Use the verb or hint in brackets.",
@@ -543,14 +545,33 @@ function bindPick(redraw, start) {
     redraw();
   };
 }
+// ---- SVG ikonkalar (Lucide, MIT): nav va menyuda emoji o'rniga ----
+const NICO = {
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  chart: '<path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/>',
+  key: '<circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14 9l2 2"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  snow: '<path d="M12 2v20M4.9 7l14.2 10M4.9 17 19.1 7"/><path d="m9 4 3 3 3-3M9 20l3-3 3 3M3.5 10.5 7 12l-3.5 1.5M20.5 10.5 17 12l3.5 1.5"/>',
+  spark: '<path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/>',
+  down: '<path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/>',
+  bug: '<rect x="8" y="6" width="8" height="14" rx="4"/><path d="M12 20v-9M8 13H4M20 13h-4M6 7l2 2M18 7l-2 2M7 19l1.5-1.5M17 19l-1.5-1.5M10 6V4M14 6V4"/>',
+  out: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>',
+  chev: '<path d="m6 9 6 6 6-6"/>'
+};
+const ic = (k, c = '') => `<svg class="ic${c ? ' ' + c : ''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${NICO[k]}</svg>`;
+const fxIc = () => ic(BG.season == 'winter' ? 'snow' : 'spark');
 let UNREAD = 0;
 function nav() {
   const lg = LANGS.map(l => `<button class="pill sm${l == LANG ? ' on' : ''}" data-lang="${l}">${l.toUpperCase()}</button>`).join('');
   const nb = UNREAD ? `<span class="nbadge" aria-label="${UNREAD}">${UNREAD > 99 ? '99+' : UNREAD}</span>` : '';
   $('#nav').classList.toggle('in', !!ME);
-  $('#nav').innerHTML = `<a href="#/" aria-label="diePerspektive"><picture><source srcset="assets/logo-s.webp" type="image/webp"><img class="logo" src="assets/logo-s.png" alt="diePerspektive" width="310" height="68"></picture></a><span class="seg">${lg}</span><button type="button" class="pill sm" id="langCyc" aria-label="Til / Язык / Language">${LANG.toUpperCase()}</button><span class="sp"></span>${window.BG ? `<button class="pill sm" id="tgTheme" title="${t('themeT')}" aria-label="${t('themeT')}">${BG.theme == 'dark' ? '🌙' : '☀️'}</button><button class="pill sm${BG.fx ? ' on' : ''}" id="tgFx" title="${t('fxT')}" aria-label="${t('fxT')}" aria-pressed="${BG.fx}">${BG.icon}</button>` : ''}` + (ME && SB ? `<a class="pill sm nfr${location.hash.startsWith('#/friends') ? ' on' : ''}" href="#/friends" title="${t('fr')}" aria-label="${t('fr')}">👥<span class="nlbl"> ${t('fr')}</span>${FRIN ? `<span class="nbadge">${FRIN}</span>` : ''}</a>` : '') + (ME ? `<div class="um"><button type="button" class="um-btn" id="umBtn" aria-haspopup="true" aria-expanded="false" aria-controls="umMenu">${pfx(PROF)}<span class="um-name">${esc(ME)}</span>${SB ? '' : ' (lokal)'}${nb} <span aria-hidden="true">▾</span></button></div>` : '');
+  $('#nav').innerHTML = `<a href="#/" aria-label="diePerspektive"><picture><source srcset="assets/logo-s.webp" type="image/webp"><img class="logo" src="assets/logo-s.png" alt="diePerspektive" width="310" height="68"></picture></a><span class="seg">${lg}</span><button type="button" class="pill sm" id="langCyc" aria-label="Til / Язык / Language">${LANG.toUpperCase()}</button><span class="sp"></span>${window.BG ? `<button class="pill sm" id="tgTheme" title="${t('themeT')}" aria-label="${t('themeT')}">${ic(BG.theme == 'dark' ? 'moon' : 'sun')}</button><button class="pill sm${BG.fx ? ' on' : ''}" id="tgFx" title="${t('fxT')}" aria-label="${t('fxT')}" aria-pressed="${BG.fx}">${fxIc()}</button>` : ''}` + (ME && SB ? `<a class="pill sm nfr${location.hash.startsWith('#/friends') ? ' on' : ''}" href="#/friends" title="${t('fr')}" aria-label="${t('fr')}">${ic('users')}<span class="nlbl"> ${t('fr')}</span>${FRIN ? `<span class="nbadge">${FRIN}</span>` : ''}</a>` : '') + (ME ? `<div class="um"><button type="button" class="um-btn" id="umBtn" aria-haspopup="true" aria-expanded="false" aria-controls="umMenu">${pfx(PROF)}<span class="um-name">${esc(ME)}</span>${SB ? '' : ' (lokal)'}${nb}${ic('chev', 'chev')}</button></div>` : '');
   const m = $('#umMenu'); m.hidden = true;
-  m.innerHTML = ME ? `<a role="menuitem" href="#/me">👤 ${t('myProfile')}</a>${SB ? `<a role="menuitem" href="#/msg">✉️ ${t('msgs')}${nb}</a><a role="menuitem" href="#/friends">👥 ${t('fr')}${FRIN ? `<span class="nbadge">${FRIN}</span>` : ''}</a>` : ''}<a role="menuitem" href="#/results">📊 ${t('results')}</a><a role="menuitem" href="#/me/pw">🔑 ${t('pwTitle')}</a>${ADMIN ? `<a role="menuitem" href="#/admin">⚙️ ${t('admin')}</a>` : ''}${window.BG ? `<button type="button" role="menuitem" class="um-sm" id="umTheme">${BG.theme == 'dark' ? '☀️' : '🌙'} ${t('themeT')}</button><button type="button" role="menuitem" class="um-sm" id="umFx">${BG.icon} ${t('fxT')}</button>` : ''}${canInstall() ? `<button type="button" role="menuitem" id="umInst">📲 ${t('instT')}</button>` : ''}<button type="button" role="menuitem" id="umRep">🐞 ${t('rpMenu')}</button><button type="button" role="menuitem" id="out">🚪 ${t('logout')}</button>` : '';
+  m.innerHTML = ME ? `<a role="menuitem" href="#/me">${ic('user')}${t('myProfile')}</a>${SB ? `<a role="menuitem" href="#/msg">${ic('mail')}${t('msgs')}${nb}</a><a role="menuitem" href="#/friends">${ic('users')}${t('fr')}${FRIN ? `<span class="nbadge">${FRIN}</span>` : ''}</a>` : ''}<a role="menuitem" href="#/results">${ic('chart')}${t('results')}</a><a role="menuitem" href="#/me/pw">${ic('key')}${t('pwTitle')}</a>${ADMIN ? `<a role="menuitem" href="#/admin">${ic('gear')}${t('admin')}</a>` : ''}${window.BG ? `<button type="button" role="menuitem" class="um-sm" id="umTheme">${ic(BG.theme == 'dark' ? 'sun' : 'moon')}${t('themeT')}</button><button type="button" role="menuitem" class="um-sm" id="umFx">${fxIc()}${t('fxT')}</button>` : ''}${canInstall() ? `<button type="button" role="menuitem" id="umInst">${ic('down')}${t('instT')}</button>` : ''}<button type="button" role="menuitem" id="umRep">${ic('bug')}${t('rpMenu')}</button><button type="button" role="menuitem" id="out">${ic('out')}${t('logout')}</button>` : '';
   const setLang = l => { LANG = l; S.lang = LANG; localStorage.setItem('mz_lang', LANG); route(); TR.redraw() };
   $('#nav').querySelectorAll('[data-lang]').forEach(b => b.onclick = () => setLang(b.dataset.lang));
   $('#langCyc').onclick = () => setLang(LANGS[(LANGS.indexOf(LANG) + 1) % LANGS.length]);   // telefonda: bitta tugma tillarni almashtiradi
@@ -752,12 +773,13 @@ function kwCard() {
 }
 function home() {
   const sm = summary(mine()), m = mistakeIds().length, pc = Math.round(100 * sm.mastered / WORDS.length);
-  app.innerHTML = `${nyBanner()}<h1>${t('hello')}, ${esc(ME)}!</h1><p class="mute">${t('sub')}</p>
-  <div class="tiles">${tile(sm.tests, t('tTests'))}${tile(sm.acc + '%', t('tAcc'))}${tile(sm.mastered + '/' + WORDS.length, t('tMastered'))}${tile(dur(totalSec(mine())), '⏱️ ' + t('tTime'))}<div class="tile" id="siteT"${ACTV ? '' : ' hidden'}><b>${ACTV ? dur(ACTV.site_seconds) : ''}</b><span>🌐 ${t('tSite')}</span></div></div>${streakHtml()}
-  ${firstCard()}${learnCard()}${instCard()}<a class="card ex-card" href="#/exam"><div class="srs-ic">🎓</div><div><h2 style="margin:0">${t('exT')}</h2><p class="mute" style="margin:4px 0 0">${t('exCard', { n: EX.v.length })}</p></div><span class="srs-go">→</span></a>${srsCard()}
-  <div class="dl-wrap one">${kwCard()}</div>
-  <div class="cards">${card('Wortschatz', t('vocab'), t('vocabSub', { n: WORDS.length, b: [...new Set(BOOKS.filter(b => !b.soon).map(b => b.name))].join(', ') }), '#/vocab', `<div class="bar" style="margin-top:8px"><i style="width:${pc}%"></i></div><small class="mute">${sm.mastered}/${WORDS.length} ${t('tMastered')}</small>`)}
-  ${gramCard()}${lesenCard()}${card('Sätze', t('szT'), t('szCard', { n: SZL.length }), '#/saetze')}${card('Hören', t('hrT'), t('hrCard', { n: HRL.length }), '#/hoeren')}${card('Der · Die · Das', t('artGame'), t('artCardSub'), '#/artikel', '<div class="art-mini"><span class="a-der">der</span><span class="a-die">die</span><span class="a-das">das</span></div>')}${liveCard()}${card('Fehler', t('mistCard'), t('mistSub', { n: m }), '#/mistakes')}${card('Ergebnisse', t('results'), t('nTests', { n: sm.tests }), '#/results')}${ADMIN ? card('Verwaltung', t('admin'), `${ROLEI[ALV]} ${roleName(PROF?.role)} · ${ALV >= 3 ? 'barcha huquqlar' : ALV == 2 ? 'Telegram xabarlaridan tashqari hammasi' : 'foydalanuvchilar, yordam, xatolar'}`, '#/admin') : ''}</div><div id="lb"></div>`;
+  app.innerHTML = `${nyBanner()}<header class="hi"><h1>${t('hello')}, <span class="hi-nm">${esc(ME)}</span>!</h1><p class="mute">${t('sub')}</p></header>
+  <div class="tiles htiles">${tile(sm.tests, t('tTests'))}${tile(sm.acc + '%', t('tAcc'))}${tile(sm.mastered + '/' + WORDS.length, t('tMastered'))}${tile(dur(totalSec(mine())), '⏱️ ' + t('tTime'))}<div class="tile" id="siteT"${ACTV ? '' : ' hidden'}><b>${ACTV ? dur(ACTV.site_seconds) : ''}</b><span>🌐 ${t('tSite')}</span></div></div>${streakHtml()}
+  ${firstCard()}${srsCard()}${learnCard()}
+  <h2 class="sec-h">${t('secH')}</h2><div class="cards">${card('Wortschatz', t('vocab'), t('vocabSub', { n: WORDS.length, b: [...new Set(BOOKS.filter(b => !b.soon).map(b => b.name))].join(', ') }), '#/vocab', `<div class="bar" style="margin-top:8px"><i style="width:${pc}%"></i></div><small class="mute">${sm.mastered}/${WORDS.length} ${t('tMastered')}</small>`)}
+  ${gramCard()}${lesenCard()}${card('Sätze', t('szT'), t('szCard', { n: SZL.length }), '#/saetze')}${card('Hören', t('hrT'), t('hrCard', { n: HRL.length }), '#/hoeren')}${card('Der · Die · Das', t('artGame'), t('artCardSub'), '#/artikel', '<div class="art-mini"><span class="a-der">der</span><span class="a-die">die</span><span class="a-das">das</span></div>')}${liveCard()}${card('Fehler', t('mistCard'), t('mistSub', { n: m }), '#/mistakes')}${card('Ergebnisse', t('results'), t('nTests', { n: sm.tests }), '#/results')}${ADMIN ? card('Verwaltung', t('admin'), `${ROLEI[ALV]} ${roleName(PROF?.role)} · ${ALV >= 3 ? 'barcha huquqlar' : ALV == 2 ? 'Telegram xabarlaridan tashqari hammasi' : 'foydalanuvchilar, yordam, xatolar'}`, '#/admin') : ''}</div>
+  <a class="card ex-card" href="#/exam"><div class="srs-ic">🎓</div><div><h2 style="margin:0">${t('exT')}</h2><p class="mute" style="margin:4px 0 0">${t('exCard', { n: EX.v.length })}</p></div><span class="srs-go">→</span></a>${instCard()}
+  <div class="dl-wrap one">${kwCard()}</div><div id="lb"></div>`;
   if (SB) loadLeaderboard(LBK);
 }
 /* ---------- AQLLI TAKRORLASH (Leitner) ----------
@@ -1010,7 +1032,7 @@ function quiz() {
   <p id="fb" style="min-height:2em;font-size:1.1rem"></p><div class="row qz-nav" style="justify-content:center">${qi > 0 ? `<button type="button" class="alt" id="prevQ">${t('qzPrev')}</button>` : ''}<button id="next" style="display:none">${t('next')}</button></div></div>`;
   if ($('#prevQ')) $('#prevQ').onclick = () => { QZ.rv = qi - 1; quiz() };
   if (r0) {   // ko'rish rejimi: o'sha savoldagi javobni qayta chizish
-    if (q.opts) document.querySelectorAll('#opts button').forEach(b => { b.disabled = true; if (b.textContent == q.a) { b.style.background = 'var(--ok)'; b.style.color = '#fff' } else if (!r0.ok && b.textContent == r0.g) { b.style.background = 'var(--bad)'; b.style.color = '#fff' } });
+    if (q.opts) document.querySelectorAll('#opts button').forEach(b => { b.disabled = true; if (b.textContent == q.a) { b.style.background = 'var(--ok-fill)'; b.style.color = '#fff' } else if (!r0.ok && b.textContent == r0.g) { b.style.background = 'var(--bad-fill)'; b.style.color = '#fff' } });
     else { $('#ti').value = r0.g ?? ''; $('#ti').disabled = true; $('#tf button').disabled = true }
     $('#fb').className = r0.ok ? 'ok' : 'bad'; $('#fb').textContent = r0.ok ? t('right') : t('wrongA') + q.a; qzRep(q, r0.g); if (!r0.ok && !q.opts && to == 'de') artFb(q, r0.g ?? '');
     const nx = $('#next'); nx.style.display = 'inline-block'; nx.focus();
@@ -1020,8 +1042,8 @@ function quiz() {
   QZ.done = false; if (QZ.tsI !== QZ.i) { QZ.ts = Date.now(); QZ.tsI = QZ.i }   // orqaga qaytib kelganda vaqt qaytadan boshlanmaydi
   const answer = (g, ok, btn) => {
     if (QZ.done) return; QZ.done = true; hap(ok ? 'ok' : 'bad'); QZ.res.push(q.dir == 'g' ? { id: q.id, d: 'g', g, ok, q: q.q, a: q.a } : { id: q.id, d: q.dir, g, ok, ...(q.opts ? {} : { t: 1 }) });
-    if (q.opts) document.querySelectorAll('#opts button').forEach(b => { b.disabled = true; if (b.textContent == q.a) { b.style.background = 'var(--ok)'; b.style.color = '#fff' } });
-    if (btn && !ok) { btn.style.background = 'var(--bad)'; btn.style.color = '#fff' }
+    if (q.opts) document.querySelectorAll('#opts button').forEach(b => { b.disabled = true; if (b.textContent == q.a) { b.style.background = 'var(--ok-fill)'; b.style.color = '#fff' } });
+    if (btn && !ok) { btn.style.background = 'var(--bad-fill)'; btn.style.color = '#fff' }
     $('#fb').className = ok ? 'ok' : 'bad'; $('#fb').textContent = ok ? t('right') : t('wrongA') + q.a; qzRep(q, g);
     if ($('#ti')) $('#ti').disabled = true; $('#next').style.display = 'inline-block'; $('#next').focus();
   };
@@ -1108,7 +1130,7 @@ function grammarLessons(b) {
 }
 function grammarLesson(b, u) {
   const ls = gLessons(b), i = ls.findIndex(l => l.u == u), l = ls[i]; if (!l) return grammarLessons(b);
-  const tbl = x => x ? `<div class="gtw"><table class="gtbl"><tr>${x.h.map(c => `<th>${c}</th>`).join('')}</tr>${x.r.map(r => `<tr>${r.map((c, j) => `<td${j == 0 ? ' class="g0"' : ''}>${c}</td>`).join('')}</tr>`).join('')}</table></div>` : '';
+  const tbl = x => x ? `<div class="gtw" tabindex="0" role="region" aria-label="${esc(t('gTblL'))}"><table class="gtbl"><tr>${x.h.map(c => `<th>${c}</th>`).join('')}</tr>${x.r.map(r => `<tr>${r.map((c, j) => `<td${j == 0 ? ' class="g0"' : ''}>${c}</td>`).join('')}</tr>`).join('')}</table></div>` : '';
   const exs = x => x?.length ? `<h3>${t('gExamples')}</h3><ul class="gex">${x.map(e => `<li><b lang="de">${esc(e[0])}</b><span class="mute">${esc(e[1 + LANGS.indexOf(LANG)])}</span></li>`).join('')}</ul>` : '';
   const gap = q => esc(q).replace('___', '<span class="gap">___</span>');
   const best = gBestOf(mine(), b, u), MI = shuffle([...l.mc.keys()]).slice(0, 8), FI = shuffle([...l.fill.keys()]).slice(0, 8), tryN = gTries(b, u).n + 1;
@@ -1534,7 +1556,7 @@ async function profile(name, goPw) {
   const S0 = st || { points: 0, tests: p.tests, q: p.questions, c: p.correct, mastered: 0, sections: {}, arena: { pts: 0, games: 0, wins: 0 } };
   const acc = S0.q ? Math.round(100 * S0.c / S0.q) : 0, sc = S0.sections || {}, arn = S0.arena || { pts: 0, games: 0, wins: 0 };
   const sec = (ico, de, x) => `<div class="sec"><span class="se" aria-hidden="true">${ico}</span><b lang="de">${de}</b><strong>${fmtN(x?.pts)} ${t('cPts').toLowerCase()}</strong><small class="mute">${t('nTestsS', { n: x?.tests || 0 })}</small><small class="mute">${x?.q ? Math.round(100 * x.c / x.q) + '% ' + t('pAcc') : '—'}</small></div>`;
-  let h = `<div class="card prof-head">${avatarHtml(p)}<div class="ph-main"><h1 style="margin:0">${nameHtml(p)}${p.blocked ? `<span class="tag" style="background:var(--bad)">${t('bannedLabel')}</span>` : ''}</h1>
+  let h = `<div class="card prof-head">${avatarHtml(p)}<div class="ph-main"><h1 style="margin:0">${nameHtml(p)}${p.blocked ? `<span class="tag" style="background:var(--bad-fill)">${t('bannedLabel')}</span>` : ''}</h1>
   <div class="mute ph-sub">${t('lastSeen')}: ${ago(p.last_active)}${av?.streak ? ` · ${t('streakSm', { n: av.streak })}` : ''}</div>
   ${p.bio ? `<p class="ph-bio">${esc(p.bio)}</p>` : ''}<div class="mute ph-since">${t('since')}: ${fmtD(p.created)}</div></div>
   <div class="ph-acts">${own ? `<button type="button" class="alt" id="pSet" aria-expanded="false">${t('pSettings')}</button>` : ME ? `<button type="button" id="pPlay">${t('playInvite')}</button>${frBtn(rel, p.username)}<a class="btn alt" href="#/msg/u/${encodeURIComponent(p.username)}">${t('frMsg')}</a>` : ''}${tgOk(p.telegram) ? `<a class="btn alt" href="${esc(p.telegram)}" target="_blank" rel="noopener">✈️ Telegram</a>` : ''}${ADMIN ? `<a class="btn alt" href="#/admin/user/${p.id}">${t('pMore')}</a>${aEdit ? '<button type="button" class="alt" id="pAdm" aria-expanded="false">🛠 Admin</button>' : ''}` : ''}</div></div>
@@ -1639,7 +1661,7 @@ function uList(rows) {
   const pager = pages < 2 ? '' : `<nav class="pager" aria-label="Betlar">${UL.pg ? `<button type="button" class="pill sm" data-pg="${UL.pg - 1}" aria-label="Oldingi bet">‹</button>` : ''}${nums.map((i, k) => (k && i - nums[k - 1] > 1 ? '<span class="mute">…</span>' : '') + pb(i)).join('')}${UL.pg < pages - 1 ? `<button type="button" class="pill sm" data-pg="${UL.pg + 1}" aria-label="Keyingi bet">›</button>` : ''}</nav>`;
   $('#uList').innerHTML = `<p class="mute" style="font-size:.88rem;margin:8px 0">${xs.length ? `${from + 1}–${from + part.length} / ${xs.length} ta` : 'Hech kim topilmadi'}</p>
   <div style="overflow-x:auto"><table id="ut"><tr><th>Login</th><th>Oxirgi faollik</th><th>Ro'yxatdan o'tgan</th><th>Test</th><th>Vaqt</th><th>Aniqlik</th><th>Xato</th><th></th></tr>
-  ${part.map(({ p, sm, sec }) => `<tr><td>${onDot(p.last_active)}<a href="#/admin/user/${p.id}" style="color:var(--ink)">${nameHtml(p)}</a>${p.blocked ? '<span class="tag" style="background:var(--bad)">bloklangan</span>' : ''}</td><td>${ago(p.last_active)}</td><td>${fmtD(p.created)}</td><td>${sm.tests}</td><td>${dur(sec)}</td><td>${sm.acc}%</td><td>${sm.mistakes}</td><td style="white-space:nowrap"><a href="#/u/${encodeURIComponent(p.username)}">Profil</a> · <a href="#/admin/user/${p.id}">Statistika</a></td></tr>`).join('')}</table></div>${pager}`;
+  ${part.map(({ p, sm, sec }) => `<tr><td>${onDot(p.last_active)}<a href="#/admin/user/${p.id}" style="color:var(--ink)">${nameHtml(p)}</a>${p.blocked ? '<span class="tag" style="background:var(--bad-fill)">bloklangan</span>' : ''}</td><td>${ago(p.last_active)}</td><td>${fmtD(p.created)}</td><td>${sm.tests}</td><td>${dur(sec)}</td><td>${sm.acc}%</td><td>${sm.mistakes}</td><td style="white-space:nowrap"><a href="#/u/${encodeURIComponent(p.username)}">Profil</a> · <a href="#/admin/user/${p.id}">Statistika</a></td></tr>`).join('')}</table></div>${pager}`;
 }
 let REPC = 0;
 const REPR = { tr: 'Tarjima xato', two: "Ikkita to'g'ri javob", audio: 'Audio xato', other: 'Boshqa' };
@@ -1759,7 +1781,7 @@ async function adminUser(id) {
   const missed = Object.entries(st).filter(([, v]) => v.w > 0).sort((a, b) => b[1].w - a[1].w || a[1].r - b[1].r).slice(0, 15);
   const mist = mistakeIds(va).map(i => WMAP[i]).filter(Boolean);
   const gl = BOOKS.flatMap(b => gLessons(b.id).map(l => ({ b: b.id, u: l.u, best: gBestOf(ga, b.id, l.u) }))).filter(x => x.best != null);
-  app.innerHTML = `<div class="card"><h1 style="margin:0">${nameHtml(p)}${p.blocked ? '<span class="tag" style="background:var(--bad)">bloklangan</span>' : ''}</h1>
+  app.innerHTML = `<div class="card"><h1 style="margin:0">${nameHtml(p)}${p.blocked ? '<span class="tag" style="background:var(--bad-fill)">bloklangan</span>' : ''}</h1>
   <p class="mute" style="margin:.3em 0 0">Ro'yxatdan o'tgan: ${fmt(p.created)} · Oxirgi faollik: ${onDot(p.last_active)}${ago(p.last_active)}${p.telegram ? ` · <a href="${esc(p.telegram)}" target="_blank" rel="noopener">Telegram</a>` : ''}</p>
   <div class="acts">${!own && over ? `<button type="button" class="${p.blocked ? 'alt' : 'danger'}" id="xBlk">${p.blocked ? '🔓 Blokdan chiqarish' : '🚫 Bloklash'}</button>` : ''}
   ${own ? '' : `<a class="btn alt" href="#/msg/u/${encodeURIComponent(p.username)}">✉️ Xabar yozish</a>${ALV >= 2 ? `<a class="btn alt" href="#/admin/msgs/${encodeURIComponent(p.username)}">💬 Suhbatlari</a>` : ''}`}${pow ? '<button type="button" class="alt" id="xPw">🔑 Parolni tiklash</button>' : ''}<a class="btn alt" href="#/u/${encodeURIComponent(p.username)}">👤 ${ALV >= 2 && (own || over) ? 'Profilni tahrirlash' : 'Profil'}</a>${ALV >= 2 && (own || over) ? '<button type="button" class="alt" id="xRst">🧹 Natijalarni o\'chirish</button>' : ''}${!own && pow ? '<button type="button" class="danger" id="xDel">🗑 O\'chirish</button>' : ''}</div>
@@ -2262,6 +2284,8 @@ const TR = (() => {
     // telefonda klaviatura ochilganda (input bosilganda) tugma yashirinadi — hech narsaga xalaqit bermasin
     document.addEventListener('focusin', e => { if (e.target.matches('input,textarea,select') && !pan.contains(e.target)) fab.classList.add('away') });
     document.addEventListener('focusout', () => fab.classList.remove('away'));
+    // pastga aylantirilganda tugma yashirinadi (kontentni yopmasin), yuqoriga aylantirganda yoki to'xtaganda qaytadi
+    let sy = scrollY, st = 0; addEventListener('scroll', () => { const y = scrollY, d = y - sy; sy = y; if (Math.abs(d) < 4) return; fab.classList.toggle('hid', d > 0 && y > 80); clearTimeout(st); st = setTimeout(() => fab.classList.remove('hid'), 1400) }, { passive: true });
   }
   return { init, close, redraw: () => { if (pan && !pan.hidden) { fab.title = t('trT'); draw() } } };
 })();
@@ -2831,7 +2855,7 @@ function lnProg(u) {
 }
 function learnLesson(u) {
   const g = lnG(u), us = lnUnits(), i = us.indexOf(u), ws = lnWords(u), ss = lnSent(u), ph = (LRN.phrases[u] || []).map(x => x.split('|')), li = LANGS.indexOf(LANG);
-  const tbl = x => x ? `<div class="gtw"><table class="gtbl"><tr>${x.h.map(c => `<th>${c}</th>`).join('')}</tr>${x.r.map(r => `<tr>${r.map((c, j) => `<td${j == 0 ? ' class="g0"' : ''}>${c}</td>`).join('')}</tr>`).join('')}</table></div>` : '';
+  const tbl = x => x ? `<div class="gtw" tabindex="0" role="region" aria-label="${esc(t('gTblL'))}"><table class="gtbl"><tr>${x.h.map(c => `<th>${c}</th>`).join('')}</tr>${x.r.map(r => `<tr>${r.map((c, j) => `<td${j == 0 ? ' class="g0"' : ''}>${c}</td>`).join('')}</tr>`).join('')}</table></div>` : '';
   const exs = (x, k) => x?.length ? `<ul class="gex">${x.map((e, j) => `<li>${lnBtn(`g${u}-${k}-${j}`, e[0])}<b lang="de">${esc(e[0])}</b><span class="mute">${esc(e[1 + li] || e[1])}</span></li>`).join('')}</ul>` : '';
   const sec = (ico, ttl, n, body) => `<details class="card ln-det"><summary><b>${ico} ${ttl}</b><span class="mute">${t('lnOpenN', { n })}</span></summary>${body}</details>`;
   app.innerHTML = `<p class="mute ln-k">${t('lnTopicN', { n: u })} · <span lang="de">Lektion ${u}</span></p><h1 style="margin-top:2px">${esc(lnTitle(u))}</h1>
@@ -2873,7 +2897,9 @@ function lqDraw() {
     $('#lqM').innerHTML = `${good ? '✅' : '❌'} <b lang="de">${esc(q[0])}</b> <button type="button" class="alt sm" id="lqN">${t('lnNewQ')} →</button>`; $('#lqN').onclick = () => { LQ.i++; delete box.dataset.done; lqDraw() } };
 }
 function route() {
-  const [, r, p, q, q2] = (location.hash || '#/').split('/'); app.onclick = null; app.onchange = null; if (r != 'exam') clearInterval(EXTM); clearInterval(MSGT); if (HRA && r != 'hoeren') { HRA.pause(); HRA = null } if (ART && !ART.saving && !(r == 'artikel' && p == 'play')) { clearInterval(ART.tm); document.onkeydown = null; ART = null } closeModal(); $('#main').classList.toggle('wide', !ME || (r == 'live' && !!p)); nav(); window.scrollTo(0, 0);
+  const [, r, p, q, q2] = (location.hash || '#/').split('/');
+  document.body.classList.toggle('focus', r == 'quiz' || r == 'cards' || (r == 'exam' && p == 'run') || (r == 'artikel' && p == 'play') || (r == 'live' && !!p));   // test paytida qor to'xtaydi
+  app.classList.remove('pg'); void app.offsetWidth; app.classList.add('pg'); app.onclick = null; app.onchange = null; if (r != 'exam') clearInterval(EXTM); clearInterval(MSGT); if (HRA && r != 'hoeren') { HRA.pause(); HRA = null } if (ART && !ART.saving && !(r == 'artikel' && p == 'play')) { clearInterval(ART.tm); document.onkeydown = null; ART = null } closeModal(); $('#main').classList.toggle('wide', !ME || (r == 'live' && !!p)); nav(); window.scrollTo(0, 0);
   invListen(); if (r == 'reset') { tgBack(); return resetPage(p) } if (!ME && (r == 'try' || (r == 'quiz' && QZ?.o.guest) || (r == 'exam' && ((p == 'v' && q == '1') || p == 'run' || (p == 'r' && String(q).startsWith('g')))))) {
     crumb(r == 'try' ? (p ? '#/try' : '#/login') : r == 'quiz' ? '#/try' : '#/try'); tgBack(); if (r == 'exam') { EXATT = guestGet().ex.slice().reverse(); return examRoute(p, q) } return r == 'try' ? tryPage(p) : quiz() }
   if (!ME && r == 'learn') { crumb(p ? '#/learn' : '#/login'); tgBack(); return learnRoute(p) }
