@@ -691,6 +691,10 @@ function authView(reg) {
       $('#err').textContent = x.message }
   };
 }
+const bt = (k, de, ttl, sub, href, extra = '') => `<a class="bt ill bt-${k}" href="${href}"><span class="bt-tx"><b class="bt-de" lang="de">${de}</b><span class="bt-t">${ttl}</span><small class="bt-s">${sub}</small>${extra}</span><span class="bt-il" aria-hidden="true">${(window.ILL || {})[k] || ''}</span></a>`;
+// Telefonda (hover yo'q) rasmli kartochka ekranga chiqqanda animatsiya bir marta o'ynaydi
+const ILLIO = ('IntersectionObserver' in window && matchMedia('(hover: none)').matches) ? new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; ILLIO.unobserve(el); el.classList.add('play'); setTimeout(() => el.classList.remove('play'), 2600) }), { threshold: .6 }) : null;
+if (ILLIO) new MutationObserver(() => document.querySelectorAll('#app .ill:not([data-io])').forEach(el => { el.dataset.io = 1; ILLIO.observe(el) })).observe(app, { childList: true });
 const card = (de, ttl, sub, href, extra = '') => `<a class="hc" href="${href}"><span class="arr" aria-hidden="true">→</span><div class="de" lang="de">${de}</div><b>${ttl}</b><span class="mute">${sub}</span>${extra}</a>`;
 const MED = ['🥇', '🥈', '🥉'], STK = { all: '🔥', vocab: '📚', grammar: '✍️', lesen: '📖', saetze: '💬', hoeren: '🎧', artikel: '🎯', arena: '🎮' }, LBC = {}, LBKS = ['all', 'vocab', 'grammar', 'lesen', 'saetze', 'hoeren', 'artikel', 'arena'];
 let LBT = 0;   // reyting keshi: 60 soniyada bir yangilanadi
@@ -773,12 +777,11 @@ function kwCard() {
 }
 function home() {
   const sm = summary(mine()), m = mistakeIds().length, pc = Math.round(100 * sm.mastered / WORDS.length);
-  app.innerHTML = `${nyBanner()}<header class="hi"><h1>${t('hello')}, <span class="hi-nm">${esc(ME)}</span>!</h1><p class="mute">${t('sub')}</p></header>
-  <div class="tiles htiles">${tile(sm.tests, t('tTests'))}${tile(sm.acc + '%', t('tAcc'))}${tile(sm.mastered + '/' + WORDS.length, t('tMastered'))}${tile(dur(totalSec(mine())), '⏱️ ' + t('tTime'))}<div class="tile" id="siteT"${ACTV ? '' : ' hidden'}><b>${ACTV ? dur(ACTV.site_seconds) : ''}</b><span>🌐 ${t('tSite')}</span></div></div>${streakHtml()}
+  app.innerHTML = `${nyBanner()}<section class="hero ill"><div class="hero-bg" aria-hidden="true">${(window.ILL || {}).hero || ''}</div><div class="hero-tx"><small lang="de">Willkommen zurück</small><h1>${esc(ME)}</h1><p>${t('sub')}</p>
+  <div class="hero-st"><span><b>${sm.tests}</b> ${t('tTests')}</span><span><b>${sm.acc}%</b> ${t('tAcc')}</span><span><b>${sm.mastered}/${WORDS.length}</b> ${t('tMastered')}</span><span><b>${dur(totalSec(mine()))}</b> ⏱️ ${t('tTime')}</span><span id="siteT"${ACTV ? '' : ' hidden'}><b>${ACTV ? dur(ACTV.site_seconds) : ''}</b> 🌐 ${t('tSite')}</span></div></div></section>${streakHtml()}
   ${firstCard()}${srsCard()}${learnCard()}
-  <h2 class="sec-h">${t('secH')}</h2><div class="cards">${card('Wortschatz', t('vocab'), t('vocabSub', { n: WORDS.length, b: [...new Set(BOOKS.filter(b => !b.soon).map(b => b.name))].join(', ') }), '#/vocab', `<div class="bar" style="margin-top:8px"><i style="width:${pc}%"></i></div><small class="mute">${sm.mastered}/${WORDS.length} ${t('tMastered')}</small>`)}
-  ${gramCard()}${lesenCard()}${card('Sätze', t('szT'), t('szCard', { n: SZL.length }), '#/saetze')}${card('Hören', t('hrT'), t('hrCard', { n: HRL.length }), '#/hoeren')}${card('Der · Die · Das', t('artGame'), t('artCardSub'), '#/artikel', '<div class="art-mini"><span class="a-der">der</span><span class="a-die">die</span><span class="a-das">das</span></div>')}${liveCard()}${card('Fehler', t('mistCard'), t('mistSub', { n: m }), '#/mistakes')}${card('Ergebnisse', t('results'), t('nTests', { n: sm.tests }), '#/results')}${ADMIN ? card('Verwaltung', t('admin'), `${ROLEI[ALV]} ${roleName(PROF?.role)} · ${ALV >= 3 ? 'barcha huquqlar' : ALV == 2 ? 'Telegram xabarlaridan tashqari hammasi' : 'foydalanuvchilar, yordam, xatolar'}`, '#/admin') : ''}</div>
-  <a class="card ex-card" href="#/exam"><div class="srs-ic">🎓</div><div><h2 style="margin:0">${t('exT')}</h2><p class="mute" style="margin:4px 0 0">${t('exCard', { n: EX.v.length })}</p></div><span class="srs-go">→</span></a>${instCard()}
+  <h2 class="sec-h">${t('secH')}</h2><div class="btg">${bt('exam', 'Prüfung', t('exT'), t('exCard', { n: EX.v.length }), '#/exam')}${bt('vocab', 'Wortschatz', t('vocab'), t('vocabSub', { n: WORDS.length, b: [...new Set(BOOKS.filter(b => !b.soon).map(b => b.name))].join(', ') }), '#/vocab', `<div class="bar" style="margin-top:8px"><i style="width:${pc}%"></i></div><small class="mute">${sm.mastered}/${WORDS.length} ${t('tMastered')}</small>`)}
+  ${gramCard()}${lesenCard()}${bt('saetze', 'Sätze', t('szT'), t('szCard', { n: SZL.length }), '#/saetze')}${bt('hoeren', 'Hören', t('hrT'), t('hrCard', { n: HRL.length }), '#/hoeren')}${bt('artikel', 'Der · Die · Das', t('artGame'), t('artCardSub'), '#/artikel', '<div class="art-mini"><span class="a-der">der</span><span class="a-die">die</span><span class="a-das">das</span></div>')}${liveCard()}${bt('fehler', 'Fehler', t('mistCard'), t('mistSub', { n: m }), '#/mistakes')}${bt('results', 'Ergebnisse', t('results'), t('nTests', { n: sm.tests }), '#/results')}${ADMIN ? bt('admin', 'Verwaltung', t('admin'), `${ROLEI[ALV]} ${roleName(PROF?.role)} · ${ALV >= 3 ? 'barcha huquqlar' : ALV == 2 ? 'Telegram xabarlaridan tashqari hammasi' : 'foydalanuvchilar, yordam, xatolar'}`, '#/admin') : ''}</div>${instCard()}
   <div class="dl-wrap one">${kwCard()}</div><div id="lb"></div>`;
   if (SB) loadLeaderboard(LBK);
 }
@@ -1111,7 +1114,7 @@ const lx = o => o ? (o[LANG] || o.uz || '') : '';
 function gramCard() {
   const b = BOOKS.find(x => !x.soon && gLessons(x.id).length); if (!b) return '';
   const n = gLessons(b.id).reduce((k, l) => k + l.points.length, 0), p = gPassed(mine(), b.id), m = gLessons(b.id).length;
-  return card('Grammatik', t('grammar'), t('grammarSub', { b: bookName(b.id), n }), '#/grammar', `<div class="bar" style="margin-top:8px"><i style="width:${Math.round(100 * p / m)}%"></i></div><small class="mute">${t('gPassed', { n: p, m })}</small>`);
+  return bt('grammar', 'Grammatik', t('grammar'), t('grammarSub', { b: bookName(b.id), n }), '#/grammar', `<div class="bar" style="margin-top:8px"><i style="width:${Math.round(100 * p / m)}%"></i></div><small class="mute">${t('gPassed', { n: p, m })}</small>`);
 }
 function grammarBooks() {
   app.innerHTML = `<h1>Grammatik</h1><p class="mute">${t('booksSub')}</p><div class="cards">${BOOKS.map(b => {
@@ -1227,7 +1230,7 @@ const sayDe = s => { try { speechSynthesis.cancel(); const u = new SpeechSynthes
 function lesenCard() {
   const b = LB.find(x => !x.soon && LLS(x.id).length); if (!b) return '';
   const ls = LLS(b.id), done = ls.filter(l => (lBest(mine(), b.id, l.u) ?? 0) >= 80).length;
-  return card('Lesen', t('lesen'), t('lesenSub', { b: lbName(b.id), n: ls.length }), '#/lesen', `<div class="bar" style="margin-top:8px"><i style="width:${Math.round(100 * done / ls.length)}%"></i></div><small class="mute">${t('gPassed', { n: done, m: ls.length })}</small>`);
+  return bt('lesen', 'Lesen', t('lesen'), t('lesenSub', { b: lbName(b.id), n: ls.length }), '#/lesen', `<div class="bar" style="margin-top:8px"><i style="width:${Math.round(100 * done / ls.length)}%"></i></div><small class="mute">${t('gPassed', { n: done, m: ls.length })}</small>`);
 }
 function lesenBooks() {
   app.innerHTML = `<h1>Lesen</h1><p class="mute">${t('booksSub')}</p><div class="cards">${LB.map(b => {
@@ -1371,7 +1374,7 @@ let ONLINE_N = null, ONLINE_T = 0;
 async function onlineCount() { if (!SB || !LIVEOK) return null; if (Date.now() - ONLINE_T < 30000) return ONLINE_N; ONLINE_T = Date.now(); const r = await SB.rpc('live_online_count'); if (!r.error) ONLINE_N = r.data; return ONLINE_N }
 function liveCard() {
   if (!SB) return ''; setTimeout(async () => { const n = await onlineCount(), el = $('#lvOnN'); if (el && n != null) el.textContent = t('liveOnlineN', { n }) }, 0);
-  return card('Arena', 'Live battle', t('liveSub'), '#/live', `<small class="ok" style="margin-top:8px;font-weight:600"><span class="dot-on"></span> <span id="lvOnN">${ONLINE_N != null ? t('liveOnlineN', { n: ONLINE_N }) : '…'}</span></small>`);
+  return bt('arena', 'Arena', 'Live battle', t('liveSub'), '#/live', `<small class="ok" style="margin-top:8px;font-weight:600"><span class="dot-on"></span> <span id="lvOnN">${ONLINE_N != null ? t('liveOnlineN', { n: ONLINE_N }) : '…'}</span></small>`);
 }
 const roomGet = () => { try { return sessionStorage.getItem('mz_room') || '' } catch { return '' } }, roomSet = c => { try { c ? sessionStorage.setItem('mz_room', c) : sessionStorage.removeItem('mz_room') } catch { } };
 function roomBar() { const c = roomGet(), b = $('#roomBar'); if (b) b.remove(); if (!c || !ME || location.hash == '#/live/' + c) return;
@@ -2809,17 +2812,17 @@ const lnNextU = () => { const st = stats(); return lnUnits().find(u => !lnState(
 function learnCard() {
   if (!LRN) return '';
   const st = stats(), us = lnUnits(), nx = lnNextU(), any = us.some(u => { const x = lnState(u, st); return x.v || x.g != null || x.m });
-  return `<div class="card ln-card"><div class="ln-ic" aria-hidden="true">Ä</div><div class="ln-mid"><h2>${t('lnT')}</h2><p class="mute">${t('lnSub', { n: us.length })}</p>
-  <div class="ln-chips"><a href="#/learn/0" class="ln-chip">Aa</a>${us.map(u => `<a href="#/learn/${u}" class="ln-chip${lnState(u, st).done ? ' ok' : ''}">${u}▶</a>`).join('')}</div></div>
-  <a class="btn ln-go" href="#/learn${any ? '/' + nx : ''}">${any ? t('lnCont', { n: nx }) : t('lnGo')} →</a></div>`;
+  return `<div class="card ln-card lnb ill"><div class="lnb-il" aria-hidden="true">${(window.ILL || {}).gate || ''}</div><div class="ln-mid"><h2>${t('lnT')} <span class="lnb-de" lang="de">Lernen</span></h2><p class="mute">${t('lnSub', { n: us.length })}</p>
+  <div class="ln-chips"><a href="#/learn/0" class="ln-chip">Aa</a>${us.map(u => `<a href="#/learn/${u}" class="ln-chip${lnState(u, st).done ? ' ok' : ''}">${u}▶</a>`).join('')}</div>
+  <a class="btn ln-go" href="#/learn${any ? '/' + nx : ''}">${any ? t('lnCont', { n: nx }) : t('lnGo')} →</a></div></div>`;
 }
 function learnRoute(p) { if (!LRN) return home(); if (p == null || p === '') return learnHome(); if (p == '0') return alphaPage(); const u = +p; lnUnits().includes(u) ? learnLesson(u) : learnHome() }
 function learnHome() {
   const st = stats();
   app.innerHTML = `<h1>${t('lnHead')} · <span lang="de">Lernen</span></h1><p class="mute">${t('lnHeadSub')}</p>
-  <a class="card ln-alpha" href="#/learn/0"><span class="ln-ic sm" aria-hidden="true">Aa</span><span><b>${t('lnAlphaT')}</b><small class="mute">${t('lnAlphaSub', { n: LRN.alpha.length, m: LRN.sounds.length })}</small></span><span class="btn alt">${t('lnAlphaGo')} →</span></a>
+  <a class="card ln-alpha ill" href="#/learn/0"><span class="lna-il" aria-hidden="true">${(window.ILL || {}).alpha || ''}</span><span><b>${t('lnAlphaT')}</b><small class="mute">${t('lnAlphaSub', { n: LRN.alpha.length, m: LRN.sounds.length })}</small></span><span class="btn alt">${t('lnAlphaGo')} →</span></a>
   <h2>📚 ${t('lnTopics')}</h2><div class="ln-grid">${lnUnits().map(u => { const x = lnState(u, st), g = lnG(u);
-    return `<a class="ln-t${x.done ? ' done' : ''}" href="#/learn/${u}"><span class="ln-n">${u}</span><span class="ln-b"><b>${esc(lnTitle(u))}</b><small lang="de">${esc(g?.name || '')}</small>
+    return `<a class="ln-t ill lt-${u}${x.done ? ' done' : ''}" href="#/learn/${u}"><span class="lt-il" aria-hidden="true">${(window.ILL || {})['l' + u] || ''}</span><span class="ln-n">${u}</span><span class="ln-b"><b>${esc(lnTitle(u))}</b><small lang="de">${esc(g?.name || '')}</small>
     <span class="bar"><i style="width:${x.n ? Math.round(100 * x.m / x.n) : 0}%"></i></span><small class="mute">${t('lnWordsN', { n: x.n, m: x.m, k: x.n })}</small></span><span class="ln-vb">${x.done ? '✓' : '▶ Video'}</span></a>` }).join('')}</div>`;
 }
 function lnVideo(u) {

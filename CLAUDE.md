@@ -315,3 +315,13 @@ Rollar: `user` · `admin` (🛡️ Admin, 1) · `super` (💎 Maxsus admin, 2) �
 | Oy | `bg.js` `scene()` | O'ng yuqori burchakda (`W*.9`), sarlavhalarga tegmaydi |
 | O'lchamlar | CSS | Bosish maydoni ≥40–44 px (nav, menyu, chiplar, 🔊, futer), shrift ≥12 px, body 16 px. Telefonda nav bitta qatorda |
 - Tekshiruv: `/tmp/ux2.py` (axe-core + 4 rejim skrinshot + kichik maydonlar). 2026-12-25 natija: kontrast xatosi 173 → 0.
+
+## Rasmli kartochkalar (2026-12-25, MIRAI uslubida)
+| Nima | Qayerda | Qisqacha |
+|---|---|---|
+| Rasmlar | `illus.js` → `window.ILL` | Qo'lda chizilgan SVG (120×120): `vocab, grammar, lesen, saetze, hoeren, artikel, arena, fehler, results, admin, exam`, bannerlar `gate` (Brandenburg darvozasi, 200×120), `alpha`, mavzular `l1…l12`, `hero` (tungi Alp + qal'a + ko'l, 900×260). Ranglar CSS o'zgaruvchilari bilan (`--hs1…`, kun/tun). Tashqi rasm yo'q |
+| Kartochka | app.js `bt(k, de, ttl, sub, href, extra)` | `<a class="bt ill bt-<k>">` — rangli fon (`--bc`, CSS da har bo'limga), matn chapda, rasm o'ng pastda. Grid `.btg` (4/3/2 ustun) |
+| Animatsiya | CSS `.ill:is(:hover,:focus-visible,.play) .ax-*` | Faqat hover/fokusda yuradi. Telefonda kartochka ekranga chiqqanda bir marta (`ILLIO`, `.play` 2.6 s). Klasslar ro'yxati `illus.js` boshida. Hero'da yulduz, deraza, ko'l doim sekin harakatda (`hs-*`). `prefers-reduced-motion` da hammasi o'chadi |
+| Hero | `home()` `.hero` | «Willkommen zurück» + login + statistika (`#siteT` shu yerda). Eski `.hi`/`.htiles` ishlatilmaydi |
+| Banner | `learnCard()` `.lnb`, `learnHome()` `.ln-alpha.ill`, `.ln-t.ill.lt-<u>` | 0 dan o'rganish — g'isht rang + darvoza; mavzular — rangli kartochkalar rasm bilan |
+- Yangi bo'lim qo'shsangiz: `illus.js` ga `I.<k>` rasm, CSS ga `.bt-<k>{--bc:#…}` (oq matn kontrasti ≥4.5), `home()` da `bt('<k>', …)`.
