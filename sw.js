@@ -5,7 +5,7 @@
    • assets/ph (fotosuratlar) va assets/f (shriftlar) — kesh: bir marta yuklanadi (o'zgarsa VER ni oshiring);
    • boshqa fayllar (rasmlar)   — keshdan darhol, orqada yangilanadi.
    Supabase, Telegram, tarjimon va boshqa tashqi so'rovlarga tegilmaydi. SW o'zgarsa, VER ni oshiring. */
-const VER = 'mz-20261226b', CORE = 'core-' + VER, AUD = 'mz-audio', AUD_MAX = 1500;
+const VER = 'mz-20261226f', CORE = 'core-' + VER, AUD = 'mz-audio', AUD_MAX = 1500;
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CORE).then(c => c.addAll(['./', 'manifest.json', 'assets/icon-192.png'])).catch(() => { }).then(() => self.skipWaiting()));
 });
@@ -16,10 +16,15 @@ async function trim() {
   const c = await caches.open(AUD), ks = await c.keys();
   for (let i = 0; i < ks.length - AUD_MAX; i++) await c.delete(ks[i]);
 }
+// GitHub Pages ba'zan (yangilanish paytida) bir lahza 5xx qaytaradi: yarim soniyadan keyin yana bir marta so'raladi
+async function net(req) {
+  const r = await fetch(req); if (r.status < 500) return r;
+  await new Promise(s => setTimeout(s, 500)); return fetch(req);
+}
 async function cacheFirst(req, name) {
   const c = await caches.open(name), hit = await c.match(req);
   if (hit) return hit;
-  const r = await fetch(req);
+  const r = await net(req);
   if (r.ok && r.status == 200) { c.put(req, r.clone()); if (name == AUD) trim() }
   return r;
 }
@@ -41,8 +46,8 @@ async function audio(req, u) {
 async function networkFirst(req) {
   const c = await caches.open(CORE);
   try {
-    const r = await fetch(req);
-    if (r.ok) c.put('./', r.clone());
+    const r = await net(req); if (r.status >= 500) return (await c.match('./')) || r;
+    if (r.ok && /text\/html/.test(r.headers.get('content-type') || '')) c.put('./', r.clone());
     return r;
   } catch (e) { return (await c.match('./')) || Response.error() }
 }
@@ -60,6 +65,7 @@ self.addEventListener('fetch', e => {
     if (/^https:\/\/(cdn\.jsdelivr\.net|unpkg\.com)\//.test(req.url) && /@\d/.test(u.pathname)) e.respondWith(cacheFirst(req, CORE));
     return;
   }
+  if (/\.apk$/.test(u.pathname)) return;   // ilova fayli: oddiy yuklash, keshga tushmaydi
   if (u.pathname.includes('/audio/')) return e.respondWith(audio(req, u));
   if (req.mode == 'navigate') return e.respondWith(networkFirst(req));
   if (u.searchParams.has('v') || /\/assets\/(ph|f)\//.test(u.pathname)) return e.respondWith(cacheFirst(req, CORE));

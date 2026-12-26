@@ -40,6 +40,7 @@ import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -92,11 +93,11 @@ public class MainActivity extends Activity {
         setContentView(frame);
         if (Build.VERSION.SDK_INT >= 30) Edge.on(this);
         bars();
-        makeWeb();
         makeSplash();
         if (Build.VERSION.SDK_INT >= 33) Back.on(this);
-        int wv = webViewVersion();
-        if (wv < WV_MIN) { tooOld(); return; }
+        int wv = 0;
+        try { wv = webViewVersion(); makeWeb(); } catch (RuntimeException e) { web = null; }   // WebView o'chirilgan yoki hozir yangilanyapti
+        if (web == null || wv < WV_MIN) { tooOld(); return; }
         String u = state == null ? null : state.getString("url");
         web.loadUrl(u != null && mine(Uri.parse(u)) ? u : home + go(getIntent()));
         watchNet();
@@ -188,11 +189,14 @@ public class MainActivity extends Activity {
                 ui.postDelayed(MainActivity.this::hideSplash, 1500);   // sayt DPApp.ready() ni chaqirmasa ham ochiladi
             }
             @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
-                if (r.isForMainFrame()) { failed = true; showOffline(false); }
+                if (r.isForMainFrame()) { failed = true; showOffline(0); }
+            }
+            @Override public void onReceivedHttpError(WebView v, WebResourceRequest r, WebResourceResponse e) {
+                if (r.isForMainFrame() && e.getStatusCode() >= 500) { failed = true; showOffline(2); }
             }
             @Override public void onReceivedSslError(WebView v, SslErrorHandler h, SslError e) {
                 h.cancel();
-                if (mine(Uri.parse(e.getUrl()))) { failed = true; showOffline(true); }
+                if (mine(Uri.parse(e.getUrl()))) { failed = true; showOffline(1); }
             }
             @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {   // xotira yetmay qolsa ilova yopilib ketmaydi
                 String url = web.getUrl();
@@ -240,7 +244,7 @@ public class MainActivity extends Activity {
     @Override protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
         String g = go(i);
-        if (!g.isEmpty()) web.evaluateJavascript("location.hash='" + g + "'", null);
+        if (web != null && !g.isEmpty()) web.evaluateJavascript("location.hash='" + g + "'", null);
     }
 
     private boolean dialog(String msg, JsResult r, boolean ask) {
@@ -306,10 +310,12 @@ public class MainActivity extends Activity {
         String l = Locale.getDefault().getLanguage();
         return l.equals("ru") ? ru : l.equals("en") ? en : uz;
     }
-    /** Internet yo'q yoki sayt ochilmadi. date: xavfsizlik sertifikati o'tmadi, ko'pincha telefon sanasi noto'g'ri bo'ladi. */
-    private void showOffline(boolean date) {
+    /** Sayt ochilmadi. why: 0 — internet yo'q, 1 — xavfsizlik sertifikati o'tmadi (ko'pincha telefon sanasi noto'g'ri), 2 — server vaqtincha javob bermadi. */
+    private void showOffline(int why) {
         String again = tr("Qayta urinish", "Повторить", "Try again");
-        if (date) panel(tr("Ulanib bo'lmadi", "Не удалось подключиться", "Could not connect"), tr("Telefoningizdagi sana va vaqt to'g'riligini tekshiring.", "Проверьте, правильно ли на телефоне выставлены дата и время.", "Check that the date and time on your phone are correct."), again, this::retry, null, null);
+        if (why == 2) ui.postDelayed(() -> { if (panel != null) retry(); }, 15000);
+        if (why == 1) panel(tr("Ulanib bo'lmadi", "Не удалось подключиться", "Could not connect"), tr("Telefoningizdagi sana va vaqt to'g'riligini tekshiring.", "Проверьте, правильно ли на телефоне выставлены дата и время.", "Check that the date and time on your phone are correct."), again, this::retry, null, null);
+        else if (why == 2) panel(tr("Bir daqiqada ochiladi", "Откроется через минуту", "Back in a minute"), tr("Sayt yangilanayotgan bo'lishi mumkin. Ilova o'zi qayta urinadi.", "Возможно, сайт обновляется. Приложение попробует снова само.", "The site may be updating. The app will try again by itself."), again, this::retry, null, null);
         else panel(tr("Internet yo'q", "Нет интернета", "No internet"), tr("Internetni yoqing, ilova o'zi ochiladi.", "Включите интернет, приложение откроется само.", "Turn on the internet and the app will open by itself."), again, this::retry, null, null);
     }
     private void panel(String title, String body, String yes, Runnable onYes, String no, Runnable onNo) {
