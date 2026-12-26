@@ -4,7 +4,7 @@ Foydalanuvchi: Bekzod (GitHub: `bektrd`). Javoblarni **o'zbek tilida**, qisqa va
 O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 
 ## Nima bu
-**diePerspektive** — Menschen A1.1 (Kursbuch) darsligining so'zlarini yodlash uchun test sayti.
+**diePerspektive** — nemis tili A1 uchun sayt va ilova (PWA, Telegram Mini App): kunlik dars, yo'l xaritasi, lug'at (Menschen A1.1/A1.2, Momente A1), grammatika, Lesen, Hören, gaplar, imtihon variantlari, Arena.
 - Sayt: https://bektrd.github.io/menschen/ (GitHub Pages, `main` branch, root)
 - Oddiy HTML/JS, build yo'q. `push` qilinganda Pages o'zi yangilanadi (1–2 daqiqa).
 - Ma'lumotlar: Supabase (loyiha `menschen`), login-parol va natijalar shu yerda.
@@ -12,10 +12,13 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 ## Fayllar
 | Fayl | Vazifasi |
 |---|---|
-| `index.html` | Asosiy CSS (sokin, muted ranglar, dark mode), skriptlarni ulaydi. supabase-js UMD versiyasi aniq pin qilingan |
-| `app.js` | Butun ilova: hash-router (`#/`, `#/vocab`, `#/vocab/m`, `#/words`, `#/quiz`, `#/result/<id>`, `#/results`, `#/mistakes`, `#/me`, `#/u/<username>`, `#/admin`, `#/admin/user/<id>`) |
-| `bg.js` | Butun ekranni qoplaydigan xira Alp manzarasi (tog'lar, qal'a, archa, ko'l; kechasi oy, kunduzi quyosh) — bir marta SVG-rasm qilib yasaladi va fon rasmi bo'ladi. Ustida qor canvasi (`#fxFront`). Kun/tun tugmasi; `window.BG`. Sinash: `?season=spring\|summer\|autumn\|winter` |
-| `assets/` | Rasmlar: `logo.png` (diePerspektive logotipi, nav va favicon), `hero.jpg` (login sahifasidagi rasm) |
+| `index.html` | Faqat ulanishlar: meta/OG, iPhone splash, shrift preload, mavzuni darhol qo'yadigan skript, `style.css`. Skriptlar tartibi muhim: `ui, bg, config, vocab, grammar, saetze, exam, learn, hoeren, lesen, supabase-js (aniq versiya), kurs, app` |
+| `style.css` | **Butun CSS (Dizayn 3.0).** Boshida tokenlar (`:root`, `[data-theme=dark]`), keyin `/* ---- */` izohli bo'limlar. Ranglarni faqat tokenlar orqali bering |
+| `app.js` | Asosiy ilova: hash-router `route()`, tepa menyu va pastki tablar, bosh sahifa, testlar, natijalar, reyting, profil, do'stlar, xabarlar, Arena, imtihon, admin, Telegram |
+| `kurs.js` | Kunlik dars, boshlash savollari, yo'l xaritasi, dars sahifasi, qidiruv, ilova sahifasi, sahifa animatsiyalari. `app.js` dan **oldin** ulanadi: yuklanishda faqat `window.*` ga tegadi. Matnlari `window.T2` da |
+| `ui.js` | Avtomatik yasaladi (`tools/ui/build_ui.py`): `window.ICONS` — Lucide ikonkalari, `window.PHC` — rasmli kartochka ranglari |
+| `bg.js` | Kun/tun mavzusi va mavsumiy zarrachalar (qishda qor) canvasi `#fxFront`; `window.BG`. Sinash: `?season=spring\|summer\|autumn\|winter` |
+| `assets/` | `ph/` — fotosuratlar (`CREDITS.md`), `f/` — shriftlar, `splash/` — iPhone ochilish ekranlari, `shots/` va `app-shot.webp` — ilova skrinshotlari, `og.jpg`, `qr.svg`, `icon-*.png`, `logo*`. `hero.jpg/webp` — eski brend rasmi (hozir sahifada yo'q, o'chirmang) |
 | `vocab.js` | `window.VOCAB = [{id,u,de,uz,ru,en,e}]` — u=dars (1–12), e=emoji |
 | `grammar.js` | `window.GRAMMAR` — lektionlar bo'yicha grammatika qoidalari va mashqlar (pastda "Grammatika" bo'limi) |
 | `config.js` | `SUPABASE_URL`, `SUPABASE_KEY` (publishable — ochiq kalit, maxfiy emas) |
@@ -31,12 +34,13 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 | `ball.sql` | **Ball tizimi**: `attempts.points/kind` (trigger hisoblaydi), `item_progress`, `vocab_units`, `leaderboard2(kind, period, scope)`, `profile_stats`, `gold_user`, `rescore_all()`. `reyting.sql` dan keyin |
 | `friends.sql` | Do'stlar: `friendships`, `friend_request/accept/remove`, `people(q)`, `friend_in_count`. `ball.sql` dan keyin |
 | `tgbot.sql` | Telegram: akkaunt ulash (`tg_link_start`, `my_tg`), parol tiklash (`pw_resets`, `tg_pw_*`), bildirishnoma navbati (`tg_outbox` + triggerlar), kunlik eslatma (pg_cron 15:00 UTC). `friends.sql` dan keyin |
+| `plan.sql` | `profiles.plan` va `set_my_plan(p)`, seriya qoidasi (`_activity`), `admin_plan_stats()`. `levels.sql` dan keyin |
 | `supabase/functions/tg-bot` | Bot (`index.ts` + matnlar `texts.ts`; Supabase'da nomi **`quick-endpoint`**, webhook shu yerda): /start, /parol, /stop, /on, /help, admin tasdiqlash tugmalari, navbatni yuborish |
 | `supabase/functions/tg-site` | Saytdan chaqiriladi: Mini App initData tekshirib akkauntni ulash (`link`), kod bilan parolni yangilash (`reset`) |
 
 ## Qoidalar
 1. **`vocab.js`: yangi so'zlarni faqat OXIRIGA qo'shing, mavjud `id`larni hech qachon o'zgartirmang yoki qayta ishlatmang.** Natijalar so'zlarga `id` orqali bog'langan.
-2. **3 til (uz/ru/en):** UI matnlari `app.js` dagi `T` obyektida, format `"uzbekcha|русский|english"`. Yangi matn qo'shsangiz, uchala tilda yozing. Dars mavzulari `TT` da.
+2. **3 til (uz/ru/en):** UI matnlari `app.js` dagi `T` va `kurs.js` dagi `window.T2` obyektida, format `"uzbekcha|русский|english"`. Yangi matn qo'shsangiz, uchala tilda yozing. Dars mavzulari `TT` da.
 3. **Hech qachon** `service_role`/`secret` kalitini saytga yoki repoga qo'ymang. Admin huquqlari bazadagi RLS va `is_admin()` funksiyasi bilan tekshiriladi.
 4. Baza sxemasini o'zgartirish kerak bo'lsa: SQL'ni alohida `.sql` faylga yozing va (Supabase ulangan bo'lsa) o'zingiz migratsiya qilib qo'llang; ulanish bo'lmasa Bekzodga SQL Editor'da ishga tushirishni ayting.
 5. Tashqi skriptlar faqat aniq versiya bilan (`@2.119.2` kabi), kamida 2 hafta oldin chiqqan versiya.
@@ -58,9 +62,9 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - **Parol tiklash**: email yo'q, shuning uchun "Parolni unutdingizmi?" admin Telegram'iga yo'naltiradi (`site_settings.support_telegram`). Admin `admin_set_password` bilan yangi parol qo'yadi (≥6 belgi); eski parolni hech kim ko'ra olmaydi.
 
 ## Holat va keyingi ishlar
-- Tayyor: A1.1 — 357 so'z (Lektion 1–12), A1.2 — 452 so'z (Lektion 13–24, Arbeitsbuch "Lernwortschatz" + Kursbuch Bildlexikon), ikkala kitob grammatikasi (24 mavzu), 3 tilli UI, test sozlamalari, xatolar ustida ishlash, natijalar, reyting, admin panel (rol, belgi, premium muddati, natijalarni o'chirish).
+- Tayyor: Menschen A1.1 (357 so'z) va A1.2 (452), Momente A1 (1306), 24 mavzu grammatika, 600 gap, 120 audio, 25 imtihon varianti, 12 video dars, kunlik dars va yo'l xaritasi, Arena, bot, admin panel.
 - Tarjimalar Claude tomonidan yozilgan, to'liq tekshirilmagan.
-- Keyingi: premium nimani ochishini hal qilish; admin panelini 3 tilga o'tkazish; foydalanuvchini o'chirish (Edge Function kerak).
+- Keyingi: Google Play (TWA); Momente grammatikasi (Bekzod kitobni yuborgach); A1.2 (13–24) uchun video darslar; premium nimani ochishini hal qilish; admin panelini 3 tilga o'tkazish.
 
 ## Darsliklar (Wortschatz bo'limlari)
 - `vocab.js` boshida `window.BOOKS` ro'yxati bor: `{ id: 'a1.1', name: 'Menschen', level: 'A1.1' }`. `soon: true` bo'lsa, kartochka "Tez orada" bo'lib turadi va ochilmaydi.
@@ -92,14 +96,13 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Admin foydalanuvchi sahifasi (`#/admin/user/<id>`): `admin_set_role`, `admin_set_blocked`, `admin_set_password`, `admin_delete_user`, natijalarni o'chirish.
 
 ## Interfeys
-- Har sahifada "← Orqaga" (`#crumb`, `route()` ichidagi `par` xaritasi). Testdan chiqishda tasdiq so'raladi.
-- Foydalanuvchi menyusi: nav'dagi ism → Profilim, Xabarlar, Natijalarim, Parolni o'zgartirish (`#/me/pw`), Admin, Xatolik haqida xabar, Chiqish. Menyu `#umMenu` `body` ichida (nav ichida emas), `position:fixed` va JS bilan tugma ostiga, ekran chegarasidan chiqmaydigan qilib joylashadi.
+- Har sahifada "← Orqaga" (`#crumb`, `route()` ichidagi `par` xaritasi), pastki tablarning bosh sahifalarida ko'rinmaydi (`crumb(href, root)`). Orqaga qaytganda sahifa oldingi joyidan ochiladi (`HST`, `HSY`). Testdan chiqishda tasdiq so'raladi.
+- Foydalanuvchi menyusi: nav'dagi ism → Profilim, Xabarlar, Do'stlar, Natijalarim, Kunlik reja (`#/start`), Parolni o'zgartirish (`#/me/pw`), Admin, Fon animatsiyasi, Ilovani o'rnatish (`#/app`), Xatolik haqida xabar, Chiqish. Telefonda til va kun/tun ham shu yerda; shu havolalar Profil sahifasida ham bor (`meLinks()`). Menyu `#umMenu` `body` ichida (nav ichida emas), `position:fixed` va JS bilan tugma ostiga, ekran chegarasidan chiqmaydigan qilib joylashadi.
 - Yuklanish oynasi: `#loader` (sahifa ochilganda ko'rinadi), `busy(on, matn, darhol)` / `withBusy(promise, matn)`. Kirish va ro'yxatdan o'tishda darhol "Kirilmoqda…" / "Akkaunt ochilmoqda…" chiqadi; 7 soniyadan oshsa "Internet sekinroq…" qo'shiladi.
 - Tarjimon (`TR`): o'ng pastki burchakdagi to'q sariq tugma (`#trFab`), panel `#trPanel`. Sahifa almashmaydi, shuning uchun test/o'qish jarayoni saqlanadi. Telefonda "orqaga" panelni yopadi (`history.pushState`). Input bosilganda tugma yashirinadi. Avval `vocab.js` dan qidiradi, keyin onlayn: `translate.googleapis.com` (gtx), u ishlamasa `api.mymemory.translated.net`, ikkalasi ham bo'lmasa Google Translate havolasi.
 - Xatolik haqida xabar: har sahifa pastida (`#foot`) va menyuda. Telegram havolasi `site_settings.report_telegram` (bo'sh bo'lsa `support_telegram`), `?text=` bilan sahifa manzili, login va qurilma tayyor yoziladi. Skrinshotni foydalanuvchi o'zi biriktiradi.
 - Oyna (modal): `modal(html)` / `closeModal()`.
 - Umlaut tugmalari (`umBar()`): yozish maydonlari ostida ä ö ü ß, bosilganda oxirgi tanlangan maydonga qo'shiladi; ostida "ae, oe, ue, ss ham bo'ladi" izohi (`umHint`). Test (yozish), grammatika B mashqi va tarjimon (nemischa tomoni) da bor.
-- Palitra: #0F1F17 · #1E3A2E · #3E5A3F · #6B7F67 · #C7CBB8 · #3D4337 (`index.html` CSS o'zgaruvchilari va `bg.js` BASE).
 
 ## Xabarlar (messages.sql)
 - Jadval `messages(sender, recipient, support, body, created_at, read_at)`. Jadvalga to'g'ridan-to'g'ri kirish yopiq, faqat RPC orqali.
@@ -110,16 +113,10 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Foydalanuvchilarga xabarlarni admin ko'ra olishi ochiq yozilgan (`msgPriv`). Buni olib tashlamang.
 - Suhbat ochiq turganda 8 soniyada, o'qilmaganlar soni 45 soniyada yangilanadi.
 
-## Dizayn (2026-12-09, MIRAI uslubi)
-- Ranglar: kechasi fon `#16171d`, kartochka `#1f2029`, aksent `#e0524a`; kunduzi fon `#f6f3ee`, kartochka `#ffffff`, aksent `#d4443c`. CSS o'zgaruvchilari `index.html` boshida, `--acc` ni `bg.js` ham qo'yadi.
-- Shriftlar: matn — DM Sans, sarlavha va tugmalar — Plus Jakarta Sans, nemischa kartochka sarlavhalari — Noto Serif (aksent rangda).
-- Nav ostida aksent rangli chiziq. Girlyandalar olib tashlangan.
-- Fon manzarasi (`scene()` bg.js da) ekran nisbatiga qarab 6 xil kenglikda chiziladi (telefon tik holatda qal'a markazga yaqin). Mavzu almashganda yoki nisbat guruhi o'zgarganda qayta yasaladi.
-
 ## Seriya va vaqt (activity.sql)
 - Brauzer har soniyada faol vaqtni sanaydi (sahifa ko'rinib turgan va oxirgi 5 daqiqada harakat bo'lgan bo'lsa) va har 60 soniyada `heartbeat(p_sec)` yuboradi. Server oldingi heartbeat'dan beri haqiqatan o'tgan vaqtdan (pastga yaxlitlangan, ko'pi bilan 120 s) ortig'ini qabul qilmaydi, shuning uchun tez-tez chaqirish yoki bir nechta tab vaqtni ko'paytirmaydi.
-- Kun Toshkent vaqti bilan. Faol kun = kamida 300 soniya. Hafta seriyasi: har haftada 3+ faol kun. Oy seriyasi: har oyda 10+ faol kun.
-- Bosh sahifada: "⏱️ testlarda" (testlar davomiyligi) va "🌐 saytda" (heartbeat) alohida; seriya kartochkasi `#stk` (kunlik seriya, hafta kunlari, eng uzun seriya). Haftalik/oylik seriya ko'rsatilmaydi (SQL da hisoblanadi, lekin sayt ishlatmaydi).
+- Kun Toshkent vaqti bilan. **Faol kun = kamida 300 soniya YOKI kamida 10 ta javob** (2026-12-26 dan, `plan.sql`). Hafta seriyasi: har haftada 3+ faol kun. Oy seriyasi: har oyda 10+ faol kun.
+- Bosh sahifada: seriya paneli `streakHtml()` (`#stk`) kunlik dars kartochkasi ichida: seriya, hafta kunlari, eng uzun seriya, bugungi maqsad (javoblar soni). Haftalik/oylik seriya ko'rsatilmaydi (SQL da hisoblanadi).
 - `activity.sql` ishga tushirilmagan bo'lsa, sayt eski `touch_active` ga qaytadi.
 - `heartbeat`: faol bo'lmagan oyna yoki qurilma (`p_sec = 0`) `last_hb` ni yangilamaydi (2026-12-11 tuzatish) — aks holda bir nechta oyna ochiq bo'lsa, faol oynaning vaqti kesilib qolardi.
 - Test vaqti (`attempts.duration`): har savolga ko'rsatilgandan "Keyingi" bosilguncha (ko'pi bilan 3 daqiqa). Test sahifasida jonli soat (`#qzT`). `next()` ikki marta saqlamaydi (`QZ.saving`).
@@ -148,15 +145,10 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Titullar: har reytingning top-3 i o'sha stikerni oladi; umumiy tabda hammasi ko'rinadi (`LBKS`, `titlesOf`).
 - Reyting 60 soniya keshlanadi (`LBT`): bosh sahifaga har kirishda 4 ta so'rov yuborilmaydi. Test saqlanganda kesh tozalanadi.
 
-## Tezlik (2026-12-09)
-- Fon manzarasi statik rasm: bir marta yasaladi, keyin brauzer qayta chizmaydi (`contain: strict`, `translateZ(0)`).
-- Hech bir elementda `backdrop-filter` yo'q (faqat yuklanish oynasida). Kartochkalar deyarli to'liq rangli va `contain: paint`; reyting kartochkasi `content-visibility: auto`.
-- Qor canvasi: piksel zichligi 1, ~30 kadr/s (scroll paytida ~20), ko'pi bilan 45 zarracha. Sekin qurilmada avtomatik kamayadi, juda sekinida o'chadi (`judge`).
-- Yangi effekt qo'shganda: animatsiyada `filter`, `backdrop-filter`, `box-shadow` va `width` ni o'zgartirmang — faqat `transform` va `opacity`.
-
 ## Telegram Mini App
 - Bot BotFather'da ochilgan, Mini App manzili: https://bektrd.github.io/menschen/ (server kerak emas, bot xabarlarga javob bermaydi).
 - `telegram-web-app.js` faqat Telegram ichida yuklanadi (`index.html` boshidagi shart: `#tgWebAppData`, `TelegramWebviewProxy`, `__telegram__initParams`). Oddiy brauzerda yuklanmaydi.
+- **To'liq ekran** (Bot API 8.0+): ochilganda `requestFullscreen()`. `html` klasslari: `tg` — Telegram ichida, `tgfs` — to'liq ekran, `tgpc` — Telegram Desktop (menyu Telegram'ning ⋮ ✕ tugmalari bilan bir qatorda, o'ngda 136px joy qoldiriladi). Telefonda tepada faqat logo turadi, bo'limlar pastki tabda. Joy: `--st` (`--tg-safe-area-inset-*` + `--tg-content-safe-area-inset-*`). Foydalanuvchi o'zi kichraytirsa `mz_nofs=1` va keyingi safar to'liq ekran so'ralmaydi; menyuda «To'liq ekran» tugmasi bor (`tgFull`).
 - `TG` (app.js) — Telegram ichida `Telegram.WebApp`, aks holda `null`. Hamma Telegram kodi `if (TG)` bilan o'ralgan.
 - Telegram ichida: `ready()`, `expand()`, `disableVerticalSwipes()`; tepa/fon rangi mavzuga mos (`tgColors`); bizning "← Orqaga" yashirin, o'rniga Telegram BackButton (`tgBack`, u `#crumb a` ni bosadi); `confirm` o'rniga `ask()` (Telegram `showConfirm`); `hap()` — titrash; `t.me` havolalari `openTelegramLink` bilan.
 - Mavzu: foydalanuvchi ☀️/🌙 ni o'zi bosmaguncha (`mz_theme_set`) Telegram mavzusiga ergashadi.
@@ -224,10 +216,9 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Ikki darslikdagi bir xil so'z: Arena'da bir marta chiqadi (`liveQuestions`), Der·Die·Das o'yinida ham (`artWords`, ikki artiklli `der/die Bekannte` o'yinga kirmaydi — `ARTAMB`).
 - Test natijasi `units`: Menschen — `A1.1: 1,2` (eski format), boshqa darsliklar — `Momente A1.1: 1,2` (`bookTag`). "Yangi test" tugmasi shu prefiksdan darslikni topadi.
 
-## Keshlash va versiya (2026-12-19)
-- `index.html` dagi barcha mahalliy skriptlar `?v=YYYYMMDD` bilan ulanadi. **JS/vocab o'zgarsa, `v=` ni yangilang** — aks holda ba'zi brauzerlar 10 daqiqagacha eski `vocab.js` bilan yangi `app.js` ni aralashtirib yuklaydi.
-- Logotip: `assets/logo-s.webp` (+png zaxira), kirish rasmi `assets/hero.webp` (+jpg zaxira), `<picture>` bilan.
-- Telefonda (≤560px) nav bitta qatorda: tillar o'rniga bitta `#langCyc` tugmasi (UZ→RU→EN), kun/tun va qor tugmalari foydalanuvchi menyusida (`.um-sm`).
+## Keshlash va versiya
+- `index.html` dagi `style.css` va barcha mahalliy skriptlar `?v=YYYYMMDD<harf>` bilan ulanadi. **CSS, JS yoki lug'at o'zgarsa hamma `v=` ni birga yangilang**, `sw.js` dagi `VER` ni ham oshiring (rasm va shriftlar ham shu keshda).
+- Logotip nav'da `assets/icon-192.png`. Bosh sahifa ochilganda hero rasmi `index.html` dagi kichik skript bilan oldindan yuklanadi.
 - Admin → Foydalanuvchilar: qidiruv, saralash, filtr, har betda 20 ta (`UL`, `uList`).
 - `t()` biror tilda matn bo'lmasa o'zbekchasini ko'rsatadi (kalit nomini emas).
 
@@ -243,7 +234,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 | **Emoji** | `vocab.js` | 2115 so'zning hammasida `e` bor (Menschen'dagi 403 tasi to'ldirildi) |
 | **"Xato bormi?"** | `reports.sql`, app.js `repLink/repOpen/qzRep`, admin `#/admin/reports[/done]` | Savol ostidagi 🚩 tugma → `report_item(p_item, p_kind, p_reason, p_ctx, p_note)` (kuniga 30 ta, bir savolga bitta qator). Sabablar: tr / two / audio / other. Adminga bot xabari (`_tg_push(..., 'report')`, tugma `admin/reports`). Admin: `admin_reports`, `admin_resolve_report(p_id, p_all)`, `admin_report_count` |
 | **Artikl tekshiruvi** | app.js `artFb` | Yozma javob …→DE: so'z to'g'ri, artikl xato/yo'q bo'lsa — alohida izoh. Javob baribir xato hisoblanadi |
-| **Aqlli takrorlash** | app.js `srsState/srsDue/reviewPage/startReview`, `#/review`, bosh sahifa `srsCard` | Leitner: 6 quti, muddat 1/2/4/8/16/32 kun. Wortschatz testlaridan (`ATT`) hisoblanadi, bazada alohida jadval yo'q. To'g'ri — keyingi quti (muddatning yarmidan oldin qayta to'g'ri topilsa oshmaydi), xato — 1-quti. Natija `attempts`: `units: '🔁 Takrorlash · N'`, `mode: choice|type`, `direction: '<til>:<yo'nalish>'` |
+| **Aqlli takrorlash** | app.js `srsState/srsDue/reviewPage/startReview`, `#/review` (pastki menyuda «Takrorlash») | Leitner: 6 quti, muddat 1/2/4/8/16/32 kun. Wortschatz testlaridan (`ATT`) hisoblanadi, bazada alohida jadval yo'q. To'g'ri — keyingi quti (muddatning yarmidan oldin qayta to'g'ri topilsa oshmaydi), xato — 1-quti. Natija `attempts`: `units: '🔁 Takrorlash · N'`, `mode: choice|type`, `direction: '<til>:<yo'nalish>'` |
 | **Kartochkalar** | app.js `startCards/cardsPage`, `#/cards` | So'zlar ro'yxatidan (🃏) yoki Takrorlashdan. O'ngga surish — bilaman, chapga — bilmayman, bosish — aylantirish, klaviatura ← → Probel. Oxirida bilmaganlarni qayta yoki test. Natija saqlanmaydi |
 | **Momente Gaplar** | `grammar.js` oxiri `MOMENTE_MAP` | Gaplar'da Momente darsi tanlansa, mos Menschen darsidagi gaplar chiqadi (`szPick(lv, units)`). Moslik mavzu bo'yicha, rasmiy emas. **Momente grammatikasi olib tashlangan** — Bekzod kitobni yuborgach alohida yoziladi (`GRAMMAR['m1.1'/'m1.2']`). App'da `l.ref` / `gRef` kodi qolgan (zarari yo'q) |
 | **PWA** | `manifest.json`, `sw.js`, `assets/icon-*.png`, app.js `canInstall/doInstall/instCard` | SW: HTML — tarmoq, keyin kesh; `?v=` skriptlar va `@versiya` CDN — kesh; `audio/` — kesh (≤1500 fayl, Range so'rovlariga 206). Telegram ichida SW ro'yxatdan o'tmaydi va o'rnatish taklifi chiqmaydi. **SW o'zgarsa `VER` ni oshiring.** Playwright testlarida `service_workers='block'` qo'ying, aks holda mock ishlamaydi |
@@ -270,10 +261,8 @@ Universitet yakuniy nazorati shaklida (Moodle demo varianti asosida): 60 daqiqa,
 | Nima | Qayerda | Qisqacha |
 |---|---|---|
 | Mehmon rejimi | app.js `tryPage`, `quickQuiz`, `guestPut/guestFlush`, `tryBox` | Kirish sahifasi tepasida «Ro'yxatdan o'tmasdan sinab ko'ring»: `#/try/q` (10 ta oson so'z, Menschen A1.1 L1–3), demo imtihon `#/exam/v/1`. Natija `localStorage.mz_guest`; ro'yxatdan o'tgach/kirgach `guestFlush()` bazaga yozadi, demo imtihonning Schreiben'i avtomatik AI tekshiruviga ketadi (`#/exam/r/<id>/auto`). `route()` da mehmonga faqat `try`, `quiz` (QZ.o.guest), `exam/v/1`, `exam/run`, `exam/r/g…` ochiq |
-| Birinchi test | `firstCard()` (bosh sahifa) | Hali test ishlamaganga «Birinchi testingiz — 1 daqiqa» → `#/try/q` (5 ta savol, sozlamasiz) |
 | Voronka | `growth.sql`: `admin_funnel(p_days)`; admin sahifasi `#grow` (`adminGrowth`) | Ro'yxatdan o'tgan / ≥1 test / 2+ kun / 5+ kun / haftalik faol, 21 kunlik grafik |
 | Eslatma | `admin_nudge_inactive(p_days, p_send)`, bot `comeback` matni (`texts.ts`) | Admin tugmasi: Telegram ulangan, 3 kundan beri test ishlamaganlarga bot xabari, «Imtihonga tayyorlanish» tugmasi bilan; har odamga 7 kunda 1 marta. Bot `flush`: `data.go` bo'lsa umumiy tugma (`TX[<kind>Btn]`) |
-
 
 ## Admin darajalari (levels.sql, 2026-12-24)
 Rollar: `user` · `admin` (🛡️ Admin, 1) · `super` (💎 Maxsus admin, 2) · `owner` (👑 Bosh admin, 3 — faqat **bektrd**, bazada bitta, `profiles_one_owner`).
@@ -290,48 +279,39 @@ Rollar: `user` · `admin` (🛡️ Admin, 1) · `super` (💎 Maxsus admin, 2) �
 - Sayt: `ALV` (0–3), `lvlOf`, `roleTag` (rangli belgi), `RIGHTS` (admin paneldagi «Darajalar va huquqlar» jadvali) — **SQL bilan bir xil bo'lishi kerak**. Admin panelda «👥 Jamoa» kartochkasi.
 - Mock testlari: `/home/claude/work/mock5/sb.js` (`localStorage.mockRole = owner|super|admin`), `t_lv.py`.
 
-## 0 dan o'rganish (learn.js, 2026-12-24)
+## Kunlik dars va yo'l xaritasi (kurs.js, 2026-12-26)
+So'rovnomada eng ko'p shikoyat «nimadan boshlashni bilmadim» edi. Yechim: 3 savol → har kuni bitta tugma «Bugungi dars» → 24 bekatli yo'l xaritasi. Qolgan bo'limlar pastda erkin mashq uchun qoladi.
 | Nima | Qayerda | Qisqacha |
 |---|---|---|
-| Bosh sahifa | `learnCard()` | «Ä» kartochka, mavzu chiplari (Aa, 1▶…12▶), «Davom ettirish: N-mavzu» |
-| Yo'llar | `learnRoute` | `#/learn` (mavzular), `#/learn/0` (alifbo, `alphaPage`), `#/learn/<1–12>` (`learnLesson`). **Mehmonga ham ochiq** (mashqlar — ro'yxatdan keyin) |
-| Mavzu sahifasi | `learnLesson` | Video (UI tilida, `video/l<u>-<til>.mp4` + `.vtt`; til, tezlik 0.75–1.5×, CC tugmalari — `mz_vlang`, `mz_vrate`, `mz_vcc`), grammatika (`GRAMMAR['a1.1']`), lug'at (`VOCAB` u), misol gaplar (`SAETZE`), foydali iboralar (`LEARN.phrases`), mashqlar (so'zlar testi, gaplar testi, grammatika, kartochkalar, der·die·das), progress |
-| Progress | `lnState` | Mavzu o'tildi = video ≥80% ko'rilgan (`localStorage.mz_lv_<login>`) + so'zlarning yarmi o'zlashtirilgan + grammatika testi ≥ 80% |
-| Ma'lumot | `learn.js` | `phrases` (12×8, `"de|uz|ru|en"`), `alpha` (30 harf), `sounds` (12 birikma), `quiz` («Eshiting va toping», 16 ta) |
-| Audio | `audio/l/*.mp3`, `tools/learn/build_audio.py` | id: `p<u>-<n>` ibora, `g<u>-<k>-<j>` grammatika misoli, `a<k>`/`ae<k>` harf/misol, `s<k>`, `q<k>`. Piper variantlari + Whisper tanlovi. Iboralarni o'zgartirsangiz — `python3 tools/learn/build_audio.py p3-*` |
-| Video | `tools/learn/script.py` (ssenariy, 3 til), `make_videos.py`, `slide.html`, `cbuz.py`, `de_tts.py` | Slaydlar Playwright bilan, hikoya — Bekzodning ovozi klonlanadi (Chatterbox: uz — Abduqayum LoRA, ru/en — multilingual, MIT), nemischa — Piper. `--draft` — tez qoralama ovoz. Hikoyada `{so'z}` — nemis ovozi, `[[A|B]]` — A ko'rinadi, B o'qiladi |
+| Boshlash savollari | `#/start`: `startPage/obDraw/obTest` | Maqsad (uni/telc/move/self) → daraja (0 dan / A1.1 / A1.2 / 12 savollik tekshiruv) → kuniga 5, 10 yoki 15+ daqiqa. Saqlanadi: `profiles.plan` (`set_my_plan`) va `mz_plan_<login>`. Birorta test ishlamagan va rejasi yo'q odam bosh sahifadan shu yerga yo'naltiriladi (sessiyada 1 marta, «Keyinroq» bor) |
+| Kunlik dars | `planToday()`, `planGo(k)`, `dayCard()` | Qadamlar: `abc` alifbo, `rev` takrorlash (SRS), `vid` video, `new` yangi so'zlar (kartochka → test), `gram` grammatika testi, `sent` gaplar, `hor` tinglash. Hajmi `PSZ` (5/10/15 daqiqa). **Holat alohida saqlanmaydi**: bugungacha va bugungi `attempts` solishtiriladi, shuning uchun hamma qurilmada bir xil |
+| Keyingi qadam | `planNextHtml()`, `planBar()` | Natija sahifasida katta tugma; grammatika va video sahifasida pastdagi panel (`#plBar`) |
+| Kun yakuni | `#/day`: `dayPage()` | Bugungi natija, ertangi reja, ulashish; hammasi tugasa konfetti |
+| Yo'l xaritasi | `#/learn` (Menschen), `#/learn/m` (Momente): `learnHome()` | 24 bekat: `STN` (Berlin … Neuschwanstein). Hech narsa qulflanmagan. Bekat o'tildi = so'zlarning 85%i to'g'ri topilgan + grammatika testi ≥ 80% (`stOf`) |
+| Dars sahifasi | `#/learn/<n>`, `#/learn/m<n>`, `#/learn/0` (alifbo): `learnLesson`, `alphaPage` | Video faqat Menschen 1–12 da, grammatika Menschen 1–24 da (Momente grammatikasi hali yo'q). Mehmonga ham ochiq |
+| Qidiruv | `srOpen()`: 🔍, `/` tugmasi, bosh sahifadagi maydon | So'z (4 tilda), dars, grammatika, bo'lim, gap |
+| Ilova sahifasi | `#/app`: `appPage()` | Android — Chrome'dan o'rnatish (PWA, `doInstall`), iPhone — Safari → Ulashish → Bosh ekranga, kompyuterda QR (`assets/qr.svg`), Telegram ichida `addToHomeScreen` |
+| Admin | `admin_plan_stats()` | «O'sish» bo'limida: nima uchun o'rganishadi, qaysi darajadan, kuniga qancha |
+| Ma'lumot | `learn.js` | `phrases` (12×8, `"de\|uz\|ru\|en"`), `alpha` (30 harf), `sounds` (12 birikma), `quiz` («Eshiting va toping», 16 ta) |
+| Audio | `audio/l/*.mp3`, `tools/learn/build_audio.py` | id: `p<u>-<n>` ibora, `g<u>-<k>-<j>` grammatika misoli, `a<k>`/`ae<k>` harf/misol, `s<k>`, `q<k>`. Iboralarni o'zgartirsangiz: `python3 tools/learn/build_audio.py p3-*` |
+| Video | `video/l<u>-<til>.mp4` + `.vtt`, `tools/learn/script.py`, `make_videos.py`, `slide.html`, `cbuz.py`, `de_tts.py` | Slaydlar Playwright bilan, hikoya — Bekzodning ovozi klonlanadi (Chatterbox), nemischa — Piper. `--draft` — tez qoralama. Hikoyada `{so'z}` — nemis ovozi, `[[A\|B]]` — A ko'rinadi, B o'qiladi. Ko'rilgani `mz_lv_<login>` (≥ 80% — ko'rildi) |
+- **Google Play (keyingi bosqich, Bekzod so'raganda):** PWA TWA (Bubblewrap) bilan o'raladi, `manifest.json` (ikonkalar, skrinshotlar, `id`) tayyor; `.well-known/assetlinks.json` domen ildizida turishi kerak, GitHub Pages'da bu `bektrd.github.io` nomli alohida repo yoki o'z domeni degani. Google 2027 yildan tasdiqlangan dasturchi hisobini talab qiladi.
 
-## Dizayn 2.0 (2026-12-25)
+## Dizayn 3.0 (2026-12-26): Germaniya fotosuratlari, stikersiz
 | Nima | Qayerda | Qisqacha |
 |---|---|---|
-| Ranglar | `index.html` oxirida `DIZAYN 2.0` bloki | `--acc` — matn/chiziq uchun (kunduz `#c0392f`, kechasi `#f26b62`), `--acc-fill` — oq matnli tugma foni (`#c0392f` / `#c8423a`), `--ok-fill`/`--bad-fill` — to'g'ri/xato javob foni. **Oq matnli fon uchun doim `-fill` ishlating** (kontrast ≥4.5). `bg.js` dagi `C.acc` ham shunga mos |
-| Fokus | CSS `:focus-visible` | Hamma joyda aniq halqa (`--ring`). `outline:none` qo'ymang |
-| Ikonkalar | app.js `NICO`, `ic(k)`, `fxIc()` | Nav va menyuda Lucide SVG (emoji o'rniga). `ICO` — boshqa narsa (kirish ikonkalari) |
-| Fokus rejimi | `route()` boshida `body.focus` | Test, kartochka, imtihon, Der·Die·Das o'yini, Arena xonasida: qor to'xtaydi, tarjimon tugmasi yashirinadi |
-| Sahifa animatsiyasi | `#app.pg` (`pgIn`) | Har sahifa almashganda yengil chiqish; `prefers-reduced-motion` da o'chadi |
-| Bosh sahifa | `home()` | Salomlashuv `.hi`, statistika `.htiles` (auto-fit), tartib: seriya → Takrorlash → 0 dan → «Bo'limlar» (`secH`) → imtihon kartochkasi → kun so'zi → reyting |
-| Tarjimon tugmasi | `#trFab.hid` | Pastga scroll qilinganda yashirinadi, 1.4 s dan keyin qaytadi |
-| Grammatika jadvali | `.gtw` (`gTblL`) | `tabindex=0`, yonga scroll soyasi, birinchi ustun yopishqoq |
-| Oy | `bg.js` `scene()` | O'ng yuqori burchakda (`W*.9`), sarlavhalarga tegmaydi |
-| O'lchamlar | CSS | Bosish maydoni ≥40–44 px (nav, menyu, chiplar, 🔊, futer), shrift ≥12 px, body 16 px. Telefonda nav bitta qatorda |
-- Tekshiruv: `/tmp/ux2.py` (axe-core + 4 rejim skrinshot + kichik maydonlar). 2026-12-25 natija: kontrast xatosi 173 → 0.
-
-## Rasmli kartochkalar (2026-12-25, MIRAI uslubida)
-| Nima | Qayerda | Qisqacha |
-|---|---|---|
-| Rasmlar | `illus.js` → `window.ILL` | Qo'lda chizilgan SVG (120×120): `vocab, grammar, lesen, saetze, hoeren, artikel, arena, fehler, results, admin, exam`, bannerlar `gate` (Brandenburg darvozasi, 200×120), `alpha`, mavzular `l1…l12`, `hero` (tungi Alp + qal'a + ko'l, 900×260). Ranglar CSS o'zgaruvchilari bilan (`--hs1…`, kun/tun). Tashqi rasm yo'q |
-| Kartochka | app.js `bt(k, de, ttl, sub, href, extra)` | `<a class="bt ill bt-<k>">` — rangli fon (`--bc`, CSS da har bo'limga), matn chapda, rasm o'ng pastda. Grid `.btg` (4/3/2 ustun) |
-| Animatsiya | CSS `.ill:is(:hover,:focus-visible,.play) .ax-*` | Faqat hover/fokusda yuradi. Telefonda kartochka ekranga chiqqanda bir marta (`ILLIO`, `.play` 2.6 s). Klasslar ro'yxati `illus.js` boshida. Hero'da yulduz, deraza, ko'l doim sekin harakatda (`hs-*`). `prefers-reduced-motion` da hammasi o'chadi |
-| Hero | `home()` `.hero` | «Willkommen zurück» + login + statistika (`#siteT` shu yerda). Eski `.hi`/`.htiles` ishlatilmaydi |
-| Banner | `learnCard()` `.lnb`, `learnHome()` `.ln-alpha.ill`, `.ln-t.ill.lt-<u>` | 0 dan o'rganish — g'isht rang + darvoza; mavzular — rangli kartochkalar rasm bilan |
-- Yangi bo'lim qo'shsangiz: `illus.js` ga `I.<k>` rasm, CSS ga `.bt-<k>{--bc:#…}` (oq matn kontrasti ≥4.5), `home()` da `bt('<k>', …)`.
-
-## 2-bosqich: bo'lim ichlari (2026-12-25)
-| Nima | Qayerda | Qisqacha |
-|---|---|---|
-| Bo'lim banneri | app.js `sHead(k, de, ttl, sub, side)` | Wortschatz, Grammatik (+ lektionlar), Lesen (+ lektionlar), Sätze, Hören, Der·Die·Das, Arena, Imtihon, Xatolar, Natijalar, Takrorlash sahifalari tepasida. Rang `.bt-<k>`, rasm `ILL[k]`. Banner ostidagi `.cards .hc` shu rangga bo'yaladi (`.sbn.bt-<k>~*{--bc}`) |
-| Natija sahifasi | `result()` `.rsh` | Foiz halqasi, 4 daraja (≥90 / ≥70 / ≥50 / <50: `rsT1–4`, `rsS1–4`, rasm `results / medal / sprout`). Test endigina tugagan bo'lsa (`FRESH` = saqlangan id) — ball sanog'i, halqa to'ladi, ≥80% da `confetti()` |
-| Test ichida | `quiz()` `answer` | To'g'ri — `fx-ok` (pop), xato — `fx-bad` (titrash); ketma-ket to'g'ri ≥3 — `#qzS` 🔥 N (`qzRun()`), har 5 tada `qzRun` matni. Sätze/Hören/Artikel tugmalari `.right/.wrong/.ok-b/.bad-b` ham shu animatsiyani oladi |
-| Bo'sh holat | `emptyBox(k, txt, href, btn)` | Hozir Xatolar sahifasida |
-| Seriya olovi | `streakHtml()` `.stk-fire.lit` | Bugun hisoblanganda olov yonib turadi |
-- Yangi rasmlar: `medal`, `sprout`, `review` (`illus.js`).
+| Uslub | `style.css` | MIRAI tuzilishi, Germaniya muhiti: bosh sahifada Neuschwanstein (kun/tun ikki surat), fotosuratli kartochkalar, nav ostida qora-qizil-oltin chiziq. **Stiker va rasmli bezak emoji ishlatilmaydi** (Bekzodning qarori) |
+| Shriftlar | `assets/f/` | `--f` Manrope (lotin, kirill), `--fd` Gotisch — faqat nemischa bezak so'zlar (`<span class="de" lang="de">`), `--fe` — haqiqiy emoji. Google Fonts ulanmaydi |
+| Ikonkalar | `ic('kalit')`, `UIi` shrifti | Matndagi interfeys emojilari (📚 ✅ 🔥 …) o'zi chiziqli ikonka bo'lib chiqadi: `ui-icons.woff2` `--f` boshida turadi, `unicode-range` bilan cheklangan. Lug'at so'zining emojisi `em()` bilan (yoki `--fe`). Yangi belgi: `tools/ui/icons_font.py`. `U+FE0F` yozmang — ikonka chiqmay qoladi |
+| Rasmlar | `ph(k)` = `assets/ph/<k>.webp`, `ph(k, 1)` = katta `-l` | Kartochka: `pt(k, sarlavha, nemischa, izoh, href, opt)`; rasm markazi `PHF`, rang `PHC`. Yangi rasm: `tools/ui/photos.py` ga yozib `build_photos.py`, keyin `build_ui.py`. Faqat Unsplash litsenziyasi, manba `photos.py` da |
+| Banner | `sHead(k, de, sarlavha, izoh, side)`, `lsHead()` | Bo'lim tepasidagi surat. Bo'sh holat: `emptyBox(k, matn, href, tugma)` |
+| Menyu | `nav()`, `tabbar()`, `curTab()` | ≥860px: tepada 4 bo'lim, qidiruv, til, mavzu, do'stlar, profil. <860px: tepada logo, qidiruv, profil; pastda 5 tab `#tabs` (Bosh sahifa, O'rganish, Takrorlash, Do'stlar, Profil). Klaviatura ochilsa (`body.kb`) va fokus rejimida (`body.focus`: test, imtihon, kartochka, Arena) yashirinadi |
+| Natija | `result()` `.rsh` | Surat ustida foiz halqasi, ball sanog'i, ≥80% da `confetti()`, keyin «Keyingi qadam» |
+| Test | `quiz()` | To'g'ri — `fx-ok`, xato — `fx-bad`; ketma-ket ≥3 — `#qzS`. Klaviatura: 1–9 variant, Enter — keyingi |
+| Animatsiya | `reveal()` (`.rv`), View Transitions (kartochka surati → bo'lim banneri), hero parallaks, kartochka egilishi, uchar yulduz | `prefers-reduced-motion` da hammasi o'chadi |
+| Klasslar | `style.css` | `.hro` hero, `.td` bugungi dars, `.pt` kartochka, `.btg` to'r, `.bn` banner, `.rm` yo'l xaritasi, `.ls` dars, `.nx` keyingi qadam, `.dy` kun yakuni, `.ob` boshlash savollari, `#srch` qidiruv, `.ap` ilova, `.go-bar` yopishqoq boshlash paneli, `.cta` / `.ghost` tugmalar |
+- Oq matnli fon uchun doim `--acc-fill`, `--ok-fill`, `--bad-fill` (kontrast ≥ 4.5); `--acc` faqat matn va chiziq uchun. Surat ustidagi matn ostida gradient bo'lsin.
+- Animatsiyada faqat `transform` va `opacity`. `#app.pg` da `fill-mode: backwards` turishi shart: `both` qilinsa `transform` qolib ketadi va ichidagi `position: fixed` tugmalar ekrandan chiqib ketadi.
+- `position: fixed` element `contain: paint` yoki `transform` li ota ichida ishlamaydi — `body` ga qo'shing (`modal`, `#plBar`, `#umMenu` shunday).
+- Bosish maydoni ≥ 40–44px, shrift ≥ 12px, fokus halqasi `--ring`. Bir qatorli `//` izohni kod qatori o'rtasiga qo'ymang (bir marta `scrollTo` ni o'chirib qo'ygan).
+- Skrinshotlar (`assets/shots`, `app-shot.webp`, `og.jpg`) dizayn o'zgarsa qayta olinadi.

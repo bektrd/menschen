@@ -2,9 +2,10 @@
    • HTML (sahifa)              — avval tarmoq, internet bo'lmasa keshdagi nusxa;
    • ?v= li skriptlar, CDN (@versiya) — kesh, chunki manzil versiya bilan o'zgaradi;
    • audio/ (mp3)               — kesh (bir marta yuklanadi, keyin internetsiz ham eshitiladi);
+   • assets/ph (fotosuratlar) va assets/f (shriftlar) — kesh: bir marta yuklanadi (o'zgarsa VER ni oshiring);
    • boshqa fayllar (rasmlar)   — keshdan darhol, orqada yangilanadi.
    Supabase, Telegram, tarjimon va boshqa tashqi so'rovlarga tegilmaydi. SW o'zgarsa, VER ni oshiring. */
-const VER = 'mz-20261225c', CORE = 'core-' + VER, AUD = 'mz-audio', AUD_MAX = 1500;
+const VER = 'mz-20261226a', CORE = 'core-' + VER, AUD = 'mz-audio', AUD_MAX = 1500;
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CORE).then(c => c.addAll(['./', 'manifest.json', 'assets/icon-192.png'])).catch(() => { }).then(() => self.skipWaiting()));
 });
@@ -61,6 +62,6 @@ self.addEventListener('fetch', e => {
   }
   if (u.pathname.includes('/audio/')) return e.respondWith(audio(req, u));
   if (req.mode == 'navigate') return e.respondWith(networkFirst(req));
-  if (u.searchParams.has('v')) return e.respondWith(cacheFirst(req, CORE));
+  if (u.searchParams.has('v') || /\/assets\/(ph|f)\//.test(u.pathname)) return e.respondWith(cacheFirst(req, CORE));
   if (/\.(png|jpe?g|webp|svg|ico|json)$/.test(u.pathname)) return e.respondWith(swr(req, e));
 });

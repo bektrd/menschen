@@ -1,14 +1,14 @@
 {
   "name": "diePerspektive — nemis tili",
   "short_name": "diePerspektive",
-  "description": "Nemis tilini o'rganish: so'zlar, grammatika, o'qish, tinglash va Arena.",
+  "description": "Nemis tili A1: kunlik dars, so'zlar, grammatika, imtihon variantlari va do'stlar bilan jonli o'yin.",
   "id": "/menschen/",
   "start_url": "./#/",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#16171d",
-  "theme_color": "#16171d",
+  "background_color": "#0d131b",
+  "theme_color": "#18212d",
   "lang": "uz",
   "categories": ["education"],
   "icons": [
@@ -16,9 +16,16 @@
     { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "assets/icon-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
+  "screenshots": [
+    { "src": "assets/shots/home.webp", "sizes": "780x1560", "type": "image/webp", "form_factor": "narrow", "label": "Bugungi dars: har kuni bitta tugma" },
+    { "src": "assets/shots/map.webp", "sizes": "780x1560", "type": "image/webp", "form_factor": "narrow", "label": "Yo'l xaritasi: Berlindan Neuschwanstein qasrigacha" },
+    { "src": "assets/shots/quiz.webp", "sizes": "780x1560", "type": "image/webp", "form_factor": "narrow", "label": "So'zlar testi" },
+    { "src": "assets/shots/wide.webp", "sizes": "1280x800", "type": "image/webp", "form_factor": "wide", "label": "Bosh sahifa" }
+  ],
   "shortcuts": [
     { "name": "Takrorlash", "url": "./#/review", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Wortschatz", "url": "./#/vocab", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Yo'l xaritasi", "url": "./#/learn", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Imtihon", "url": "./#/exam", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] },
     { "name": "Arena", "url": "./#/live", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] }
   ]
 }

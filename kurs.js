@@ -1,0 +1,447 @@
+/* diePerspektive — KURS (2026-12-26): kunlik dars, boshlash savollari, yo'l xaritasi, dars sahifasi, qidiruv, ilova sahifasi.
+   Bu fayl app.js dan OLDIN ulanadi: yuklanish paytida faqat window.* ga tegadi, app.js funksiyalarini esa ishlash paytida chaqiradi.
+   Matnlar (3 til) — window.T2, app.js ularni T ga qo'shadi. */
+window.T2 = {
+  navHome: "Bosh sahifa|Главная|Home", navLearn: "O'rganish|Обучение|Learn", navExam: "Imtihon|Экзамен|Exam", navMe: "Profil|Профиль|Profile", navFind: "Qidirish|Поиск|Search",
+  // bo'lim kartochkalari (qisqa)
+  tExam: "Imtihon|Экзамен|Exam", tExamS: "{n} variant, yozma ishni AI tekshiradi|{n} вариантов, письмо проверит AI|{n} versions, AI checks your writing",
+  tVocabS: "{n} so'z, testlar va kartochkalar|{n} слов, тесты и карточки|{n} words, tests and flashcards",
+  tGramS: "{n} mavzu: qoida va mashqlar|{n} тем: правила и упражнения|{n} topics: rules and practice",
+  tLesenS: "Matnlar: so'zni bosing, tarjimasi chiqadi|Тексты: нажмите слово — перевод|Texts: tap a word to translate",
+  tSzS: "{n} gap, 5 xil mashq|{n} предложений, 5 видов|{n} sentences, 5 drills", tHrS: "{n} audio, 3 daraja|{n} аудио, 3 уровня|{n} audios, 3 levels",
+  tArt: "Artikllar|Артикли|Articles", tArtS: "60 soniyalik blits o'yin|Блиц на 60 секунд|A 60-second blitz", tArenaS: "Do'stlar bilan jonli bellashuv|Живая битва с друзьями|Live battle with friends",
+  tFix: "Xatolarim|Мои ошибки|My mistakes", tFixS: "{n} ta so'zni qayta ishlash|Повторить слов: {n}|{n} words to fix", tFix0: "Hozircha xato yo'q|Ошибок пока нет|No mistakes yet",
+  tRevS: "Bugun {n} ta so'z kutmoqda|Сегодня ждут: {n} сл.|{n} words waiting today", tRev0: "So'zlar esdan chiqmasin|Чтобы слова не забывались|So words don't fade",
+  tFrS: "Bellashing va yozishing|Соревнуйтесь и общайтесь|Compete and chat", tResS: "{n} ta test ishladingiz|Пройдено тестов: {n}|{n} tests taken",
+  stBall: "ball|баллов|points", stTest: "test|тестов|tests", stRank: "{n}-o'rin|{n} место|#{n}",
+  srPh: "So'z, mavzu yoki bo'lim qidiring|Найдите слово, тему или раздел|Search a word, topic or section",
+  srPh2: "Masalan: Haus, uy, oila, Perfekt|Например: Haus, дом, семья, Perfekt|For example: Haus, family, Perfekt",
+  srSec: "Bo'limlar|Разделы|Sections", srWords: "So'zlar|Слова|Words", srLes: "Darslar|Уроки|Lessons", srGram: "Grammatika|Грамматика|Grammar", srSent: "Gaplar|Предложения|Sentences",
+  srNone: "Hech narsa topilmadi. Boshqacha yozib ko'ring.|Ничего не найдено. Попробуйте иначе.|Nothing found. Try another spelling.", srHot: "Tez o'tish|Быстрый переход|Quick links", srTr: "Tarjimon|Переводчик|Translator", srTrS: "Nemischa ↔ o'zbekcha|Немецкий ↔ русский|German ↔ English",
+  // o'rganish banneri va yo'l xaritasi
+  rmT: "O'rganish|Обучение|Learn", rmSub: "Berlindan Neuschwanstein qasrigacha 24 bekat. Har birida qoida, so'z va mashq.|От Берлина до замка Neuschwanstein: 24 станции. На каждой правило, слова и практика.|24 stops from Berlin to Neuschwanstein Castle, each with a rule, words and practice.",
+  rmGo: "Yo'l xaritasi|Карта пути|Open the map", rmDone: "{n} / {m} bekat o'tildi|Пройдено станций: {n} из {m}|{n} of {m} stops done",
+  rmStop: "{n}-bekat|Станция {n}|Stop {n}", rmHere: "Siz shu yerdasiz|Вы здесь|You are here", rmPass: "O'tildi|Пройдена|Done", rmStart: "Boshlash|Начать|Start", rmCont: "Davom ettirish|Продолжить|Continue",
+  rmAbc: "Alifbo va tovushlar|Алфавит и звуки|Alphabet and sounds", rmAbcS: "30 harf, 12 tovush birikmasi va kichik o'yin|30 букв, 12 сочетаний и мини-игра|30 letters, 12 sound pairs and a mini game", rmDep: "Jo'nash joyi|Отправление|Departure",
+  rmWords: "{m} / {n} so'z|{m} / {n} слов|{m} / {n} words", rmGram: "test {p}%|тест {p}%|test {p}%", rmNote: "Hech bir bekat qulflanmagan: istaganingizdan boshlang.|Все станции открыты: начинайте с любой.|Every stop is open: start anywhere.",
+  rmLoad: "Yana mashq qiling|Ещё практика|More practice",
+  // kunlik dars
+  dlK: "Bugungi dars|Урок на сегодня|Today's lesson", dlMin: "{n} daqiqa|{n} минут|{n} min", dlSub: "{c} bekati · {m} qadamdan {n} tasi tayyor|Станция {c} · готово шагов: {n} из {m}|{c} stop · {n} of {m} steps done",
+  dlSub0: "{c} bekati · {m} ta qisqa qadam|Станция {c} · {m} коротких шага|{c} stop · {m} short steps", dlGo: "Darsni boshlash|Начать урок|Start the lesson", dlNext: "Davom ettirish|Продолжить|Continue",
+  dlDoneK: "Bajarildi|Выполнено|Done", dlDoneT: "Bugungi dars tugadi, barakalla!|Урок на сегодня готов!|Today's lesson is done!", dlDoneS: "Ertaga yangi dars tayyor bo'ladi. Xohlasangiz, yana mashq qiling.|Завтра будет новый урок. Хотите, позанимайтесь ещё.|A new lesson is ready tomorrow. Want a bit more?",
+  dlSee: "Bugungi natija|Итоги дня|Today's result", dlNoK: "Boshlash|Начало|Start here", dlNoT: "Nimadan boshlashni biz aytamiz|Мы подскажем, с чего начать|We'll show you where to start",
+  dlNoS: "3 ta savolga javob bering, sizga har kunlik dars tuzamiz.|Ответьте на 3 вопроса, и мы составим ежедневный урок.|Answer 3 questions and get a daily lesson made for you.", dlNoGo: "Rejamni tuzish|Составить план|Make my plan", dlSec: "20 soniya|20 секунд|20 seconds",
+  pAbc: "Alifbo|Алфавит|Alphabet", pRev: "Takrorlash|Повторение|Review", pVid: "Video dars|Видеоурок|Video", pNew: "Yangi so'zlar|Новые слова|New words", pGram: "Grammatika|Грамматика|Grammar", pSent: "Gaplar|Предложения|Sentences", pHor: "Tinglash|Аудирование|Listening",
+  pNW: "{n} ta so'z|{n} слов|{n} words", pNQ: "{n} ta gap|{n} предл.|{n} sentences", pNA: "{n} ta audio|{n} аудио|{n} audios", pNL: "30 harf|30 букв|30 letters", pNV: "3 daqiqa|3 минуты|3 minutes",
+  pStep: "{n}-qadam|Шаг {n}|Step {n}", pNextT: "Keyingi qadam|Следующий шаг|Next step", pBarG: "Qoidani o'qing, keyin testni ishlang|Прочитайте правило, затем тест|Read the rule, then take the test", pBarGo: "Testni boshlash|Начать тест|Start the test",
+  pBarV: "Videoni ko'ring, keyin davom eting|Посмотрите видео и продолжите|Watch the video, then continue", pBarVGo: "Keyingi qadam|Дальше|Next step", pBarA: "Harflarni tinglang va o'yinni o'ynang|Послушайте буквы и сыграйте|Hear the letters, then play",
+  pAllT: "Bugungi dars tugadi!|Урок на сегодня пройден!|Today's lesson is complete!", pAllGo: "Natijani ko'rish|Смотреть итоги|See the result",
+  cdNewT: "Yangi so'zlar tanishtirildi|С новыми словами познакомились|You've met the new words", cdNewS: "Endi ularni eslab qolganingizni tekshiramiz: {n} ta savol.|Теперь проверим, что запомнилось: вопросов {n}.|Now let's check what stuck: {n} questions.", cdNewGo: "Tekshirish|Проверить|Check",
+  // seriya paneli
+  skN: "{n} kun ketma-ket|{n} дн. подряд|{n}-day streak", sk0: "Seriyani bugun boshlang|Начните серию сегодня|Start your streak today", skBest: "Eng uzun: {n} kun|Рекорд: {n} дн.|Best: {n} days", skRule: "Kuniga 5 daqiqa yoki 10 ta javob|5 минут или 10 ответов в день|5 minutes or 10 answers a day",
+  skGoal: "Bugun: {n} / {m} javob|Сегодня: {n} / {m} ответов|Today: {n} / {m} answers", skGoalOk: "Bugungi maqsad bajarildi|Цель на сегодня выполнена|Today's goal reached", skEdit: "Rejani o'zgartirish|Изменить план|Edit plan",
+  // boshlash savollari
+  onT: "Rejangizni tuzamiz|Составим ваш план|Let's make your plan", onQ: "{n}-savol, jami 3 ta|Вопрос {n} из 3|Question {n} of 3", onLater: "Keyinroq|Позже|Later", onBack: "Orqaga|Назад|Back",
+  onQ1: "Nemis tili sizga nima uchun kerak?|Зачем вам немецкий?|Why are you learning German?", onUni: "Universitet imtihoni|Экзамен в университете|University exam", onUniS: "Yakuniy va oraliq nazorat|Итоговый и промежуточный контроль|Finals and midterms",
+  onTelc: "TELC / Goethe sertifikati|Сертификат TELC / Goethe|TELC / Goethe certificate", onTelcS: "Rasmiy imtihonga tayyorgarlik|Подготовка к официальному экзамену|Getting ready for the official exam", onMove: "Germaniyaga borish|Переезд в Германию|Moving to Germany", onMoveS: "O'qish, ish yoki Ausbildung|Учёба, работа или Ausbildung|Study, work or Ausbildung", onSelf: "O'zim uchun|Для себя|For myself", onSelfS: "Qiziqish va sayohat|Интерес и путешествия|Interest and travel",
+  onQ2: "Hozir qayerdasiz?|Где вы сейчас?|Where are you now?", onZero: "Noldan boshlayman|Начинаю с нуля|Starting from zero", onZeroS: "Alifbodan birinchi gapgacha|От алфавита до первой фразы|From the alphabet to a first sentence", onA1: "A1.1 darajadaman|Мой уровень A1.1|I'm at A1.1", onA1S: "Darslikning 1–12-darslari|Уроки 1–12 учебника|Lessons 1–12 of the book", onA2: "A1.2 darajadaman|Мой уровень A1.2|I'm at A1.2", onA2S: "Darslikning 13–24-darslari|Уроки 13–24 учебника|Lessons 13–24 of the book",
+  onTest: "Bilmayman, tekshirib bering|Не знаю, проверьте меня|Not sure, test me", onTestS: "12 tagacha savol, 2 daqiqa|До 12 вопросов, 2 минуты|Up to 12 questions, 2 minutes", onBook: "Darslik|Учебник|Textbook",
+  onQ2b: "Qaysi Lektiondan boshlaymiz?|С какого урока начнём?|Which lesson do we start from?", onQ2bS: "Hozir guruhda o'tayotgan darsingizni tanlang.|Выберите урок, который проходите сейчас.|Pick the lesson you're on right now.",
+  onQ3: "Kuniga qancha vaqt ajratasiz?|Сколько времени в день?|How much time per day?", onM5: "5 daqiqa|5 минут|5 minutes", onM5S: "Band kunlar uchun|Для занятых дней|For busy days", onM10: "10 daqiqa|10 минут|10 minutes", onM10S: "Ko'pchilikka shu mos|Подходит большинству|Right for most people", onM15: "15 daqiqadan ko'p|Больше 15 минут|More than 15 minutes", onM15S: "Tezroq natija uchun|Для быстрого результата|For faster results",
+  onRec: "Tavsiya|Советуем|Best pick", onOk: "Rejangiz tayyor!|Ваш план готов!|Your plan is ready!", onOkS: "Har kuni saytni oching va bitta tugmani bosing. Qolganini biz tanlaymiz.|Открывайте сайт каждый день и жмите одну кнопку. Остальное выберем мы.|Open the site every day and press one button. We choose the rest.", onFirst: "Birinchi darsni boshlash|Начать первый урок|Start the first lesson", onSum: "{b} · Lektion {u} dan · kuniga {m} daqiqa|{b} · с Lektion {u} · {m} минут в день|{b} · from Lektion {u} · {m} min a day",
+  onTg: "Telegram eslatmasini yoqish|Включить напоминания в Telegram|Turn on Telegram reminders", onSave: "Saqlash|Сохранить|Save",
+  plQ: "Savol {n}|Вопрос {n}|Question {n}", plSkip: "Bilmayman|Не знаю|I don't know", plRes: "Sizga Lektion {u} dan boshlash mos keladi|Вам подойдёт начать с Lektion {u}|Lektion {u} is a good place to start", plResS: "{n} ta to'g'ri javob. Istasangiz, boshqa darsni tanlang.|Правильных ответов: {n}. Можно выбрать другой урок.|{n} correct answers. You can pick another lesson.", plNext: "Davom etish|Дальше|Continue",
+  // kun yakuni
+  dyT: "Bugungi dars tugadi!|Урок на сегодня пройден!|Today's lesson is complete!", dyS: "Ertaga shu yerdan davom etamiz.|Завтра продолжим отсюда.|We'll pick up here tomorrow.", dyAns: "javob|ответов|answers", dyAcc: "to'g'ri|верно|correct", dyNew: "yangi so'z|новых слов|new words", dyPts: "ball|баллов|points", dyTom: "Ertaga|Завтра|Tomorrow", dyTomS: "{r} ta so'zni takrorlash, keyin Lektion {u} davomi|Повторить слов: {r}, затем Lektion {u}|Review {r} words, then Lektion {u}",
+  dyTomS0: "Lektion {u} davomi: yangi so'zlar va mashq|Продолжение Lektion {u}: новые слова и практика|More of Lektion {u}: new words and practice",
+  dyMore: "Yana mashq qilaman|Хочу ещё|Practise more", dyHome: "Bosh sahifaga|На главную|Home", dyShare: "Do'stlarga ulashish|Поделиться|Share", dyShareT: "Bugungi nemis tili darsim tugadi: {n} ta javob, {s} kun ketma-ket! Sen ham qo'shil:|Сегодняшний урок немецкого готов: {n} ответов, {s} дн. подряд! Присоединяйся:|Today's German lesson is done: {n} answers, a {s}-day streak! Join me:",
+  // dars sahifasi
+  lsBack: "Yo'l xaritasi|Карта пути|Map", lsGram: "Qoida|Правило|Rule", lsPract: "Mashqlar|Практика|Practice", lsState: "Bu bekat holati|Прогресс станции|This stop's progress", lsW: "So'zlar testi|Тест по словам|Word test", lsS: "Gaplar testi|Тест по предложениям|Sentence test", lsG: "Grammatika testi|Тест по грамматике|Grammar test", lsC: "Kartochkalar|Карточки|Flashcards", lsA: "der · die · das|der · die · das|der · die · das",
+  lsNoG: "Bu darslik uchun grammatika tez orada qo'shiladi.|Грамматика для этого учебника скоро появится.|Grammar for this textbook is coming soon.",
+  // ilova sahifasi
+  apT: "diePerspektive telefoningizda|diePerspektive в вашем телефоне|diePerspektive on your phone", apS: "Bosh ekranga qo'shing: bir bosishda ochiladi va to'liq ekranda ishlaydi.|Добавьте на главный экран: открывается одним касанием, на весь экран.|Add it to your home screen: one tap to open, full screen.",
+  apAnd: "Android|Android|Android", apIos: "iPhone|iPhone|iPhone", apBtn: "Ilovani o'rnatish|Установить приложение|Install the app", apDone: "Ilova o'rnatilgan|Приложение установлено|The app is installed", apDoneS: "Siz hozir ilovaning o'zidasiz.|Вы сейчас в приложении.|You're in the app right now.",
+  apA1: "Saytni <b>Chrome</b> brauzerida oching|Откройте сайт в браузере <b>Chrome</b>|Open the site in <b>Chrome</b>", apA2: "O'ng yuqoridagi <b>⋮</b> menyusini bosing|Нажмите меню <b>⋮</b> справа вверху|Tap the <b>⋮</b> menu at the top right", apA3: "<b>Ilovani o'rnatish</b> yoki <b>Bosh ekranga qo'shish</b> ni tanlang|Выберите <b>Установить приложение</b> или <b>Добавить на гл. экран</b>|Choose <b>Install app</b> or <b>Add to Home screen</b>", apA4: "<b>O'rnatish</b> ni bosing. Belgi bosh ekranda paydo bo'ladi|Нажмите <b>Установить</b>. Значок появится на экране|Tap <b>Install</b>. The icon appears on your home screen",
+  apI1: "Saytni <b>Safari</b> brauzerida oching|Откройте сайт в <b>Safari</b>|Open the site in <b>Safari</b>", apI2: "Pastdagi <b>•••</b> tugmasini, keyin <b>Ulashish</b> ni bosing|Нажмите <b>•••</b> внизу, затем <b>Поделиться</b>|Tap <b>•••</b> at the bottom, then <b>Share</b>", apI2b: "Eski iPhone'larda <b>Ulashish</b> belgisi pastki qatorning o'rtasida turadi|На старых iPhone значок <b>Поделиться</b> в центре нижней панели|On older iPhones the <b>Share</b> icon is in the middle of the bottom bar", apI3: "<b>Bosh ekranga</b> qatorini tanlang (inglizchada «Add to Home Screen»)|Выберите <b>На экран «Домой»</b>|Choose <b>Add to Home Screen</b>", apI4: "<b>Qo'shish</b> ni bosing. Tayyor!|Нажмите <b>Добавить</b>. Готово!|Tap <b>Add</b>. Done!",
+  apPtr: "Shu yerni bosing|Нажмите сюда|Tap here", apWhy1: "Bir bosishda ochiladi|Открывается одним касанием|Opens with one tap", apWhy2: "To'liq ekran, brauzersiz|Весь экран, без браузера|Full screen, no browser bar", apWhy3: "O'zi yangilanadi|Обновляется сам|Updates itself", apWhy4: "Eshitilgan audio internetsiz ham ochiladi|Прослушанное аудио доступно офлайн|Played audio works offline",
+  apQr: "Telefoningiz kamerasini shu kodga tuting|Наведите камеру телефона на код|Point your phone camera at the code", apTg: "Telegram ichida ochish|Открыть в Telegram|Open in Telegram", apInTg: "Siz hozir Telegram ichidasiz|Сейчас вы внутри Telegram|You're inside Telegram now", apInTgS: "Bosh ekranga belgi qo'shsangiz, ilova bir bosishda shu yerda ochiladi.|Добавьте значок на экран, и приложение откроется одним касанием.|Add an icon to your home screen to open it with one tap.", apTgAdd: "Bosh ekranga qo'shish|Добавить на экран|Add to home screen", apOpenCh: "Chrome'da ochish|Открыть в Chrome|Open in Chrome", apCopy: "Havolani nusxalash|Скопировать ссылку|Copy the link", apCopied: "Havola nusxalandi|Ссылка скопирована|Link copied",
+  apBan: "Telefoningizga o'rnating|Установите на телефон|Get it on your phone", apBanS: "Bir bosishda, to'liq ekranda ochiladi|Одно касание, весь экран|One tap, full screen", apHow: "Qanday?|Как?|How?",
+  // profil havolalari
+  meQ: "Tezkor havolalar|Быстрые ссылки|Quick links", meLang: "Til|Язык|Language", meTheme: "Kun / tun|День / ночь|Day / night", meSnow: "Qor|Снег|Snow", meFull: "To'liq ekran|Во весь экран|Full screen", mePlan: "Kunlik reja|План на день|Daily plan",
+  noTests0: "Hali test ishlamadingiz. Bugungi darsdan boshlang!|Тестов пока нет. Начните с урока на сегодня!|No tests yet. Start with today's lesson!",
+  lgHero: "Nemis tilini yangicha o'rganing|Учите немецкий по-новому|A new way to learn German", lgSub: "Kunlik dars, imtihon variantlari va do'stlar bilan jonli o'yin. Bepul.|Ежедневный урок, варианты экзамена и живая игра с друзьями. Бесплатно.|A daily lesson, exam versions and live games with friends. Free."
+};
+
+/* ---------- umumiy yordamchilar ---------- */
+const KS_TZ = 5 * 3600e3, KS_DAY = 864e5;
+const dayStart = () => Date.parse(tashDate() + 'T00:00:00+05:00');
+const jset = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch { } };
+// bekatlar: Lektion 1–24 (nemischa yozilishi, vokzal lavhasidek)
+const STN = ['', 'Berlin', 'Potsdam', 'Rostock', 'Lübeck', 'Hamburg', 'Bremen', 'Hannover', 'Dortmund', 'Düsseldorf', 'Köln', 'Bonn', 'Koblenz', 'Frankfurt', 'Heidelberg', 'Stuttgart', 'Tübingen', 'Freiburg', 'Ulm', 'Nürnberg', 'Rothenburg', 'Regensburg', 'München', 'Garmisch', 'Neuschwanstein'];
+const CHAIN = b => b[0] == 'm' ? ['m1.1', 'm1.2'] : ['a1.1', 'a1.2'];        // kitob oilasi: A1.1 tugasa A1.2 davom etadi
+const bookOfU = (fam, u) => CHAIN(fam)[u > 12 ? 1 : 0];
+const lnUrl = (b, u) => '#/learn/' + (b[0] == 'm' ? 'm' : '') + u;
+const chainUnits = fam => CHAIN(fam).filter(b => BMAP[b] && !BMAP[b].soon).flatMap(b => unitsOf(b).map(u => ({ b, u })));
+
+/* ---------- 0 DAN O'RGANISH ma'lumoti (learn.js) ---------- */
+const LRN = window.LEARN || null, LRNB = 'a1.1';
+const lnWords = (b, u) => bookWords(b).filter(w => w.u == u);
+const lnG = (b, u) => (window.GRAMMAR?.[b] || []).find(l => l.u == u);
+const lnKey = () => 'mz_lv_' + (ME || 'guest');
+const lnSeen = () => LS(lnKey(), {});
+// bekat holati: l — to'g'ri topilgan so'zlar, g — grammatika testining eng yaxshi natijasi
+function stOf(b, u, st) {
+  const ws = lnWords(b, u), s = st || stats(); let l = 0, seen = 0;
+  for (const w of ws) { const r = s[w.id]; if (r) { seen++; if (r.r > 0 && r.r >= r.w) l++ } }
+  const hasG = !!lnG(b, u), g = hasG ? gBestOf(mine(), b, u) : null, n = ws.length, gk = hasG ? Math.min(1, (g || 0) / 80) : 0;
+  const pc = n ? Math.round(100 * (hasG ? .6 * l / n + .4 * gk : l / n)) : 0, done = n > 0 && l >= n * .85 && (!hasG || (g || 0) >= 80);
+  return { n, l, seen, g, hasG, pc: done ? 100 : Math.min(pc, 99), done };
+}
+
+/* ---------- KUNLIK REJA ----------
+   profiles.plan (jsonb, plan.sql): { why, book, u, zero, goal: 5|10|15 (daqiqa), abc: 'YYYY-MM-DD', at }.
+   Dars foydalanuvchining testlaridan hisoblanadi: "bugungacha" va "bugun" ishlangan savollar solishtiriladi,
+   shuning uchun telefon va kompyuterda bir xil ko'rinadi. Hech narsa alohida saqlanmaydi. */
+const planKey = () => 'mz_plan_' + ME;
+const planGet = () => { const p = PROF?.plan || LS(planKey(), null); return p && p.book && BMAP[p.book] ? p : null };
+async function planSet(p) {
+  p = { ...p, at: p.at || Date.now() }; jset(planKey(), p); if (PROF) PROF.plan = p; PLC = null;
+  if (SB) { try { await SB.rpc('set_my_plan', { p }) } catch { } } return p;
+}
+const PSZ = { 5: { rev: 8, nw: 5, sent: 6, hor: 2 }, 10: { rev: 10, nw: 8, sent: 6, hor: 4 }, 15: { rev: 15, nw: 12, sent: 10, hor: 6 } };
+const numIds = xs => { const s = new Set(); xs.forEach(a => (a.answers || []).forEach(x => { if (typeof x.id == 'number' && WMAP[x.id]) s.add(x.id) })); return s };
+const skipKey = () => 'mz_skip_' + ME;
+const skipGet = () => { const s = LS(skipKey(), {}); return s.d == tashDate() ? s : { d: tashDate() } };
+const planSkip = k => { const s = skipGet(); s[k] = 1; jset(skipKey(), s); PLC = null };
+let PLC = null;
+const todayAtt = () => { const t0 = dayStart(); return [...ATT, ...EXATT].filter(a => +new Date(a.created) >= t0) };
+const todayAns = () => todayAtt().reduce((n, a) => n + (a.mode == 'live' ? (a.answers || []).length : a.total || 0), 0);
+function planToday() {
+  const P = planGet(); if (!P) return null;
+  const t0 = dayStart(), att = mine(), vs = lnSeen(), sk = skipGet(), key = [ME, P.at, P.book, P.u, P.goal, P.abc, t0, att.length, att[0]?.id, JSON.stringify(vs), JSON.stringify(sk), LANG].join('|');
+  if (PLC && PLC.key == key) return PLC.v;
+  const old = att.filter(a => +new Date(a.created) < t0), now = att.filter(a => +new Date(a.created) >= t0), Z = PSZ[P.goal] || PSZ[10];
+  const seen0 = numIds(old), seen1 = numIds(now), units = chainUnits(P.book).filter(x => x.u >= (P.u || 1)), par = Math.floor((t0 + KS_TZ) / KS_DAY) % 2;
+  // yangi so'zlar: hali ko'rilmagan so'zi bor birinchi dars
+  const cur = units.find(x => lnWords(x.b, x.u).some(w => !seen0.has(w.id))) || units[units.length - 1] || { b: P.book, u: P.u || 1 };
+  const fresh = lnWords(cur.b, cur.u).filter(w => !seen0.has(w.id)), nw = fresh.length - Z.nw < 3 ? fresh : fresh.slice(0, Z.nw);
+  // takrorlash: muddati bugun tugaguncha keladigan so'zlar
+  const due = srsDueOf(srsCalc(old), t0 + KS_DAY - 1).slice(0, Z.rev);
+  // grammatika: shu darsgacha testi hali 80% bo'lmagan birinchi mavzu
+  const g = units.filter(x => x.u <= cur.u).find(x => lnG(x.b, x.u) && (gBestOf(old, x.b, x.u) ?? 0) < 80);
+  const steps = [], isIn = (ids, k = .8) => ids.length && ids.filter(i => seen1.has(i)).length >= Math.ceil(ids.length * k);
+  if (P.zero && LRN && (!P.abc || P.abc == tashDate())) steps.push({ k: 'abc', ic: 'art', t: t('pAbc'), s: t('pNL'), q: 0, ok: P.abc == tashDate() || !!sk.abc });
+  if (due.length >= 3) steps.push({ k: 'rev', ic: 'review', t: t('pRev'), s: t('pNW', { n: due.length }), q: due.length, ids: due, ok: isIn(due) });
+  const firstDay = !lnWords(cur.b, cur.u).some(w => seen0.has(w.id));
+  if (cur.b == LRNB && LRN && firstDay && P.goal > 5 && steps.length < 2) steps.push({ k: 'vid', ic: 'video', t: t('pVid'), s: t('pNV'), q: 0, ok: (vs[cur.u] || 0) >= .8 || !!sk.vid });
+  if (nw.length) steps.push({ k: 'new', ic: 'words', t: t('pNew'), s: t('pNW', { n: nw.length }), q: nw.length * 2, ids: nw.map(w => w.id), ok: isIn(nw.map(w => w.id)) });
+  if (g && (P.goal > 5 || par == 0 || !steps.length)) steps.push({ k: 'gram', ic: 'gram', t: t('pGram'), s: lx(lnG(g.b, g.u).points[0]?.t).replace(/<[^>]+>/g, ''), q: 10, b: g.b, u: g.u, ok: now.some(a => a.mode == 'grammar' && a.direction == g.b && (a.units || '').endsWith('L' + g.u)) });
+  const wantP = steps.length < (P.goal > 5 ? 4 : 3) || steps.length < 2;
+  if (wantP) {
+    const lv = cur.b.slice(1) == '1.1' ? 'a1.1' : 'a1.2', hor = HRL.filter(h => h.lv == lv && h.d <= ((cur.u - 1) % 12 < 4 ? 1 : (cur.u - 1) % 12 < 8 ? 2 : 3)), sen = szPick(cur.b, [cur.u]);
+    const useH = P.goal > 5 && par == 1 && hor.length;
+    if (useH) steps.push({ k: 'hor', ic: 'listen', t: t('pHor'), s: t('pNA', { n: Math.min(Z.hor, hor.length) }), q: Z.hor * ((cur.u - 1) % 12 < 4 ? 1 : 2), lv, ok: now.some(a => a.mode == 'hoeren') });
+    else if (sen.length && (P.goal > 5 || !g || par == 1)) steps.push({ k: 'sent', ic: 'sent', t: t('pSent'), s: t('pNQ', { n: Math.min(Z.sent, sen.length) }), q: Math.min(Z.sent, sen.length), ok: now.some(a => a.mode == 'saetze') });
+  }
+  const left = steps.filter(s => !s.ok), v = { P, b: cur.b, u: cur.u, nw, steps, n: steps.length - left.length, m: steps.length, next: left[0] || null, all: !left.length, goal: Math.max(10, steps.reduce((n, s) => n + s.q, 0)) };
+  PLC = { key, v }; return v;
+}
+// qadamni ishga tushirish
+function planGo(k) {
+  const D = planToday(); if (!D) return location.hash = '#/start'; const s = k ? D.steps.find(x => x.k == k) : D.next; if (!s) return location.hash = '#/day';
+  const L = LANG, Z = PSZ[D.P.goal] || PSZ[10]; S.lang = LANG;
+  if (s.k == 'abc') return location.hash = '#/learn/0';
+  if (s.k == 'vid') { PLRUN = 'vid'; return location.hash = lnUrl(D.b, D.u) }
+  if (s.k == 'gram') { PLRUN = 'gram'; return location.hash = `#/grammar/${s.b}/${s.u}` }
+  if (s.k == 'rev') return planQuiz(s.ids.map(i => WMAP[i]), i => i % 2 ? L + '-de' : 'de-' + L, 'review');
+  if (s.k == 'new') return startCards(D.nw, { from: 'plan', lang: L, keep: 1 });
+  if (s.k == 'sent') { const st = szStats(), xs = shuffle(szPick(D.b, [D.u]).slice()).sort((a, b) => (st[a.id]?.r || 0) - (st[b.id]?.r || 0)).slice(0, Z.sent); return szStart(xs, { ...szOpt(), lv: D.b, units: [D.u], types: ['fde', 'tde', 'gap', 'ord'], n: 4, cnt: 0 }) }
+  if (s.k == 'hor') { const st = hrStats(), dn = h => h.q.every((q, i) => st[hrQid(h, i)]?.last === true), mx = (D.u - 1) % 12 < 4 ? 1 : (D.u - 1) % 12 < 8 ? 2 : 3, pool = HRL.filter(h => h.lv == s.lv && h.d <= mx), nd = pool.filter(h => !dn(h)); return hrStart((nd.length ? nd : pool), { lv: s.lv, d: [1, 2, 3], types: ['mc', 'fill'], cnt: Z.hor }) }
+}
+let PLRUN = null;   // qaysi qadam sahifasi ochiq (grammatika / video) — pastdagi yordamchi panel uchun
+function planQuiz(ws, dirOf, kind) {   // so'zlar testi (tanlash, 4 ta variant)
+  const L = LANG, mk = (w, d) => { const [f, to] = d.split('-'), a = w[to]; return { id: w.id, dir: d, q: w[f], a, acc: accepts(a, to), emoji: d.startsWith('de-') ? '' : w.e, opts: shuffle([...pickWrong(w, [bookWords(bookOf(w)), WORDS], 3, x => x[to]).map(x => x[to]), a]) } };
+  const qs = kind == 'new' ? [...shuffle(ws.slice()).map(w => mk(w, 'de-' + L)), ...shuffle(ws.slice()).map(w => mk(w, L + '-de'))] : shuffle(ws.slice()).map((w, i) => mk(w, dirOf(i)));
+  const b = bookOf(ws[0]); QZ = { qs, o: { kind: kind == 'review' ? 'review' : 'plan', mode: 'choice', lang: L, dir: 'mix', book: b, units: new Set(ws.map(w => w.u)), plan: 1 }, i: 0, res: [], done: false }; location.hash = '#/quiz';
+}
+document.addEventListener('click', e => { const b = e.target.closest?.('[data-go]'); if (b) { e.preventDefault(); hap('tap'); planGo(b.dataset.go || '') } });
+// test natijasi sahifasida: keyingi qadam
+function planNextHtml() {
+  const D = planToday(); if (!D) return '';
+  if (D.all) return `<section class="nx all"><span class="nx-i">${ic('check')}</span><div><small>${t('dlK')}</small><b>${t('pAllT')}</b></div><a class="cta" href="#/day">${t('pAllGo')}${ic('right')}</a></section>`;
+  if (!D.n && !todayAtt().length) return '';
+  return `<section class="nx"><span class="nx-i">${ic(D.next.ic)}</span><div><small>${t('dlK')} · ${D.n} / ${D.m}</small><b>${D.next.t}</b></div><button type="button" class="cta" data-go="">${t('pNextT')}${ic('right')}</button></section>`;
+}
+// grammatika va video sahifasida pastda turadigan panel
+function planBar() {
+  $('#plBar')?.remove(); const D = ME && PLRUN ? planToday() : null, [, r, p, q] = location.hash.split('/'); if (!D) return;
+  const s = D.steps.find(x => x.k == PLRUN); if (!s || s.ok) return;
+  const here = (PLRUN == 'gram' && r == 'grammar' && p == s.b && +q == s.u) || (PLRUN == 'vid' && r == 'learn' && '#/learn/' + p == lnUrl(D.b, D.u)); if (!here) return;
+  const n = D.steps.indexOf(s) + 1, el = document.createElement('div'); el.id = 'plBar';
+  el.innerHTML = `<div><small>${t('pStep', { n })} / ${D.m}</small><b>${t(PLRUN == 'gram' ? 'pBarG' : 'pBarV')}</b></div><button type="button" class="cta">${t(PLRUN == 'gram' ? 'pBarGo' : 'pBarVGo')}${ic('right')}</button>`;
+  el.querySelector('button').onclick = () => { const k = PLRUN; PLRUN = null; el.remove(); if (k == 'gram') startGrammarTest(s.b, lnG(s.b, s.u)); else { planSkip('vid'); planGo('') } };
+  document.body.appendChild(el);
+}
+
+/* ---------- bosh sahifa: bugungi dars + seriya ---------- */
+const stepsHtml = D => `<ol class="td-l">${D.steps.map(s => `<li class="${s.ok ? 'ok' : s == D.next ? 'now' : ''}"><button type="button" data-go="${s.k}"><i>${ic(s.ok ? 'check' : s.ic)}</i><b>${s.t}</b><small>${esc(s.s)}</small></button></li>`).join('')}</ol>`;
+function dayCard() {
+  const D = planToday(); let h;
+  if (!D) h = `<p class="td-k">${ic('route')}${t('dlNoK')} <span>· ${t('dlSec')}</span></p><h2>${t('dlNoT')}</h2><p class="td-s">${t('dlNoS')}</p><p class="td-b"><a class="cta pulse" href="#/start">${t('dlNoGo')}${ic('right')}</a></p>`;
+  else if (D.all) h = `<p class="td-k ok">${ic('ok')}${t('dlDoneK')}</p><h2>${t('dlDoneT')}</h2><p class="td-s">${t('dlDoneS')}</p>${stepsHtml(D)}<p class="td-b"><a class="cta" href="#/day">${t('dlSee')}${ic('right')}</a><button type="button" class="ghost" data-more>${t('dyMore')}</button></p>`;
+  else h = `<p class="td-k">${ic('train')}${t('dlK')} <span>· ${t('dlMin', { n: D.P.goal == 15 ? '15+' : D.P.goal })}</span></p><h2><span lang="de">Lektion ${D.u}</span> · ${esc(title(D.u, D.b))}</h2><p class="td-s">${t(D.n ? 'dlSub' : 'dlSub0', { c: STN[D.u] || '', n: D.n, m: D.m })}</p>${stepsHtml(D)}<p class="td-b"><button type="button" class="cta pulse" data-go="">${t(D.n ? 'dlNext' : 'dlGo')}${ic('right')}</button></p>`;
+  return `<section class="td" id="dayCard"><div class="td-m">${h}</div>${streakHtml()}</section>`;
+}
+function streakHtml() {
+  const a = ACTV || { streak: 0, best: 0, week: [0, 0, 0, 0, 0, 0, 0], today_sec: 0 }, wd = wdn(), D = planToday(), n = todayAns(), m = D ? D.goal : 10, ok = n >= m || !!D?.all, today = (new Date(Date.now() + KS_TZ).getUTCDay() + 6) % 7;
+  const lit = a.today_sec >= 300 || n >= 10, st = Math.max(a.streak || 0, lit && !a.streak ? 1 : 0);
+  return `<div class="td-r" id="stk"><div class="fir${lit ? ' lit' : ''}"><span class="fir-i">${ic('flame')}</span><div><b>${st ? t('skN', { n: st }) : t('sk0')}</b><small>${a.best > 1 ? t('skBest', { n: a.best }) : t('skRule')}</small></div></div>
+  <div class="wk" aria-hidden="true">${(a.week || []).map((on, i) => { const y = on || (i == today && lit); return `<span class="${y ? 'on' : ''}${i == today ? ' nowd' : ''}"><i>${y ? ic('check') : ''}</i>${wd[i]}</span>` }).join('')}</div>
+  <div class="gl"><div><span>${ok ? t('skGoalOk') : t('skGoal', { n, m })}</span><a href="#/start" title="${t('skEdit')}" aria-label="${t('skEdit')}">${ic('gear')}</a></div><div class="bar${ok ? ' ok' : ''}"><i style="width:${ok ? 100 : Math.min(100, Math.round(100 * n / m))}%"></i></div></div></div>`;
+}
+const moreGo = () => { const P = planGet(), w = P?.why, due = srsDue().length; if (due > 2) return location.hash = '#/review'; location.hash = w == 'uni' || w == 'telc' ? '#/exam' : ['#/saetze', '#/hoeren', '#/artikel', '#/live'][Math.random() * 4 | 0] };
+document.addEventListener('click', e => { if (e.target.closest?.('[data-more]')) moreGo() });
+const learnBanner = () => { const D = planToday(); return `<a class="pt lb2" href="#/learn" style="--bc:${PHC.learn}"><span class="pt-ph"><img src="${ph('learn', 1)}" alt="" loading="lazy" decoding="async" width="1260" height="600"></span><h2>${t('rmT')} <span class="de" lang="de">Lernreise</span></h2><p>${t('rmSub')}</p><span class="cta">${t('rmGo')}${ic('right')}</span></a>` };
+
+/* ---------- KUN YAKUNI (#/day) ---------- */
+function dayPage() {
+  const D = planToday(); if (!D) return location.hash = '#/start';
+  const xs = todayAtt(), n = todayAns(), c = xs.reduce((k, a) => k + (a.correct || 0), 0), q = xs.reduce((k, a) => k + (a.total || 0), 0), t0 = dayStart();
+  const seen0 = numIds(mine().filter(a => +new Date(a.created) < t0)), nw = [...numIds(mine().filter(a => +new Date(a.created) >= t0))].filter(i => !seen0.has(i)).length, pts = xs.reduce((k, a) => k + (+a.points || 0), 0);
+  const tom = Math.min(srsDueOf(srsState(), t0 + 2 * KS_DAY - 1).length, (PSZ[D.P.goal] || PSZ[10]).rev), left = lnWords(D.b, D.u).filter(w => !seen0.has(w.id) && !numIds(mine()).has(w.id)).length;
+  const us = chainUnits(D.P.book), i = us.findIndex(x => x.b == D.b && x.u == D.u), nx = left ? us[i] : us[i + 1] || us[i], st = Math.max(ACTV?.streak || 0, 1), f = k => `<div><b>${k[0]}</b><small>${k[1]}</small></div>`;
+  app.innerHTML = `<section class="dy"><img class="dy-ph" src="${ph('day', 1)}" alt="" width="1260" height="600"><div class="dy-tx"><p class="de" lang="de">${D.all ? 'Geschafft!' : 'Bis jetzt'}</p><h1>${D.all ? t('dyT') : t('dlSee')}</h1><p>${t('dyS')}</p><div class="dy-st">${[[n, t('dyAns')], [q ? Math.round(100 * c / q) + '%' : '—', t('dyAcc')], [nw, t('dyNew')], [fmtN(pts), t('dyPts')]].map(f).join('')}</div></div></section>
+  <section class="td"><div class="td-m"><p class="td-k">${ic('cal')}${t('dyTom')}</p><h2><span lang="de">Lektion ${nx.u}</span> · ${esc(title(nx.u, nx.b))}</h2><p class="td-s">${t(tom > 2 ? 'dyTomS' : 'dyTomS0', { r: tom, u: nx.u })}</p><p class="td-b" style="margin-top:18px"><a class="cta" href="#/">${t('dyHome')}${ic('right')}</a><button type="button" class="ghost" data-more>${t('dyMore')}</button><button type="button" class="ghost" id="dyShr">${ic('share')}${t('dyShare')}</button></p></div>${streakHtml()}</section>`;
+  $('#dyShr').onclick = () => { const url = TG_APP || location.origin + location.pathname, txt = t('dyShareT', { n, s: st }), u = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(txt)}`; if (TG) { try { return TG.openTelegramLink(u) } catch { } } if (navigator.share && innerWidth < 860) return navigator.share({ text: txt, url }).catch(() => { }); open(u, '_blank', 'noopener') };
+  if (D.all && sessionStorage.getItem('mz_cft') != tashDate()) { try { sessionStorage.setItem('mz_cft', tashDate()) } catch { } setTimeout(() => confetti(120), 350); hap('ok') }
+}
+
+/* ---------- BOSHLASH SAVOLLARI (#/start): maqsad → daraja (yoki 12 savollik tekshiruv) → vaqt → reja ---------- */
+let OB = null;
+function startPage() {
+  const P = planGet(), last = mine().map(a => (a.units || '').match(/^(A1\.\d): (\d+)$/)).find(Boolean);
+  if (!OB) OB = { i: 0, why: P?.why || '', fam: P ? P.book[0] : 'a', book: P?.book || '', u: P?.u || (last ? +last[2] : 1), zero: P?.zero, goal: P?.goal || 0, abc: P?.abc };
+  obDraw();
+}
+const obOpt = (k, v, icn, ttl, sub, on, tag) => `<button type="button" class="ob-o${on ? ' on' : ''}" data-ob="${k}" data-v="${v}"><span class="ob-i">${ic(icn)}</span><span><b>${ttl}</b><small>${sub}</small></span>${tag ? `<em>${tag}</em>` : ''}</button>`;
+function obDraw() {
+  const O = OB, wrap = (n, h1, body, sub = '') => `<div class="ob"><div class="ob-ph" style="background-image:url(${ph(['learn2', 'saetze', 'review', 'day'][Math.min(n, 3)], 1)})"><p class="de" lang="de">${['Los geht’s!', 'Wo sind Sie?', 'Jeden Tag ein bisschen', 'Alles bereit!'][Math.min(n, 3)]}</p></div>
+  <div class="ob-c"><div class="ob-h"><span class="ob-p" aria-hidden="true">${[0, 1, 2].map(j => `<i class="${j < n ? 'ok' : j == n ? 'now' : ''}"></i>`).join('')}</span>${n < 3 ? `<small>${t('onQ', { n: n + 1 })}</small>` : ''}<span class="sp"></span>${n < 3 ? `<a href="#/" id="obLater">${t('onLater')}</a>` : ''}</div><h1>${h1}</h1>${sub ? `<p class="mute">${sub}</p>` : ''}${body}${O.i && n < 3 ? `<p class="ob-bk"><button type="button" class="ghost" data-ob="back">${ic('left')}${t('onBack')}</button></p>` : ''}</div></div>`;
+  let h = '';
+  if (O.i == 0) h = wrap(0, t('onQ1'), `<div class="ob-l">${obOpt('why', 'uni', 'school', t('onUni'), t('onUniS'), O.why == 'uni')}${obOpt('why', 'telc', 'award', t('onTelc'), t('onTelcS'), O.why == 'telc')}${obOpt('why', 'move', 'plane', t('onMove'), t('onMoveS'), O.why == 'move')}${obOpt('why', 'self', 'heart', t('onSelf'), t('onSelfS'), O.why == 'self')}</div>`);
+  else if (O.i == 1) h = wrap(1, t('onQ2'), `<div class="ob-l">${obOpt('lv', 'zero', 'flag', t('onZero'), t('onZeroS'))}${obOpt('lv', 'a', 'book', t('onA1'), t('onA1S'))}${obOpt('lv', 'b', 'words', t('onA2'), t('onA2S'))}${obOpt('lv', 'test', 'target', t('onTest'), t('onTestS'))}</div><p class="ob-bs"><span>${t('onBook')}</span><span class="nv-seg">${[['a', 'Menschen'], ['m', 'Momente']].map(([f, n]) => `<button type="button" class="${O.fam == f ? 'on' : ''}" data-ob="fam" data-v="${f}">${n}</button>`).join('')}</span></p>`);
+  else if (O.i == 1.5) { const us = unitsOf(O.book); if (!us.includes(O.u)) O.u = us[0];
+    h = wrap(1, O.res != null ? t('plRes', { u: O.u }) : t('onQ2b'), `<div class="ob-u">${us.map(u => `<button type="button" class="${u == O.u ? 'on' : ''}" data-ob="u" data-v="${u}"><b>${u}</b><small>${esc(title(u, O.book))}</small></button>`).join('')}</div><p class="ob-f"><button type="button" class="cta" data-ob="next">${t('plNext')}${ic('right')}</button></p>`, O.res != null ? t('plResS', { n: O.res }) : t('onQ2bS')) }
+  else if (O.i == 1.2) { const q = O.pq[O.pi]; h = wrap(1, `<span lang="${q.de ? 'de' : ''}">${q.de ? esc(q.q).replace('___', '<span class="gap">___</span>') : esc(q.q)}</span>`, `<div class="ob-q">${q.o.map((x, j) => `<button type="button" data-ob="ans" data-v="${j}" lang="de">${esc(x)}</button>`).join('')}<button type="button" class="ob-dk" data-ob="ans" data-v="-1">${t('plSkip')}</button></div><div class="bar"><i style="width:${Math.round(100 * O.pi / O.pq.length)}%"></i></div>`, t('plQ', { n: O.pi + 1 })) }
+  else if (O.i == 2) h = wrap(2, t('onQ3'), `<div class="ob-l">${obOpt('goal', 5, 'timer', t('onM5'), t('onM5S'), O.goal == 5)}${obOpt('goal', 10, 'zap', t('onM10'), t('onM10S'), O.goal == 10, t('onRec'))}${obOpt('goal', 15, 'flame', t('onM15'), t('onM15S'), O.goal == 15)}</div>`);
+  else { const D = planToday(); h = wrap(3, t('onOk'), `<p class="ob-sum">${ic('route')}<b>${t('onSum', { b: bookName(D.P.book), u: D.P.u, m: D.P.goal == 15 ? '15+' : D.P.goal })}</b></p>${stepsHtml(D)}<p class="ob-f"><button type="button" class="cta pulse" data-go="">${t('onFirst')}${ic('right')}</button><a class="ghost" href="#/">${t('dyHome')}</a></p>${SB && !TG ? `<p class="ob-tg"><a href="#/me/pw">${ic('send')}${t('onTg')}</a></p>` : ''}`, t('onOkS')) }
+  app.innerHTML = h; if (scrollY > 8) window.scrollTo(0, 0); const c = app.querySelector('.ob-c'); c && c.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches && c.animate([{ opacity: 0, transform: 'translateX(18px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.75,.25,1)' });
+  if ($('#obLater')) $('#obLater').onclick = () => { OB = null; try { sessionStorage.setItem('mz_oblater', '1') } catch { } };
+  app.onclick = async e => {
+    const b = e.target.closest('[data-ob]'); if (!b) return; const k = b.dataset.ob, v = b.dataset.v; hap('tap');
+    if (k == 'back') { O.i = O.i == 2 ? (O.zero ? 1 : 1.5) : O.i == 1 ? 0 : 1; O.res = null; return obDraw() }
+    if (k == 'why') { O.why = v; O.i = 1; return obDraw() }
+    if (k == 'fam') { O.fam = v; return obDraw() }
+    if (k == 'lv') {
+      O.zero = v == 'zero'; O.res = null; const [b1, b2] = CHAIN(O.fam);
+      if (v == 'zero') { O.book = b1; O.u = 1; O.i = 2 } else if (v == 'test') { O.pq = obTest(O.fam); O.pi = 0; O.pr = []; O.i = 1.2 } else { const nb = v == 'a' ? b1 : b2; if (O.book != nb || !unitsOf(nb).includes(O.u)) O.u = unitsOf(nb)[0]; O.book = nb; O.i = 1.5 } return obDraw() }
+    if (k == 'u') { O.u = +v; app.querySelectorAll('.ob-u button').forEach(x => x.classList.toggle('on', x == b)); return }
+    if (k == 'next') { O.i = 2; return obDraw() }
+    if (k == 'ans') {
+      const q = O.pq[O.pi], ok = +v == q.a; O.pr.push(ok); O.pi++;
+      const wrong = O.pr.filter(x => !x).length; if (O.pi < O.pq.length && wrong < 3) return obDraw();
+      // boshlash darsi: ikkinchi xatodan oldingi zona (bitta tasodifiy xato hisobga olinmaydi)
+      let miss = 0, at = O.pq[O.pq.length - 1].u; for (let j = 0; j < O.pr.length; j++) if (!O.pr[j] && ++miss == 2) { at = O.pq[O.pr.indexOf(false)].u; break }
+      O.res = O.pr.filter(Boolean).length; const bk = bookOfU(O.fam, at), us = unitsOf(bk); O.book = bk; O.u = us.reduce((m, x) => x <= at ? x : m, us[0]); O.zero = O.res < 2 && O.u == 1; O.i = 1.5; return obDraw() }
+    if (k == 'goal') { O.goal = +v; const zero = O.zero && !O.abc; await withBusy(planSet({ why: O.why, book: O.book, u: O.u, zero: !!zero, goal: O.goal, abc: O.abc || null })); O.i = 3; hap('ok'); return obDraw() }
+  };
+}
+// tekshiruv savollari: har ikki darsdan bittadan, osondan qiyinga (toq — grammatika, juft — so'z)
+function obTest(fam) {
+  const out = [], L = LANG; for (let u = 1; u <= 23; u += 2) {
+    const lv = u > 12 ? 'a1.2' : 'a1.1', g = lnG(lv, u), wb = bookOfU(fam, u);
+    if (((u - 1) / 2) % 2 == 0 && g) { const q = g.mc[Math.random() * Math.min(20, g.mc.length) | 0], ord = shuffle(q[1].map((_, i) => i)); out.push({ u, de: 1, q: q[0], o: ord.map(i => q[1][i]), a: ord.indexOf(q[2]) }) }
+    else { const ws = lnWords(wb, u).filter(w => w.de.length < 26 && w[L]); if (!ws.length) continue; const w = ws[Math.random() * ws.length | 0], o = shuffle([...pickWrong(w, [bookWords(wb), WORDS], 3, x => x.de).map(x => x.de), w.de]); out.push({ u, q: w[L], o, a: o.indexOf(w.de) }) }
+  } return out;
+}
+
+/* ---------- YO'L XARITASI (#/learn) ---------- */
+function learnRoute(p) {
+  if (p == null || p === '') return learnHome(); if (p == '0') return LRN ? alphaPage() : learnHome(); if (p == 'm') return learnHome('m');
+  const m = /^(m?)(\d+)$/.exec(p); if (!m) return learnHome(); const u = +m[2], b = bookOfU(m[1] ? 'm' : 'a', u); lnWords(b, u).length ? learnLesson(b, u) : learnHome(m[1] ? 'm' : 'a');
+}
+function learnHome(fam) {
+  const P = ME ? planGet() : null, D = ME ? planToday() : null; fam = fam || LS('mz_fam', P ? P.book[0] : 'a'); jset('mz_fam', fam);
+  const st = stats(), us = chainUnits(fam), xs = us.map(x => ({ ...x, s: stOf(x.b, x.u, st) })), dn = xs.filter(x => x.s.done).length;
+  let cur = D && D.b[0] == fam ? xs.findIndex(x => x.b == D.b && x.u == D.u) : -1; if (cur < 0) cur = Math.max(0, xs.findIndex(x => !x.s.done));
+  const item = (x, i) => { const s = x.s, on = i == cur, cls = s.done ? 'done' : on ? 'here' : s.pc ? 'part' : '';
+    return `${i == 0 || xs[i - 1].b != x.b ? `<li class="rm-lv"><span>${esc(bookName(x.b))}</span></li>` : ''}<li class="rm-i ${cls} ${i % 2 ? 'r' : 'l'} rv"${on ? ' id="rmHere"' : ''}><a class="pt rm-c" href="${lnUrl(x.b, x.u)}" style="--bc:${PHC['l' + x.u] || '#24435e'}"><span class="pt-ph"><img src="${ph('l' + x.u)}" alt="" loading="lazy" decoding="async" width="660" height="440"></span>
+    ${s.done ? `<span class="pt-b ok">${ic('check')}${t('rmPass')}</span>` : on ? `<span class="pt-b hot">${t('rmHere')}</span>` : ''}<span class="rm-k" lang="de">Lektion ${x.u}</span><b class="pt-t">${esc(title(x.u, x.b))}</b><small>${t('rmWords', { m: s.l, n: s.n })}${s.g != null ? ' · ' + t('rmGram', { p: s.g }) : ''}</small><span class="pt-f">${s.pc}%<span class="bar"><i style="width:${s.pc}%"></i></span></span></a>
+    <span class="rm-n" aria-hidden="true">${on ? ic('train') : s.done ? ic('check') : `<b>${x.u}</b>`}</span><span class="rm-s"><b lang="de">${STN[x.u] || ''}</b><small>${t('rmStop', { n: x.u })}</small></span></li>` };
+  const c = xs[cur];
+  app.innerHTML = `${sHead('learn2', 'Von Berlin bis Neuschwanstein', t('rmT'), t('rmSub'), `<span class="bn-pg"><b>${t('rmDone', { n: dn, m: xs.length })}</b><span class="bar"><i style="width:${Math.round(100 * dn / xs.length)}%"></i></span></span>`)}
+  <div class="rm-top"><span class="nv-seg">${[['a', 'Menschen'], ['m', 'Momente']].filter(([f]) => chainUnits(f).length).map(([f, n]) => `<button type="button" class="${fam == f ? 'on' : ''}" data-fam="${f}">${n}</button>`).join('')}</span><span class="mute">${t('rmNote')}</span>${c ? `<a class="cta sm" href="${lnUrl(c.b, c.u)}">${c.s.pc ? t('rmCont') : t('rmStart')}: Lektion ${c.u}${ic('right')}</a>` : ''}</div>
+  <ol class="rm" style="--done:${cur}">${LRN ? `<li class="rm-i l abc rv${LS('mz_abc_' + (ME || 'g'), 0) || P?.abc ? ' done' : ''}"><a class="pt rm-c" href="#/learn/0" style="--bc:${PHC.alpha}"><span class="pt-ph"><img src="${ph('alpha')}" alt="" loading="lazy" decoding="async" width="660" height="440"></span><span class="rm-k" lang="de">Das Alphabet</span><b class="pt-t">${t('rmAbc')}</b><small>${t('rmAbcS')}</small></a><span class="rm-n" aria-hidden="true"><b class="ab0">Ä</b></span><span class="rm-s dep"><b>A · B · C</b><small>${t('rmDep')}</small></span></li>` : ''}${xs.map(item).join('')}</ol>`;
+  app.onclick = e => { const b = e.target.closest('[data-fam]'); if (b) { jset('mz_fam', b.dataset.fam); learnHome(b.dataset.fam) } };
+  reveal();
+}
+
+/* ---------- DARS SAHIFASI (#/learn/<n>, Momente: #/learn/m<n>) ---------- */
+function lnVideo(u) {
+  const vl = LS('mz_vlang', LANG), langs = LANGS;
+  return `<div class="card ln-vid"><div class="ln-vw"><video id="lnV" controls playsinline preload="metadata" crossorigin="anonymous" src="video/l${u}-${vl}.mp4"><track kind="subtitles" srclang="${vl}" src="video/l${u}-${vl}.vtt" label="${vl.toUpperCase()}" default></video><p class="mute ln-novid" hidden>${t('lnNoVid')}</p></div>
+  <div class="ln-ctl"><span class="mute">${t('lnVidLang')}:</span>${langs.map(l => `<button type="button" class="pill sm${l == vl ? ' on' : ''}" data-vl="${l}">${l.toUpperCase()}</button>`).join('')}
+  <span class="mute" style="margin-left:8px">${t('lnSpeed')}:</span>${[0.75, 1, 1.25, 1.5].map(r => `<button type="button" class="pill sm${r == LS('mz_vrate', 1) ? ' on' : ''}" data-vr="${r}">${r}×</button>`).join('')}
+  <button type="button" class="pill sm${LS('mz_vcc', true) ? ' on' : ''}" id="lnCC" aria-pressed="${LS('mz_vcc', true)}">CC ${t('lnSubs')}</button></div></div>`;
+}
+function lnBindVideo(u) {
+  const v = $('#lnV'); if (!v) return;
+  const cc = () => { const tr = v.textTracks[0]; if (tr) tr.mode = LS('mz_vcc', true) ? 'showing' : 'hidden' };
+  v.playbackRate = LS('mz_vrate', 1); v.addEventListener('loadedmetadata', () => { v.playbackRate = LS('mz_vrate', 1); cc() }); cc();
+  v.addEventListener('error', () => { v.hidden = true; $('.ln-novid').hidden = false }, true);
+  let last = 0; v.addEventListener('timeupdate', () => { if (!v.duration || Date.now() - last < 2000) return; last = Date.now(); const s = lnSeen(), f = v.currentTime / v.duration; if (f > (s[u] || 0)) { s[u] = Math.min(1, +f.toFixed(2)); jset(lnKey(), s) } });
+  v.addEventListener('ended', () => { const s = lnSeen(); s[u] = 1; jset(lnKey(), s) });
+  $('.ln-ctl').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.vl) { jset('mz_vlang', b.dataset.vl); const tm = v.currentTime; $('.ln-vid').outerHTML = lnVideo(u); lnBindVideo(u); const v2 = $('#lnV'); v2.addEventListener('loadedmetadata', () => { v2.currentTime = tm }, { once: true }) }
+    else if (b.dataset.vr) { jset('mz_vrate', +b.dataset.vr); v.playbackRate = +b.dataset.vr; b.parentNode.querySelectorAll('[data-vr]').forEach(x => x.classList.toggle('on', x == b)) }
+    else if (b.id == 'lnCC') { const on = !LS('mz_vcc', true); jset('mz_vcc', on); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); cc() } };
+}
+// audio: audio/l/<id>.mp3; bo'lmasa — qurilma ovozi
+let LNA = null;
+function lnSay(id, txt) { try { speechSynthesis.cancel() } catch { } if (LNA) LNA.pause(); if (!id) return speak(txt); const a = LNA = new Audio('audio/l/' + id + '.mp3'); let fb = false; const f = () => { if (!fb) { fb = true; speak(txt) } }; a.onerror = f; a.play().catch(f) }
+document.addEventListener('click', e => { const b = e.target.closest?.('[data-lsay]'); if (b) { e.preventDefault(); lnSay(b.dataset.lid, b.dataset.lsay) } });
+const lnBtn = (id, de) => `<button type="button" class="ln-say" data-lid="${id || ''}" data-lsay="${esc(de)}" aria-label="${esc(de)}">${ic('vol')}</button>`;
+const gTable = x => x ? `<div class="gtw" tabindex="0" role="region" aria-label="${esc(t('gTblL'))}"><table class="gtbl"><tr>${x.h.map(c => `<th>${c}</th>`).join('')}</tr>${x.r.map(r => `<tr>${r.map((c, j) => `<td${j == 0 ? ' class="g0"' : ''}>${c}</td>`).join('')}</tr>`).join('')}</table></div>` : '';
+function learnLesson(b, u) {
+  const g = lnG(b, u), us = chainUnits(b), i = us.findIndex(x => x.b == b && x.u == u), ws = lnWords(b, u), ss = szPick(b, [u]), phr = b == LRNB && LRN ? (LRN.phrases[u] || []).map(x => x.split('|')) : [], li = LANGS.indexOf(LANG), s = ME ? stOf(b, u) : null, own = b == LRNB, prev = us[i - 1], nx = us[i + 1];
+  const exs = (x, k) => x?.length ? `<ul class="gex">${x.map((e, j) => `<li>${lnBtn(own ? `g${u}-${k}-${j}` : '', e[0])}<b lang="de">${esc(e[0])}</b><span class="mute">${esc(e[1 + li] || e[1])}</span></li>`).join('')}</ul>` : '';
+  const sec = (icn, ttl, n, body, open) => n ? `<details class="card ln-det"${open ? ' open' : ''}><summary><span class="ln-di">${ic(icn)}</span><b>${ttl}</b><span class="mute">${n}</span>${ic('chev', 'chev')}</summary>${body}</details>` : '';
+  const ring = s ? `<span class="ln-ring" style="--p:${s.pc}"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" class="a"/><circle cx="22" cy="22" r="18" class="b" pathLength="100"/></svg><b>${s.pc}%</b></span>` : '';
+  app.innerHTML = `<section class="bn ls-h" style="--bc:${PHC['l' + u] || '#24435e'}"><span class="bn-ph"><img src="${ph('l' + u)}" alt="" width="660" height="440" decoding="async"></span><div class="bn-tx"><span class="rm-s in"><b lang="de">${STN[u] || ''}</b><small>${t('rmStop', { n: u })}</small></span><h1>${esc(title(u, b))}</h1><p><span lang="de">Lektion ${u}${g ? ' · ' + esc(g.name) : ''}</span> · ${esc(bookName(b))}</p>${s ? `<div class="ls-st">${ring}<span>${t('rmWords', { m: s.l, n: s.n })}${s.hasG ? `<br>${t('pGram')}: ${s.g != null ? s.g + '%' : '—'}` : ''}</span></div>` : ''}</div></section>
+  ${ME ? `<div class="ls-b"><button type="button" id="lnW">${ic('words')}<b>${t('lsW')}</b></button><button type="button" id="lnCards">${ic('cards')}<b>${t('lsC')}</b></button>${g ? `<button type="button" id="lnGt">${ic('gram')}<b>${t('lsG')}</b></button>` : ''}${ss.length ? `<button type="button" id="lnS">${ic('sent')}<b>${t('lsS')}</b></button>` : ''}</div>` : `<div class="card try-cta"><p style="margin:0 0 12px">${t('lnGuest')}</p><p class="row" style="gap:8px;margin:0"><a class="btn" href="#/register">${t('register')}</a><a class="btn alt" href="#/login">${t('login')}</a></p></div>`}
+  ${own && LRN ? lnVideo(u) : ''}
+  ${g ? `<h2 class="sec-h">${t('lsGram')} <span class="de" lang="de">Grammatik</span></h2><div class="ln-gg">${g.points.map((p, k) => `<div class="card gpt"><h3 class="ln-gt">${lx(p.t)}</h3><p class="gx">${lx(p.x)}</p>${gTable(p.tbl)}${exs(p.ex, k)}${p.tip ? `<div class="gtip">${ic('bulb')}<span>${lx(p.tip)}</span></div>` : ''}</div>`).join('')}</div>${ME ? `<p style="margin:14px 0 0"><a class="btn alt" href="#/grammar/${b}/${u}">${t('lnGramMore')}</a></p>` : ''}` : `<p class="card mute">${t('lsNoG')}</p>`}
+  <h2 class="sec-h">${t('srWords')} <span class="de" lang="de">Wortschatz</span></h2>
+  ${sec('words', t('lnVocab'), ws.length, `<ul class="ln-wl">${ws.map(w => `<li><button type="button" class="ln-say" data-wid="${w.id}" data-sayw="${esc(w.de)}" aria-label="${esc(w.de)}">${ic('vol')}</button><span class="e">${w.e || ''}</span><b lang="de">${artHtml(w.de)}</b><span class="mute">${esc(w[LANG])}</span></li>`).join('')}</ul>`)}
+  ${sec('sent', t('lnSent'), ss.length, `<ul class="gex">${ss.map(x => `<li>${lnBtn('', x.de)}<b lang="de">${esc(x.de)}</b><span class="mute">${esc(x[LANG] || x.uz)}</span></li>`).join('')}</ul>`)}
+  ${sec('users', t('lnPhr'), phr.length, `<ul class="gex ln-ph">${phr.map((x, n) => `<li>${lnBtn(`p${u}-${n}`, x[0])}<b lang="de">${esc(x[0])}</b><span class="mute">${esc(x[1 + li])}</span></li>`).join('')}</ul>`)}
+  <nav class="ls-n" aria-label="${t('rmGo')}">${prev ? `<a href="${lnUrl(prev.b, prev.u)}">${ic('left')}<span><small>${t('rmStop', { n: prev.u })}</small><b lang="de">${STN[prev.u]}</b></span></a>` : LRN ? `<a href="#/learn/0">${ic('left')}<span><small>${t('rmDep')}</small><b>A · B · C</b></span></a>` : '<span></span>'}${nx ? `<a class="nx1" href="${lnUrl(nx.b, nx.u)}"><span><small>${t('rmStop', { n: nx.u })}</small><b lang="de">${STN[nx.u]}</b></span>${ic('right')}</a>` : ''}</nav>`;
+  lnBindVideo(u); const from = { from: 'learn', u, url: lnUrl(b, u) };
+  if ($('#lnCards')) $('#lnCards').onclick = () => startCards(ws, { ...from, lang: LANG });
+  if ($('#lnW')) $('#lnW').onclick = () => startQuiz({ book: b, units: new Set([u]), lang: LANG, dir: 'mix', mode: 'choice', n: 4, cnt: 12, emo: true, onlyM: false, ...from });
+  if ($('#lnGt')) $('#lnGt').onclick = () => startGrammarTest(b, g);
+  if ($('#lnS')) $('#lnS').onclick = () => szStart(ss, { ...szOpt(), lv: b, units: [u], types: ['tde', 'fde', 'ord', 'gap'], cnt: 10 });
+  planBar();
+}
+// 0-bekat: alifbo, tovush birikmalari va «Eshiting va toping»
+let LQ = null;
+function alphaPage() {
+  const li = LANGS.indexOf(LANG), h = s => s ? (s.split('|')[li] || s.split('|')[0]) : '';
+  app.innerHTML = `${sHead('alpha', 'Das Alphabet', t('rmAbc'), t('rmAbcS'))}
+  <div class="card"><h2>${t('lnLetters')}</h2><p class="mute" style="margin-top:-4px">${t('lnTapHint')}</p><div class="ab-grid">${LRN.alpha.map((x, k) => `<button type="button" class="ab" data-lid="a${k}" data-lsay="${esc(x[1])}"><b lang="de">${esc(x[0])}</b><small lang="de">${esc(x[2])}</small>${x[3] ? `<em>${esc(h(x[3]))}</em>` : ''}</button>`).join('')}</div></div>
+  <div class="card"><h2>${t('lnSounds')}</h2><ul class="gex ln-snd">${LRN.sounds.map((x, k) => `<li>${lnBtn('s' + k, x[1].replace(', ', '. '))}<b lang="de">${esc(x[0])}</b><span lang="de">${esc(x[1])}</span><span class="mute">${esc(h(x[2]))}</span></li>`).join('')}</ul></div>
+  <div class="card" id="lq"><h2>${t('lnQuiz')}</h2><p class="mute" style="margin-top:-4px">${t('lnQuizSub')}</p><div id="lqB"></div></div>
+  <p class="row" style="justify-content:flex-end"><button type="button" class="cta" id="abDone">${t('plNext')}${ic('right')}</button></p>`;
+  // harfni bosganda: nom, keyin misol so'z
+  app.querySelectorAll('.ab').forEach(b => b.onclick = e => { e.stopPropagation(); const k = +b.dataset.lid.slice(1); lnSay('a' + k, LRN.alpha[k][1]); setTimeout(() => { if (LNA && !LNA.paused) LNA.onended = () => lnSay('ae' + k, LRN.alpha[k][2]) }, 50) });
+  $('#abDone').onclick = async () => { abcDone(); const D = ME ? planToday() : null; if (D && D.next && D.P.zero) return planGo(''); location.hash = lnUrl('a1.1', 1) };
+  LQ = { qs: shuffle([...LRN.quiz.keys()]), i: 0, ok: 0 }; lqDraw();
+}
+function abcDone() { jset('mz_abc_' + (ME || 'g'), 1); const P = ME ? planGet() : null; if (P && P.zero && !P.abc) planSet({ ...P, abc: tashDate() }) }
+function lqDraw() {
+  const box = $('#lqB'); if (!box || !LQ) return;
+  if (LQ.i >= LQ.qs.length) { abcDone(); box.innerHTML = `<p><b>${t('gScore', { n: LQ.ok, m: LQ.qs.length })}</b></p><button type="button" class="alt" id="lqR">${t('gReset')}</button>`; $('#lqR').onclick = () => { LQ = { qs: shuffle([...LRN.quiz.keys()]), i: 0, ok: 0 }; lqDraw() }; return }
+  const k = LQ.qs[LQ.i], q = LRN.quiz[k], opts = shuffle(q.slice());
+  box.innerHTML = `<p class="row" style="gap:10px;align-items:center"><button type="button" id="lqP">${t('lnPlay')}</button><span class="mute">${LQ.i + 1} / ${LQ.qs.length}</span></p><div class="row lq-o">${opts.map(o => `<button type="button" class="pill" data-o="${esc(o)}" lang="de">${esc(o)}</button>`).join('')}</div><p id="lqM" style="min-height:1.4em;margin:8px 0 0"></p>`;
+  const play = () => lnSay('q' + k, q[0]); $('#lqP').onclick = play; if (LQ.i) play();
+  box.querySelector('.lq-o').onclick = e => { const b = e.target.closest('[data-o]'); if (!b || box.dataset.done == k) return; box.dataset.done = k; const good = b.dataset.o == q[0]; if (good) LQ.ok++; hap(good ? 'ok' : 'bad');
+    box.querySelectorAll('[data-o]').forEach(x => { x.disabled = true; if (x.dataset.o == q[0]) x.classList.add('good'); else if (x == b) x.classList.add('bad') });
+    $('#lqM').innerHTML = `<span class="${good ? 'ok' : 'bad'}">${ic(good ? 'check' : 'x')}</span> <b lang="de">${esc(q[0])}</b> <button type="button" class="alt sm" id="lqN">${t('lnNewQ')}</button>`; $('#lqN').onclick = () => { LQ.i++; delete box.dataset.done; lqDraw() } };
+}
+
+/* ---------- QIDIRUV: so'z, dars, grammatika, bo'lim, gap ---------- */
+const srNorm = s => String(s || '').toLowerCase().replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ß/g, 'ss').replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u').replace(/ё/g, 'е').replace(/[’'`‘ʻ]/g, '').replace(/\s+/g, ' ').trim();
+let SRX = null, SRL = '';
+function srIndex() {
+  if (SRX && SRL == LANG) return SRX; SRL = LANG; const seen = new Set();
+  const words = WORDS.filter(w => { const k = w.de + '|' + w.uz; if (seen.has(k)) return false; seen.add(k); return true }).map(w => ({ w, k: srNorm(w.de).replace(/^(der|die|das) /, ''), a: [w.uz, w.ru, w.en].map(srNorm).join(' | ') }));
+  const secs = secList().map(x => ({ x, k: srNorm(x.join(' ') + ' ' + ['uz', 'ru', 'en'].map((l, i) => (T[x[4]] || '').split('|')[i]).join(' ')) }));
+  const les = ['a', 'm'].flatMap(f => chainUnits(f)).map(x => ({ ...x, k: srNorm(['uz', 'ru', 'en'].map(l => (x.b == 'a1.1' ? (TT[l] || {})[x.u] : BMAP[x.b]?.topics?.[l]?.[x.u]) || '').join(' ') + ' ' + (lnG(x.b, x.u)?.name || '') + ' lektion ' + x.u + ' ' + (STN[x.u] || '')) }));
+  const gr = ['a1.1', 'a1.2'].flatMap(b => (window.GRAMMAR?.[b] || []).flatMap(l => l.points.map(p => ({ b, u: l.u, p, k: srNorm(['uz', 'ru', 'en'].map(x => p.t[x]).join(' ').replace(/<[^>]+>/g, '')) }))));
+  return SRX = { words, secs, les, gr };
+}
+const secList = () => [['#/exam', 'exam', t('exT'), 'Prüfung', 'exT'], ['#/vocab', 'words', t('vocab'), 'Wortschatz', 'vocab'], ['#/grammar', 'gram', t('grammar'), 'Grammatik', 'grammar'], ['#/lesen', 'read', t('lesen'), 'Lesen', 'lesen'], ['#/saetze', 'sent', t('szT'), 'Sätze', 'szT'], ['#/hoeren', 'listen', t('hrT'), 'Hören', 'hrT'], ['#/artikel', 'art', t('tArt'), 'der die das', 'tArt'], ['#/live', 'arena', 'Arena', 'Live battle', 'liveT'], ['#/review', 'review', t('srsT'), 'Wiederholen', 'srsT'], ['#/learn', 'learn', t('navLearn'), 'Lernreise', 'navLearn'], ['#/mistakes', 'fix', t('tFix'), 'Fehler', 'mistCard'], ['#/results', 'chart', t('results'), 'Ergebnisse', 'results'], ['#/friends', 'users', t('fr'), 'Freunde', 'fr'], ['#/msg', 'mail', t('msgs'), 'Nachrichten', 'msgs'], ['#/app', 'phone', t('instT'), 'App', 'instT']];
+function srFind(q) {
+  const X = srIndex(), n = srNorm(q); if (!n) return null; const nn = n.replace(/^(der|die|das) /, '') || n;
+  const rank = x => x.k == nn ? 0 : x.k.startsWith(nn) ? 1 : (' ' + x.a).includes(' ' + nn) ? 2 : x.k.includes(nn) ? 3 : 4;
+  const ws = X.words.filter(x => x.k.includes(nn) || (nn.length > 1 && x.a.includes(nn))).sort((a, b) => rank(a) - rank(b) || a.k.length - b.k.length).filter((x, i, A) => A.findIndex(y => headOf(y.w.de) == headOf(x.w.de)) == i).slice(0, 12);
+  return { ws, sec: X.secs.filter(x => x.k.includes(nn)).slice(0, 4), les: X.les.filter(x => x.k.includes(nn)).slice(0, 5), gr: nn.length > 1 ? X.gr.filter(x => x.k.includes(nn)).slice(0, 5) : [], se: nn.length > 2 ? SZL.filter(s => srNorm(s.de).includes(nn)).slice(0, 4) : [] };
+}
+function srOpen(q0 = '') {
+  if ($('#srch')) return; const el = document.createElement('div'); el.id = 'srch'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', t('navFind'));
+  el.innerHTML = `<div class="sr-bg" data-srx></div><div class="sr-w"><div class="sr-h">${ic('search')}<input type="search" id="srI" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="${t('srPh')}" aria-label="${t('srPh')}"><button type="button" data-srx aria-label="${t('trClose')}">${ic('x')}</button></div><div class="sr-r" id="srR"></div></div>`;
+  document.body.appendChild(el); document.body.classList.add('sr-on'); const I = $('#srI'), R = $('#srR'), prev = document.activeElement;
+  const close = () => { el.remove(); document.body.classList.remove('sr-on'); removeEventListener('keydown', key); prev?.focus?.({ preventScroll: true }) };
+  const row = (href, icn, a, b) => `<a class="sr-i" href="${href}">${ic(icn)}<span><b>${a}</b>${b ? `<small>${b}</small>` : ''}</span></a>`, grp = (h, xs) => xs.length ? `<h3>${h}</h3>${xs.join('')}` : '';
+  const draw = () => {
+    const q = I.value.trim(), r = srFind(q);
+    if (!r) return R.innerHTML = `<p class="mute sr-ph">${t('srPh2')}</p>` + grp(t('srHot'), [secList().slice(0, 10).map(x => row(x[0], x[1], esc(x[2]), `<span lang="de">${x[3]}</span>`)).join('') + `<button type="button" class="sr-i" data-srtr>${ic('lang')}<span><b>${t('srTr')}</b><small>${t('srTrS')}</small></span></button>`]).replace('</h3>', '</h3><div class="sr-g">') + '</div>';
+    const w = r.ws.map(({ w }) => `<div class="sr-i wd"><button type="button" class="ln-say" data-wid="${w.id}" data-sayw="${esc(w.de.split(/,| \/ /)[0])}" aria-label="${esc(w.de)}">${ic('vol')}</button><span><b lang="de">${artHtml(w.de)}</b><small>${esc(w[LANG] || w.uz)}</small></span><a href="${lnUrl(bookOf(w), w.u)}">L${w.u}</a></div>`);
+    const h = grp(t('srSec'), r.sec.map(({ x }) => row(x[0], x[1], esc(x[2]), `<span lang="de">${x[3]}</span>`))) + grp(t('srWords'), w) + grp(t('srLes'), r.les.map(x => row(lnUrl(x.b, x.u), 'train', `${esc(title(x.u, x.b))}`, `Lektion ${x.u} · ${esc(bookName(x.b))}`))) + grp(t('srGram'), r.gr.map(x => row(`#/grammar/${x.b}/${x.u}`, 'gram', lx(x.p.t), `Lektion ${x.u} · ${esc(bookName(x.b))}`))) + grp(t('srSent'), r.se.map(s => `<div class="sr-i wd">${lnBtn('', s.de)}<span><b lang="de">${esc(s.de)}</b><small>${esc(s[LANG] || s.uz)}</small></span></div>`));
+    R.innerHTML = h || `<p class="mute sr-ph">${t('srNone')}</p>`;
+  };
+  const key = e => { if (e.key == 'Escape') { e.stopPropagation(); close() } else if (e.key == 'Enter' && document.activeElement == I) { const a = R.querySelector('a.sr-i'); if (a && I.value.trim()) a.click() } };
+  addEventListener('keydown', key); let tm; I.oninput = () => { clearTimeout(tm); tm = setTimeout(draw, 70) };
+  el.onclick = e => { if (e.target.closest('[data-srtr]')) { close(); return TR.open() } if (e.target.closest('[data-srx]')) return close(); if (e.target.closest('a')) close() }; SRCLOSE = close; I.value = q0; draw(); I.focus();
+}
+let SRCLOSE = null;
+document.addEventListener('click', e => { if (e.target.closest?.('[data-sr]')) { e.preventDefault(); srOpen() } });
+document.addEventListener('keydown', e => { if (e.key == '/' && ME && !/^(input|textarea|select)$/i.test(e.target.tagName) && !document.body.classList.contains('focus') && !$('#srch')) { e.preventDefault(); srOpen() } });
+
+/* ---------- ILOVA SAHIFASI (#/app) ----------
+   Android: Chrome'dan o'rnatish (PWA). Keyinchalik Google Play uchun TWA (Bubblewrap) bilan o'raladi — manifest.json tayyor.
+   iPhone: Safari → Ulashish → Bosh ekranga. Telegram ichida: Telegram'ning "bosh ekranga qo'shish" oynasi. */
+const ANDROID = /android/i.test(navigator.userAgent), INAPP = /FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(navigator.userAgent);
+let APT = '';
+function appPage() {
+  const tab = APT || (typeof IOS != 'undefined' && IOS ? 'ios' : 'and'), url = location.origin + location.pathname, sa = STANDALONE(), mob = IOS || ANDROID;
+  const icn = tab == 'ios' ? [['globe'], ['dots', 'share'], ['plus'], ['check']] : [['globe'], ['dotsv'], ['down'], ['check']], step = (n, txt) => `<li><i>${n}</i><span>${txt}</span><em aria-hidden="true">${icn[n - 1].map(k => ic(k)).join('')}</em></li>`;
+  const steps = tab == 'ios' ? [t('apI1'), `${t('apI2')}<small>${t('apI2b')}</small>`, t('apI3'), t('apI4')] : [t('apA1'), t('apA2'), t('apA3'), t('apA4')];
+  const act = TG ? (tgV('8.0') && TG.addToHomeScreen ? `<button type="button" class="cta" id="apTgAdd">${ic('plus')}${t('apTgAdd')}</button>` : '') : tab == 'and' ? (INST ? `<button type="button" class="cta pulse" id="apGo">${ic('down')}${t('apBtn')}</button>` : ANDROID && INAPP ? `<a class="cta" href="intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;end">${ic('ext')}${t('apOpenCh')}</a>` : '') : '';
+  app.innerHTML = `<section class="ap"><div class="ap-l"><img class="ap-i" src="assets/icon-192.png" alt="" width="76" height="76"><p class="de" lang="de">Immer dabei</p><h1>${sa ? t('apDone') : TG ? t('apInTg') : t('apT')}</h1><p class="ap-s">${sa ? t('apDoneS') : TG ? t('apInTgS') : t('apS')}</p>
+  ${sa ? '' : `${TG ? '' : `<span class="nv-seg ap-t">${[['and', 'Android'], ['ios', 'iPhone']].map(([k, n]) => `<button type="button" class="${tab == k ? 'on' : ''}" data-apt="${k}">${n}</button>`).join('')}</span>`}${act ? `<p class="ap-a">${act}</p>` : ''}${TG ? '' : `<ol class="ap-st">${steps.map((s, i) => step(i + 1, s)).join('')}</ol>`}`}
+  <ul class="ap-w">${[['zap', 'apWhy1'], ['expand', 'apWhy2'], ['review', 'apWhy3'], ['listen', 'apWhy4']].map(([i, k]) => `<li>${ic(i)}${t(k)}</li>`).join('')}</ul>
+  <p class="row" style="gap:10px;margin:18px 0 0">${TG_APP && !TG ? `<a class="btn alt" href="${esc(TG_APP)}" target="_blank" rel="noopener">${ic('send')} ${t('apTg')}</a>` : ''}<button type="button" class="alt" id="apCp">${ic('copy')} ${t('apCopy')}</button></p></div>
+  <div class="ap-r"><div class="phn" aria-hidden="true"><div class="phn-s"><img src="assets/app-shot.webp" alt="" width="390" height="780" loading="lazy" decoding="async"></div></div>${mob ? '' : `<div class="ap-qr"><img src="assets/qr.svg" alt="QR" width="132" height="132"><small>${t('apQr')}</small></div>`}</div></section>
+  ${IOS && !sa && !TG && tab == 'ios' ? `<div class="ap-ptr" aria-hidden="true">${t('apPtr')} ↓</div>` : ''}`;
+  app.onclick = e => { const b = e.target.closest('[data-apt]'); if (b) { APT = b.dataset.apt; appPage() } };
+  if ($('#apGo')) $('#apGo').onclick = () => doInstall(); if ($('#apTgAdd')) { $('#apTgAdd').onclick = () => { try { TG.addToHomeScreen() } catch { } }; try { TG.checkHomeScreenStatus(x => { if (x == 'added' || x == 'unsupported') $('.ap-a')?.remove() }) } catch { } }
+  $('#apCp').onclick = async () => { try { await navigator.clipboard.writeText(url); toast(t('apCopied'), 'ok') } catch { prompt(t('apCopy'), url) } };
+}
+
+/* ---------- ko'rinishda paydo bo'lish (.rv) va kartochka egilishi ---------- */
+let RVIO = null;
+function reveal() {
+  const xs = document.querySelectorAll('.rv:not(.in)'); if (!xs.length) return;
+  if (!('IntersectionObserver' in window)) return xs.forEach(x => x.classList.add('in'));
+  RVIO = RVIO || new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); RVIO.unobserve(e.target) } }), { rootMargin: '0px 0px -6% 0px', threshold: .08 });
+  xs.forEach(x => RVIO.observe(x));
+}
+// kompyuterda: sichqoncha ortidan kartochka biroz egiladi, hero rasmi biroz siljiydi (faqat transform)
+if (matchMedia('(hover:hover) and (prefers-reduced-motion: no-preference)').matches) {
+  let raf = 0, ev = null;
+  addEventListener('pointermove', e => { ev = e; if (raf) return; raf = requestAnimationFrame(() => { raf = 0; const c = ev.target.closest?.('.pt'), h = document.getElementById('hro');
+    if (c) { const r = c.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height, k = r.width > 500 ? 1.6 : 6; c.style.setProperty('--ry', ((x - .5) * k).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((.5 - y) * k).toFixed(2) + 'deg'); c.style.setProperty('--mx', (x * 100).toFixed(0) + '%'); c.style.setProperty('--my', (y * 100).toFixed(0) + '%') }
+    if (h && ev.clientY < 700) h.firstElementChild.style.transform = `translate3d(${((.5 - ev.clientX / innerWidth) * 14).toFixed(1)}px,${((.5 - ev.clientY / innerHeight) * 8).toFixed(1)}px,0) scale(1.03)` }) }, { passive: true });
+}
+
+/* ---------- kartochkadan bo'limga silliq o'tish (View Transitions): kartochka rasmi bo'lim banneriga aylanadi ---------- */
+document.addEventListener('click', e => {
+  const a = e.target.closest?.('a.pt[href^="#/"]'); if (!a || !document.startViewTransition || e.ctrlKey || e.metaKey || e.shiftKey || e.button || e.target.closest('button,.x')) return;
+  const h = e.target.closest('a').getAttribute('href'), im = a.querySelector('.pt-ph'); if (!im || h == location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  e.preventDefault(); const H = document.documentElement; H.classList.add('vt'); im.style.viewTransitionName = 'ph';
+  const tr = document.startViewTransition(() => new Promise(ok => {
+    const fin = () => { im.style.viewTransitionName = ''; const b = document.querySelector('#app>.bn .bn-ph'); if (b) b.style.viewTransitionName = 'ph'; ok() };
+    addEventListener('hashchange', () => setTimeout(fin, 20), { once: true }); setTimeout(ok, 700); location.hash = h }));
+  tr.finished.finally(() => { H.classList.remove('vt'); const b = document.querySelector('#app>.bn .bn-ph'); if (b) b.style.viewTransitionName = '' });
+});
