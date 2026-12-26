@@ -1,0 +1,11 @@
+name: Android ilova
+on:
+  push:
+    branches: [android-app]
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          ls $ANDROID_HOME/platforms | tail -5; ls $ANDROID_HOME/build-tools | tail -5; java -version 2>&1 | head -1; gradle --version | grep Gradle; ls -la /dev/kvm
