@@ -1,0 +1,157 @@
+{
+ "install": "Serving...\nPerforming Incremental Install\nSuccess\nInstall command complete in 2539 ms",
+ "start": "perspektive.app/.MainActivity (has extras) } Status: ok LaunchState: COLD Activity: com.dieperspektive.app/.MainActivity TotalTime: 4554 WaitTime: 4560 Complete",
+ "cdp": true,
+ "info": {
+  "h": "http://localhost:8080/",
+  "ua": "Mozilla/5.0 (Linux; Android 16; sdk_gphone64_x86_64 Build/BE2A.250530.026.F3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/133.0.6943.137 Mobile Safari/537.36 dPApp/1",
+  "w": 412,
+  "hh": 842,
+  "sh": 915,
+  "app": "object",
+  "v": 1,
+  "sw": true,
+  "dark": true,
+  "sai": "0px",
+  "len": 435,
+  "ov": 0
+ },
+ "register": [
+  [
+   "u",
+   "p",
+   "p2"
+  ],
+  [
+   360,
+   1234
+  ],
+  [
+   534,
+   "nofab kb"
+  ],
+  "#/start"
+ ],
+ "home": [
+  "#/",
+  "nofab tabbed",
+  842,
+  842.2857666015625
+ ],
+ "orqaga-oyna": [
+  true,
+  "#/"
+ ],
+ "pages": [
+  [
+   "#/learn",
+   0
+  ],
+  [
+   "#/vocab",
+   0
+  ],
+  [
+   "#/me",
+   0
+  ],
+  [
+   "#/app",
+   0
+  ]
+ ],
+ "back": [
+  [
+   "#/learn",
+   "com.dieperspektive.app"
+  ],
+  [
+   "#/",
+   "com.dieperspektive.app"
+  ],
+  [
+   "#/",
+   "com.google.android.apps.nexuslauncher"
+  ],
+  [
+   "#/",
+   "com.google.android.apps.nexuslauncher"
+  ],
+  [
+   "qaytdi",
+   "#/",
+   "com.dieperspektive.app/.MainActivity"
+  ]
+ ],
+ "confirm": "#/quiz",
+ "external": [
+  "com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity",
+  "http://localhost:8080/#/"
+ ],
+ "deeplink": "#/learn/5",
+ "video": [
+  [
+   0.091382,
+   67.472,
+   true
+  ],
+  [
+   false,
+   "#/learn/1",
+   412,
+   842
+  ]
+ ],
+ "file": [
+  "com.google.android.photopicker/com.android.photopicker.PhotopickerGetContentActivity",
+  "com.dieperspektive.app/.MainActivity"
+ ],
+ "light": "light",
+ "rotate": [
+  866,
+  364,
+  "#/"
+ ],
+ "bridge": "0 function",
+ "share": [
+  "nusxa ok",
+  "com.android.intentresolver/.ChooserActivityLauncher",
+  "com.dieperspektive.app/.MainActivity"
+ ],
+ "bosh-qiymat": [
+  "com.dieperspektive.app/.MainActivity",
+  "#/"
+ ],
+ "tiklash": [
+  true,
+  "",
+  "http://localhost:8080/#/learn/3"
+ ],
+ "saqlanish": [
+  "#/start",
+  true
+ ],
+ "server-503": [
+  true,
+  [
+   "http://localhost:8080/",
+   true
+  ]
+ ],
+ "offline": [
+  "d complete in 689 ms",
+  "com.dieperspektive.app/.MainActivity"
+ ],
+ "real": "com.dieperspektive.app/.MainActivity",
+ "imzolangan": [
+  "amed Install\nSuccess",
+  "com.dieperspektive.app/.MainActivity",
+  [
+   "versionCode=1",
+   "versionName=1.0"
+  ]
+ ],
+ "native": [],
+ "crash": [],
+ "jslog": []
+}
