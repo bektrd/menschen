@@ -4,7 +4,7 @@ import json, os, re, subprocess, sys, threading, time, http.server, functools, u
 import websocket
 H = os.path.dirname(os.path.abspath(__file__)); SITE = os.path.dirname(H); OUT = H + '/out/shots'; os.makedirs(OUT, exist_ok=True)
 P = 'com.dieperspektive.app'; R = {}; API = int(subprocess.run('adb shell getprop ro.build.version.sdk', shell=True, capture_output=True, text=True).stdout.strip() or 0)
-def sh(c, t=60): return subprocess.run(c, shell=True, capture_output=True, text=True, timeout=t).stdout.strip()
+def sh(c, t=60): return subprocess.run(c, shell=True, capture_output=True, text=True, errors='replace', timeout=t).stdout.strip()
 class S(http.server.SimpleHTTPRequestHandler):
     def log_message(s, *a): pass
     def do_GET(s):
@@ -118,6 +118,11 @@ step('offline', offline)
 def splash2():
     start(); shot('16-splash'); time.sleep(8); shot('17-haqiqiy'); return top()
 step('real', splash2)
+def signed():   # saytdagi tayyor (imzolangan) fayl: o'rnatiladi va ochiladi
+    f = SITE + '/app/diePerspektive.apk'
+    if not os.path.exists(f): return 'fayl hali yo\'q'
+    sh('adb uninstall ' + P); i = sh(f'adb install -r {f}', 200); start(); time.sleep(9); shot('19-imzolangan'); return [i[-20:], top(), re.findall(r'versionName=\S+|versionCode=\d+', sh(f'adb shell dumpsys package {P}'))[:2]]
+step('imzolangan', signed)
 sh('adb shell input keyevent 3'); time.sleep(1); sh('adb shell input swipe 500 1800 500 300 200'); time.sleep(2); shot('18-ikonka')
 log = sh('adb logcat -d'); R['native'] = re.findall(r'[^\n]*(?:Fatal signal|Renderer process[^\n]*crash|onRenderProcessGone)[^\n]*', log)[:4]; R['crash'] = re.findall(r'FATAL EXCEPTION[\s\S]{0,900}', log)[:3]; R['jslog'] = [x[-260:] for x in re.findall(r'chromium: \[ERROR:CONSOLE[^\n]*', log)][:12]
 print('native', R['native'], 'crash', R['crash'], '\njs', R['jslog']); json.dump(R, open(H + f'/out/result-{API}.json', 'w'), ensure_ascii=False, indent=1)

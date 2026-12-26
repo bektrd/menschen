@@ -149,6 +149,7 @@ public class MainActivity extends Activity {
     private void bars() {
         topBar.setBackgroundColor(cTop);
         botBar.setBackgroundColor(cBot);
+        frame.setBackgroundColor(cBot);   // yotiq holatda kamera o'yig'i yonidagi yo'lak ham sayt rangida
         if (Build.VERSION.SDK_INT >= 30) { Edge.light(getWindow(), lightBars); return; }
         getWindow().setStatusBarColor(cTop);
         int f = lightBars ? View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR : 0;
