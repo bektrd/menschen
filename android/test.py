@@ -44,7 +44,7 @@ def tap(sel):   # elementni haqiqiy barmoq bosishidek
     t = int((re.findall(r'type=statusBars[^\n]*?frame=\[0,0\]\[\d+,(\d+)\]', sh('adb shell dumpsys window')) or [0])[0]); sh(f'adb shell input tap {int(x*d)} {int(y*d)+t}'); return [int(x*d), int(y*d)+t]
 def start(extra=''): sh(f'adb shell am force-stop {P}'); return sh(f'adb shell am start -W -n {P}/.MainActivity {extra}')
 INFO = "({h:location.href,ua:navigator.userAgent,w:innerWidth,hh:innerHeight,sh:screen.height,app:typeof DPApp,v:window.DPApp&&DPApp.version(),sw:'serviceWorker' in navigator,dark:matchMedia('(prefers-color-scheme: dark)').matches,sai:getComputedStyle(document.documentElement).getPropertyValue('--sb'),len:(document.querySelector('#app')||{innerText:''}).innerText.length,ov:document.documentElement.scrollWidth-innerWidth})"
-sh('adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 0; adb shell cmd uimode night yes; adb shell settings put global window_animation_scale 0'); sh('adb logcat -c')
+sh('adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 0; adb shell cmd uimode night yes; adb shell settings put secure show_ime_with_hard_keyboard 1'); sh('adb logcat -c')
 step('install', lambda: sh(f'adb install -r -g {H}/out/debug.apk', 200)); sh('adb reverse tcp:8080 tcp:8080')
 B = '--es base http://localhost:8080/'
 def first():
