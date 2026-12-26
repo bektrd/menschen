@@ -102,6 +102,13 @@ if WS and API >= 30:
     def rot(): sh('adb shell settings put system user_rotation 1'); time.sleep(3); shot('13-yotiq'); r = ev("[innerWidth,innerHeight,location.hash]"); sh('adb shell settings put system user_rotation 0'); time.sleep(2); return r
     step('rotate', rot)
     step('bridge', lambda: ev("(()=>{DPApp.speak('Guten Tag','de-DE',.9);DPApp.copy('x');DPApp.hush();return Object.keys(Object.getPrototypeOf(DPApp)).length+' '+typeof DPApp.bars})()"))
+    def share():
+        a = ev("navigator.clipboard.writeText('sinov').then(()=>'nusxa ok').catch(e=>'nusxa XATO '+e.message)", True); ev("navigator.share({text:'diePerspektive',url:'https://bektrd.github.io/menschen/'})", True); time.sleep(3); t = top(); shot('13b-ulashish'); sh('adb shell input keyevent 4'); time.sleep(1); return [a, t, top()]
+    step('share', share)
+    step('bosh-qiymat', lambda: (ev("(()=>{for(const f of [()=>DPApp.bars(null,null,true),()=>DPApp.bars('','',true),()=>DPApp.bars('yoq','#12',true),()=>DPApp.speak(null,null,1),()=>DPApp.copy(null),()=>DPApp.speak('','',1)])try{f()}catch(e){}})()"), time.sleep(1.5), top(), ev("location.hash"))[2:])
+    def restore():   # fonda tizim yopib qo'ysa, qaytganda o'sha sahifa ochilsin
+        ev("location.hash='#/learn/3'"); time.sleep(1.5); sh('adb shell input keyevent 3'); time.sleep(3); p1 = sh(f'adb shell pidof {P}'); sh(f'adb shell am kill {P}'); time.sleep(2); p2 = sh(f'adb shell pidof {P}'); sh(f'adb shell am start -n {P}/.MainActivity'); time.sleep(6); cdp(); return [p1 != p2, p2, ev('location.href')]
+    step('tiklash', restore)
     step('saqlanish', lambda: (start(B), time.sleep(6), cdp(), ev("[location.hash,!!document.querySelector('#umBtn')]"))[-1])
 # internet yo'q holati va haqiqiy sayt (chiqarish yig'masi)
 def offline():

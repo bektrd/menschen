@@ -78,10 +78,14 @@ window.T2 = {
 };
 
 /* ---------- umumiy yordamchilar ---------- */
-// Android ilovasida (WebView) brauzer ovozi yo'q: telefonning o'z ovozi ishlatiladi
-if (window.DPApp && !window.speechSynthesis) {
-  window.SpeechSynthesisUtterance = function (x) { this.text = x };
-  window.speechSynthesis = { speaking: false, cancel() { DPApp.hush() }, speak(u) { DPApp.speak(String(u.text), u.lang || 'de-DE', u.rate || .95) }, getVoices: () => [] };
+// Android ilovasida (WebView) brauzer ovozi, «Ulashish» oynasi va nusxalash yo'q: telefonning o'ziniki ishlatiladi
+if (window.DPApp) {
+  if (!window.speechSynthesis) {
+    window.SpeechSynthesisUtterance = function (x) { this.text = x };
+    window.speechSynthesis = { speaking: false, cancel() { DPApp.hush() }, speak(u) { DPApp.speak(String(u.text), u.lang || 'de-DE', u.rate || .95) }, getVoices: () => [] };
+  }
+  if (!navigator.share) navigator.share = async d => DPApp.share([d.text, d.url].filter(Boolean).join('\n'));
+  try { navigator.clipboard.writeText = async s => DPApp.copy(String(s)) } catch { }
 }
 const KS_TZ = 5 * 3600e3, KS_DAY = 864e5;
 const dayStart = () => Date.parse(tashDate() + 'T00:00:00+05:00');
