@@ -51,7 +51,7 @@ def start(extra=''): sh(f'adb shell am force-stop {P}'); return sh(f'adb shell a
 INFO = "({h:location.href,ua:navigator.userAgent,w:innerWidth,hh:innerHeight,sh:screen.height,app:typeof DPApp,v:window.DPApp&&DPApp.version(),sw:'serviceWorker' in navigator,dark:matchMedia('(prefers-color-scheme: dark)').matches,sai:getComputedStyle(document.documentElement).getPropertyValue('--sb'),len:(document.querySelector('#app')||{innerText:''}).innerText.length,ov:document.documentElement.scrollWidth-innerWidth})"
 sh('adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 0; adb shell cmd uimode night yes; adb shell settings put secure show_ime_with_hard_keyboard 1'); sh('adb logcat -c')
 # emulatorning dasturiy GPU'si og'ir sahifalarda qulaydi: ekran kichikroq, WebView GPU'siz chizadi
-sh('adb shell wm size 720x1600; adb shell wm density 280; adb shell settings put secure immersive_mode_confirmations confirmed'); sh("adb shell 'echo \"_ --disable-gpu-rasterization\" > /data/local/tmp/webview-command-line'")
+sh('adb shell wm size 720x1600; adb shell wm density 280; adb shell settings put secure immersive_mode_confirmations confirmed; adb shell settings put global hide_error_dialogs 1'); sh("adb shell 'echo \"_ --disable-gpu-rasterization\" > /data/local/tmp/webview-command-line'")
 step('install', lambda: sh(f'adb install -r -g {H}/out/debug.apk', 200)); sh('adb reverse tcp:8080 tcp:8080')
 B = '--es base http://localhost:8080/'
 def first():
@@ -59,7 +59,7 @@ def first():
 step('start', first); step('cdp', cdp)
 if WS:
     step('info', lambda: ev(INFO))
-if WS and API >= 33:
+if WS and API >= 30:
     def reg():
         ev("location.hash='#/register'"); time.sleep(1.5); a = ev("[...document.querySelectorAll('#app input')].map(i=>i.id||i.name||i.type)")
         t = tap('#app input'); time.sleep(2); shot('03-klaviatura'); k = ev("[innerHeight,document.body.className]"); sh('adb shell input keyevent 111'); time.sleep(1)
@@ -105,13 +105,13 @@ if WS and API >= 33:
     step('saqlanish', lambda: (start(B), time.sleep(6), cdp(), ev("[location.hash,!!document.querySelector('#umBtn')]"))[-1])
 # internet yo'q holati va haqiqiy sayt (chiqarish yig'masi)
 def offline():
-    sh('adb uninstall ' + P); i = sh(f'adb install -r -g {H}/out/release-test.apk', 200); sh('adb shell cmd connectivity airplane-mode enable; adb shell svc wifi disable; adb shell svc data disable'); time.sleep(3); start(); time.sleep(5); shot('14-internetsiz')
+    sh('adb uninstall ' + P); i = sh(f'adb install -r -g {H}/out/release-test.apk', 200); sh('adb shell cmd connectivity airplane-mode enable; adb shell svc wifi disable; adb shell svc data disable'); time.sleep(3); start(); time.sleep(6); shot('14-internetsiz')
     sh('adb shell cmd connectivity airplane-mode disable; adb shell svc wifi enable; adb shell svc data enable'); time.sleep(22); shot('15-haqiqiy-sayt'); return [i[-20:], top()]
 step('offline', offline)
 def splash2():
     start(); shot('16-splash'); time.sleep(8); shot('17-haqiqiy'); return top()
 step('real', splash2)
 sh('adb shell input keyevent 3'); time.sleep(1); sh('adb shell input swipe 500 1800 500 300 200'); time.sleep(2); shot('18-ikonka')
-log = sh('adb logcat -d'); R['crash'] = re.findall(r'FATAL EXCEPTION[\s\S]{0,900}', log)[:3]; R['jslog'] = [x[-260:] for x in re.findall(r'chromium: \[ERROR:CONSOLE[^\n]*', log)][:12]
-print('crash', R['crash'], '\njs', R['jslog']); json.dump(R, open(H + f'/out/result-{API}.json', 'w'), ensure_ascii=False, indent=1)
+log = sh('adb logcat -d'); R['native'] = re.findall(r'[^\n]*(?:Fatal signal|Renderer process[^\n]*crash|onRenderProcessGone)[^\n]*', log)[:4]; R['crash'] = re.findall(r'FATAL EXCEPTION[\s\S]{0,900}', log)[:3]; R['jslog'] = [x[-260:] for x in re.findall(r'chromium: \[ERROR:CONSOLE[^\n]*', log)][:12]
+print('native', R['native'], 'crash', R['crash'], '\njs', R['jslog']); json.dump(R, open(H + f'/out/result-{API}.json', 'w'), ensure_ascii=False, indent=1)
 sys.exit(1 if R['crash'] else 0)
