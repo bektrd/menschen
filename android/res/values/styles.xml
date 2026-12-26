@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Telefon kunduzgi rejimda: sayt prefers-color-scheme ni shundan oladi. Ochilish ekrani doim to'q rangda -->
+<resources><style name="App" parent="@android:style/Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@drawable/launch</item><item name="android:windowContentOverlay">@null</item><item name="android:statusBarColor">@color/page</item><item name="android:navigationBarColor">@color/page</item><item name="android:colorAccent">@color/acc</item><item name="android:windowSplashScreenBackground">@color/page</item><item name="android:windowSplashScreenAnimatedIcon">@drawable/splash</item><item name="android:isLightTheme">true</item><item name="android:alertDialogTheme">@style/Dlg</item></style>
+<style name="Dlg" parent="@android:style/Theme.DeviceDefault.Light.Dialog.Alert"><item name="android:colorAccent">@color/acc</item></style></resources>

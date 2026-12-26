@@ -5,7 +5,7 @@
    • assets/ph (fotosuratlar) va assets/f (shriftlar) — kesh: bir marta yuklanadi (o'zgarsa VER ni oshiring);
    • boshqa fayllar (rasmlar)   — keshdan darhol, orqada yangilanadi.
    Supabase, Telegram, tarjimon va boshqa tashqi so'rovlarga tegilmaydi. SW o'zgarsa, VER ni oshiring. */
-const VER = 'mz-20261226b', CORE = 'core-' + VER, AUD = 'mz-audio', AUD_MAX = 1500;
+const VER = 'mz-20261226c', CORE = 'core-' + VER, AUD = 'mz-audio', AUD_MAX = 1500;
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CORE).then(c => c.addAll(['./', 'manifest.json', 'assets/icon-192.png'])).catch(() => { }).then(() => self.skipWaiting()));
 });
@@ -42,7 +42,7 @@ async function networkFirst(req) {
   const c = await caches.open(CORE);
   try {
     const r = await fetch(req);
-    if (r.ok) c.put('./', r.clone());
+    if (r.ok && /text\/html/.test(r.headers.get('content-type') || '')) c.put('./', r.clone());
     return r;
   } catch (e) { return (await c.match('./')) || Response.error() }
 }
@@ -60,6 +60,7 @@ self.addEventListener('fetch', e => {
     if (/^https:\/\/(cdn\.jsdelivr\.net|unpkg\.com)\//.test(req.url) && /@\d/.test(u.pathname)) e.respondWith(cacheFirst(req, CORE));
     return;
   }
+  if (/\.apk$/.test(u.pathname)) return;   // ilova fayli: oddiy yuklash, keshga tushmaydi
   if (u.pathname.includes('/audio/')) return e.respondWith(audio(req, u));
   if (req.mode == 'navigate') return e.respondWith(networkFirst(req));
   if (u.searchParams.has('v') || /\/assets\/(ph|f)\//.test(u.pathname)) return e.respondWith(cacheFirst(req, CORE));

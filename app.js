@@ -657,6 +657,21 @@ const shareLink = c => TG_APP ? `${TG_APP}?startapp=${c}` : `${location.origin}$
 function shareRoom(c) { const u = `https://t.me/share/url?url=${encodeURIComponent(shareLink(c))}&text=${encodeURIComponent(t('liveShareTxt', { c: c.slice(0, 3) + ' ' + c.slice(3) }))}`;
   if (TG) { try { TG.openTelegramLink(u); return } catch { } } open(u, '_blank', 'noopener') }
 
+/* ---------- ANDROID ILOVASI (android/ papkasi): window.DPApp ---------- */
+// Telefon panellari sayt menyusi rangida, telefonning "orqaga" tugmasi saytning o'z "Orqaga"siga ulanadi. Brauzerda NAT = null.
+const NAT = window.DPApp || null;
+if (NAT) {
+  const hex = v => { v = v.trim(); return /^#[0-9a-f]{3}$/i.test(v) ? '#' + [...v.slice(1)].map(c => c + c).join('') : v }; let last = '';
+  const bars = () => { const H = document.documentElement, c = getComputedStyle(H), d = H.dataset.theme == 'dark', b = document.body.classList, top = hex(c.getPropertyValue('--solid')), bot = b.contains('tabbed') && !b.contains('focus') && !b.contains('kb') && innerWidth < 860 ? top : hex(c.getPropertyValue('--page')), k = top + bot + d; if (k != last) { last = k; NAT.bars(top, bot, !d) } };
+  const mo = new MutationObserver(bars); mo.observe(document.body, { attributes: true, attributeFilter: ['class'] }); mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); addEventListener('resize', bars); bars();
+}
+// "orqaga": ochiq oyna yopiladi, keyin oldingi sahifa; bosh sahifada 0 qaytadi va ilova yopiladi
+window.dpBack = () => {
+  const on = id => { const e = $(id); return e && !e.hidden };
+  if (on('#srch') && SRCLOSE) { SRCLOSE(); return 1 } if (on('#modal')) { closeModal(); return 1 } if (on('#umMenu')) { $('#umMenu').hidden = true; return 1 } if (on('#trPanel')) { TR.close(); return 1 } if (on('#lwPop')) { $('#lwPop').hidden = true; return 1 }
+  const a = $('#crumb a'); if (a) { a.click(); return 1 } if (location.hash.length > 2 && location.hash != '#/login') { location.hash = ME ? '#/' : '#/login'; return 1 } return 0;
+};
+
 function crumb(href, root) {
   const c = $('#crumb'); if (!c) return; c.classList.toggle('root', !!root); if (!href) return c.innerHTML = '';
   c.innerHTML = `<a class="back" href="${href}">${ic('left')}${t('back')}</a>`;
@@ -910,21 +925,21 @@ function cardsPage() {
 /* ---------- PWA: service worker va "Ilovani o'rnatish" ---------- */
 let INST = null;
 const IOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform == 'MacIntel' && navigator.maxTouchPoints > 1);
-const STANDALONE = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-const canInstall = () => !TG && !STANDALONE();
-function instCard() {   // "Telefoningizga o'rnating" banneri: Android — darhol o'rnatish, iPhone va kompyuter — #/app sahifasi
+const STANDALONE = () => !!window.DPApp || matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const canInstall = () => !STANDALONE() && (!TG || IOS || ANDROID);   // Telegram ichida — faqat telefonda
+function instCard() {   // "Telefoningizga o'rnating" banneri → #/app
+  if (NAT && NAT.version() < APK.v) return `<div class="card inst rv" id="instCard"><img src="assets/icon-192.png" alt="" width="52" height="52"><div><b>${t('apUpT')}</b><small>${t('apBanS')}</small></div><a class="btn" href="#/app">${t('apUp')}</a></div>`;
   if (!canInstall()) return ''; try { if (localStorage.getItem('mz_inst_x')) return '' } catch { }
-  return `<div class="card inst rv" id="instCard"><img src="assets/icon-192.png" alt="" width="52" height="52"><div><b>${t('apBan')}</b><small>${t('apBanS')}</small></div>${INST ? `<button type="button" id="instGo">${t('instBtn')}</button>` : `<a class="btn" href="#/app">${t('apHow')}</a>`}<button type="button" class="x" id="instX" aria-label="${t('trClose')}">${ic('x')}</button></div>`;
+  return `<div class="card inst rv" id="instCard"><img src="assets/icon-192.png" alt="" width="52" height="52"><div><b>${t('apBan')}</b><small>${t('apBanS')}</small></div><a class="btn" href="#/app">${t('apHow')}</a><button type="button" class="x" id="instX" aria-label="${t('trClose')}">${ic('x')}</button></div>`;
 }
 function doInstall() {
   if (!INST) return location.hash = '#/app';
   INST.prompt(); INST.userChoice.then(r => { if (r.outcome == 'accepted') { INST = null; $('#instCard')?.remove(); nav(); if (location.hash == '#/app') appPage() } }).catch(() => { });
 }
 document.addEventListener('click', e => {
-  if (e.target.closest('#instGo')) doInstall();
-  else if (e.target.closest('#instX')) { try { localStorage.setItem('mz_inst_x', '1') } catch { } $('#instCard')?.remove() }
+  if (e.target.closest('#instX')) { try { localStorage.setItem('mz_inst_x', '1') } catch { } $('#instCard')?.remove() }
 });
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); INST = e; const h = $('#instCard'); if (h) h.outerHTML = instCard().replace(' rv"', '"'); if (location.hash == '#/app') appPage() });
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); INST = e; if (location.hash == '#/app') appPage() });
 addEventListener('appinstalled', () => { INST = null; $('#instCard')?.remove() });
 if ('serviceWorker' in navigator && !TG && (location.protocol == 'https:' || location.hostname == 'localhost'))
   addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
@@ -2837,11 +2852,11 @@ function route() {
   const [, r, p, q, q2] = (location.hash || '#/').split('/');
   SRCLOSE?.(); SRCLOSE = null; $('#plBar')?.remove(); if (r != 'grammar' && r != 'learn') PLRUN = null;
   document.body.classList.toggle('focus', r == 'quiz' || r == 'cards' || (r == 'exam' && p == 'run') || (['artikel', 'saetze', 'hoeren'].includes(r) && p == 'play') || (r == 'live' && !!p));   // test paytida qor to'xtaydi, pastki menyu yashirinadi
-  document.body.classList.toggle('nofab', ['', 'start', 'day', 'app', 'login', 'register', 'reset'].includes(r || '')); app.classList.remove('pg'); void app.offsetWidth; app.classList.add('pg'); app.onclick = null; app.onchange = null; if (r != 'exam') clearInterval(EXTM); clearInterval(MSGT); if (HRA && r != 'hoeren') { HRA.pause(); HRA = null } if (ART && !ART.saving && !(r == 'artikel' && p == 'play')) { clearInterval(ART.tm); document.onkeydown = null; ART = null } closeModal(); if (r != 'start') OB = null; $('#main').className = ME && (['quiz', 'cards', 'result', 'msg', 'try'].includes(r) || p == 'play' || ((r == 'grammar' || r == 'lesen' || r == 'exam') && q)  || (r == 'exam' && p == 'run')) ? '' : 'wide'; nav(); window.scrollTo(0, 0);
+  document.body.classList.remove('igo'); document.body.classList.toggle('nofab', ['', 'start', 'day', 'app', 'login', 'register', 'reset'].includes(r || '')); app.classList.remove('pg'); void app.offsetWidth; app.classList.add('pg'); app.onclick = null; app.onchange = null; if (r != 'exam') clearInterval(EXTM); clearInterval(MSGT); if (HRA && r != 'hoeren') { HRA.pause(); HRA = null } if (ART && !ART.saving && !(r == 'artikel' && p == 'play')) { clearInterval(ART.tm); document.onkeydown = null; ART = null } closeModal(); if (r != 'start') OB = null; $('#main').className = ME && (['quiz', 'cards', 'result', 'msg', 'try'].includes(r) || p == 'play' || ((r == 'grammar' || r == 'lesen' || r == 'exam') && q)  || (r == 'exam' && p == 'run')) ? '' : 'wide'; nav(); window.scrollTo(0, 0);
   invListen(); if (r == 'reset') { tgBack(); return resetPage(p) } if (!ME && (r == 'try' || (r == 'quiz' && QZ?.o.guest) || (r == 'exam' && ((p == 'v' && q == '1') || p == 'run' || (p == 'r' && String(q).startsWith('g')))))) {
     crumb(r == 'try' ? (p ? '#/try' : '#/login') : r == 'quiz' ? '#/try' : '#/try'); tgBack(); if (r == 'exam') { EXATT = guestGet().ex.slice().reverse(); return examRoute(p, q) } return r == 'try' ? tryPage(p) : quiz() }
   if (!ME && r == 'learn') { crumb(p ? '#/learn' : '#/login'); tgBack(); return learnRoute(p) }
-  if (!ME && r == 'app') { crumb('#/login'); tgBack(); return appPage() }
+  if (!ME && r == 'app') { crumb('#/login'); tgBack(); return appPage(p) }
   if (!ME) { crumb(null); tgBack(); try { if (r && r != 'login' && r != 'register') sessionStorage.setItem('mz_next', location.hash) } catch { } return authView(r == 'register') }
   setTimeout(() => { roomBar(); tgBack() }, 0);
   const par = { vocab: p ? (q == 'm' ? '#/vocab/' + p : '#/vocab') : '#/', words: '#/vocab/' + (p || S.book), grammar: q ? '#/grammar/' + p : p ? '#/grammar' : '#/',
@@ -2856,7 +2871,7 @@ function route() {
   else if (r == 'live') (p ? liveRoom(p) : liveHome());
   else if (r == 'artikel') (p == 'play' ? artPlay() : artikelHome());
   else if (r == 'saetze') (p == 'play' ? szPlay() : saetzeHome());
-  else if (r == 'learn') learnRoute(p); else if (r == 'start') startPage(); else if (r == 'day') dayPage(); else if (r == 'app') appPage(); else if (r == 'review') reviewPage(); else if (r == 'cards') cardsPage(); else if (r == 'exam') examRoute(p, q); else if (r == 'try') tryPage(p);
+  else if (r == 'learn') learnRoute(p); else if (r == 'start') startPage(); else if (r == 'day') dayPage(); else if (r == 'app') appPage(p); else if (r == 'review') reviewPage(); else if (r == 'cards') cardsPage(); else if (r == 'exam') examRoute(p, q); else if (r == 'try') tryPage(p);
   else if (r == 'hoeren') (p == 'play' ? hrPlay() : hoerenHome());
   else if (r == 'grammar') { const ok = p && BMAP[p] && !BMAP[p].soon && gLessons(p).length; if (ok && q) grammarLesson(p, +q); else if (ok) grammarLessons(p); else grammarBooks() }
   else if (r == 'admin') (p == 'user' ? adminUser(q) : p == 'msgs' ? adminMsgs(q) : p == 'chat' ? adminChat(q, q2) : p == 'reports' ? adminReports(q == 'done') : admin());
@@ -2868,4 +2883,4 @@ window.addEventListener('hashchange', () => {
   const to = location.hash, back = HST.length && HST[HST.length - 1] == to; HSY[HNOW] = scrollY; if (back) HST.pop(); else { HST.push(HNOW); if (HST.length > 30) HST.shift() } HNOW = to;
   route(); if (back && HSY[to] > 200 && !document.body.classList.contains('focus')) requestAnimationFrame(() => { if (location.hash == to) window.scrollTo(0, HSY[to]) });
 });
-TR.init(); busy(1); DB.init().then(() => { busy(0); try { const nx = ME && sessionStorage.getItem('mz_next'); if (nx) { sessionStorage.removeItem('mz_next'); history.replaceState(null, '', location.pathname + location.search + nx) } } catch { } route(); pollUnread(); tgRegister() }).catch(e => { busy(0); throw e }).catch(e => app.innerHTML = '<div class="card bad">Xato: ' + esc(e.message) + '</div>');
+TR.init(); busy(1); DB.init().then(() => { busy(0); try { const nx = ME && sessionStorage.getItem('mz_next'); if (nx) { sessionStorage.removeItem('mz_next'); history.replaceState(null, '', location.pathname + location.search + nx) } } catch { } route(); NAT?.ready(); pollUnread(); tgRegister() }).catch(e => { busy(0); NAT?.ready(); throw e }).catch(e => app.innerHTML = '<div class="card bad">Xato: ' + esc(e.message) + '</div>');

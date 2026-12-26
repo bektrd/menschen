@@ -59,13 +59,18 @@ window.T2 = {
   lsBack: "Yo'l xaritasi|Карта пути|Map", lsGram: "Qoida|Правило|Rule", lsPract: "Mashqlar|Практика|Practice", lsState: "Bu bekat holati|Прогресс станции|This stop's progress", lsW: "So'zlar testi|Тест по словам|Word test", lsS: "Gaplar testi|Тест по предложениям|Sentence test", lsG: "Grammatika testi|Тест по грамматике|Grammar test", lsC: "Kartochkalar|Карточки|Flashcards", lsA: "der · die · das|der · die · das|der · die · das",
   lsNoG: "Bu darslik uchun grammatika tez orada qo'shiladi.|Грамматика для этого учебника скоро появится.|Grammar for this textbook is coming soon.",
   // ilova sahifasi
-  apT: "diePerspektive telefoningizda|diePerspektive в вашем телефоне|diePerspektive on your phone", apS: "Bosh ekranga qo'shing: bir bosishda ochiladi va to'liq ekranda ishlaydi.|Добавьте на главный экран: открывается одним касанием, на весь экран.|Add it to your home screen: one tap to open, full screen.",
-  apAnd: "Android|Android|Android", apIos: "iPhone|iPhone|iPhone", apBtn: "Ilovani o'rnatish|Установить приложение|Install the app", apDone: "Ilova o'rnatilgan|Приложение установлено|The app is installed", apDoneS: "Siz hozir ilovaning o'zidasiz.|Вы сейчас в приложении.|You're in the app right now.",
-  apA1: "Saytni <b>Chrome</b> brauzerida oching|Откройте сайт в браузере <b>Chrome</b>|Open the site in <b>Chrome</b>", apA2: "O'ng yuqoridagi <b>⋮</b> menyusini bosing|Нажмите меню <b>⋮</b> справа вверху|Tap the <b>⋮</b> menu at the top right", apA3: "<b>Ilovani o'rnatish</b> yoki <b>Bosh ekranga qo'shish</b> ni tanlang|Выберите <b>Установить приложение</b> или <b>Добавить на гл. экран</b>|Choose <b>Install app</b> or <b>Add to Home screen</b>", apA4: "<b>O'rnatish</b> ni bosing. Belgi bosh ekranda paydo bo'ladi|Нажмите <b>Установить</b>. Значок появится на экране|Tap <b>Install</b>. The icon appears on your home screen",
-  apI1: "Saytni <b>Safari</b> brauzerida oching|Откройте сайт в <b>Safari</b>|Open the site in <b>Safari</b>", apI2: "Pastdagi <b>•••</b> tugmasini, keyin <b>Ulashish</b> ni bosing|Нажмите <b>•••</b> внизу, затем <b>Поделиться</b>|Tap <b>•••</b> at the bottom, then <b>Share</b>", apI2b: "Eski iPhone'larda <b>Ulashish</b> belgisi pastki qatorning o'rtasida turadi|На старых iPhone значок <b>Поделиться</b> в центре нижней панели|On older iPhones the <b>Share</b> icon is in the middle of the bottom bar", apI3: "<b>Bosh ekranga</b> qatorini tanlang (inglizchada «Add to Home Screen»)|Выберите <b>На экран «Домой»</b>|Choose <b>Add to Home Screen</b>", apI4: "<b>Qo'shish</b> ni bosing. Tayyor!|Нажмите <b>Добавить</b>. Готово!|Tap <b>Add</b>. Done!",
-  apPtr: "Shu yerni bosing|Нажмите сюда|Tap here", apWhy1: "Bir bosishda ochiladi|Открывается одним касанием|Opens with one tap", apWhy2: "To'liq ekran, brauzersiz|Весь экран, без браузера|Full screen, no browser bar", apWhy3: "O'zi yangilanadi|Обновляется сам|Updates itself", apWhy4: "Eshitilgan audio internetsiz ham ochiladi|Прослушанное аудио доступно офлайн|Played audio works offline",
-  apQr: "Telefoningiz kamerasini shu kodga tuting|Наведите камеру телефона на код|Point your phone camera at the code", apTg: "Telegram ichida ochish|Открыть в Telegram|Open in Telegram", apInTg: "Siz hozir Telegram ichidasiz|Сейчас вы внутри Telegram|You're inside Telegram now", apInTgS: "Bosh ekranga belgi qo'shsangiz, ilova bir bosishda shu yerda ochiladi.|Добавьте значок на экран, и приложение откроется одним касанием.|Add an icon to your home screen to open it with one tap.", apTgAdd: "Bosh ekranga qo'shish|Добавить на экран|Add to home screen", apOpenCh: "Chrome'da ochish|Открыть в Chrome|Open in Chrome", apCopy: "Havolani nusxalash|Скопировать ссылку|Copy the link", apCopied: "Havola nusxalandi|Ссылка скопирована|Link copied",
-  apBan: "Telefoningizga o'rnating|Установите на телефон|Get it on your phone", apBanS: "Bir bosishda, to'liq ekranda ochiladi|Одно касание, весь экран|One tap, full screen", apHow: "Qanday?|Как?|How?",
+  apT: "Telefoningizga o'rnating|Установите на телефон|Install on your phone", apBan: "Telefoningizga o'rnating|Установите на телефон|Get it on your phone", apBanS: "Bir bosishda, to'liq ekranda ochiladi|Одно касание, весь экран|One tap, full screen", apHow: "O'rnatish|Установить|Install",
+  apBtn: "Ilovani o'rnatish|Установить приложение|Install the app", apDone: "Ilova o'rnatilgan|Приложение установлено|The app is installed", apDoneS: "Siz hozir ilovaning o'zidasiz.|Вы сейчас в приложении.|You're using the app right now.", apVer: "Versiya {v}|Версия {v}|Version {v}",
+  apUpT: "Yangi versiya chiqdi|Вышла новая версия|A new version is out", apUpS: "Yuklab oling va eskisining ustidan o'rnating. Hammasi saqlanib qoladi.|Скачайте и установите поверх старой. Всё сохранится.|Download it and install over the old one. Everything stays.", apUp: "Yangilash|Обновить|Update",
+  apAT: "Android ilovasi|Приложение для Android|Android app", apAS: "Bitta kichik fayl, {s}. Yuklab oling, oching, tayyor.|Один маленький файл, {s}. Скачайте, откройте, готово.|One small file, {s}. Download it, open it, done.", apGet: "Yuklab olish|Скачать|Download", apGetN: "Yuklanmoqda. Endi 2‑qadam|Скачивается. Теперь шаг 2|Downloading. Now step 2",
+  apA1: "Tugmani bosing. Chrome ogohlantirsa, baribir yuklab oling|Нажмите кнопку. Если Chrome предупредит, всё равно скачайте|Tap the button. If Chrome warns you, download anyway", apA2: "Fayl yuklangach <b>«{o}»</b> ni bosing|Когда файл скачается, нажмите <b>«{o}»</b>|When the file is ready, tap <b>“{o}”</b>", apA2b: "Telefon ruxsat so'rasa: <b>«{s}»</b> → ruxsatni yoqing → orqaga qayting|Если телефон спросит разрешение: <b>«{s}»</b> → включите → вернитесь назад|If the phone asks for permission: <b>“{s}”</b> → turn it on → go back", apA3: "<b>«{i}»</b> ni bosing. Tayyor!|Нажмите <b>«{i}»</b>. Готово!|Tap <b>“{i}”</b>. Done!",
+  apWarn: "Telefon «begona fayl» deb ogohlantirishi mumkin: ilova hali Google Play'da emas. Faylni faqat shu saytdan yuklab oling.|Телефон может предупредить о «неизвестном файле»: приложения пока нет в Google Play. Скачивайте файл только с этого сайта.|Your phone may warn about an “unknown file” because the app isn't on Google Play yet. Only download it from this site.",
+  apOr: "Fayl yuklashni xohlamasangiz, Chrome orqali o'rnating:|Не хотите скачивать файл? Установите через Chrome:|Prefer not to download a file? Install with Chrome:", apOrG: "Chrome orqali o'rnatish|Установить через Chrome|Install with Chrome",
+  apIT: "iPhone'ga o'rnatish|Установка на iPhone|Install on iPhone", apIS: "{n} marta bosasiz, xolos.|Всего нажатий: {n}.|Just {n} taps.", apTgI: "Safari'da ochish|Открыть в Safari|Open in Safari", apTgIS: "Safari ochiladi va qaysi tugmani bosishni rasmda ko'rsatadi. 4 marta bosasiz, xolos.|Откроется Safari и покажет на картинках, что нажать. Всего 4 нажатия.|Safari opens and shows you what to tap, with pictures. Just 4 taps.",
+  apI27: "Pastda, manzilning <b>chap</b> tomonidagi shu belgini bosing|Внизу, <b>слева</b> от адреса, нажмите этот значок|At the bottom, tap this icon to the <b>left</b> of the address", apI26: "Pastda, <b>o'ng</b> burchakdagi uch nuqtani bosing|Внизу <b>справа</b> нажмите три точки|Tap the three dots at the bottom <b>right</b>", apI18: "Pastda, <b>o'rtadagi</b> shu belgini bosing|Внизу <b>по центру</b> нажмите этот значок|Tap this icon at the bottom <b>centre</b>", apIPad: "<b>O'ng yuqoridagi</b> shu belgini bosing|Нажмите этот значок <b>справа вверху</b>|Tap this icon at the <b>top right</b>", apICh: "Manzil qatoridagi shu belgini bosing|Нажмите этот значок в адресной строке|Tap this icon in the address bar",
+  apI2: "Menyuda:|В меню:|In the menu:", apI3: "Keyin:|Затем:|Then:", apI3s: "Yo'qmi? «{m}»|Нет? «{m}»|No? “{m}”", apI3d: "Pastga suring|Прокрутите вниз|Scroll down", apI4: "Tepada, o'ngda:|Вверху справа:|At the top right:", apI5: "Tayyor!|Готово!|Done!",
+  apPtr: "1. Shu yerni bosing|1. Нажмите сюда|1. Tap here", apLog: "Ilova birinchi ochilganda login va parolingizni bir marta kiritasiz.|При первом запуске один раз введите логин и пароль.|The first time you open the app, sign in once.", apInB: "Bu sahifani Safari'da ochish kerak|Эту страницу нужно открыть в Safari|Open this page in Safari",
+  apQr: "Telefoningiz kamerasini shu kodga tuting|Наведите камеру телефона на код|Point your phone camera at the code", apTg: "Telegram ichida ochish|Открыть в Telegram|Open in Telegram", apCopy: "Havolani nusxalash|Скопировать ссылку|Copy the link", apCopied: "Havola nusxalandi|Ссылка скопирована|Link copied",
   // profil havolalari
   meQ: "Tezkor havolalar|Быстрые ссылки|Quick links", meLang: "Til|Язык|Language", meTheme: "Kun / tun|День / ночь|Day / night", meSnow: "Qor|Снег|Snow", meFull: "To'liq ekran|Во весь экран|Full screen", mePlan: "Kunlik reja|План на день|Daily plan",
   noTests0: "Hali test ishlamadingiz. Bugungi darsdan boshlang!|Тестов пока нет. Начните с урока на сегодня!|No tests yet. Start with today's lesson!",
@@ -73,6 +78,15 @@ window.T2 = {
 };
 
 /* ---------- umumiy yordamchilar ---------- */
+// Android ilovasida (WebView) brauzer ovozi, «Ulashish» oynasi va nusxalash yo'q: telefonning o'ziniki ishlatiladi
+if (window.DPApp) {
+  if (!window.speechSynthesis) {
+    window.SpeechSynthesisUtterance = function (x) { this.text = x };
+    window.speechSynthesis = { speaking: false, cancel() { DPApp.hush() }, speak(u) { DPApp.speak(String(u.text), u.lang || 'de-DE', u.rate || .95) }, getVoices: () => [] };
+  }
+  if (!navigator.share) navigator.share = async d => DPApp.share([d.text, d.url].filter(Boolean).join('\n'));
+  try { navigator.clipboard.writeText = async s => DPApp.copy(String(s)) } catch { }
+}
 const KS_TZ = 5 * 3600e3, KS_DAY = 864e5;
 const dayStart = () => Date.parse(tashDate() + 'T00:00:00+05:00');
 const jset = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch { } };
@@ -399,24 +413,57 @@ document.addEventListener('click', e => { if (e.target.closest?.('[data-sr]')) {
 document.addEventListener('keydown', e => { if (e.key == '/' && ME && !/^(input|textarea|select)$/i.test(e.target.tagName) && !document.body.classList.contains('focus') && !$('#srch')) { e.preventDefault(); srOpen() } });
 
 /* ---------- ILOVA SAHIFASI (#/app) ----------
-   Android: Chrome'dan o'rnatish (PWA). Keyinchalik Google Play uchun TWA (Bubblewrap) bilan o'raladi — manifest.json tayyor.
-   iPhone: Safari → Ulashish → Bosh ekranga. Telegram ichida: Telegram'ning "bosh ekranga qo'shish" oynasi. */
-const ANDROID = /android/i.test(navigator.userAgent), INAPP = /FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(navigator.userAgent);
-let APT = '';
-function appPage() {
-  const tab = APT || (typeof IOS != 'undefined' && IOS ? 'ios' : 'and'), url = location.origin + location.pathname, sa = STANDALONE(), mob = IOS || ANDROID;
-  const icn = tab == 'ios' ? [['globe'], ['dots', 'share'], ['plus'], ['check']] : [['globe'], ['dotsv'], ['down'], ['check']], step = (n, txt) => `<li><i>${n}</i><span>${txt}</span><em aria-hidden="true">${icn[n - 1].map(k => ic(k)).join('')}</em></li>`;
-  const steps = tab == 'ios' ? [t('apI1'), `${t('apI2')}<small>${t('apI2b')}</small>`, t('apI3'), t('apI4')] : [t('apA1'), t('apA2'), t('apA3'), t('apA4')];
-  const act = TG ? (tgV('8.0') && TG.addToHomeScreen ? `<button type="button" class="cta" id="apTgAdd">${ic('plus')}${t('apTgAdd')}</button>` : '') : tab == 'and' ? (INST ? `<button type="button" class="cta pulse" id="apGo">${ic('down')}${t('apBtn')}</button>` : ANDROID && INAPP ? `<a class="cta" href="intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;end">${ic('ext')}${t('apOpenCh')}</a>` : '') : '';
-  app.innerHTML = `<section class="ap"><div class="ap-l"><img class="ap-i" src="assets/icon-192.png" alt="" width="76" height="76"><p class="de" lang="de">Immer dabei</p><h1>${sa ? t('apDone') : TG ? t('apInTg') : t('apT')}</h1><p class="ap-s">${sa ? t('apDoneS') : TG ? t('apInTgS') : t('apS')}</p>
-  ${sa ? '' : `${TG ? '' : `<span class="nv-seg ap-t">${[['and', 'Android'], ['ios', 'iPhone']].map(([k, n]) => `<button type="button" class="${tab == k ? 'on' : ''}" data-apt="${k}">${n}</button>`).join('')}</span>`}${act ? `<p class="ap-a">${act}</p>` : ''}${TG ? '' : `<ol class="ap-st">${steps.map((s, i) => step(i + 1, s)).join('')}</ol>`}`}
-  <ul class="ap-w">${[['zap', 'apWhy1'], ['expand', 'apWhy2'], ['review', 'apWhy3'], ['listen', 'apWhy4']].map(([i, k]) => `<li>${ic(i)}${t(k)}</li>`).join('')}</ul>
-  <p class="row" style="gap:10px;margin:18px 0 0">${TG_APP && !TG ? `<a class="btn alt" href="${esc(TG_APP)}" target="_blank" rel="noopener">${ic('send')} ${t('apTg')}</a>` : ''}<button type="button" class="alt" id="apCp">${ic('copy')} ${t('apCopy')}</button></p></div>
-  <div class="ap-r"><div class="phn" aria-hidden="true"><div class="phn-s"><img src="assets/app-shot.webp" alt="" width="390" height="780" loading="lazy" decoding="async"></div></div>${mob ? '' : `<div class="ap-qr"><img src="assets/qr.svg" alt="QR" width="132" height="132"><small>${t('apQr')}</small></div>`}</div></section>
-  ${IOS && !sa && !TG && tab == 'ios' ? `<div class="ap-ptr" aria-hidden="true">${t('apPtr')} ↓</div>` : ''}`;
-  app.onclick = e => { const b = e.target.closest('[data-apt]'); if (b) { APT = b.dataset.apt; appPage() } };
-  if ($('#apGo')) $('#apGo').onclick = () => doInstall(); if ($('#apTgAdd')) { $('#apTgAdd').onclick = () => { try { TG.addToHomeScreen() } catch { } }; try { TG.checkHomeScreenStatus(x => { if (x == 'added' || x == 'unsupported') $('.ap-a')?.remove() }) } catch { } }
-  $('#apCp').onclick = async () => { try { await navigator.clipboard.writeText(url); toast(t('apCopied'), 'ok') } catch { prompt(t('apCopy'), url) } };
+   Android: APK fayl (android/ papkasida yig'iladi, app/diePerspektive.apk). Yangi versiya chiqsa APK.v ni oshiring: eski ilovada «Yangilash» chiqadi.
+   iPhone: Safari → Ulashish → Bosh ekranga. Tugmaning joyi Safari versiyasiga bog'liq: 27+ — manzilning chapidagi menyu, 26 — o'ngdagi •••, 18 va eski — o'rtadagi Ulashish.
+   Telegram ichidan ikkalasi ham tashqi brauzerda ochiladi (#/app/apk — yuklash o'zi boshlanadi). Telegram'ning o'z «bosh ekranga qo'shish» oynasi ishlatilmaydi:
+   iPhone'da u yo'q tugmani ko'rsatadi, Android'da bosh ekran qulflangan bo'lsa ishlamaydi. */
+const APK = { v: 1, url: 'app/diePerspektive.apk', size: '0,2 MB' };
+const UA = navigator.userAgent, ANDROID = /android/i.test(UA), IPAD = /ipad/i.test(UA) || (navigator.platform == 'MacIntel' && navigator.maxTouchPoints > 1), SAF = +(/Version\/(\d+)/.exec(UA) || [])[1] || 0;
+const IOSB = /CriOS|EdgiOS|FxiOS|OPiOS|YaBrowser/.test(UA) ? 'chrome' : SAF && /Safari\//.test(UA) ? 'safari' : 'inapp';   // iPhone: qaysi brauzer
+const PHL = l => { const k = /^ru/i.test(navigator.language) ? 1 : /^en/i.test(navigator.language) ? 2 : l == 'ios' ? 1 : 0; return k };   // telefon tizimining tili (iPhone'da o'zbekcha yo'q — ruscha)
+const siteUrl = q => location.origin + location.pathname + (q ? '?go=' + q : '');
+const tgOut = (q, br) => { try { TG.openLink(siteUrl(q), br ? { try_browser: br } : {}) } catch { open(siteUrl(q), '_blank') } };
+let APT = '', APKD = false;
+// iPhone oynalarining sodda chizmasi: faqat kerakli tugma aniq, qolgani kulrang
+const PGM = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>';
+function iosSteps(k) {   // k: m — Safari 27+, d — 26, s — 18 va eski, p — iPad, c — Chrome
+  const L = [['Ulashish', 'Bosh ekranga', "Qo'shish", 'Yana'], ['Поделиться', 'На экран «Домой»', 'Добавить', 'Ещё'], ['Share', 'Add to Home Screen', 'Add', 'View More']][PHL('ios')], hl = (x, c) => `<span class="hl ${c}">${x}</span>`, addr = `<b>${location.host}</b>`;
+  const bar = { m: `<span class="c">${ic('left')}</span><span class="a">${hl(PGM, 'o')}${addr}${ic('again')}</span><span class="c">${ic('copy')}</span>`, d: `<span class="c">${ic('left')}</span><span class="a">${addr}${ic('again')}</span>${hl(ic('dots'), 'o c')}`, s: `<span class="t">${ic('left')}${ic('right')}${hl(ic('share'), 'o')}${ic('book')}${ic('copy')}</span>`, p: `<span class="a">${addr}${ic('again')}</span>${hl(ic('share'), 'o c')}`, c: `<span class="a">${addr}${hl(ic('share'), 'o')}</span>` }[k];
+  const li = (n, x, pic, cl = '') => `<li${cl}><i class="n">${n}</i><p>${x}</p>${pic}</li>`, m = k == 'm' || k == 'd', X = [li(1, t({ m: 'apI27', d: 'apI26', s: 'apI18', p: 'apIPad', c: 'apICh' }[k]), `<div class="ip" aria-hidden="true">${bar}</div>`, ' class="w"')];
+  if (m) X.push(li(2, t('apI2'), hl(ic('share') + L[0], 'r'))); X.push(li(X.length + 1, t('apI3') + `<small>${m ? t('apI3s', { m: L[3] }) : t('apI3d')}</small>`, hl(ic('plus') + L[1], 'r'))); X.push(li(X.length + 1, t('apI4') + `<small>${t('apI5')}</small>`, hl(L[2], 'r')));
+  return { n: X.length, h: `<ol class="ig-l">${X.join('')}</ol>` };
+}
+function iosGuide() {   // Safari ichida: butun ekran, sahifa o'zi surilmaydi (surilsa Safari paneli yig'ilib, kerakli tugma yo'qoladi)
+  const k = IPAD ? 'p' : IOSB == 'chrome' ? 'c' : SAF >= 27 ? 'm' : SAF == 26 ? 'd' : 's', G = iosSteps(k);
+  return `<section class="ig" role="dialog" aria-label="${t('apIT')}"><header><img src="assets/icon-192.png" alt="" width="46" height="46"><div><h1>${t('apIT')}</h1><p>${t('apIS', { n: G.n })}</p></div><a class="x" href="#/" aria-label="${t('trClose')}">${ic('x')}</a></header>${G.h}<p class="ig-f">${ic('info')}<span>${t('apLog')}</span></p>${k == 'c' ? '' : `<div class="ig-pt ${k}" aria-hidden="true"><span>${t('apPtr')}</span></div>`}</section>`;
+}
+function apkGo() {   // faylni yuklash (Telegram ichida — Chrome'da)
+  if (TG) return tgOut('app/apk', 'chrome'); const a = document.createElement('a'); a.href = APK.url; if (!window.DPApp) a.download = 'diePerspektive.apk'; document.body.append(a); a.click(); a.remove();
+  const b = $('#apGet'); if (b && !window.DPApp) { b.classList.remove('pulse'); b.innerHTML = ic('check') + t('apGetN'); $('.ap-st')?.classList.add('dl') }
+}
+function appPage(sub) {
+  const nat = window.DPApp, sa = STANDALONE(), old = nat && nat.version() < APK.v, mob = IOS || ANDROID, tab = APT || (IOS ? 'ios' : 'and'), D = [['Ochish', 'Sozlamalar', "O'rnatish"], ['Открыть', 'Настройки', 'Установить'], ['Open', 'Settings', 'Install']][PHL()];
+  if (IOS && !TG && !sa && IOSB != 'inapp') { app.classList.remove('pg'); document.body.classList.add('focus', 'igo'); app.innerHTML = iosGuide(); return }
+  const li = (n, icn, x) => `<li><i>${n}</i><span>${x}</span><em aria-hidden="true">${ic(icn)}</em></li>`;
+  let h1, sub1, main = '';
+  if (sa) { h1 = t(old ? 'apUpT' : 'apDone'); sub1 = old ? t('apUpS') : t('apDoneS') + (nat ? ' ' + t('apVer', { v: nat.version() + '.0' }) : ''); if (old) main = `<p class="ap-a"><button type="button" class="cta pulse" id="apGet">${ic('down')}${t('apUp')}</button></p>` }
+  else if (tab == 'and') {
+    h1 = t('apAT'); sub1 = t('apAS', { s: APK.size });
+    main = `<p class="ap-a"><button type="button" class="cta pulse" id="apGet">${ic('down')}${t('apGet')}</button></p>
+    <ol class="ap-st">${li(1, 'down', t('apA1'))}${li(2, 'ok', t('apA2', { o: D[0] }) + `<small>${t('apA2b', { s: D[1] })}</small>`)}${li(3, 'phone', t('apA3', { i: D[2] }))}</ol><p class="ap-n">${ic('info')}<span>${t('apWarn')}</span></p>
+    ${INST ? `<p class="ap-o"><span>${t('apOr')}</span><button type="button" class="alt" id="apGo">${t('apOrG')}</button></p>` : ''}`;
+  } else if (IOS) {   // Telegram yoki boshqa ilova ichidagi brauzer
+    h1 = t('apIT'); sub1 = t('apTgIS'); main = `<p class="ap-a">${TG ? `<button type="button" class="cta pulse" id="apSaf">${ic('ext')}${t('apTgI')}</button>` : `<a class="cta pulse" href="x-safari-${siteUrl('app')}">${ic('ext')}${t('apTgI')}</a>`}</p>`;
+  } else {   // kompyuterda: rasmli qadamlar
+    const G = iosSteps('m'); h1 = t('apIT'); sub1 = t('apIS', { n: G.n }); main = G.h;
+  }
+  app.innerHTML = `<section class="ap"><div class="ap-l"><p class="de" lang="de">Immer dabei</p><div class="ap-hd"><img class="ap-i" src="assets/icon-192.png" alt="" width="64" height="64"><div><h1>${h1}</h1><p class="ap-s">${sub1}</p></div></div>
+  ${sa || mob ? '' : `<span class="nv-seg ap-t">${[['and', 'Android'], ['ios', 'iPhone']].map(([k, n]) => `<button type="button" class="${tab == k ? 'on' : ''}" data-apt="${k}">${n}</button>`).join('')}</span>`}${main}
+  ${sa || TG || ANDROID ? '' : `<p class="row ap-x">${TG_APP && !mob ? `<a class="btn alt" href="${esc(TG_APP)}" target="_blank" rel="noopener">${ic('send')} ${t('apTg')}</a>` : ''}<button type="button" class="alt" id="apCp">${ic('copy')} ${t('apCopy')}</button></p>`}</div>
+  <div class="ap-r"><div class="phn" aria-hidden="true"><div class="phn-s"><img src="assets/app-shot.webp" alt="" width="390" height="780" loading="lazy" decoding="async"></div></div>${mob ? '' : `<div class="ap-qr"><img src="assets/qr.svg" alt="QR" width="132" height="132"><small>${t('apQr')}</small></div>`}</div></section>`;
+  app.onclick = e => { const b = e.target.closest('[data-apt]'); if (b) { APT = b.dataset.apt; return appPage() } if (e.target.closest('#apGet')) apkGo(); else if (e.target.closest('#apSaf')) tgOut('app'); else if (e.target.closest('#apGo')) doInstall() };
+  if ($('#apCp')) $('#apCp').onclick = async () => { try { await navigator.clipboard.writeText(siteUrl()); toast(t('apCopied'), 'ok') } catch { prompt(t('apCopy'), siteUrl()) } };
+  if (sub == 'apk' && !APKD && ANDROID && !TG && !sa) { APKD = true; setTimeout(apkGo, 700) }
 }
 
 /* ---------- ko'rinishda paydo bo'lish (.rv) va kartochka egilishi ---------- */

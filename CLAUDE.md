@@ -19,6 +19,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 | `ui.js` | Avtomatik yasaladi (`tools/ui/build_ui.py`): `window.ICONS` — Lucide ikonkalari, `window.PHC` — rasmli kartochka ranglari |
 | `bg.js` | Kun/tun mavzusi va mavsumiy zarrachalar (qishda qor) canvasi `#fxFront`; `window.BG`. Sinash: `?season=spring\|summer\|autumn\|winter` |
 | `assets/` | `ph/` — fotosuratlar (`CREDITS.md`), `f/` — shriftlar, `splash/` — iPhone ochilish ekranlari, `shots/` va `app-shot.webp` — ilova skrinshotlari, `og.jpg`, `qr.svg`, `icon-*.png`, `logo*`. `hero.jpg/webp` — eski brend rasmi (hozir sahifada yo'q, o'chirmang) |
+| `android/`, `app/diePerspektive.apk` | Android ilovasi: manba va tayyor imzolangan fayl (pastda «Android ilovasi» bo'limi). `.github/workflows/android.yml` — yig'ish va emulatorda sinov |
 | `vocab.js` | `window.VOCAB = [{id,u,de,uz,ru,en,e}]` — u=dars (1–12), e=emoji |
 | `grammar.js` | `window.GRAMMAR` — lektionlar bo'yicha grammatika qoidalari va mashqlar (pastda "Grammatika" bo'limi) |
 | `config.js` | `SUPABASE_URL`, `SUPABASE_KEY` (publishable — ochiq kalit, maxfiy emas) |
@@ -64,7 +65,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 ## Holat va keyingi ishlar
 - Tayyor: Menschen A1.1 (357 so'z) va A1.2 (452), Momente A1 (1306), 24 mavzu grammatika, 600 gap, 120 audio, 25 imtihon varianti, 12 video dars, kunlik dars va yo'l xaritasi, Arena, bot, admin panel.
 - Tarjimalar Claude tomonidan yozilgan, to'liq tekshirilmagan.
-- Keyingi: Google Play (TWA); Momente grammatikasi (Bekzod kitobni yuborgach); A1.2 (13–24) uchun video darslar; premium nimani ochishini hal qilish; admin panelini 3 tilga o'tkazish.
+- Keyingi: Google Play (Android ilovasi tayyor, hisob kerak); Momente grammatikasi (Bekzod kitobni yuborgach); A1.2 (13–24) uchun video darslar; premium nimani ochishini hal qilish; admin panelini 3 tilga o'tkazish.
 
 ## Darsliklar (Wortschatz bo'limlari)
 - `vocab.js` boshida `window.BOOKS` ro'yxati bor: `{ id: 'a1.1', name: 'Menschen', level: 'A1.1' }`. `soon: true` bo'lsa, kartochka "Tez orada" bo'lib turadi va ochilmaydi.
@@ -217,6 +218,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Test natijasi `units`: Menschen — `A1.1: 1,2` (eski format), boshqa darsliklar — `Momente A1.1: 1,2` (`bookTag`). "Yangi test" tugmasi shu prefiksdan darslikni topadi.
 
 ## Keshlash va versiya
+- `.apk` fayliga service worker tegmaydi (aks holda bosh sahifa keshiga tushib qolardi).
 - `index.html` dagi `style.css` va barcha mahalliy skriptlar `?v=YYYYMMDD<harf>` bilan ulanadi. **CSS, JS yoki lug'at o'zgarsa hamma `v=` ni birga yangilang**, `sw.js` dagi `VER` ni ham oshiring (rasm va shriftlar ham shu keshda).
 - Logotip nav'da `assets/icon-192.png`. Bosh sahifa ochilganda hero rasmi `index.html` dagi kichik skript bilan oldindan yuklanadi.
 - Admin → Foydalanuvchilar: qidiruv, saralash, filtr, har betda 20 ta (`UL`, `uList`).
@@ -290,12 +292,25 @@ So'rovnomada eng ko'p shikoyat «nimadan boshlashni bilmadim» edi. Yechim: 3 sa
 | Yo'l xaritasi | `#/learn` (Menschen), `#/learn/m` (Momente): `learnHome()` | 24 bekat: `STN` (Berlin … Neuschwanstein). Hech narsa qulflanmagan. Bekat o'tildi = so'zlarning 85%i to'g'ri topilgan + grammatika testi ≥ 80% (`stOf`) |
 | Dars sahifasi | `#/learn/<n>`, `#/learn/m<n>`, `#/learn/0` (alifbo): `learnLesson`, `alphaPage` | Video faqat Menschen 1–12 da, grammatika Menschen 1–24 da (Momente grammatikasi hali yo'q). Mehmonga ham ochiq |
 | Qidiruv | `srOpen()`: 🔍, `/` tugmasi, bosh sahifadagi maydon | So'z (4 tilda), dars, grammatika, bo'lim, gap |
-| Ilova sahifasi | `#/app`: `appPage()` | Android — Chrome'dan o'rnatish (PWA, `doInstall`), iPhone — Safari → Ulashish → Bosh ekranga, kompyuterda QR (`assets/qr.svg`), Telegram ichida `addToHomeScreen` |
+| Ilova sahifasi | `#/app[/apk]`: `appPage(sub)`, `iosGuide()`, `iosSteps(k)` | **Android** — APK yuklash tugmasi va 3 qadam (`#/app/apk` ochilsa yuklash o'zi boshlanadi), Chrome taklif qilsa PWA ham. **iPhone** — Safari ichida butun ekranli rasmli yo'riqnoma. **Telegram ichida** — ikkalasi ham tashqi brauzerda ochiladi (`tgOut`): Telegram'ning o'z `addToHomeScreen` oynasi ishlatilmaydi (iPhone'da yo'q tugmani ko'rsatadi, Android'da bosh ekran qulflangan bo'lsa ishlamaydi) |
 | Admin | `admin_plan_stats()` | «O'sish» bo'limida: nima uchun o'rganishadi, qaysi darajadan, kuniga qancha |
 | Ma'lumot | `learn.js` | `phrases` (12×8, `"de\|uz\|ru\|en"`), `alpha` (30 harf), `sounds` (12 birikma), `quiz` («Eshiting va toping», 16 ta) |
 | Audio | `audio/l/*.mp3`, `tools/learn/build_audio.py` | id: `p<u>-<n>` ibora, `g<u>-<k>-<j>` grammatika misoli, `a<k>`/`ae<k>` harf/misol, `s<k>`, `q<k>`. Iboralarni o'zgartirsangiz: `python3 tools/learn/build_audio.py p3-*` |
 | Video | `video/l<u>-<til>.mp4` + `.vtt`, `tools/learn/script.py`, `make_videos.py`, `slide.html`, `cbuz.py`, `de_tts.py` | Slaydlar Playwright bilan, hikoya — Bekzodning ovozi klonlanadi (Chatterbox), nemischa — Piper. `--draft` — tez qoralama. Hikoyada `{so'z}` — nemis ovozi, `[[A\|B]]` — A ko'rinadi, B o'qiladi. Ko'rilgani `mz_lv_<login>` (≥ 80% — ko'rildi). Muqova: `video/l<u>-<til>.webp` (`poster`, iPhone'da qora ko'rinmasin) |
-- **Google Play (keyingi bosqich, Bekzod so'raganda):** PWA TWA (Bubblewrap) bilan o'raladi, `manifest.json` (ikonkalar, skrinshotlar, `id`) tayyor; `.well-known/assetlinks.json` domen ildizida turishi kerak, GitHub Pages'da bu `bektrd.github.io` nomli alohida repo yoki o'z domeni degani. Google 2027 yildan tasdiqlangan dasturchi hisobini talab qiladi.
+- **iPhone'da «Ulashish» qayerda** (Safari versiyasi `Version/NN` dan, iOS raqami 26+ da muzlatilgan): 27+ — manzilning chapidagi ≡ menyu ichida, 26 — o'ngdagi •••, 18 va eski — o'rtadagi belgi, iPad — tepada o'ngda. Yangi iOS chiqsa shu joyni tekshiring (`k` tanlovi `iosGuide` da). Tugma nomlari telefon tilida (`PHL`), iPhone'da o'zbekcha yo'q — ruscha ko'rsatiladi. Oyna `position: fixed` va o'zi ichida suriladi: sahifa surilsa Safari paneli yig'ilib, kerakli tugma yo'qoladi.
+
+## Android ilovasi (android/, 2026-12-26)
+Yengil qobiq (≈0,2 MB, kutubxonasiz, bitta `MainActivity.java`): saytni WebView'da to'liq ekranda ochadi. Yangi mazmun saytdan keladi, shuning uchun sayt o'zgarsa ilovani qayta chiqarish **shart emas**.
+| Nima | Qayerda | Qisqacha |
+|---|---|---|
+| Paket | `com.dieperspektive.app`, minSdk 24, targetSdk 36 | Nomini o'zgartirmang (Google Play'da ham shu bo'ladi). Versiya: `android/version` (`kod nom`) |
+| Sayt bilan bog'lanish | `window.DPApp` (Java `Bridge`), app.js `NAT`, `dpBack()` | `version()`, `ready()` — ochilish ekrani yo'qoladi, `bars(tepa, past, yorug')` — telefon panellari rangi, `speak(matn, til, tezlik)` / `hush()` — telefon ovozi (WebView'da `speechSynthesis` yo'q, kurs.js boshida o'rniga qo'yiladi), `copy`, `share` (`navigator.clipboard.writeText` va `navigator.share` ham shu yerda ularga ulanadi). «Orqaga»: `dpBack()` ochiq oynani yopadi yoki oldingi sahifaga o'tadi, 0 qaytsa ilova yopiladi |
+| Tashqi havolalar | `mine()` / `open()` | Faqat o'z saytimiz ichkarida, t.me va boshqalar tashqi ilovada. `dieperspektive://open?go=live/123456` → `#/live/123456` |
+| Eski WebView | `WV_MIN = 87`, `WV_GOOD = 111` | 87 dan eski — sayt ochilmaydi, «Yangilash / Brauzerda ochish» oynasi; 87–110 — ishlaydi, 3 kunda bir marta yangilash taklifi. Saytga yangiroq JS/CSS qo'shsangiz shu chegarani qayta ko'ring |
+| Yig'ish | `android/build.sh` (aapt2 + javac + d8, Gradle yo'q) | `android/**` o'zgarib push bo'lsa GitHub Actions yig'adi, emulatorda (Android 10, 14, 16; `android/test.py`) sinaydi, `app/diePerspektive.apk` ni ham o'rnatib ko'radi va natijani `android-out-<api>` shoxiga qo'yadi: `unsigned.apk`, `shots/`, `result-*.json` |
+| Imzolash | qo'lda, `apksigner` | Kalit repoda ham, GitHub'da ham **yo'q**: Bekzodda `dieperspektive-kalit.zip` (kalit + parol). Yangi versiyada so'rang: `apksigner sign --ks dieperspektive.p12 --out app/diePerspektive.apk unsigned.apk`. Boshqa kalit bilan imzolansa eski ilova ustiga o'rnatilmaydi |
+| Yangi versiya | `android/version`, kurs.js `APK.v`, `APK.size` | Ikkalasi bir xil raqam bo'lsin: eski ilovada bosh sahifada «Yangi versiya chiqdi» chiqadi |
+- **Google Play va tasdiqlash (Bekzodning o'zi qiladi):** 2027-yil yanvaridan Google tasdiqlanmagan dasturchining APK'larini o'rnatishni bosqichma-bosqich qiyinlashtiradi (bir martalik sozlama va 24 soat kutish). Yechim — Play Console hisobi (bir martalik $25, shaxsni tasdiqlash). Play uchun AAB kerak (`aapt2 --proto-format` + bundletool), kalit sifatida shu kalitni bering, aks holda APK o'rnatganlar Play orqali yangilay olmaydi.
 
 ## Dizayn 3.0 (2026-12-26): Germaniya fotosuratlari, stikersiz
 | Nima | Qayerda | Qisqacha |
