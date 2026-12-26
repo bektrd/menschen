@@ -289,7 +289,7 @@ function learnHome(fam) {
 /* ---------- DARS SAHIFASI (#/learn/<n>, Momente: #/learn/m<n>) ---------- */
 function lnVideo(u) {
   const vl = LS('mz_vlang', LANG), langs = LANGS;
-  return `<div class="card ln-vid"><div class="ln-vw"><video id="lnV" controls playsinline preload="metadata" crossorigin="anonymous" src="video/l${u}-${vl}.mp4"><track kind="subtitles" srclang="${vl}" src="video/l${u}-${vl}.vtt" label="${vl.toUpperCase()}" default></video><p class="mute ln-novid" hidden>${t('lnNoVid')}</p></div>
+  return `<div class="card ln-vid"><div class="ln-vw"><video id="lnV" controls playsinline preload="metadata" crossorigin="anonymous" poster="video/l${u}-${vl}.webp" src="video/l${u}-${vl}.mp4"><track kind="subtitles" srclang="${vl}" src="video/l${u}-${vl}.vtt" label="${vl.toUpperCase()}" default></video><p class="mute ln-novid" hidden>${t('lnNoVid')}</p></div>
   <div class="ln-ctl"><span class="mute">${t('lnVidLang')}:</span>${langs.map(l => `<button type="button" class="pill sm${l == vl ? ' on' : ''}" data-vl="${l}">${l.toUpperCase()}</button>`).join('')}
   <span class="mute" style="margin-left:8px">${t('lnSpeed')}:</span>${[0.75, 1, 1.25, 1.5].map(r => `<button type="button" class="pill sm${r == LS('mz_vrate', 1) ? ' on' : ''}" data-vr="${r}">${r}×</button>`).join('')}
   <button type="button" class="pill sm${LS('mz_vcc', true) ? ' on' : ''}" id="lnCC" aria-pressed="${LS('mz_vcc', true)}">CC ${t('lnSubs')}</button></div></div>`;

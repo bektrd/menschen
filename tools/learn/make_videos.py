@@ -179,6 +179,8 @@ def build(u, lang):
     os.makedirs(ROOT + '/video', exist_ok=True); out = f'{ROOT}/video/l{u}-{lang}.mp4'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', tmp + '/list.txt', '-i', wav, '-vf', 'fps=25,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', '-tune', 'stillimage', '-crf', '30',
                     '-c:a', 'aac', '-b:a', '64k', '-ac', '1', '-shortest', '-movflags', '+faststart', out], check=True)
+    # poster: birinchi kadr (iPhone'da video ochilguncha qora ko'rinmasin)
+    from PIL import Image; Image.open(f'{tmp}/000.png').convert('RGB').resize((960, 540), Image.LANCZOS).save(out[:-4] + '.webp', quality=74, method=6)
     cues = ['WEBVTT', '']
     for s, (a, z) in zip(scs, times): cues += [f'{vtt_time(a)} --> {vtt_time(z + 0.3)}', H.unescape(re.sub('<[^>]+>', '', s['sub'])), '']
     open(out[:-4] + '.vtt', 'w').write('\n'.join(cues))

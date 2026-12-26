@@ -19,6 +19,10 @@ for g in names:   # matn bilan bir chiziqda tursin
 t12 = CmapSubtable.newSubtable(12); t12.platformID, t12.platEncID, t12.language = 3, 10, 0; t12.reserved = t12.length = t12.nGroups = 0; t12.cmap = dict(need)
 t4 = CmapSubtable.newSubtable(4); t4.platformID, t4.platEncID, t4.language = 3, 1, 0; t4.cmap = {k: v for k, v in need.items() if k < 0x10000}
 f['cmap'].tables = [t4, t12]
+# o'lchamlar Manrope bilan bir xil bo'lsin: Safari qator chizig'ini ro'yxatdagi birinchi shriftdan oladi (aks holda iPhone'da matn 2px pastga tushadi)
+for t, ks in (('hhea', ('ascent', 'descent', 'lineGap')), ('OS/2', ('sTypoAscender', 'sTypoDescender', 'sTypoLineGap'))):
+    for k, x in zip(ks, (1.066, -.3, 0)): setattr(f[t], k, round(x * f['head'].unitsPerEm))
+f['OS/2'].usWinAscent = round(1.066 * f['head'].unitsPerEm); f['OS/2'].usWinDescent = round(.3 * f['head'].unitsPerEm)
 o = subset.Options(); o.flavor = 'woff2'; o.layout_features = []; o.notdef_outline = False; o.hinting = False; o.drop_tables += ['GSUB', 'GPOS', 'GDEF']
 s = subset.Subsetter(o); s.populate(unicodes=list(need)); s.subset(f); subset.save_font(f, OUT, o)
 ks = sorted(need); r = []; a = b = ks[0]

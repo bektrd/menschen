@@ -5,7 +5,7 @@
    • assets/ph (fotosuratlar) va assets/f (shriftlar) — kesh: bir marta yuklanadi (o'zgarsa VER ni oshiring);
    • boshqa fayllar (rasmlar)   — keshdan darhol, orqada yangilanadi.
    Supabase, Telegram, tarjimon va boshqa tashqi so'rovlarga tegilmaydi. SW o'zgarsa, VER ni oshiring. */
-const VER = 'mz-20261226a', CORE = 'core-' + VER, AUD = 'mz-audio', AUD_MAX = 1500;
+const VER = 'mz-20261226b', CORE = 'core-' + VER, AUD = 'mz-audio', AUD_MAX = 1500;
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CORE).then(c => c.addAll(['./', 'manifest.json', 'assets/icon-192.png'])).catch(() => { }).then(() => self.skipWaiting()));
 });
