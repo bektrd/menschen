@@ -217,6 +217,15 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Ikki darslikdagi bir xil so'z: Arena'da bir marta chiqadi (`liveQuestions`), Der·Die·Das o'yinida ham (`artWords`, ikki artiklli `der/die Bekannte` o'yinga kirmaydi — `ARTAMB`).
 - Test natijasi `units`: Menschen — `A1.1: 1,2` (eski format), boshqa darsliklar — `Momente A1.1: 1,2` (`bookTag`). "Yangi test" tugmasi shu prefiksdan darslikni topadi.
 
+## Internet sekin yoki uzilganda (2026-12-26)
+GitHub Pages yangilanish paytida bir lahza 503 berishi, telefon interneti uzilishi mumkin. Himoya 4 joyda, biri o'zgarsa qolganini ham ko'ring:
+| Holat | Qayerda | Nima bo'ladi |
+|---|---|---|
+| JS yoki CSS fayl yuklanmadi | `index.html` dagi birinchi skript (`window.__bad`, `mz_rl`) | Sahifa o'zi 0,6 / 2,5 / 6 soniyadan keyin qayta ochiladi, 3 martadan keyin «Qayta urinish» tugmasi. `__bad` bo'lsa `app.js` ishga tushmaydi |
+| Profil yoki natijalar so'rovi o'tmadi | `app.js`: `must()`, `soon()`, `NETX`, `dpNet()` | «0 ta test» ko'rsatilmaydi, shu tugma chiqadi; internet qaytsa sahifa o'zi ochiladi. supabase-js GET so'rovni o'zi 3 marta takrorlaydi — ustiga yana takror qo'shmang |
+| Server 5xx (qayta kirgan odam) | `sw.js`: `net()` | Yarim soniyadan keyin yana so'raydi, HTML uchun keshdagi nusxa beriladi |
+| Android ilovasi | `MainActivity`: `showOffline(why)` | 0 — internet yo'q, 1 — telefon sanasi noto'g'ri (sertifikat), 2 — server javob bermadi (15 soniyada o'zi qayta urinadi) |
+
 ## Keshlash va versiya
 - `.apk` fayliga service worker tegmaydi (aks holda bosh sahifa keshiga tushib qolardi).
 - `index.html` dagi `style.css` va barcha mahalliy skriptlar `?v=YYYYMMDD<harf>` bilan ulanadi. **CSS, JS yoki lug'at o'zgarsa hamma `v=` ni birga yangilang**, `sw.js` dagi `VER` ni ham oshiring (rasm va shriftlar ham shu keshda).

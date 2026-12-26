@@ -395,12 +395,17 @@ const authErr = e => { const m = String(e?.message || e || ''), s = e?.status;
   if (/email/i.test(m) && /invalid|validate/i.test(m)) return t('badLogin');
   if (/database error|unexpected_failure|internal/i.test(m) || s >= 500) return t('e_server');
   return null };
+// Internet yoki server sababli o'tmagan so'rov xato beradi (net) va sahifa «Qayta urinish» ko'rsatadi: aks holda "0 ta test" chiqib, natijalar yo'qolgandek bo'lardi.
+// supabase-js har so'rovni o'zi 3 marta (≈7 s) takrorlaydi; telefon "internet yo'q" desa 4 soniyadan ortiq kutilmaydi
+const NETX = () => Object.assign(new Error(t('e_net')), { net: 1 }), netBad = r => !!r.error && !(r.status > 0 && r.status < 500);
+const soon = p => navigator.onLine === false ? Promise.race([p, new Promise((_, no) => setTimeout(() => no(NETX()), 4000))]) : p;
+const must = async q => { const r = await soon(q); if (netBad(r)) throw NETX(); return r };
 const DB = {
   async init() {
     if (SB) {
-      const { data } = await SB.auth.getSession(); const u = data.session?.user; UID = u?.id || null;
+      const { data, error } = await soon(SB.auth.getSession()); if (!data?.session && error && (error.name == 'AuthRetryableFetchError' || netBad({ error, status: error.status }))) throw NETX(); const u = data.session?.user; UID = u?.id || null;
       ME = u ? (u.user_metadata?.username || u.email.split('@')[0]) : null;
-      if (ME) { const r = await SB.from('profiles').select('*').eq('id', UID).maybeSingle(); PROF = r.data || null;
+      if (ME) { const r = await must(SB.from('profiles').select('*').eq('id', UID).maybeSingle()); PROF = r.data || null;
         if (PROF?.blocked) { await SB.auth.signOut(); ME = null; UID = null; PROF = null; BLOCKED = true; return }
         if (PROF?.username) ME = PROF.username; ALV = lvlOf(PROF?.role); ADMIN = ALV >= 1; heartbeat() }
     } else ME = localStorage.getItem('mz_me');
@@ -425,7 +430,7 @@ const DB = {
   },
   async signOut() { if (SB) await SB.auth.signOut(); localStorage.removeItem('mz_me'); ME = null; ADMIN = false; ALV = 0; ATT = []; EXATT = []; EXR = null; WRS = null; AIQ = null; PROF = null; UID = null; ADM = null },
   async load() {
-    if (SB) { const r = await SB.from('attempts').select('*').eq('user_id', UID).order('created', { ascending: false }).limit(2000); const all = r.data || []; EXATT = all.filter(a => a.mode == 'exam'); ATT = all.filter(a => a.mode != 'bonus' && a.mode != 'exam') }
+    if (SB) { const r = await must(SB.from('attempts').select('*').eq('user_id', UID).order('created', { ascending: false }).limit(2000)); const all = r.data || []; EXATT = all.filter(a => a.mode == 'exam'); ATT = all.filter(a => a.mode != 'bonus' && a.mode != 'exam') }
     else ATT = LS('mz_att', []).filter(a => a.username === ME).reverse();
   },
   async save(a) {
@@ -707,7 +712,7 @@ function authView(reg) {
     if (p.length < 6) return $('#err').textContent = t('pwShort');
     if (reg && p != $('#p2').value) return $('#err').textContent = t('pwMismatch');
     const go = $('#f .go'); go.disabled = true; $('#err').textContent = ''; busy(1, reg ? t('creating') : t('signingIn'), true);
-    try { await (reg ? DB.signUp(u, p) : DB.signIn(u, p)); await DB.init(); const gx = await guestFlush().catch(() => null); busy(0); let nx = '#/'; try { nx = sessionStorage.getItem('mz_next') || '#/'; sessionStorage.removeItem('mz_next') } catch { } if (gx) nx = gx; history.replaceState(null, '', location.pathname + location.search + nx); route(); pollUnread(); tgRegister() } catch (x) { busy(0); go.disabled = false;
+    try { await (reg ? DB.signUp(u, p) : DB.signIn(u, p)); await DB.init(); const gx = await guestFlush().catch(() => null); busy(0); let nx = '#/'; try { nx = sessionStorage.getItem('mz_next') || '#/'; sessionStorage.removeItem('mz_next') } catch { } if (gx) nx = gx; history.replaceState(null, '', location.pathname + location.search + nx); route(); pollUnread(); tgRegister() } catch (x) { busy(0); if (x.net) ME = null; go.disabled = false;
       if (x.message == t('regDone')) { REGDONE = u; location.hash = '#/login'; return }   // kirish sahifasi xabarni ko'rsatadi
       $('#err').textContent = x.message }
   };
@@ -2883,4 +2888,5 @@ window.addEventListener('hashchange', () => {
   const to = location.hash, back = HST.length && HST[HST.length - 1] == to; HSY[HNOW] = scrollY; if (back) HST.pop(); else { HST.push(HNOW); if (HST.length > 30) HST.shift() } HNOW = to;
   route(); if (back && HSY[to] > 200 && !document.body.classList.contains('focus')) requestAnimationFrame(() => { if (location.hash == to) window.scrollTo(0, HSY[to]) });
 });
-TR.init(); busy(1); DB.init().then(() => { busy(0); try { const nx = ME && sessionStorage.getItem('mz_next'); if (nx) { sessionStorage.removeItem('mz_next'); history.replaceState(null, '', location.pathname + location.search + nx) } } catch { } route(); NAT?.ready(); pollUnread(); tgRegister() }).catch(e => { busy(0); NAT?.ready(); throw e }).catch(e => app.innerHTML = '<div class="card bad">Xato: ' + esc(e.message) + '</div>');
+// window.__bad: biror fayl yuklanmadi, index.html sahifani o'zi qayta ochadi
+if (!window.__bad) TR.init(), busy(1), DB.init().then(() => { busy(0); try { const nx = ME && sessionStorage.getItem('mz_next'); if (nx) { sessionStorage.removeItem('mz_next'); history.replaceState(null, '', location.pathname + location.search + nx) } } catch { } route(); NAT?.ready(); pollUnread(); tgRegister() }).catch(e => { busy(0); NAT?.ready(); throw e }).catch(e => e.net && window.dpNet ? dpNet() : app.innerHTML = '<div class="card bad">Xato: ' + esc(e.message) + '</div>');

@@ -7,7 +7,9 @@ P = 'com.dieperspektive.app'; R = {}; API = int(subprocess.run('adb shell getpro
 def sh(c, t=60): return subprocess.run(c, shell=True, capture_output=True, text=True, errors='replace', timeout=t).stdout.strip()
 class S(http.server.SimpleHTTPRequestHandler):
     def log_message(s, *a): pass
+    down = False
     def do_GET(s):
+        if S.down and s.path.split('?')[0] in ('/', '/index.html', '/sw.js'): s.send_response(503); s.send_header('content-length', '4'); s.end_headers(); s.wfile.write(b'down'); return
         if s.path.startswith('/config.js'):   # kalitlarsiz: sayt "lokal rejim"da, haqiqiy bazaga tegmaydi
             b = b"window.SUPABASE_URL='';window.SUPABASE_KEY='';"; s.send_response(200); s.send_header('content-type', 'text/javascript'); s.send_header('content-length', str(len(b))); s.end_headers(); s.wfile.write(b); return
         super().do_GET()
@@ -110,6 +112,12 @@ if WS and API >= 30:
         ev("location.hash='#/learn/3'"); time.sleep(1.5); sh('adb shell input keyevent 3'); time.sleep(3); p1 = sh(f'adb shell pidof {P}'); sh(f'adb shell am kill {P}'); time.sleep(2); p2 = sh(f'adb shell pidof {P}'); sh(f'adb shell am start -n {P}/.MainActivity'); time.sleep(6); cdp(); return [p1 != p2, p2, ev('location.href')]
     step('tiklash', restore)
     step('saqlanish', lambda: (start(B), time.sleep(6), cdp(), ev("[location.hash,!!document.querySelector('#umBtn')]"))[-1])
+    def server():   # sayt serveri 503 bersa: o'z oynamiz, tugma bosilsa ochiladi
+        sh(f'adb shell pm clear {P}'); S.down = True; start(B); time.sleep(5); shot('13c-server'); S.down = False
+        x = re.findall(r'text="(?:Try again|Qayta urinish)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', sh('adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb shell cat /sdcard/u.xml')); b = [int(v) for v in x[0]] if x else None
+        if b: sh(f'adb shell input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}')
+        time.sleep(6); cdp(); return [bool(b), ev("[location.href,document.querySelector('#app').innerText.length>50]")]
+    step('server-503', server)
 # internet yo'q holati va haqiqiy sayt (chiqarish yig'masi)
 def offline():
     sh('adb uninstall ' + P); i = sh(f'adb install -r -g {H}/out/release-test.apk', 200); sh('adb shell cmd connectivity airplane-mode enable; adb shell svc wifi disable; adb shell svc data disable'); time.sleep(3); start(); time.sleep(6); shot('14-internetsiz')

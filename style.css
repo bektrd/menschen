@@ -178,7 +178,7 @@ html.tg #crumb{display:none}html.tg main{padding-top:12px}
 @media(min-width:981px){.lv-wrap.chat-on .lv-chat-fab{display:none}}
 .nbadge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:999px;background:#c8473f;color:#fff;font:700 .75rem/1 var(--f);vertical-align:1px}
 .nw{white-space:nowrap}
-.ld-slow{display:block;max-width:240px;margin:8px auto 0;color:var(--mute);font-size:.8rem;line-height:1.4}
+#ldRe{display:block;margin:16px auto 0}.ld-slow{display:block;max-width:240px;margin:8px auto 0;color:var(--mute);font-size:.8rem;line-height:1.4}
 /* pastki qism */
 #foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;margin-top:36px;padding-top:14px;border-top:1px solid var(--line);font-size:.88rem}
 #foot:empty{display:none}
