@@ -1,0 +1,21 @@
+{
+ "install": "Serving...\nPerforming Incremental Install\nUnknown command: install-incremental\nPerforming Streamed Install\nSuccess",
+ "start": "perspektive.app/.MainActivity (has extras) } Status: ok LaunchState: COLD Activity: com.dieperspektive.app/.MainActivity TotalTime: 4507 WaitTime: 4514 Complete",
+ "cdp": false,
+ "offline": [
+  "amed Install\nSuccess",
+  "com.dieperspektive.app/.MainActivity"
+ ],
+ "real": "com.dieperspektive.app/.MainActivity",
+ "imzolangan": [
+  "amed Install\nSuccess",
+  "com.dieperspektive.app/.MainActivity",
+  [
+   "versionCode=1",
+   "versionName=1.0"
+  ]
+ ],
+ "native": [],
+ "crash": [],
+ "jslog": []
+}
