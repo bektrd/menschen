@@ -1,0 +1,395 @@
+package com.dieperspektive.app;
+
+import android.annotation.SuppressLint;
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.ActivityNotFoundException;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.content.pm.ApplicationInfo;
+import android.graphics.Color;
+import android.graphics.Insets;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.speech.tts.TextToSpeech;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
+import android.webkit.JsResult;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.Button;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.window.OnBackInvokedDispatcher;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/**
+ * Saytni (https://bektrd.github.io/menschen/) to'liq ekranda ochadi. Yangi mazmun saytdan keladi, shuning uchun ilovani
+ * faqat shu fayl yoki ikonka o'zgarganda qayta yig'ish kerak. Sayt ilovani window.DPApp orqali taniydi (pastdagi Bridge).
+ */
+public class MainActivity extends Activity {
+    static final String HOME = "https://bektrd.github.io/menschen/";
+    static final int PAGE = 0xFF0D131B, BAR = 0xFF18212D, FILE = 7, WEBVIEW_MIN = 111;
+    private static final Pattern GO = Pattern.compile("[A-Za-z0-9_/.\\-]{1,80}");
+
+    private String home = HOME;
+    private final Handler ui = new Handler(Looper.getMainLooper());
+    private FrameLayout frame, root;
+    private View topBar, botBar, splash, offline, full;
+    private WebView web;
+    private WebChromeClient.CustomViewCallback fullCb;
+    private ValueCallback<Uri[]> fileCb;
+    private TextToSpeech tts;
+    private boolean ttsOk, failed;
+    private int cTop = BAR, cBot = BAR;
+    private boolean lightBars;
+    private ConnectivityManager.NetworkCallback netCb;
+
+    // ---------- oyna ----------
+    @Override protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        if (debug() && getIntent().hasExtra("base")) home = getIntent().getStringExtra("base");   // faqat sinov yig'masida
+        frame = new FrameLayout(this);
+        frame.setBackgroundColor(PAGE);
+        root = new FrameLayout(this);
+        topBar = new View(this);
+        botBar = new View(this);
+        frame.addView(root, new FrameLayout.LayoutParams(-1, -1));
+        frame.addView(topBar, new FrameLayout.LayoutParams(-1, 0, Gravity.TOP));
+        frame.addView(botBar, new FrameLayout.LayoutParams(-1, 0, Gravity.BOTTOM));
+        setContentView(frame);
+        if (Build.VERSION.SDK_INT >= 30) Edge.on(this);
+        bars();
+        makeWeb();
+        makeSplash();
+        if (state == null || web.restoreState(state) == null) web.loadUrl(home + go(getIntent()));
+        if (Build.VERSION.SDK_INT >= 33) Back.on(this);
+        watchNet();
+        checkWebView();
+    }
+
+    /** API 30+: ilova butun ekranni egallaydi, tizim panellari o'rnini sayt rangidagi ikki yo'lak to'ldiradi. */
+    private static final class Edge {
+        static void on(MainActivity a) {
+            Window w = a.getWindow();
+            w.setDecorFitsSystemWindows(false);
+            w.setStatusBarColor(Color.TRANSPARENT);
+            w.setNavigationBarColor(Color.TRANSPARENT);
+            w.setNavigationBarContrastEnforced(false);
+            a.frame.setOnApplyWindowInsetsListener((v, in) -> {
+                Insets s = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout()), k = in.getInsets(WindowInsets.Type.ime());
+                FrameLayout.LayoutParams p = (FrameLayout.LayoutParams) a.root.getLayoutParams();
+                p.setMargins(s.left, s.top, s.right, Math.max(s.bottom, k.bottom));
+                a.root.setLayoutParams(p);
+                height(a.topBar, s.top);
+                height(a.botBar, s.bottom);
+                return WindowInsets.CONSUMED;
+            });
+        }
+        static void height(View v, int h) {
+            ViewGroup.LayoutParams p = v.getLayoutParams();
+            p.height = h;
+            v.setLayoutParams(p);
+        }
+        static void light(Window w, boolean on) {
+            WindowInsetsController c = w.getInsetsController();
+            int m = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+            if (c != null) c.setSystemBarsAppearance(on ? m : 0, m);
+        }
+        static void hide(Window w, boolean on) {
+            WindowInsetsController c = w.getInsetsController();
+            if (c == null) return;
+            c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+            if (on) c.hide(WindowInsets.Type.systemBars()); else c.show(WindowInsets.Type.systemBars());
+        }
+    }
+
+    private static final class Back {
+        static void on(MainActivity a) {
+            a.getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, a::back);
+        }
+    }
+
+    /** Tizim panellari rangi: tepasi — sayt menyusi, pasti — tablar yoki sahifa rangi. */
+    private void bars() {
+        topBar.setBackgroundColor(cTop);
+        botBar.setBackgroundColor(cBot);
+        if (Build.VERSION.SDK_INT >= 30) { Edge.light(getWindow(), lightBars); return; }
+        getWindow().setStatusBarColor(cTop);
+        int f = lightBars ? View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR : 0;
+        if (Build.VERSION.SDK_INT >= 26) {
+            getWindow().setNavigationBarColor(cBot);
+            if (lightBars) f |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+        }
+        frame.setSystemUiVisibility(f);
+    }
+
+    // ---------- sayt ----------
+    @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
+    private void makeWeb() {
+        if (debug()) WebView.setWebContentsDebuggingEnabled(true);
+        web = new WebView(this);
+        web.setBackgroundColor(PAGE);
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        s.setAllowFileAccess(false);
+        s.setSupportZoom(false);
+        s.setTextZoom(Math.max(100, Math.min(120, Math.round(getResources().getConfiguration().fontScale * 100))));
+        s.setUserAgentString(s.getUserAgentString() + " dPApp/" + version());
+        web.addJavascriptInterface(new Bridge(), "DPApp");
+        web.setDownloadListener((url, ua, cd, mime, len) -> open(url));
+        web.setWebViewClient(new WebViewClient() {
+            @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+                if (mine(r.getUrl())) return false;
+                if (r.isForMainFrame()) open(r.getUrl().toString());
+                return true;
+            }
+            @Override public void onPageFinished(WebView v, String url) {
+                if (failed) return;
+                hideOffline();
+                ui.postDelayed(MainActivity.this::hideSplash, 1500);   // sayt DPApp.ready() ni chaqirmasa ham ochiladi
+            }
+            @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
+                if (r.isForMainFrame()) { failed = true; showOffline(); }
+            }
+            @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {   // xotira yetmay qolsa ilova yopilib ketmaydi
+                String url = web.getUrl();
+                root.removeView(web);
+                web.destroy();
+                makeWeb();
+                web.loadUrl(url != null && mine(Uri.parse(url)) ? url : home);
+                return true;
+            }
+        });
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override public boolean onJsConfirm(WebView v, String url, String msg, JsResult r) { return dialog(msg, r, true); }
+            @Override public boolean onJsAlert(WebView v, String url, String msg, JsResult r) { return dialog(msg, r, false); }
+            @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
+                if (fileCb != null) fileCb.onReceiveValue(null);
+                fileCb = cb;
+                try { startActivityForResult(p.createIntent(), FILE); return true; } catch (ActivityNotFoundException e) { fileCb = null; return false; }
+            }
+            @Override public void onShowCustomView(View v, CustomViewCallback cb) { showFull(v, cb); }
+            @Override public void onHideCustomView() { hideFull(); }
+        });
+        root.addView(web, 0, new FrameLayout.LayoutParams(-1, -1));
+    }
+
+    private boolean debug() { return (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0; }
+
+    /** Faqat o'z saytimiz ilova ichida ochiladi (APK fayl — tashqarida). */
+    private boolean mine(Uri u) { return (u + "/").startsWith(home) && !(u.getPath() + "").endsWith(".apk"); }
+
+    /** Boshqa saytlar, Telegram va yuklamalar tashqi ilovada ochiladi. */
+    private void open(String url) {
+        Uri u = Uri.parse(url);
+        String s = u.getScheme() == null ? "" : u.getScheme().toLowerCase(Locale.ROOT);
+        if (!s.equals("https") && !s.equals("http") && !s.equals("mailto") && !s.equals("tg") && !s.equals("tel")) return;
+        try { startActivity(new Intent(Intent.ACTION_VIEW, u).addCategory(Intent.CATEGORY_BROWSABLE).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (ActivityNotFoundException ignored) { }
+    }
+
+    private static String go(Intent i) {
+        Uri u = i == null ? null : i.getData();
+        String g = u != null && u.isHierarchical() ? u.getQueryParameter("go") : null;
+        return g != null && GO.matcher(g).matches() ? "#/" + g : "";
+    }
+
+    @Override protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        String g = go(i);
+        if (!g.isEmpty()) web.evaluateJavascript("location.hash='" + g + "'", null);
+    }
+
+    private boolean dialog(String msg, JsResult r, boolean ask) {
+        if (isFinishing()) { r.cancel(); return true; }
+        AlertDialog.Builder b = new AlertDialog.Builder(this).setMessage(msg).setPositiveButton(android.R.string.ok, (d, w) -> r.confirm()).setOnCancelListener(d -> r.cancel());
+        if (ask) b.setNegativeButton(android.R.string.cancel, (d, w) -> r.cancel());
+        b.show();
+        return true;
+    }
+
+    // ---------- orqaga ----------
+    void back() {
+        if (full != null) { hideFull(); return; }
+        if (offline != null || web == null) { moveTaskToBack(true); return; }
+        web.evaluateJavascript("window.dpBack?(dpBack()?1:0):(location.hash.length>2?(history.back(),1):0)", v -> { if (!"1".equals(v)) moveTaskToBack(true); });
+    }
+    @SuppressWarnings("deprecation") @Override public void onBackPressed() { back(); }
+
+    // ---------- video to'liq ekranda ----------
+    private void showFull(View v, WebChromeClient.CustomViewCallback cb) {
+        if (full != null) { cb.onCustomViewHidden(); return; }
+        full = v;
+        fullCb = cb;
+        v.setBackgroundColor(Color.BLACK);
+        frame.addView(v, new FrameLayout.LayoutParams(-1, -1));
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
+        if (Build.VERSION.SDK_INT >= 30) Edge.hide(getWindow(), true);
+        else frame.setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+    }
+    private void hideFull() {
+        if (full == null) return;
+        frame.removeView(full);
+        full = null;
+        getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
+        if (Build.VERSION.SDK_INT >= 30) Edge.hide(getWindow(), false);
+        bars();
+        if (fullCb != null) fullCb.onCustomViewHidden();
+        fullCb = null;
+    }
+
+    // ---------- ochilish ekrani va internet yo'q holati ----------
+    private int dp(float v) { return Math.round(v * getResources().getDisplayMetrics().density); }
+
+    private void makeSplash() {
+        FrameLayout f = new FrameLayout(this);
+        f.setBackgroundColor(PAGE);
+        ImageView i = new ImageView(this);
+        i.setImageResource(R.drawable.splash);
+        f.addView(i, new FrameLayout.LayoutParams(dp(288), dp(288), Gravity.CENTER));
+        frame.addView(splash = f, new FrameLayout.LayoutParams(-1, -1));
+        ui.postDelayed(this::hideSplash, 9000);
+    }
+    private void hideSplash() {
+        if (splash == null) return;
+        View s = splash;
+        splash = null;
+        s.animate().alpha(0).setDuration(220).withEndAction(() -> frame.removeView(s)).start();
+    }
+
+    private String tr(String uz, String ru, String en) {
+        String l = Locale.getDefault().getLanguage();
+        return l.equals("ru") ? ru : l.equals("en") ? en : uz;
+    }
+    private void showOffline() {
+        hideSplash();
+        if (offline != null) return;
+        LinearLayout l = new LinearLayout(this);
+        l.setOrientation(LinearLayout.VERTICAL);
+        l.setGravity(Gravity.CENTER);
+        l.setBackgroundColor(PAGE);
+        l.setPadding(dp(32), dp(32), dp(32), dp(32));
+        l.setClickable(true);
+        l.addView(text(tr("Internet yo'q", "Нет интернета", "No internet"), 24, Color.WHITE, true));
+        l.addView(text(tr("Internetni yoqing, ilova o'zi ochiladi.", "Включите интернет, приложение откроется само.", "Turn on the internet and the app will open by itself."), 16, 0xFF9CAEC2, false));
+        Button b = new Button(this);
+        b.setText(tr("Qayta urinish", "Повторить", "Try again"));
+        b.setAllCaps(false);
+        b.setOnClickListener(v -> retry());
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-2, -2);
+        p.topMargin = dp(20);
+        l.addView(b, p);
+        root.addView(offline = l, new FrameLayout.LayoutParams(-1, -1));
+    }
+    private TextView text(String s, int sp, int color, boolean bold) {
+        TextView t = new TextView(this);
+        t.setText(s);
+        t.setTextSize(sp);
+        t.setTextColor(color);
+        t.setGravity(Gravity.CENTER);
+        t.setPadding(0, 0, 0, dp(8));
+        if (bold) t.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        return t;
+    }
+    private void hideOffline() { if (offline != null) { root.removeView(offline); offline = null; } }
+    private void retry() {
+        failed = false;
+        String u = web.getUrl();
+        web.loadUrl(u != null && mine(Uri.parse(u)) ? u : home);
+    }
+    private void watchNet() {
+        ConnectivityManager m = getSystemService(ConnectivityManager.class);
+        if (m == null) return;
+        netCb = new ConnectivityManager.NetworkCallback() {
+            @Override public void onAvailable(Network n) { ui.postDelayed(() -> { if (offline != null) retry(); }, 700); }
+        };
+        try { m.registerDefaultNetworkCallback(netCb); } catch (RuntimeException e) { netCb = null; }
+    }
+
+    /** Juda eski WebView'da sayt to'g'ri chiqmaydi: yangilashni taklif qiladi. */
+    private void checkWebView() {
+        Matcher m = Pattern.compile("Chrome/(\\d+)").matcher(WebSettings.getDefaultUserAgent(this));
+        if (!m.find() || Integer.parseInt(m.group(1)) >= WEBVIEW_MIN) return;
+        new AlertDialog.Builder(this).setMessage(tr("Telefoningizdagi «Android System WebView» eskirgan. Sayt to'g'ri ko'rinishi uchun uni yangilang.", "«Android System WebView» на вашем телефоне устарел. Обновите его, чтобы всё работало правильно.", "“Android System WebView” on your phone is out of date. Please update it."))
+            .setPositiveButton(tr("Yangilash", "Обновить", "Update"), (d, w) -> open("https://play.google.com/store/apps/details?id=com.google.android.webview"))
+            .setNegativeButton(tr("Keyinroq", "Позже", "Later"), null).show();
+    }
+
+    // ---------- saytdan chaqiriladigan funksiyalar: window.DPApp ----------
+    private int version() {
+        try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; } catch (Exception e) { return 1; }
+    }
+    private final class Bridge {
+        @JavascriptInterface public int version() { return MainActivity.this.version(); }
+        /** Sahifa tayyor: ochilish ekrani yo'qoladi. */
+        @JavascriptInterface public void ready() { ui.post(MainActivity.this::hideSplash); }
+        /** Tizim panellari rangi: "#rrggbb", "#rrggbb", belgilar qoraytirilsinmi. */
+        @JavascriptInterface public void bars(String top, String bottom, boolean light) {
+            ui.post(() -> {
+                try { cTop = Color.parseColor(top); cBot = Color.parseColor(bottom); } catch (IllegalArgumentException e) { return; }
+                lightBars = light;
+                if (full == null) MainActivity.this.bars();
+            });
+        }
+        /** Nemischa ovoz (audio fayli yo'q gaplar uchun): WebView'da speechSynthesis yo'q. */
+        @JavascriptInterface public void speak(String text, double rate) { ui.post(() -> say(text, (float) rate)); }
+        @JavascriptInterface public void hush() { ui.post(() -> { if (tts != null) tts.stop(); }); }
+        @JavascriptInterface public void copy(String text) {
+            ui.post(() -> { ClipboardManager c = getSystemService(ClipboardManager.class); if (c != null) c.setPrimaryClip(ClipData.newPlainText("diePerspektive", text)); });
+        }
+        @JavascriptInterface public void share(String text) {
+            ui.post(() -> { try { startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null)); } catch (ActivityNotFoundException ignored) { } });
+        }
+    }
+    private void say(String text, float rate) {
+        if (tts == null) { tts = new TextToSpeech(this, st -> { ttsOk = st == TextToSpeech.SUCCESS; if (ttsOk) { tts.setLanguage(Locale.GERMANY); say(text, rate); } }); return; }
+        if (!ttsOk) return;
+        tts.setSpeechRate(Math.max(.4f, Math.min(1.5f, rate)));
+        tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "dp");
+    }
+
+    // ---------- hayot sikli ----------
+    @Override protected void onActivityResult(int req, int res, Intent d) {
+        super.onActivityResult(req, res, d);
+        if (req != FILE || fileCb == null) return;
+        fileCb.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(res, d));
+        fileCb = null;
+    }
+    @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); if (web != null) web.saveState(b); }
+    @Override protected void onPause() { super.onPause(); if (web != null) web.onPause(); if (tts != null) tts.stop(); }
+    @Override protected void onResume() { super.onResume(); if (web != null) web.onResume(); }
+    @Override protected void onDestroy() {
+        ui.removeCallbacksAndMessages(null);
+        if (netCb != null) try { getSystemService(ConnectivityManager.class).unregisterNetworkCallback(netCb); } catch (RuntimeException ignored) { }
+        if (tts != null) tts.shutdown();
+        if (web != null) { root.removeView(web); web.destroy(); web = null; }
+        super.onDestroy();
+    }
+}

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- diePerspektive Android ilovasi: saytni to'liq ekranda ochadigan yengil qobiq (WebView, kutubxonasiz) -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.dieperspektive.app">
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+  <uses-permission android:name="android.permission.VIBRATE"/>
+  <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+  <queries>
+    <intent><action android:name="android.intent.action.TTS_SERVICE"/></intent>
+    <intent><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="https"/></intent>
+  </queries>
+  <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher" android:theme="@style/App"
+    android:allowBackup="false" android:usesCleartextTraffic="false" android:supportsRtl="false" android:resizeableActivity="true" android:enableOnBackInvokedCallback="true">
+    <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
+      android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+      <!-- dieperspektive://open?go=live/123456 → saytning #/live/123456 sahifasi -->
+      <intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="dieperspektive" android:host="open"/></intent-filter>
+    </activity>
+  </application>
+</manifest>
