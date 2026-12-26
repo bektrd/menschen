@@ -1,0 +1,26 @@
+{
+ "install": "Serving...\nPerforming Incremental Install\nSuccess\nInstall command complete in 872 ms",
+ "start": "perspektive.app/.MainActivity (has extras) } Status: ok LaunchState: COLD Activity: com.dieperspektive.app/.MainActivity TotalTime: 1863 WaitTime: 1904 Complete",
+ "cdp": true,
+ "info": {
+  "h": "http://localhost:8080/",
+  "ua": "Mozilla/5.0 (Linux; Android 11; sdk_gphone_x86_64 Build/RSR1.240422.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/83.0.4103.106 Mobile Safari/537.36 dPApp/1",
+  "w": 412,
+  "hh": 843,
+  "sh": 915,
+  "app": "object",
+  "v": 1,
+  "sw": true,
+  "dark": false,
+  "sai": "0px ",
+  "len": 435,
+  "ov": 0
+ },
+ "offline": [
+  "d complete in 378 ms",
+  "com.dieperspektive.app/.MainActivity"
+ ],
+ "real": "com.dieperspektive.app/.MainActivity",
+ "crash": [],
+ "jslog": []
+}
