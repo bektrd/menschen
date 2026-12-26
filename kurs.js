@@ -64,6 +64,7 @@ window.T2 = {
   apUpT: "Yangi versiya chiqdi|Вышла новая версия|A new version is out", apUpS: "Yuklab oling va eskisining ustidan o'rnating. Hammasi saqlanib qoladi.|Скачайте и установите поверх старой. Всё сохранится.|Download it and install over the old one. Everything stays.", apUp: "Yangilash|Обновить|Update",
   apAT: "Android ilovasi|Приложение для Android|Android app", apAS: "Bitta kichik fayl, {s}. Yuklab oling, oching, tayyor.|Один маленький файл, {s}. Скачайте, откройте, готово.|One small file, {s}. Download it, open it, done.", apGet: "Yuklab olish|Скачать|Download", apGetN: "Yuklanmoqda. Endi 2‑qadam|Скачивается. Теперь шаг 2|Downloading. Now step 2",
   apA1: "Tugmani bosing. Chrome ogohlantirsa, baribir yuklab oling|Нажмите кнопку. Если Chrome предупредит, всё равно скачайте|Tap the button. If Chrome warns you, download anyway", apA2: "Fayl yuklangach <b>«{o}»</b> ni bosing|Когда файл скачается, нажмите <b>«{o}»</b>|When the file is ready, tap <b>“{o}”</b>", apA2b: "Telefon ruxsat so'rasa: <b>«{s}»</b> → ruxsatni yoqing → orqaga qayting|Если телефон спросит разрешение: <b>«{s}»</b> → включите → вернитесь назад|If the phone asks for permission: <b>“{s}”</b> → turn it on → go back", apA3: "<b>«{i}»</b> ni bosing. Tayyor!|Нажмите <b>«{i}»</b>. Готово!|Tap <b>“{i}”</b>. Done!",
+  apSam: "Samsung o'rnatishni to'xtatsa: <b>{p}</b> ni vaqtincha o'chiring, ilovani o'rnating va uni qayta yoqing.|Если Samsung не даёт установить: временно отключите <b>{p}</b>, установите приложение и включите обратно.|If Samsung blocks the install: turn off <b>{p}</b> for a moment, install the app, then turn it back on.",
   apWarn: "Telefon «begona fayl» deb ogohlantirishi mumkin: ilova hali Google Play'da emas. Faylni faqat shu saytdan yuklab oling.|Телефон может предупредить о «неизвестном файле»: приложения пока нет в Google Play. Скачивайте файл только с этого сайта.|Your phone may warn about an “unknown file” because the app isn't on Google Play yet. Only download it from this site.",
   apOr: "Fayl yuklashni xohlamasangiz, Chrome orqali o'rnating:|Не хотите скачивать файл? Установите через Chrome:|Prefer not to download a file? Install with Chrome:", apOrG: "Chrome orqali o'rnatish|Установить через Chrome|Install with Chrome",
   apIT: "iPhone'ga o'rnatish|Установка на iPhone|Install on iPhone", apIS: "{n} marta bosasiz, xolos.|Всего нажатий: {n}.|Just {n} taps.", apTgI: "Safari'da ochish|Открыть в Safari|Open in Safari", apTgIS: "Safari ochiladi va qaysi tugmani bosishni rasmda ko'rsatadi. 4 marta bosasiz, xolos.|Откроется Safari и покажет на картинках, что нажать. Всего 4 нажатия.|Safari opens and shows you what to tap, with pictures. Just 4 taps.",
@@ -424,6 +425,10 @@ const PHL = l => { const k = /^ru/i.test(navigator.language) ? 1 : /^en/i.test(n
 const siteUrl = q => location.origin + location.pathname + (q ? '?go=' + q : '');
 const tgOut = (q, br) => { try { TG.openLink(siteUrl(q), br ? { try_browser: br } : {}) } catch { open(siteUrl(q), '_blank') } };
 let APT = '', APKD = false;
+// Samsung'dagi «Avtomatik bloklovchi» (Auto Blocker) Play'dan tashqari ilovani o'rnatmaydi: shu telefonlarda alohida izoh chiqadi. Chrome modelni faqat so'ralganda aytadi
+let SMSG = /SamsungBrowser|\bSM-[A-Z]\d/.test(navigator.userAgent);
+if (ANDROID && !SMSG) navigator.userAgentData?.getHighEntropyValues?.(['model']).then(x => { if (/^SM-/i.test(x.model || '')) { SMSG = true; const e = document.getElementById('apSam'); if (e) e.hidden = false } }).catch(() => { });
+const samNote = () => `<p class="ap-n" id="apSam"${SMSG ? '' : ' hidden'}>${ic('info')}<span>${t('apSam', { p: ["Sozlamalar → Xavfsizlik va maxfiylik → Avtomatik bloklovchi", 'Настройки → Безопасность и конфиденциальность → Автоблокировка', 'Settings → Security and privacy → Auto Blocker'][PHL()] })}</span></p>`;
 // iPhone oynalarining sodda chizmasi: faqat kerakli tugma aniq, qolgani kulrang
 const PGM = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>';
 function iosSteps(k) {   // k: m — Safari 27+, d — 26, s — 18 va eski, p — iPad, c — Chrome
@@ -446,11 +451,11 @@ function appPage(sub) {
   if (IOS && !TG && !sa && IOSB != 'inapp') { app.classList.remove('pg'); document.body.classList.add('focus', 'igo'); app.innerHTML = iosGuide(); return }
   const li = (n, icn, x) => `<li><i>${n}</i><span>${x}</span><em aria-hidden="true">${ic(icn)}</em></li>`;
   let h1, sub1, main = '';
-  if (sa) { h1 = t(old ? 'apUpT' : 'apDone'); sub1 = old ? t('apUpS') : t('apDoneS') + (nat ? ' ' + t('apVer', { v: nat.version() + '.0' }) : ''); if (old) main = `<p class="ap-a"><button type="button" class="cta pulse" id="apGet">${ic('down')}${t('apUp')}</button></p>` }
+  if (sa) { h1 = t(old ? 'apUpT' : 'apDone'); sub1 = old ? t('apUpS') : t('apDoneS') + (nat ? ' ' + t('apVer', { v: nat.version() + '.0' }) : ''); if (old) main = `<p class="ap-a"><button type="button" class="cta pulse" id="apGet">${ic('down')}${t('apUp')}</button></p>` + samNote() }
   else if (tab == 'and') {
     h1 = t('apAT'); sub1 = t('apAS', { s: APK.size });
     main = `<p class="ap-a"><button type="button" class="cta pulse" id="apGet">${ic('down')}${t('apGet')}</button></p>
-    <ol class="ap-st">${li(1, 'down', t('apA1'))}${li(2, 'ok', t('apA2', { o: D[0] }) + `<small>${t('apA2b', { s: D[1] })}</small>`)}${li(3, 'phone', t('apA3', { i: D[2] }))}</ol><p class="ap-n">${ic('info')}<span>${t('apWarn')}</span></p>
+    <ol class="ap-st">${li(1, 'down', t('apA1'))}${li(2, 'ok', t('apA2', { o: D[0] }) + `<small>${t('apA2b', { s: D[1] })}</small>`)}${li(3, 'phone', t('apA3', { i: D[2] }))}</ol>${samNote()}<p class="ap-n">${ic('info')}<span>${t('apWarn')}</span></p>
     ${INST ? `<p class="ap-o"><span>${t('apOr')}</span><button type="button" class="alt" id="apGo">${t('apOrG')}</button></p>` : ''}`;
   } else if (IOS) {   // Telegram yoki boshqa ilova ichidagi brauzer
     h1 = t('apIT'); sub1 = t('apTgIS'); main = `<p class="ap-a">${TG ? `<button type="button" class="cta pulse" id="apSaf">${ic('ext')}${t('apTgI')}</button>` : `<a class="cta pulse" href="x-safari-${siteUrl('app')}">${ic('ext')}${t('apTgI')}</a>`}</p>`;
