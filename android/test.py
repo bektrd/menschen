@@ -51,7 +51,7 @@ def start(extra=''): sh(f'adb shell am force-stop {P}'); return sh(f'adb shell a
 INFO = "({h:location.href,ua:navigator.userAgent,w:innerWidth,hh:innerHeight,sh:screen.height,app:typeof DPApp,v:window.DPApp&&DPApp.version(),sw:'serviceWorker' in navigator,dark:matchMedia('(prefers-color-scheme: dark)').matches,sai:getComputedStyle(document.documentElement).getPropertyValue('--sb'),len:(document.querySelector('#app')||{innerText:''}).innerText.length,ov:document.documentElement.scrollWidth-innerWidth})"
 sh('adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 0; adb shell cmd uimode night yes; adb shell settings put secure show_ime_with_hard_keyboard 1'); sh('adb logcat -c')
 # emulatorning dasturiy GPU'si og'ir sahifalarda qulaydi: ekran kichikroq, WebView GPU'siz chizadi
-sh('adb shell wm size 720x1600; adb shell wm density 280'); sh("adb shell 'echo \"_ --disable-gpu-rasterization --disable-gpu-compositing\" > /data/local/tmp/webview-command-line'")
+sh('adb shell wm size 720x1600; adb shell wm density 280; adb shell settings put secure immersive_mode_confirmations confirmed'); sh("adb shell 'echo \"_ --disable-gpu-rasterization\" > /data/local/tmp/webview-command-line'")
 step('install', lambda: sh(f'adb install -r -g {H}/out/debug.apk', 200)); sh('adb reverse tcp:8080 tcp:8080')
 B = '--es base http://localhost:8080/'
 def first():
