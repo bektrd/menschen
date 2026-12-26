@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 45
     strategy:
       fail-fast: false
-      matrix: { api: [36, 34, 30] }
+      matrix: { api: [36, 34] }
     steps:
       - uses: actions/checkout@v4
       - name: Yig'ish

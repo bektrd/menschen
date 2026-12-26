@@ -7,6 +7,7 @@ import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.ActivityInfo;
 import android.content.pm.ApplicationInfo;
 import android.graphics.Color;
@@ -337,6 +338,9 @@ public class MainActivity extends Activity {
     private void checkWebView() {
         Matcher m = Pattern.compile("Chrome/(\\d+)").matcher(WebSettings.getDefaultUserAgent(this));
         if (!m.find() || Integer.parseInt(m.group(1)) >= WEBVIEW_MIN) return;
+        SharedPreferences p = getPreferences(MODE_PRIVATE);
+        if (System.currentTimeMillis() - p.getLong("wv", 0) < 3 * 86400000L) return;   // 3 kunda bir marta
+        p.edit().putLong("wv", System.currentTimeMillis()).apply();
         new AlertDialog.Builder(this).setMessage(tr("Telefoningizdagi «Android System WebView» eskirgan. Sayt to'g'ri ko'rinishi uchun uni yangilang.", "«Android System WebView» на вашем телефоне устарел. Обновите его, чтобы всё работало правильно.", "“Android System WebView” on your phone is out of date. Please update it."))
             .setPositiveButton(tr("Yangilash", "Обновить", "Update"), (d, w) -> open("https://play.google.com/store/apps/details?id=com.google.android.webview"))
             .setNegativeButton(tr("Keyinroq", "Позже", "Later"), null).show();
@@ -358,8 +362,8 @@ public class MainActivity extends Activity {
                 if (full == null) MainActivity.this.bars();
             });
         }
-        /** Nemischa ovoz (audio fayli yo'q gaplar uchun): WebView'da speechSynthesis yo'q. */
-        @JavascriptInterface public void speak(String text, double rate) { ui.post(() -> say(text, (float) rate)); }
+        /** Telefon ovozi (audio fayli yo'q gaplar uchun): WebView'da speechSynthesis yo'q. */
+        @JavascriptInterface public void speak(String text, String lang, double rate) { ui.post(() -> say(text, lang, (float) rate)); }
         @JavascriptInterface public void hush() { ui.post(() -> { if (tts != null) tts.stop(); }); }
         @JavascriptInterface public void copy(String text) {
             ui.post(() -> { ClipboardManager c = getSystemService(ClipboardManager.class); if (c != null) c.setPrimaryClip(ClipData.newPlainText("diePerspektive", text)); });
@@ -368,9 +372,9 @@ public class MainActivity extends Activity {
             ui.post(() -> { try { startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null)); } catch (ActivityNotFoundException ignored) { } });
         }
     }
-    private void say(String text, float rate) {
-        if (tts == null) { tts = new TextToSpeech(this, st -> { ttsOk = st == TextToSpeech.SUCCESS; if (ttsOk) { tts.setLanguage(Locale.GERMANY); say(text, rate); } }); return; }
-        if (!ttsOk) return;
+    private void say(String text, String lang, float rate) {
+        if (tts == null) { tts = new TextToSpeech(this, st -> { ttsOk = st == TextToSpeech.SUCCESS; if (ttsOk) say(text, lang, rate); }); return; }
+        if (!ttsOk || tts.setLanguage(Locale.forLanguageTag(lang)) < TextToSpeech.LANG_AVAILABLE) return;
         tts.setSpeechRate(Math.max(.4f, Math.min(1.5f, rate)));
         tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "dp");
     }

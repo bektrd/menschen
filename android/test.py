@@ -14,7 +14,9 @@ class S(http.server.SimpleHTTPRequestHandler):
 class T(http.server.ThreadingHTTPServer): daemon_threads = True
 threading.Thread(target=T(('127.0.0.1', 8080), functools.partial(S, directory=SITE)).serve_forever, daemon=True).start()
 def shot(n):
+  try:
     with open(f'{OUT}/{API}-{n}.png', 'wb') as f: f.write(subprocess.run('adb exec-out screencap -p', shell=True, capture_output=True, timeout=40).stdout)
+  except Exception as e: print('shot', n, repr(e)[:80])
 def top(): return (re.findall(r'(?:topResumedActivity|mResumedActivity)[^\n]*? ([\w.]+/[\w.$]+)', sh('adb shell dumpsys activity activities')) or [''])[0]
 WS = None; N = 0
 def cdp():
@@ -37,7 +39,10 @@ def ev(js, gesture=False):
         if m.get('id') == N: r = m['result']; return r['result'].get('value') if 'exceptionDetails' not in r else 'EXC ' + str(r['exceptionDetails'].get('exception', {}).get('description', r['exceptionDetails']))[:300]
 def step(n, f):
     try: R[n] = f()
-    except Exception as e: R[n] = 'XATO ' + repr(e)[:300]
+    except Exception as e:
+        R[n] = 'XATO ' + repr(e)[:300]
+        try: cdp()
+        except Exception: pass
     print(n, '=>', json.dumps(R[n], ensure_ascii=False)[:700], flush=True)
 def tap(sel):   # elementni haqiqiy barmoq bosishidek
     x, y, d = ev(f"(()=>{{const r=document.querySelector({json.dumps(sel)}).getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2,devicePixelRatio]}})()")
@@ -45,6 +50,8 @@ def tap(sel):   # elementni haqiqiy barmoq bosishidek
 def start(extra=''): sh(f'adb shell am force-stop {P}'); return sh(f'adb shell am start -W -n {P}/.MainActivity {extra}')
 INFO = "({h:location.href,ua:navigator.userAgent,w:innerWidth,hh:innerHeight,sh:screen.height,app:typeof DPApp,v:window.DPApp&&DPApp.version(),sw:'serviceWorker' in navigator,dark:matchMedia('(prefers-color-scheme: dark)').matches,sai:getComputedStyle(document.documentElement).getPropertyValue('--sb'),len:(document.querySelector('#app')||{innerText:''}).innerText.length,ov:document.documentElement.scrollWidth-innerWidth})"
 sh('adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 0; adb shell cmd uimode night yes; adb shell settings put secure show_ime_with_hard_keyboard 1'); sh('adb logcat -c')
+# emulatorning dasturiy GPU'si og'ir sahifalarda qulaydi: ekran kichikroq, WebView GPU'siz chizadi
+sh('adb shell wm size 720x1600; adb shell wm density 280'); sh("adb shell 'echo \"_ --disable-gpu-rasterization --disable-gpu-compositing\" > /data/local/tmp/webview-command-line'")
 step('install', lambda: sh(f'adb install -r -g {H}/out/debug.apk', 200)); sh('adb reverse tcp:8080 tcp:8080')
 B = '--es base http://localhost:8080/'
 def first():
@@ -62,6 +69,7 @@ if WS and API >= 33:
     def home():
         ev("try{document.querySelector('#obLater')&&document.querySelector('#obLater').click()}catch(e){}"); time.sleep(1); ev("location.hash='#/'"); time.sleep(2.5); shot('05-bosh'); return ev("[location.hash,document.body.className,innerHeight,document.querySelector('#tabs').getBoundingClientRect().bottom]")
     step('home', home)
+    step('orqaga-oyna', lambda: (ev("srOpen('haus')"), time.sleep(1), shot('05b-qidiruv'), sh('adb shell input keyevent 4'), time.sleep(1), ev("[!!document.querySelector('#srch'),location.hash]"))[-1])
     def pages():
         o = []
         for i, h in enumerate(['#/learn', '#/vocab', '#/me', '#/app']): ev(f"location.hash='{h}'"); time.sleep(1.8); shot(f'06-{i}-' + h.split('/')[1]); o.append(ev("[location.hash,document.documentElement.scrollWidth-innerWidth]"))
@@ -93,7 +101,7 @@ if WS and API >= 33:
     step('light', light)
     def rot(): sh('adb shell settings put system user_rotation 1'); time.sleep(3); shot('13-yotiq'); r = ev("[innerWidth,innerHeight,location.hash]"); sh('adb shell settings put system user_rotation 0'); time.sleep(2); return r
     step('rotate', rot)
-    step('bridge', lambda: ev("(()=>{DPApp.speak('Guten Tag',.9);DPApp.copy('x');DPApp.hush();return Object.keys(Object.getPrototypeOf(DPApp)).length+' '+typeof DPApp.bars})()"))
+    step('bridge', lambda: ev("(()=>{DPApp.speak('Guten Tag','de-DE',.9);DPApp.copy('x');DPApp.hush();return Object.keys(Object.getPrototypeOf(DPApp)).length+' '+typeof DPApp.bars})()"))
     step('saqlanish', lambda: (start(B), time.sleep(6), cdp(), ev("[location.hash,!!document.querySelector('#umBtn')]"))[-1])
 # internet yo'q holati va haqiqiy sayt (chiqarish yig'masi)
 def offline():
