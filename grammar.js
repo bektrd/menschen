@@ -1338,13 +1338,11 @@ window.GRAMMAR['a1.2'] = [
 })();
 
 /* ---------- Momente A1: darslar → mos Menschen darslari (Gaplar uchun) ----------
-   Momente va Menschen A1 grammatikasi bir xil mavzulardan iborat, faqat tartibi boshqa. Har Momente darsiga
-   mavzusi mos Menschen grammatikasi biriktiriladi (qoida, misollar va savollar banki o'sha yerdan olinadi).
-   MOMENTE_MAP saetze (Gaplar) uchun ham ishlatiladi. Moslikni o'zgartirish — faqat shu jadvalda. */
+   Momente grammatikasi alohida: grammar-m.js (tools/momente). Bu jadval faqat saetze (Gaplar) uchun: gaplar Menschen
+   darslari bo'yicha yozilgan, har Momente darsiga mavzusi mos kelgan dars biriktiriladi. */
 window.MOMENTE_MAP = {
   'm1.1': { 1: [['a1.1', 1]], 2: [['a1.1', 2]], 3: [['a1.1', 3]], 4: [['a1.1', 4]], 5: [['a1.1', 5]], 6: [['a1.1', 6]],
             7: [['a1.1', 7]], 8: [['a1.1', 8]], 9: [['a1.1', 9]], 10: [['a1.1', 10]], 11: [['a1.1', 11]], 12: [['a1.1', 12]] },
-  'm1.2': { 13: [['a1.2', 19]], 14: [['a1.2', 13]], 15: [['a1.2', 14]], 16: [['a1.2', 15], ['a1.2', 16]], 17: [['a1.2', 17]], 18: [['a1.2', 18]],
-            19: [['a1.2', 20]], 21: [['a1.2', 21]], 22: [['a1.2', 22]], 23: [['a1.2', 23]], 24: [['a1.2', 24]] },
+  'm1.2': { 13: [['a1.2', 15]], 14: [['a1.2', 13]], 15: [['a1.2', 14]], 16: [['a1.2', 16]], 17: [['a1.2', 17]], 18: [['a1.2', 18]],
+            19: [['a1.2', 20]], 20: [['a1.2', 19]], 21: [['a1.2', 21]], 22: [['a1.2', 22]], 23: [['a1.2', 23]], 24: [['a1.2', 24]] },
 };
-// Momente grammatikasi hozircha yo'q (Bekzod kitobni keyingi yangilanishda yuboradi). MOMENTE_MAP faqat Gaplar uchun ishlatiladi.

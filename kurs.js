@@ -95,8 +95,11 @@ const jset = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catc
 const STN = ['', 'Berlin', 'Potsdam', 'Rostock', 'Lübeck', 'Hamburg', 'Bremen', 'Hannover', 'Dortmund', 'Düsseldorf', 'Köln', 'Bonn', 'Koblenz', 'Frankfurt', 'Heidelberg', 'Stuttgart', 'Tübingen', 'Freiburg', 'Ulm', 'Nürnberg', 'Rothenburg', 'Regensburg', 'München', 'Garmisch', 'Neuschwanstein'];
 const CHAIN = b => b[0] == 'm' ? ['m1.1', 'm1.2'] : ['a1.1', 'a1.2'];        // kitob oilasi: A1.1 tugasa A1.2 davom etadi
 const bookOfU = (fam, u) => CHAIN(fam)[u > 12 ? 1 : 0];
+// dars surati: suratlar Menschen mavzulari bo'yicha tanlangan, Momente darsiga mavzusi mos kelgani olinadi (MOMENTE_MAP)
+const lnPh = (b, u) => 'l' + (window.MOMENTE_MAP?.[b]?.[u]?.[0]?.[1] || u);
 const lnUrl = (b, u) => '#/learn/' + (b[0] == 'm' ? 'm' : '') + u;
-const chainUnits = fam => CHAIN(fam).filter(b => BMAP[b] && !BMAP[b].soon).flatMap(b => unitsOf(b).map(u => ({ b, u })));
+// lug'ati yo'q, lekin grammatikasi bor dars ham kiradi (Momente Lektion 20)
+const chainUnits = fam => CHAIN(fam).filter(b => BMAP[b] && !BMAP[b].soon).flatMap(b => [...new Set([...unitsOf(b), ...(window.GRAMMAR?.[b] || []).map(l => l.u)])].sort((x, y) => x - y).map(u => ({ b, u })));
 
 /* ---------- 0 DAN O'RGANISH ma'lumoti (learn.js) ---------- */
 const LRN = window.LEARN || null, LRNB = 'a1.1';
@@ -109,7 +112,7 @@ function stOf(b, u, st) {
   const ws = lnWords(b, u), s = st || stats(); let l = 0, seen = 0;
   for (const w of ws) { const r = s[w.id]; if (r) { seen++; if (r.r > 0 && r.r >= r.w) l++ } }
   const hasG = !!lnG(b, u), g = hasG ? gBestOf(mine(), b, u) : null, n = ws.length, gk = hasG ? Math.min(1, (g || 0) / 80) : 0;
-  const pc = n ? Math.round(100 * (hasG ? .6 * l / n + .4 * gk : l / n)) : 0, done = n > 0 && l >= n * .85 && (!hasG || (g || 0) >= 80);
+  const pc = Math.round(100 * (n ? hasG ? .6 * l / n + .4 * gk : l / n : gk)), done = (n > 0 || hasG) && l >= n * .85 && (!hasG || (g || 0) >= 80);
   return { n, l, seen, g, hasG, pc: done ? 100 : Math.min(pc, 99), done };
 }
 
@@ -224,7 +227,7 @@ function dayPage() {
   const xs = todayAtt(), n = todayAns(), c = xs.reduce((k, a) => k + (a.correct || 0), 0), q = xs.reduce((k, a) => k + (a.total || 0), 0), t0 = dayStart();
   const seen0 = numIds(mine().filter(a => +new Date(a.created) < t0)), nw = [...numIds(mine().filter(a => +new Date(a.created) >= t0))].filter(i => !seen0.has(i)).length, pts = xs.reduce((k, a) => k + (+a.points || 0), 0);
   const tom = Math.min(srsDueOf(srsState(), t0 + 2 * KS_DAY - 1).length, (PSZ[D.P.goal] || PSZ[10]).rev), left = lnWords(D.b, D.u).filter(w => !seen0.has(w.id) && !numIds(mine()).has(w.id)).length;
-  const us = chainUnits(D.P.book), i = us.findIndex(x => x.b == D.b && x.u == D.u), nx = left ? us[i] : us[i + 1] || us[i], st = Math.max(ACTV?.streak || 0, 1), f = k => `<div><b>${k[0]}</b><small>${k[1]}</small></div>`;
+  const us = chainUnits(D.P.book).filter(x => lnWords(x.b, x.u).length), i = us.findIndex(x => x.b == D.b && x.u == D.u), nx = left ? us[i] : us[i + 1] || us[i], st = Math.max(ACTV?.streak || 0, 1), f = k => `<div><b>${k[0]}</b><small>${k[1]}</small></div>`;
   app.innerHTML = `<section class="dy"><img class="dy-ph" src="${ph('day', 1)}" alt="" width="1260" height="600"><div class="dy-tx"><p class="de" lang="de">${D.all ? 'Geschafft!' : 'Bis jetzt'}</p><h1>${D.all ? t('dyT') : t('dlSee')}</h1><p>${t('dyS')}</p><div class="dy-st">${[[n, t('dyAns')], [q ? Math.round(100 * c / q) + '%' : '—', t('dyAcc')], [nw, t('dyNew')], [fmtN(pts), t('dyPts')]].map(f).join('')}</div></div></section>
   <section class="td"><div class="td-m"><p class="td-k">${ic('cal')}${t('dyTom')}</p><h2><span lang="de">Lektion ${nx.u}</span> · ${esc(title(nx.u, nx.b))}</h2><p class="td-s">${t(tom > 2 ? 'dyTomS' : 'dyTomS0', { r: tom, u: nx.u })}</p><p class="td-b" style="margin-top:18px"><a class="cta" href="#/">${t('dyHome')}${ic('right')}</a><button type="button" class="ghost" data-more>${t('dyMore')}</button><button type="button" class="ghost" id="dyShr">${ic('share')}${t('dyShare')}</button></p></div>${streakHtml()}</section>`;
   $('#dyShr').onclick = () => { const url = TG_APP || location.origin + location.pathname, txt = t('dyShareT', { n, s: st }), u = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(txt)}`; if (TG) { try { return TG.openTelegramLink(u) } catch { } } if (navigator.share && innerWidth < 860) return navigator.share({ text: txt, url }).catch(() => { }); open(u, '_blank', 'noopener') };
@@ -274,7 +277,7 @@ function obDraw() {
 // tekshiruv savollari: har ikki darsdan bittadan, osondan qiyinga (toq — grammatika, juft — so'z)
 function obTest(fam) {
   const out = [], L = LANG; for (let u = 1; u <= 23; u += 2) {
-    const lv = u > 12 ? 'a1.2' : 'a1.1', g = lnG(lv, u), wb = bookOfU(fam, u);
+    const wb = bookOfU(fam, u), g = lnG(wb, u);
     if (((u - 1) / 2) % 2 == 0 && g) { const q = g.mc[Math.random() * Math.min(20, g.mc.length) | 0], ord = shuffle(q[1].map((_, i) => i)); out.push({ u, de: 1, q: q[0], o: ord.map(i => q[1][i]), a: ord.indexOf(q[2]) }) }
     else { const ws = lnWords(wb, u).filter(w => w.de.length < 26 && w[L]); if (!ws.length) continue; const w = ws[Math.random() * ws.length | 0], o = shuffle([...pickWrong(w, [bookWords(wb), WORDS], 3, x => x.de).map(x => x.de), w.de]); out.push({ u, q: w[L], o, a: o.indexOf(w.de) }) }
   } return out;
@@ -283,15 +286,15 @@ function obTest(fam) {
 /* ---------- YO'L XARITASI (#/learn) ---------- */
 function learnRoute(p) {
   if (p == null || p === '') return learnHome(); if (p == '0') return LRN ? alphaPage() : learnHome(); if (p == 'm') return learnHome('m');
-  const m = /^(m?)(\d+)$/.exec(p); if (!m) return learnHome(); const u = +m[2], b = bookOfU(m[1] ? 'm' : 'a', u); lnWords(b, u).length ? learnLesson(b, u) : learnHome(m[1] ? 'm' : 'a');
+  const m = /^(m?)(\d+)$/.exec(p); if (!m) return learnHome(); const u = +m[2], b = bookOfU(m[1] ? 'm' : 'a', u); lnWords(b, u).length || lnG(b, u) ? learnLesson(b, u) : learnHome(m[1] ? 'm' : 'a');
 }
 function learnHome(fam) {
   const P = ME ? planGet() : null, D = ME ? planToday() : null; fam = fam || LS('mz_fam', P ? P.book[0] : 'a'); jset('mz_fam', fam);
   const st = stats(), us = chainUnits(fam), xs = us.map(x => ({ ...x, s: stOf(x.b, x.u, st) })), dn = xs.filter(x => x.s.done).length;
   let cur = D && D.b[0] == fam ? xs.findIndex(x => x.b == D.b && x.u == D.u) : -1; if (cur < 0) cur = Math.max(0, xs.findIndex(x => !x.s.done));
   const item = (x, i) => { const s = x.s, on = i == cur, cls = s.done ? 'done' : on ? 'here' : s.pc ? 'part' : '';
-    return `${i == 0 || xs[i - 1].b != x.b ? `<li class="rm-lv"><span>${esc(bookName(x.b))}</span></li>` : ''}<li class="rm-i ${cls} ${i % 2 ? 'r' : 'l'} rv"${on ? ' id="rmHere"' : ''}><a class="pt rm-c" href="${lnUrl(x.b, x.u)}" style="--bc:${PHC['l' + x.u] || '#24435e'}"><span class="pt-ph"><img src="${ph('l' + x.u)}" alt="" loading="lazy" decoding="async" width="660" height="440"></span>
-    ${s.done ? `<span class="pt-b ok">${ic('check')}${t('rmPass')}</span>` : on ? `<span class="pt-b hot">${t('rmHere')}</span>` : ''}<span class="rm-k" lang="de">Lektion ${x.u}</span><b class="pt-t">${esc(title(x.u, x.b))}</b><small>${t('rmWords', { m: s.l, n: s.n })}${s.g != null ? ' · ' + t('rmGram', { p: s.g }) : ''}</small><span class="pt-f">${s.pc}%<span class="bar"><i style="width:${s.pc}%"></i></span></span></a>
+    return `${i == 0 || xs[i - 1].b != x.b ? `<li class="rm-lv"><span>${esc(bookName(x.b))}</span></li>` : ''}<li class="rm-i ${cls} ${i % 2 ? 'r' : 'l'} rv"${on ? ' id="rmHere"' : ''}><a class="pt rm-c" href="${lnUrl(x.b, x.u)}" style="--bc:${PHC[lnPh(x.b, x.u)] || '#24435e'}"><span class="pt-ph"><img src="${ph(lnPh(x.b, x.u))}" alt="" loading="lazy" decoding="async" width="660" height="440"></span>
+    ${s.done ? `<span class="pt-b ok">${ic('check')}${t('rmPass')}</span>` : on ? `<span class="pt-b hot">${t('rmHere')}</span>` : ''}<span class="rm-k" lang="de">Lektion ${x.u}</span><b class="pt-t">${esc(title(x.u, x.b))}</b><small>${[s.n ? t('rmWords', { m: s.l, n: s.n }) : t('grammar'), s.g != null ? t('rmGram', { p: s.g }) : ''].filter(Boolean).join(' · ')}</small><span class="pt-f">${s.pc}%<span class="bar"><i style="width:${s.pc}%"></i></span></span></a>
     <span class="rm-n" aria-hidden="true">${on ? ic('train') : s.done ? ic('check') : `<b>${x.u}</b>`}</span><span class="rm-s"><b lang="de">${STN[x.u] || ''}</b><small>${t('rmStop', { n: x.u })}</small></span></li>` };
   const c = xs[cur];
   app.innerHTML = `${sHead('learn2', 'Von Berlin bis Neuschwanstein', t('rmT'), t('rmSub'), `<span class="bn-pg"><b>${t('rmDone', { n: dn, m: xs.length })}</b><span class="bar"><i style="width:${Math.round(100 * dn / xs.length)}%"></i></span></span>`)}
@@ -327,16 +330,17 @@ function lnSay(id, txt) { try { speechSynthesis.cancel() } catch { } if (LNA) LN
 document.addEventListener('click', e => { const b = e.target.closest?.('[data-lsay]'); if (b) { e.preventDefault(); lnSay(b.dataset.lid, b.dataset.lsay) } });
 const lnBtn = (id, de) => `<button type="button" class="ln-say" data-lid="${id || ''}" data-lsay="${esc(de)}" aria-label="${esc(de)}">${ic('vol')}</button>`;
 const gTable = x => x ? `<div class="gtw" tabindex="0" role="region" aria-label="${esc(t('gTblL'))}"><table class="gtbl"><tr>${x.h.map(c => `<th>${c}</th>`).join('')}</tr>${x.r.map(r => `<tr>${r.map((c, j) => `<td${j == 0 ? ' class="g0"' : ''}>${c}</td>`).join('')}</tr>`).join('')}</table></div>` : '';
+// grammatika misollari 🔊 bilan: audio/l/g<u>-<k>-<j>.mp3 (Menschen), mg… (Momente)
+const gExs = (b, u, x, k) => { const li = LANGS.indexOf(LANG), pre = b[0] == 'm' ? 'mg' : 'g'; return x?.length ? `<ul class="gex">${x.map((e, j) => `<li>${lnBtn(`${pre}${u}-${k}-${j}`, e[0])}<b lang="de">${esc(e[0])}</b><span class="mute">${esc(e[1 + li] || e[1])}</span></li>`).join('')}</ul>` : '' };
 function learnLesson(b, u) {
   const g = lnG(b, u), us = chainUnits(b), i = us.findIndex(x => x.b == b && x.u == u), ws = lnWords(b, u), ss = szPick(b, [u]), phr = b == LRNB && LRN ? (LRN.phrases[u] || []).map(x => x.split('|')) : [], li = LANGS.indexOf(LANG), s = ME ? stOf(b, u) : null, own = b == LRNB, prev = us[i - 1], nx = us[i + 1];
-  const exs = (x, k) => x?.length ? `<ul class="gex">${x.map((e, j) => `<li>${lnBtn(own ? `g${u}-${k}-${j}` : '', e[0])}<b lang="de">${esc(e[0])}</b><span class="mute">${esc(e[1 + li] || e[1])}</span></li>`).join('')}</ul>` : '';
   const sec = (icn, ttl, n, body, open) => n ? `<details class="card ln-det"${open ? ' open' : ''}><summary><span class="ln-di">${ic(icn)}</span><b>${ttl}</b><span class="mute">${n}</span>${ic('chev', 'chev')}</summary>${body}</details>` : '';
   const ring = s ? `<span class="ln-ring" style="--p:${s.pc}"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" class="a"/><circle cx="22" cy="22" r="18" class="b" pathLength="100"/></svg><b>${s.pc}%</b></span>` : '';
-  app.innerHTML = `<section class="bn ls-h" style="--bc:${PHC['l' + u] || '#24435e'}"><span class="bn-ph"><img src="${ph('l' + u)}" alt="" width="660" height="440" decoding="async"></span><div class="bn-tx"><span class="rm-s in"><b lang="de">${STN[u] || ''}</b><small>${t('rmStop', { n: u })}</small></span><h1>${esc(title(u, b))}</h1><p><span lang="de">Lektion ${u}${g ? ' · ' + esc(g.name) : ''}</span> · ${esc(bookName(b))}</p>${s ? `<div class="ls-st">${ring}<span>${t('rmWords', { m: s.l, n: s.n })}${s.hasG ? `<br>${t('pGram')}: ${s.g != null ? s.g + '%' : '—'}` : ''}</span></div>` : ''}</div></section>
-  ${ME ? `<div class="ls-b"><button type="button" id="lnW">${ic('words')}<b>${t('lsW')}</b></button><button type="button" id="lnCards">${ic('cards')}<b>${t('lsC')}</b></button>${g ? `<button type="button" id="lnGt">${ic('gram')}<b>${t('lsG')}</b></button>` : ''}${ss.length ? `<button type="button" id="lnS">${ic('sent')}<b>${t('lsS')}</b></button>` : ''}</div>` : `<div class="card try-cta"><p style="margin:0 0 12px">${t('lnGuest')}</p><p class="row" style="gap:8px;margin:0"><a class="btn" href="#/register">${t('register')}</a><a class="btn alt" href="#/login">${t('login')}</a></p></div>`}
+  app.innerHTML = `<section class="bn ls-h" style="--bc:${PHC[lnPh(b, u)] || '#24435e'}"><span class="bn-ph"><img src="${ph(lnPh(b, u))}" alt="" width="660" height="440" decoding="async"></span><div class="bn-tx"><span class="rm-s in"><b lang="de">${STN[u] || ''}</b><small>${t('rmStop', { n: u })}</small></span><h1>${esc(title(u, b))}</h1><p><span lang="de">Lektion ${u}${g ? ' · ' + esc(g.name) : ''}</span> · ${esc(bookName(b))}</p>${s ? `<div class="ls-st">${ring}<span>${[s.n ? t('rmWords', { m: s.l, n: s.n }) : '', s.hasG ? `${t('pGram')}: ${s.g != null ? s.g + '%' : '—'}` : ''].filter(Boolean).join('<br>')}</span></div>` : ''}</div></section>
+  ${ME ? `<div class="ls-b">${ws.length ? `<button type="button" id="lnW">${ic('words')}<b>${t('lsW')}</b></button><button type="button" id="lnCards">${ic('cards')}<b>${t('lsC')}</b></button>` : ''}${g ? `<button type="button" id="lnGt">${ic('gram')}<b>${t('lsG')}</b></button>` : ''}${ss.length ? `<button type="button" id="lnS">${ic('sent')}<b>${t('lsS')}</b></button>` : ''}</div>` : `<div class="card try-cta"><p style="margin:0 0 12px">${t('lnGuest')}</p><p class="row" style="gap:8px;margin:0"><a class="btn" href="#/register">${t('register')}</a><a class="btn alt" href="#/login">${t('login')}</a></p></div>`}
   ${own && LRN ? lnVideo(u) : ''}
-  ${g ? `<h2 class="sec-h">${t('lsGram')} <span class="de" lang="de">Grammatik</span></h2><div class="ln-gg">${g.points.map((p, k) => `<div class="card gpt"><h3 class="ln-gt">${lx(p.t)}</h3><p class="gx">${lx(p.x)}</p>${gTable(p.tbl)}${exs(p.ex, k)}${p.tip ? `<div class="gtip">${ic('bulb')}<span>${lx(p.tip)}</span></div>` : ''}</div>`).join('')}</div>${ME ? `<p style="margin:14px 0 0"><a class="btn alt" href="#/grammar/${b}/${u}">${t('lnGramMore')}</a></p>` : ''}` : `<p class="card mute">${t('lsNoG')}</p>`}
-  <h2 class="sec-h">${t('srWords')} <span class="de" lang="de">Wortschatz</span></h2>
+  ${g ? `<h2 class="sec-h">${t('lsGram')} <span class="de" lang="de">Grammatik</span></h2><div class="ln-gg">${g.points.map((p, k) => `<div class="card gpt"><h3 class="ln-gt">${lx(p.t)}</h3><p class="gx">${lx(p.x)}</p>${gTable(p.tbl)}${gExs(b, u, p.ex, k)}${p.tip ? `<div class="gtip">${ic('bulb')}<span>${lx(p.tip)}</span></div>` : ''}</div>`).join('')}</div>${ME ? `<p style="margin:14px 0 0"><a class="btn alt" href="#/grammar/${b}/${u}">${t('lnGramMore')}</a></p>` : ''}` : `<p class="card mute">${t('lsNoG')}</p>`}
+  ${ws.length ? `<h2 class="sec-h">${t('srWords')} <span class="de" lang="de">Wortschatz</span></h2>` : ss.length ? `<h2 class="sec-h">${t('srSent')} <span class="de" lang="de">Sätze</span></h2>` : ''}
   ${sec('words', t('lnVocab'), ws.length, `<ul class="ln-wl">${ws.map(w => `<li><button type="button" class="ln-say" data-wid="${w.id}" data-sayw="${esc(w.de)}" aria-label="${esc(w.de)}">${ic('vol')}</button><span class="e">${w.e || ''}</span><b lang="de">${artHtml(w.de)}</b><span class="mute">${esc(w[LANG])}</span></li>`).join('')}</ul>`)}
   ${sec('sent', t('lnSent'), ss.length, `<ul class="gex">${ss.map(x => `<li>${lnBtn('', x.de)}<b lang="de">${esc(x.de)}</b><span class="mute">${esc(x[LANG] || x.uz)}</span></li>`).join('')}</ul>`)}
   ${sec('users', t('lnPhr'), phr.length, `<ul class="gex ln-ph">${phr.map((x, n) => `<li>${lnBtn(`p${u}-${n}`, x[0])}<b lang="de">${esc(x[0])}</b><span class="mute">${esc(x[1 + li])}</span></li>`).join('')}</ul>`)}
@@ -382,7 +386,7 @@ function srIndex() {
   const words = WORDS.filter(w => { const k = w.de + '|' + w.uz; if (seen.has(k)) return false; seen.add(k); return true }).map(w => ({ w, k: srNorm(w.de).replace(/^(der|die|das) /, ''), a: [w.uz, w.ru, w.en].map(srNorm).join(' | ') }));
   const secs = secList().map(x => ({ x, k: srNorm(x.join(' ') + ' ' + ['uz', 'ru', 'en'].map((l, i) => (T[x[4]] || '').split('|')[i]).join(' ')) }));
   const les = ['a', 'm'].flatMap(f => chainUnits(f)).map(x => ({ ...x, k: srNorm(['uz', 'ru', 'en'].map(l => (x.b == 'a1.1' ? (TT[l] || {})[x.u] : BMAP[x.b]?.topics?.[l]?.[x.u]) || '').join(' ') + ' ' + (lnG(x.b, x.u)?.name || '') + ' lektion ' + x.u + ' ' + (STN[x.u] || '')) }));
-  const gr = ['a1.1', 'a1.2'].flatMap(b => (window.GRAMMAR?.[b] || []).flatMap(l => l.points.map(p => ({ b, u: l.u, p, k: srNorm(['uz', 'ru', 'en'].map(x => p.t[x]).join(' ').replace(/<[^>]+>/g, '')) }))));
+  const gr = BOOKS.map(b => b.id).flatMap(b => (window.GRAMMAR?.[b] || []).flatMap(l => l.points.map(p => ({ b, u: l.u, p, k: srNorm(['uz', 'ru', 'en'].map(x => p.t[x]).join(' ').replace(/<[^>]+>/g, '')) }))));
   return SRX = { words, secs, les, gr };
 }
 const secList = () => [['#/exam', 'exam', t('exT'), 'Prüfung', 'exT'], ['#/vocab', 'words', t('vocab'), 'Wortschatz', 'vocab'], ['#/grammar', 'gram', t('grammar'), 'Grammatik', 'grammar'], ['#/lesen', 'read', t('lesen'), 'Lesen', 'lesen'], ['#/saetze', 'sent', t('szT'), 'Sätze', 'szT'], ['#/hoeren', 'listen', t('hrT'), 'Hören', 'hrT'], ['#/artikel', 'art', t('tArt'), 'der die das', 'tArt'], ['#/live', 'arena', 'Arena', 'Live battle', 'liveT'], ['#/review', 'review', t('srsT'), 'Wiederholen', 'srsT'], ['#/learn', 'learn', t('navLearn'), 'Lernreise', 'navLearn'], ['#/mistakes', 'fix', t('tFix'), 'Fehler', 'mistCard'], ['#/results', 'chart', t('results'), 'Ergebnisse', 'results'], ['#/friends', 'users', t('fr'), 'Freunde', 'fr'], ['#/msg', 'mail', t('msgs'), 'Nachrichten', 'msgs'], ['#/app', 'phone', t('instT'), 'App', 'instT']];

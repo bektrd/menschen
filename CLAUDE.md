@@ -12,7 +12,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 ## Fayllar
 | Fayl | Vazifasi |
 |---|---|
-| `index.html` | Faqat ulanishlar: meta/OG, iPhone splash, shrift preload, mavzuni darhol qo'yadigan skript, `style.css`. Skriptlar tartibi muhim: `ui, bg, config, vocab, grammar, saetze, exam, learn, hoeren, lesen, supabase-js (aniq versiya), kurs, app` |
+| `index.html` | Faqat ulanishlar: meta/OG, iPhone splash, shrift preload, mavzuni darhol qo'yadigan skript, `style.css`. Skriptlar tartibi muhim: `ui, bg, config, vocab, grammar, grammar-m, saetze, exam, learn, hoeren, lesen, supabase-js (aniq versiya), kurs, app` |
 | `style.css` | **Butun CSS (Dizayn 3.0).** Boshida tokenlar (`:root`, `[data-theme=dark]`), keyin `/* ---- */` izohli bo'limlar. Ranglarni faqat tokenlar orqali bering |
 | `app.js` | Asosiy ilova: hash-router `route()`, tepa menyu va pastki tablar, bosh sahifa, testlar, natijalar, reyting, profil, do'stlar, xabarlar, Arena, imtihon, admin, Telegram |
 | `kurs.js` | Kunlik dars, boshlash savollari, yo'l xaritasi, dars sahifasi, qidiruv, ilova sahifasi, sahifa animatsiyalari. `app.js` dan **oldin** ulanadi: yuklanishda faqat `window.*` ga tegadi. Matnlari `window.T2` da |
@@ -22,6 +22,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 | `android/`, `app/diePerspektive.apk` | Android ilovasi: manba va tayyor imzolangan fayl (pastda «Android ilovasi» bo'limi). `.github/workflows/android.yml` — yig'ish va emulatorda sinov |
 | `vocab.js` | `window.VOCAB = [{id,u,de,uz,ru,en,e}]` — u=dars (1–12), e=emoji |
 | `grammar.js` | `window.GRAMMAR` — lektionlar bo'yicha grammatika qoidalari va mashqlar (pastda "Grammatika" bo'limi) |
+| `grammar-m.js` | Momente A1.1 va A1.2 grammatikasi. **Avtomatik yasaladi** (`python3 tools/momente/build.py`), qo'lda tahrirlamang: matn `tools/momente/m1–m4.txt` da (pastda «Momente grammatikasi») |
 | `config.js` | `SUPABASE_URL`, `SUPABASE_KEY` (publishable — ochiq kalit, maxfiy emas) |
 | `supabase.sql`, `admin.sql` | Baza sxemasi (SQL Editor'da qo'lda ishga tushirilgan) |
 | `profiles.sql` | Profil, prefiks, blok, parol tiklash, avatar ombori, `site_settings`. Qayta ishga tushirish xavfsiz |
@@ -63,9 +64,9 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - **Parol tiklash**: email yo'q, shuning uchun "Parolni unutdingizmi?" admin Telegram'iga yo'naltiradi (`site_settings.support_telegram`). Admin `admin_set_password` bilan yangi parol qo'yadi (≥6 belgi); eski parolni hech kim ko'ra olmaydi.
 
 ## Holat va keyingi ishlar
-- Tayyor: Menschen A1.1 (357 so'z) va A1.2 (452), Momente A1 (1306), 24 mavzu grammatika, 600 gap, 120 audio, 25 imtihon varianti, 12 video dars, kunlik dars va yo'l xaritasi, Arena, bot, admin panel.
+- Tayyor: Menschen A1.1 (357 so'z) va A1.2 (452), Momente A1 (1306), grammatika (Menschen 24 dars, Momente 24 dars), 600 gap, 120 audio, 25 imtihon varianti, 12 video dars, kunlik dars va yo'l xaritasi, Arena, bot, admin panel.
 - Tarjimalar Claude tomonidan yozilgan, to'liq tekshirilmagan.
-- Keyingi: Google Play (Android ilovasi tayyor, hisob kerak); Momente grammatikasi (Bekzod kitobni yuborgach); A1.2 (13–24) uchun video darslar; premium nimani ochishini hal qilish; admin panelini 3 tilga o'tkazish.
+- Keyingi: Google Play (Android ilovasi tayyor, hisob kerak); Momente Lektion 20 lug'ati; A1.2 (13–24) uchun video darslar; premium nimani ochishini hal qilish; admin panelini 3 tilga o'tkazish.
 
 ## Darsliklar (Wortschatz bo'limlari)
 - `vocab.js` boshida `window.BOOKS` ro'yxati bor: `{ id: 'a1.1', name: 'Menschen', level: 'A1.1' }`. `soon: true` bo'lsa, kartochka "Tez orada" bo'lib turadi va ochilmaydi.
@@ -217,6 +218,16 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Ikki darslikdagi bir xil so'z: Arena'da bir marta chiqadi (`liveQuestions`), Der·Die·Das o'yinida ham (`artWords`, ikki artiklli `der/die Bekannte` o'yinga kirmaydi — `ARTAMB`).
 - Test natijasi `units`: Menschen — `A1.1: 1,2` (eski format), boshqa darsliklar — `Momente A1.1: 1,2` (`bookTag`). "Yangi test" tugmasi shu prefiksdan darslikni topadi.
 
+## Momente grammatikasi (2026-12-27)
+24 dars, 70 mavzu, 960 savol (har darsda 20 tanlash + 20 to'ldirish), uz/ru/en. Mavzular ro'yxati Bekzod yuborgan «Momente A1 Kursbuch» (bitta PDF, Lektion 1–24) mundarijasi va grammatika sahifalaridan; **tushuntirish, misol va savollar mustaqil yozilgan, kitobdan ko'chirilmagan** — shunday qolsin.
+| Nima | Qayerda | Qisqacha |
+|---|---|---|
+| Manba matn | `tools/momente/m1.txt` (L1–6), `m2` (7–12), `m3` (13–18), `m4` (19–24) | `@dars|nom`, `#uz|ru|en` mavzu, `uz: ru: en:` tushuntirish, `uz!: …` maslahat, `T:`/`R:` jadval (`;`), `E:de|uz|ru|en` misol, `M:savol ___::to'g'ri / xato / xato / xato`, `F:savol ___::javob|muqobil` |
+| Yig'ish | `python3 tools/momente/build.py` | Tekshiradi: 20+20 savol, bitta bo'sh joy, 4 xil variant, 3 til, jadval ustunlari, Menschen bilan takror. Variantlar aralashtiriladi, to'g'ri javob o'rni teng taqsimlanadi |
+| Savol id | `g<u>-m<i>m`, `g<u>-f<i>m` (`startGrammarTest`) | Oxiridagi `m` — Momente: ball bazada id bo'yicha sanaladi, Menschen bilan aralashmasin. Savollar tartibini o'zgartirmang, faqat matnini tuzating |
+| Natija | `attempts.direction` `m1.1` / `m1.2`, `units` `Momente A1.1 · L5` | |
+| Misol ovozi | `audio/l/mg<u>-<k>-<j>.mp3`, `python3 tools/learn/build_audio.py 'mg*'` | Piper + Whisper. Misol o'zgarsa shu faylni qayta yasang. 🔊 grammatika va dars sahifasida: `gExs()` (Menschen: `g<u>-<k>-<j>`) |
+
 ## Internet sekin yoki uzilganda (2026-12-26)
 GitHub Pages yangilanish paytida bir lahza 503 berishi, telefon interneti uzilishi mumkin. Himoya 4 joyda, biri o'zgarsa qolganini ham ko'ring:
 | Holat | Qayerda | Nima bo'ladi |
@@ -247,7 +258,7 @@ GitHub Pages yangilanish paytida bir lahza 503 berishi, telefon interneti uzilis
 | **Artikl tekshiruvi** | app.js `artFb` | Yozma javob …→DE: so'z to'g'ri, artikl xato/yo'q bo'lsa — alohida izoh. Javob baribir xato hisoblanadi |
 | **Aqlli takrorlash** | app.js `srsState/srsDue/reviewPage/startReview`, `#/review` (pastki menyuda «Takrorlash») | Leitner: 6 quti, muddat 1/2/4/8/16/32 kun. Wortschatz testlaridan (`ATT`) hisoblanadi, bazada alohida jadval yo'q. To'g'ri — keyingi quti (muddatning yarmidan oldin qayta to'g'ri topilsa oshmaydi), xato — 1-quti. Natija `attempts`: `units: '🔁 Takrorlash · N'`, `mode: choice|type`, `direction: '<til>:<yo'nalish>'` |
 | **Kartochkalar** | app.js `startCards/cardsPage`, `#/cards` | So'zlar ro'yxatidan (🃏) yoki Takrorlashdan. O'ngga surish — bilaman, chapga — bilmayman, bosish — aylantirish, klaviatura ← → Probel. Oxirida bilmaganlarni qayta yoki test. Natija saqlanmaydi |
-| **Momente Gaplar** | `grammar.js` oxiri `MOMENTE_MAP` | Gaplar'da Momente darsi tanlansa, mos Menschen darsidagi gaplar chiqadi (`szPick(lv, units)`). Moslik mavzu bo'yicha, rasmiy emas. **Momente grammatikasi olib tashlangan** — Bekzod kitobni yuborgach alohida yoziladi (`GRAMMAR['m1.1'/'m1.2']`). App'da `l.ref` / `gRef` kodi qolgan (zarari yo'q) |
+| **Momente Gaplar** | `grammar.js` oxiri `MOMENTE_MAP` | Gaplar'da Momente darsi tanlansa, mos Menschen darsidagi gaplar chiqadi (`szPick(lv, units)`). Moslik mavzu bo'yicha, rasmiy emas. Momente grammatikasi alohida (`grammar-m.js`). Dars surati ham shu jadval bo'yicha tanlanadi (`lnPh(b, u)`) |
 | **PWA** | `manifest.json`, `sw.js`, `assets/icon-*.png`, app.js `canInstall/doInstall/instCard` | SW: HTML — tarmoq, keyin kesh; `?v=` skriptlar va `@versiya` CDN — kesh; `audio/` — kesh (≤1500 fayl, Range so'rovlariga 206). Telegram ichida SW ro'yxatdan o'tmaydi va o'rnatish taklifi chiqmaydi. **SW o'zgarsa `VER` ni oshiring.** Playwright testlarida `service_workers='block'` qo'ying, aks holda mock ishlamaydi |
 | **Haftalik hisobot** | `weekly.sql` (`tg_weekly_targets`, `tg_users.last_weekly`), bot `weekly()` | Yakshanba 19:00 Toshkent (pg_cron `tg-weekly`, `0 14 * * 0`). Faqat ulangan va oxirgi 4 haftada mashq qilganlarga: testlar, aniqlik, ball (o'tgan hafta bilan), faol kunlar, seriya, haftalik o'rin. Tugmalar: Takrorlash, Mashq |
 
@@ -299,7 +310,7 @@ So'rovnomada eng ko'p shikoyat «nimadan boshlashni bilmadim» edi. Yechim: 3 sa
 | Keyingi qadam | `planNextHtml()`, `planBar()` | Natija sahifasida katta tugma; grammatika va video sahifasida pastdagi panel (`#plBar`) |
 | Kun yakuni | `#/day`: `dayPage()` | Bugungi natija, ertangi reja, ulashish; hammasi tugasa konfetti |
 | Yo'l xaritasi | `#/learn` (Menschen), `#/learn/m` (Momente): `learnHome()` | 24 bekat: `STN` (Berlin … Neuschwanstein). Hech narsa qulflanmagan. Bekat o'tildi = so'zlarning 85%i to'g'ri topilgan + grammatika testi ≥ 80% (`stOf`) |
-| Dars sahifasi | `#/learn/<n>`, `#/learn/m<n>`, `#/learn/0` (alifbo): `learnLesson`, `alphaPage` | Video faqat Menschen 1–12 da, grammatika Menschen 1–24 da (Momente grammatikasi hali yo'q). Mehmonga ham ochiq |
+| Dars sahifasi | `#/learn/<n>`, `#/learn/m<n>`, `#/learn/0` (alifbo): `learnLesson`, `alphaPage` | Video faqat Menschen 1–12 da, grammatika ikkala kitobda 1–24. Momente 20 da lug'at yo'q, faqat grammatika va gaplar (`chainUnits` grammatikasi bor darsni ham oladi). Mehmonga ham ochiq |
 | Qidiruv | `srOpen()`: 🔍, `/` tugmasi, bosh sahifadagi maydon | So'z (4 tilda), dars, grammatika, bo'lim, gap |
 | Ilova sahifasi | `#/app[/apk]`: `appPage(sub)`, `iosGuide()`, `iosSteps(k)` | **Android** — APK yuklash tugmasi va 3 qadam (`#/app/apk` ochilsa yuklash o'zi boshlanadi), Chrome taklif qilsa PWA ham. Samsung telefonda (`SMSG`: UA yoki `userAgentData` modeli) «Avtomatik bloklovchi» haqida izoh (`samNote`): One UI 6.1.1+ da u boshidan yoqilgan va APK'ni to'sadi. **iPhone** — Safari ichida butun ekranli rasmli yo'riqnoma. **Telegram ichida** — ikkalasi ham tashqi brauzerda ochiladi (`tgOut`): Telegram'ning o'z `addToHomeScreen` oynasi ishlatilmaydi (iPhone'da yo'q tugmani ko'rsatadi, Android'da bosh ekran qulflangan bo'lsa ishlamaydi) |
 | Admin | `admin_plan_stats()` | «O'sish» bo'limida: nima uchun o'rganishadi, qaysi darajadan, kuniga qancha |

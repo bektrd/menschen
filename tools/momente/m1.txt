@@ -1,0 +1,481 @@
+@1|Konjugation (Singular) · W-Fragen · Woher? – aus
+#Fe'lning tuslanishi: birlik (kommen, lernen, heißen, sein)|Спряжение глагола: единственное число (kommen, lernen, heißen, sein)|Verb conjugation: singular (kommen, lernen, heißen, sein)
+uz:Nemischa fe'l <b>kim haqida gapirayotganimizga qarab</b> o'zgaradi. Lug'atda fe'l <b>-en</b> bilan turadi: komm<b>en</b>, lern<b>en</b>. Shu <b>-en</b> ni olib tashlasangiz, o'zak qoladi: komm-, lern-. O'zakka shaxs qo'shimchasi qo'shiladi:<br>• <b>ich</b> (men) → <b>-e</b><br>• <b>du</b> (sen) → <b>-st</b><br>• <b>er / sie</b> (u) → <b>-t</b><br>• <b>Sie</b> (Siz) → <b>-en</b><br><b>heißen</b> fe'lining o'zagi ß bilan tugaydi, shuning uchun <b>du heißt</b> deymiz, ortiqcha s qo'shilmaydi. <b>sein</b> (bo'lmoq) qoidaga bo'ysunmaydi, uni yodlab oling.
+ru:Немецкий глагол меняется <b>в зависимости от того, о ком мы говорим</b>. В словаре он стоит с <b>-en</b>: komm<b>en</b>, lern<b>en</b>. Уберите <b>-en</b>, останется основа: komm-, lern-. К ней добавляется окончание:<br>• <b>ich</b> (я) → <b>-e</b><br>• <b>du</b> (ты) → <b>-st</b><br>• <b>er / sie</b> (он / она) → <b>-t</b><br>• <b>Sie</b> (Вы) → <b>-en</b><br>Основа глагола <b>heißen</b> кончается на ß, поэтому говорим <b>du heißt</b>, лишняя s не нужна. Глагол <b>sein</b> (быть) правилу не подчиняется, его формы надо выучить.
+en:A German verb changes <b>depending on who you are talking about</b>. The dictionary form ends in <b>-en</b>: komm<b>en</b>, lern<b>en</b>. Take off <b>-en</b> and you have the stem: komm-, lern-. Then add the ending:<br>• <b>ich</b> (I) → <b>-e</b><br>• <b>du</b> (you, informal) → <b>-st</b><br>• <b>er / sie</b> (he / she) → <b>-t</b><br>• <b>Sie</b> (you, formal) → <b>-en</b><br>The stem of <b>heißen</b> ends in ß, so we say <b>du heißt</b> without an extra s. <b>sein</b> (to be) follows no rule: learn its forms by heart.
+T:;kommen;lernen;heißen;sein
+R:ich;komm<b>e</b>;lern<b>e</b>;heiß<b>e</b>;<b>bin</b>
+R:du;komm<b>st</b>;lern<b>st</b>;heiß<b>t</b>;<b>bist</b>
+R:er / sie;komm<b>t</b>;lern<b>t</b>;heiß<b>t</b>;<b>ist</b>
+R:Sie;komm<b>en</b>;lern<b>en</b>;heiß<b>en</b>;<b>sind</b>
+E:Ich heiße Malika und lerne Deutsch.|Ismim Malika, nemis tilini o'rganyapman.|Меня зовут Малика, я учу немецкий.|My name is Malika and I am learning German.
+E:Das ist Timur. Er kommt aus Taschkent.|Bu Temur. U Toshkentdan.|Это Тимур. Он из Ташкента.|This is Timur. He comes from Tashkent.
+E:Du bist Daniel, oder?|Sen Danielsan, to'g'rimi?|Ты Даниэль, верно?|You are Daniel, right?
+E:Sind Sie Frau Novak?|Siz Novak xonimmisiz?|Вы фрау Новак?|Are you Mrs Novak?
+uz!:Erkak kishi haqida <b>er</b>, ayol kishi haqida <b>sie</b> deymiz: Paul → er, Anna → sie. <b>Sie</b> (Siz) doim katta harf bilan yoziladi.
+ru!:О мужчине говорим <b>er</b>, о женщине <b>sie</b>: Paul → er, Anna → sie. Вежливое <b>Sie</b> всегда пишется с большой буквы.
+en!:Use <b>er</b> for a man and <b>sie</b> for a woman: Paul → er, Anna → sie. The formal <b>Sie</b> always has a capital letter.
+#Savol va darak gapda fe'lning o'rni: Wer? Wie? Woher?|Место глагола в вопросе и утверждении: Wer? Wie? Woher?|Where the verb goes in questions and statements: Wer? Wie? Woher?
+uz:Savol so'zlari: <b>Wer?</b> (kim?), <b>Wie?</b> (qanday?), <b>Woher?</b> (qayerdan?). Ismni so'raganda nemislar <i>Wie heißt du?</i> deydi, so'zma-so'z: «Qanday atalasan?».<br>Eng muhim qoida: <b>fe'l doim 2-o'rinda</b>. Savolda 1-o'rinda savol so'zi, darak gapda esa ko'pincha ega turadi, lekin fe'l o'z joyidan qimirlamaydi.
+ru:Вопросительные слова: <b>Wer?</b> (кто?), <b>Wie?</b> (как?), <b>Woher?</b> (откуда?). Имя спрашивают так: <i>Wie heißt du?</i>, дословно «Как ты называешься?».<br>Главное правило: <b>глагол всегда на 2-м месте</b>. В вопросе на 1-м месте вопросительное слово, в утверждении чаще всего подлежащее, но глагол своего места не меняет.
+en:The question words are <b>Wer?</b> (who?), <b>Wie?</b> (how?) and <b>Woher?</b> (where from?). To ask for a name, Germans say <i>Wie heißt du?</i>, literally "How are you called?".<br>The key rule: <b>the verb is always in position 2</b>. In a question the question word comes first, in a statement it is usually the subject, but the verb stays where it is.
+T:Position 1;Position 2 (Verb);
+R:Wer;<b>ist</b>;das?
+R:Wie;<b>heißen</b>;Sie?
+R:Woher;<b>kommst</b>;du?
+R:Das;<b>ist</b>;Paul.
+R:Ich;<b>komme</b>;aus Samarkand.
+E:Wer ist das? – Das ist Herr Weber.|Bu kim? – Bu janob Veber.|Кто это? – Это господин Вебер.|Who is that? – That is Mr Weber.
+E:Wie heißt du? – Ich heiße Nilufar.|Isming nima? – Ismim Nilufar.|Как тебя зовут? – Меня зовут Нилуфар.|What is your name? – My name is Nilufar.
+E:Woher kommen Sie? – Ich komme aus Usbekistan.|Qayerdansiz? – O'zbekistondanman.|Откуда Вы? – Я из Узбекистана.|Where are you from? – I am from Uzbekistan.
+uz!:Ahvol so'rash uchun tayyor ibora bor: <b>Wie geht es dir?</b> (Ahvoling qalay?), <b>Wie geht es Ihnen?</b> (Ahvolingiz qalay?). Uni shundayligicha yodlang.
+ru!:Чтобы спросить, как дела, есть готовая фраза: <b>Wie geht es dir?</b> (Как у тебя дела?), <b>Wie geht es Ihnen?</b> (Как у Вас дела?). Просто запомните её целиком.
+en!:To ask how someone is, learn this phrase as a whole: <b>Wie geht es dir?</b> (informal) and <b>Wie geht es Ihnen?</b> (formal).
+#Qayerdan? – <i>aus</i> + mamlakat|Откуда? – <i>aus</i> + страна|Where from? – <i>aus</i> + country
+uz:«-dan» ma'nosini <b>aus</b> beradi: <i>aus Usbekistan</i>, <i>aus Berlin</i>. Ko'p mamlakatlar nomi artiklsiz ishlatiladi.<br>Lekin ba'zi mamlakatlarning artikli bor va <b>aus</b> dan keyin u o'zgaradi:<br>• die Türkei, die Schweiz → aus <b>der</b> Türkei, aus <b>der</b> Schweiz<br>• die USA (ko'plik) → aus <b>den</b> USA<br>Hozircha bularni tayyor holda yodlab oling, sababini keyinroq o'rganasiz.
+ru:Значение «из» передаёт предлог <b>aus</b>: <i>aus Usbekistan</i>, <i>aus Berlin</i>. Большинство стран употребляется без артикля.<br>Но у некоторых стран артикль есть, и после <b>aus</b> он меняется:<br>• die Türkei, die Schweiz → aus <b>der</b> Türkei, aus <b>der</b> Schweiz<br>• die USA (множественное число) → aus <b>den</b> USA<br>Пока просто запомните эти сочетания, причину вы узнаете позже.
+en:<b>aus</b> means "from": <i>aus Usbekistan</i>, <i>aus Berlin</i>. Most country names have no article.<br>But a few do, and the article changes after <b>aus</b>:<br>• die Türkei, die Schweiz → aus <b>der</b> Türkei, aus <b>der</b> Schweiz<br>• die USA (plural) → aus <b>den</b> USA<br>For now, learn these as fixed phrases. You will see the reason later.
+T:Land;Woher?
+R:Deutschland, Spanien, Polen;<b>aus</b> Deutschland, <b>aus</b> Spanien, <b>aus</b> Polen
+R:die Türkei, die Schweiz;<b>aus der</b> Türkei, <b>aus der</b> Schweiz
+R:die USA;<b>aus den</b> USA
+E:Mein Freund kommt aus der Türkei.|Do'stim Turkiyadan.|Мой друг из Турции.|My friend comes from Turkey.
+E:Mike kommt aus den USA.|Mayk AQShdan.|Майк из США.|Mike is from the USA.
+E:Kommst du aus Österreich? – Nein, aus der Schweiz.|Avstriyadanmisan? – Yo'q, Shveytsariyadanman.|Ты из Австрии? – Нет, из Швейцарии.|Are you from Austria? – No, from Switzerland.
+M:Ich ___ Anna.::heiße / heißt / heißen / heißte
+M:Wie ___ du?::heißt / heiße / heißen / heißst
+M:Woher ___ Sie? – Aus Polen.::kommen / kommst / komme / kommt
+M:Paul ___ Deutsch.::lernt / lerne / lernst / lernen
+M:Ich ___ aus Italien.::komme / kommst / kommt / kommen
+M:Hallo, ich ___ Laura.::bin / bist / ist / sind
+M:___ ist das? – Das ist Herr Weber.::Wer / Wie / Woher / Sie
+M:___ heißen Sie? – Karim Salimov.::Wie / Wer / Woher / Du
+M:___ kommst du? – Aus Spanien.::Woher / Wer / Wie / Er
+M:Das ist Nina. ___ kommt aus Österreich.::Sie / Er / Du / Ich
+M:Das ist Ben. ___ lernt Deutsch.::Er / Sie / Du / Ich
+M:Du ___ aus Brasilien, oder?::kommst / kommt / komme / kommen
+M:Ich komme aus ___ Schweiz.::der / den / die / das
+M:John kommt aus ___ USA.::den / der / die / das
+M:Wie ___ es dir? – Danke, gut.::geht / gehst / gehe / gehen
+M:Das ___ Dilnoza.::ist / bin / bist / sind
+M:Du ___ Emma, richtig?::bist / ist / bin / sind
+M:Wie ___?::heißt du / du heißt / heißen du / du heißen
+M:___ aus Portugal.::Ich komme / Ich kommt / Ich kommen / Ich kommst
+M:Woher ___ er? – Aus Ungarn.::kommt / kommst / kommen / komme
+F:Ich ___ aus Taschkent. (kommen)::komme
+F:Du ___ Deutsch. (lernen)::lernst
+F:Wie ___ Sie? (heißen)::heißen
+F:Er ___ Paul. (heißen)::heißt
+F:___ kommen Sie? – Aus Frankreich.::Woher
+F:___ ist das? – Das ist Frau Novak.::Wer
+F:___ heißt du? – Ich heiße Timur.::Wie
+F:Ich ___ Malika. (sein)::bin
+F:Wer ___ das? (sein)::ist
+F:Du ___ Daniel. (sein)::bist
+F:Ich komme ___ Kasachstan.::aus
+F:Aylin kommt aus ___ Türkei.::der
+F:Mein Lehrer kommt aus ___ USA.::den
+F:Woher ___ du? (kommen)::kommst
+F:Das ist Luisa. ___ kommt aus Chile.::Sie
+F:Das ist Jonas. ___ kommt aus Berlin.::Er
+F:Clara ___ Englisch. (lernen)::lernt
+F:Herr Nowak, woher ___ Sie? (kommen)::kommen
+F:Wie heißt du? – Ich ___ Olim. (heißen)::heiße
+F:Ich ___ Deutsch. (lernen)::lerne
+
+@2|Konjugation (Singular und Plural) · nicht · als, bei, in
+#Fe'lning tuslanishi: birlik va ko'plik (wohnen, arbeiten, haben, sein)|Спряжение: единственное и множественное число (wohnen, arbeiten, haben, sein)|Conjugation: singular and plural (wohnen, arbeiten, haben, sein)
+uz:Endi ko'plik shaxslari qo'shiladi:<br>• <b>wir</b> (biz) → <b>-en</b><br>• <b>ihr</b> (sizlar, do'stlarga) → <b>-t</b><br>• <b>sie</b> (ular) → <b>-en</b><br><b>wir</b> va <b>sie</b> shakli infinitiv bilan bir xil, yodlash oson.<br><b>arbeiten</b> ning o'zagi <b>-t</b> bilan tugaydi. Talaffuz qulay bo'lishi uchun orasiga <b>e</b> qo'shiladi: du arbeit<b>e</b>st, er arbeit<b>e</b>t, ihr arbeit<b>e</b>t.<br><b>haben</b> (ega bo'lmoq) va <b>sein</b> (bo'lmoq) eng kerakli fe'llar, ularning o'zgarishini alohida yodlang.
+ru:Теперь добавляются формы множественного числа:<br>• <b>wir</b> (мы) → <b>-en</b><br>• <b>ihr</b> (вы, к друзьям) → <b>-t</b><br>• <b>sie</b> (они) → <b>-en</b><br>Формы для <b>wir</b> и <b>sie</b> совпадают с инфинитивом, их легко запомнить.<br>Основа глагола <b>arbeiten</b> кончается на <b>-t</b>. Чтобы было удобно произносить, вставляется <b>e</b>: du arbeit<b>e</b>st, er arbeit<b>e</b>t, ihr arbeit<b>e</b>t.<br><b>haben</b> (иметь) и <b>sein</b> (быть) нужны чаще всего, их формы выучите отдельно.
+en:Now come the plural persons:<br>• <b>wir</b> (we) → <b>-en</b><br>• <b>ihr</b> (you, several friends) → <b>-t</b><br>• <b>sie</b> (they) → <b>-en</b><br>The <b>wir</b> and <b>sie</b> forms look just like the infinitive, so they are easy.<br>The stem of <b>arbeiten</b> ends in <b>-t</b>. To make it easier to say, an <b>e</b> is added: du arbeit<b>e</b>st, er arbeit<b>e</b>t, ihr arbeit<b>e</b>t.<br><b>haben</b> (to have) and <b>sein</b> (to be) are the most useful verbs. Learn their forms separately.
+T:;wohnen;arbeiten;haben;sein
+R:ich;wohn<b>e</b>;arbeit<b>e</b>;hab<b>e</b>;<b>bin</b>
+R:du;wohn<b>st</b>;arbeit<b>est</b>;<b>hast</b>;<b>bist</b>
+R:er / sie;wohn<b>t</b>;arbeit<b>et</b>;<b>hat</b>;<b>ist</b>
+R:wir;wohn<b>en</b>;arbeit<b>en</b>;hab<b>en</b>;<b>sind</b>
+R:ihr;wohn<b>t</b>;arbeit<b>et</b>;hab<b>t</b>;<b>seid</b>
+R:sie / Sie;wohn<b>en</b>;arbeit<b>en</b>;hab<b>en</b>;<b>sind</b>
+E:Wir wohnen in Buchara und haben zwei Kinder.|Biz Buxoroda yashaymiz, ikkita farzandimiz bor.|Мы живём в Бухаре, у нас двое детей.|We live in Bukhara and have two children.
+E:Wie alt seid ihr?|Sizlar necha yoshdasizlar?|Сколько вам лет?|How old are you (all)?
+E:Anna und Paul leben zusammen. Sie sind verheiratet.|Anna bilan Paul birga yashaydi. Ular turmush qurgan.|Анна и Пауль живут вместе. Они женаты.|Anna and Paul live together. They are married.
+uz!:<b>sie</b> so'zining uch ma'nosi bor, uni fe'ldan ajratasiz: <b>sie</b> wohnt = u (ayol), <b>sie</b> wohnen = ular, <b>Sie</b> wohnen = Siz.
+ru!:У слова <b>sie</b> три значения, их различают по глаголу: <b>sie</b> wohnt = она, <b>sie</b> wohnen = они, <b>Sie</b> wohnen = Вы.
+en!:<b>sie</b> has three meanings, and the verb tells you which: <b>sie</b> wohnt = she, <b>sie</b> wohnen = they, <b>Sie</b> wohnen = you (formal).
+#Inkor: <i>nicht</i>|Отрицание: <i>nicht</i>|Saying no: <i>nicht</i>
+uz:Gapni inkor qilish uchun <b>nicht</b> («emas», «-ma-») ishlatiladi. O'rni:<br>• sifat yoki joy oldidan: <i>Wir sind <b>nicht</b> verheiratet. Er wohnt <b>nicht</b> in Köln.</i><br>• agar butun harakat inkor qilinsa, gap oxirida: <i>Ich arbeite <b>nicht</b>.</i><br>nicht hech qachon o'zgarmaydi, unga qo'shimcha qo'shilmaydi.
+ru:Чтобы отрицать предложение, используют <b>nicht</b> («не»). Его место:<br>• перед прилагательным или местом: <i>Wir sind <b>nicht</b> verheiratet. Er wohnt <b>nicht</b> in Köln.</i><br>• если отрицается само действие, в конце предложения: <i>Ich arbeite <b>nicht</b>.</i><br>Слово nicht никогда не меняется.
+en:Use <b>nicht</b> ("not") to make a sentence negative. It stands:<br>• before an adjective or a place: <i>Wir sind <b>nicht</b> verheiratet. Er wohnt <b>nicht</b> in Köln.</i><br>• at the end if the whole action is negated: <i>Ich arbeite <b>nicht</b>.</i><br>nicht never changes its form.
+T:+;–
+R:Ich bin verheiratet.;Ich bin <b>nicht</b> verheiratet.
+R:Sie wohnt in Wien.;Sie wohnt <b>nicht</b> in Wien.
+R:Wir arbeiten.;Wir arbeiten <b>nicht</b>.
+E:Er ist nicht verheiratet, er ist Single.|U uylanmagan, yolg'iz.|Он не женат, он одинок.|He is not married, he is single.
+E:Ich wohne nicht in Berlin, ich wohne in Hamburg.|Men Berlinda emas, Gamburgda yashayman.|Я живу не в Берлине, а в Гамбурге.|I don't live in Berlin, I live in Hamburg.
+E:Meine Mutter arbeitet nicht.|Onam ishlamaydi.|Моя мама не работает.|My mother doesn't work.
+#Ish haqida: <i>als, bei, in</i> va ayol kasblari: <i>-in</i>|О работе: <i>als, bei, in</i> и женские профессии: <i>-in</i>|Talking about work: <i>als, bei, in</i> and women's jobs: <i>-in</i>
+uz:Uchta kichik so'z yordamida ish haqida to'liq gapirish mumkin:<br>• <b>als</b> + kasb («bo'lib»): <i>Ich arbeite <b>als</b> Koch.</i><br>• <b>bei</b> + firma: <i>Ich arbeite <b>bei</b> Siemens.</i><br>• <b>in</b> + shahar yoki mamlakat: <i>Ich arbeite <b>in</b> München.</i><br>Kasb nomi ayol kishi uchun <b>-in</b> oladi: Student → Student<b>in</b>, Lehrer → Lehrer<b>in</b>. Ba'zida unli ham o'zgaradi: Arzt → <b>Ä</b>rzt<b>in</b>, Koch → K<b>ö</b>ch<b>in</b>.
+ru:Три маленьких слова помогут полностью рассказать о работе:<br>• <b>als</b> + профессия («кем»): <i>Ich arbeite <b>als</b> Koch.</i><br>• <b>bei</b> + фирма: <i>Ich arbeite <b>bei</b> Siemens.</i><br>• <b>in</b> + город или страна: <i>Ich arbeite <b>in</b> München.</i><br>Для женщины к названию профессии добавляется <b>-in</b>: Student → Student<b>in</b>, Lehrer → Lehrer<b>in</b>. Иногда меняется и гласная: Arzt → <b>Ä</b>rzt<b>in</b>, Koch → K<b>ö</b>ch<b>in</b>.
+en:Three small words are enough to talk about your job:<br>• <b>als</b> + job ("as a"): <i>Ich arbeite <b>als</b> Koch.</i><br>• <b>bei</b> + company: <i>Ich arbeite <b>bei</b> Siemens.</i><br>• <b>in</b> + city or country: <i>Ich arbeite <b>in</b> München.</i><br>For a woman, the job title gets <b>-in</b>: Student → Student<b>in</b>, Lehrer → Lehrer<b>in</b>. Sometimes the vowel changes too: Arzt → <b>Ä</b>rzt<b>in</b>, Koch → K<b>ö</b>ch<b>in</b>.
+T:♂;♀
+R:der Student;die Student<b>in</b>
+R:der Verkäufer;die Verkäufer<b>in</b>
+R:der Kellner;die Kellner<b>in</b>
+R:der Arzt;die <b>Ä</b>rzt<b>in</b>
+R:der Koch;die K<b>ö</b>ch<b>in</b>
+E:Olim arbeitet als Ingenieur bei BMW in München.|Olim Myunxenda, BMW'da muhandis bo'lib ishlaydi.|Олим работает инженером в BMW в Мюнхене.|Olim works as an engineer at BMW in Munich.
+E:Was bist du von Beruf? – Ich bin Lehrerin.|Kasbing nima? – Men o'qituvchiman (ayol).|Кто ты по профессии? – Я учительница.|What's your job? – I'm a teacher (woman).
+E:Sie ist Ärztin von Beruf.|U kasbi bo'yicha shifokor (ayol).|Она врач по профессии.|She is a doctor by profession.
+uz!:Kasb oldidan artikl qo'yilmaydi: <b>Ich bin Lehrer.</b> to'g'ri, «Ich bin ein Lehrer» emas.
+ru!:Перед профессией артикль не ставится: <b>Ich bin Lehrer.</b>, а не «Ich bin ein Lehrer».
+en!:No article before a job: say <b>Ich bin Lehrer.</b>, not "Ich bin ein Lehrer".
+M:Wir ___ in Samarkand.::wohnen / wohnt / wohne / wohnst
+M:Ihr ___ zwei Kinder, oder?::habt / haben / hat / hast
+M:Lola und Aziz ___ verheiratet.::sind / seid / ist / bin
+M:Wie alt ___ ihr?::seid / sind / bist / ist
+M:Du ___ viel.::arbeitest / arbeitst / arbeitet / arbeite
+M:Mein Freund ___ bei Bosch.::arbeitet / arbeitt / arbeitest / arbeiten
+M:Sie ___ keine Kinder. (Lola und Aziz)::haben / hat / habt / hast
+M:Ich ___ 25 Jahre alt.::bin / habe / ist / hat
+M:Wir sind ___ verheiratet, wir sind geschieden.::nicht / nein / nichts / keine
+M:Er wohnt ___.::nicht in Bonn / in nicht Bonn / nicht Bonn in / kein in Bonn
+M:Ich arbeite ___ Kellner.::als / bei / in / aus
+M:Sie arbeitet ___ Siemens.::bei / als / aus / von
+M:Er lebt ___ Wien.::in / als / bei / aus
+M:Er ist Arzt und sie ist ___.::Ärztin / Arztin / Ärzterin / Arzt
+M:Sie studiert, sie ist ___.::Studentin / Student / Studenterin / Studentinin
+M:Was ___ ihr beruflich?::macht / machen / machst / mache
+M:Frau Kurz, ___ Sie Kinder?::haben / habt / hat / hast
+M:Wo ___ Eva und Max?::leben / lebt / lebst / lebe
+M:Ich bin ___ von Beruf.::Köchin / eine Köchin / als Köchin / die Köchin
+M:Er ___ Single.::ist / hat / bist / seid
+F:Wir ___ in Leipzig. (leben)::leben
+F:Ihr ___ in Köln. (wohnen)::wohnt
+F:Du ___ zu viel! (arbeiten)::arbeitest
+F:Sie ___ als Friseurin. (Anna, arbeiten)::arbeitet
+F:___ ihr aus Österreich? (sein)::Seid
+F:Wir ___ ein Kind. (haben)::haben
+F:Er ___ keine Kinder. (haben)::hat
+F:Paul und ich ___ Studenten. (sein)::sind
+F:Ich arbeite ___ Journalistin.::als
+F:Mein Bruder arbeitet ___ Volkswagen.::bei
+F:Wir wohnen nicht zusammen. Ich wohne ___ Graz und er wohnt in Linz.::in
+F:Bist du verheiratet? – Nein, ich bin ___ verheiratet.::nicht
+F:Er ist Lehrer. Sie ist ___.::Lehrerin
+F:Er ist Koch. Sie ist ___.::Köchin
+F:Er ist Verkäufer. Sie ist ___.::Verkäuferin
+F:Du ___ zwei Berufe? Toll! (haben)::hast
+F:Was ___ du von Beruf? (sein)::bist
+F:Ich ___ nicht verheiratet. (sein)::bin
+F:Wo ___ ihr? (arbeiten)::arbeitet
+F:Meine Eltern ___ in Fergana. (wohnen)::wohnen
+
+@3|Genitiv bei Namen · Ja-/Nein-Fragen · mein/dein · sprechen
+#Kimniki? Ism + <i>-s</i>: Karims Mutter|Чей? Имя + <i>-s</i>: Karims Mutter|Whose? Name + <i>-s</i>: Karims Mutter
+uz:Biror narsa yoki odam kimga tegishli ekanini ism oxiriga <b>-s</b> qo'shib aytamiz: <i>Karims Vater</i> = Karimning otasi, <i>Annas Bruder</i> = Annaning ukasi. O'zbekchadagidek avval ism, keyin qarindosh keladi. Inglizchadan farqi: <b>apostrof (') qo'yilmaydi</b>.<br>Bu yerda artikl ham kerak emas: «die Karims Mutter» emas, <i>Karims Mutter</i>.
+ru:Чтобы сказать, чей это человек или предмет, к имени добавляют <b>-s</b>: <i>Karims Vater</i> = отец Карима, <i>Annas Bruder</i> = брат Анны. Сначала имя, потом родственник. В отличие от английского, <b>апостроф не ставится</b>.<br>Артикль здесь тоже не нужен: не «die Karims Mutter», а <i>Karims Mutter</i>.
+en:To say who someone or something belongs to, add <b>-s</b> to the name: <i>Karims Vater</i> = Karim's father, <i>Annas Bruder</i> = Anna's brother. The name comes first. Unlike English, there is <b>no apostrophe</b>.<br>You don't need an article either: not "die Karims Mutter" but <i>Karims Mutter</i>.
+T:Name;+ -s
+R:Karim → die Mutter;Karim<b>s</b> Mutter
+R:Anna → der Bruder;Anna<b>s</b> Bruder
+R:Paul → die Eltern;Paul<b>s</b> Eltern
+E:Wer ist das? – Das ist Lolas Schwester.|Bu kim? – Bu Lolaning opasi.|Кто это? – Это сестра Лолы.|Who is that? – That is Lola's sister.
+E:Peters Oma kommt aus Polen.|Peterning buvisi Polshadan.|Бабушка Петера из Польши.|Peter's grandma is from Poland.
+E:Ich glaube, das ist Timurs Sohn.|Menimcha, bu Temurning o'g'li.|Думаю, это сын Тимура.|I think that is Timur's son.
+uz!:Ism -s, -ß, -x, -z bilan tugasa, <b>von</b> bilan aytish osonroq: <b>die Mutter von Max</b>.
+ru!:Если имя кончается на -s, -ß, -x, -z, проще сказать с <b>von</b>: <b>die Mutter von Max</b>.
+en!:If the name ends in -s, -ß, -x or -z, it is easier to use <b>von</b>: <b>die Mutter von Max</b>.
+#Ha/yo'q savollari va javob: <i>ja – nein – doch</i>|Вопросы «да/нет» и ответы: <i>ja – nein – doch</i>|Yes/no questions and answers: <i>ja – nein – doch</i>
+uz:Javobi «ha» yoki «yo'q» bo'ladigan savolda <b>fe'l 1-o'ringa chiqadi</b>: <i><b>Ist</b> das dein Vater? <b>Sprichst</b> du Deutsch?</i> Savol so'zi va «-mi» kabi yuklama kerak emas.<br>Javob:<br>• oddiy savolga: <b>Ja.</b> / <b>Nein.</b><br>• savolda <b>nicht</b> yoki <b>kein</b> bo'lsa va siz «yo'q, aksincha, shunday» demoqchi bo'lsangiz: <b>Doch.</b><br><i>Ist das <b>nicht</b> deine Mutter? – <b>Doch.</b></i> (= Ha, onam.) <i>– <b>Nein.</b></i> (= Yo'q, onam emas.)
+ru:В вопросе, на который отвечают «да» или «нет», <b>глагол стоит на 1-м месте</b>: <i><b>Ist</b> das dein Vater? <b>Sprichst</b> du Deutsch?</i> Вопросительное слово и частица «ли» не нужны.<br>Ответ:<br>• на обычный вопрос: <b>Ja.</b> / <b>Nein.</b><br>• если в вопросе есть <b>nicht</b> или <b>kein</b>, а вы хотите возразить: <b>Doch.</b><br><i>Ist das <b>nicht</b> deine Mutter? – <b>Doch.</b></i> (= Да, это она.) <i>– <b>Nein.</b></i> (= Нет, не она.)
+en:In a question you answer with yes or no, <b>the verb moves to position 1</b>: <i><b>Ist</b> das dein Vater? <b>Sprichst</b> du Deutsch?</i> You don't need a word like "do".<br>The answer:<br>• to a normal question: <b>Ja.</b> / <b>Nein.</b><br>• if the question contains <b>nicht</b> or <b>kein</b> and you want to disagree: <b>Doch.</b><br><i>Ist das <b>nicht</b> deine Mutter? – <b>Doch.</b></i> (= Yes, she is.) <i>– <b>Nein.</b></i> (= No, she isn't.)
+T:Frage;+;–
+R:<b>Ist</b> das dein Bruder?;<b>Ja.</b>;<b>Nein.</b>
+R:<b>Ist</b> das <b>nicht</b> dein Bruder?;<b>Doch.</b>;<b>Nein.</b>
+R:<b>Hast</b> du <b>keine</b> Geschwister?;<b>Doch</b>, zwei.;<b>Nein.</b>
+E:Sprechen Sie Englisch? – Ja, ein bisschen.|Inglizcha gapirasizmi? – Ha, ozgina.|Вы говорите по-английски? – Да, немного.|Do you speak English? – Yes, a little.
+E:Wohnst du nicht in Berlin? – Doch!|Berlinda yashamaysanmi? – Yo'q, yashayman!|Ты не живёшь в Берлине? – Нет, живу!|Don't you live in Berlin? – Yes, I do!
+E:Hast du keine Kinder? – Doch, einen Sohn.|Farzanding yo'qmi? – Bor, bitta o'g'lim bor.|У тебя нет детей? – Есть, сын.|Don't you have children? – Yes, a son.
+#Mening, sening: <i>mein / dein</i>|Мой, твой: <i>mein / dein</i>|My, your: <i>mein / dein</i>
+uz:<b>mein</b> = mening, <b>dein</b> = sening. Oxiri keyingi so'zga bog'liq:<br>• erkak jins (der) va o'rta jins (das): <b>mein, dein</b><br>• ayol jins (die) va ko'plik: <b>meine, deine</b><br>Ya'ni <b>die</b> bo'lsa, <b>-e</b> qo'shiladi. Egasi erkakmi yoki ayolmi, farqi yo'q, faqat keyingi ot muhim.
+ru:<b>mein</b> = мой, <b>dein</b> = твой. Окончание зависит от следующего слова:<br>• мужской (der) и средний род (das): <b>mein, dein</b><br>• женский род (die) и множественное число: <b>meine, deine</b><br>То есть если <b>die</b>, добавляется <b>-e</b>. Неважно, мужчина владелец или женщина, важно только существительное.
+en:<b>mein</b> = my, <b>dein</b> = your. The ending depends on the next word:<br>• masculine (der) and neuter (das): <b>mein, dein</b><br>• feminine (die) and plural: <b>meine, deine</b><br>So whenever the article is <b>die</b>, add <b>-e</b>. It doesn't matter whether the owner is a man or a woman, only the noun counts.
+T:;♂ der;das;♀ die;Plural die
+R:ich;<b>mein</b> Onkel;<b>mein</b> Kind;<b>meine</b> Tante;<b>meine</b> Eltern
+R:du;<b>dein</b> Vater;<b>dein</b> Kind;<b>deine</b> Schwester;<b>deine</b> Kinder
+E:Das ist mein Bruder und das ist meine Schwester.|Bu akam, bu esa opam.|Это мой брат, а это моя сестра.|This is my brother and this is my sister.
+E:Sind das deine Großeltern?|Bular sening buva-buvingmi?|Это твои бабушка и дедушка?|Are those your grandparents?
+E:Wie heißt dein Sohn?|O'g'lingning ismi nima?|Как зовут твоего сына?|What is your son's name?
+#Unlisi o'zgaradigan fe'l: <i>sprechen</i> (e → i)|Глагол с чередованием: <i>sprechen</i> (e → i)|A verb with a vowel change: <i>sprechen</i> (e → i)
+uz:Ba'zi fe'llarda <b>du</b> va <b>er/sie</b> shaxslarida o'zakdagi unli almashadi. <b>sprechen</b> da <b>e → i</b>: du spr<b>i</b>chst, er spr<b>i</b>cht. Qolgan shaxslarda hammasi odatdagidek: ich spreche, wir sprechen, ihr sprecht.<br>Til nomi ko'pincha <b>-isch</b> bilan tugaydi va artiklsiz keladi: Usbek<b>isch</b>, Russ<b>isch</b>, Engl<b>isch</b> (lekin: Deutsch).
+ru:У некоторых глаголов в формах <b>du</b> и <b>er/sie</b> меняется гласная в основе. У <b>sprechen</b>: <b>e → i</b>: du spr<b>i</b>chst, er spr<b>i</b>cht. В остальных формах всё как обычно: ich spreche, wir sprechen, ihr sprecht.<br>Названия языков часто кончаются на <b>-isch</b> и стоят без артикля: Usbek<b>isch</b>, Russ<b>isch</b>, Engl<b>isch</b> (но: Deutsch).
+en:With some verbs the vowel in the stem changes for <b>du</b> and <b>er/sie</b>. In <b>sprechen</b> it is <b>e → i</b>: du spr<b>i</b>chst, er spr<b>i</b>cht. The other forms are regular: ich spreche, wir sprechen, ihr sprecht.<br>Names of languages often end in <b>-isch</b> and take no article: Usbek<b>isch</b>, Russ<b>isch</b>, Engl<b>isch</b> (but: Deutsch).
+T:;sprechen
+R:ich;spreche
+R:du;spr<b>i</b>chst
+R:er / sie;spr<b>i</b>cht
+R:wir;sprechen
+R:ihr;sprecht
+R:sie / Sie;sprechen
+E:Welche Sprachen sprichst du?|Qaysi tillarda gapirasan?|На каких языках ты говоришь?|Which languages do you speak?
+E:Meine Tante spricht sehr gut Russisch.|Xolam ruschani juda yaxshi biladi.|Моя тётя очень хорошо говорит по-русски.|My aunt speaks Russian very well.
+E:Wir sprechen zu Hause Usbekisch.|Biz uyda o'zbekcha gaplashamiz.|Дома мы говорим по-узбекски.|We speak Uzbek at home.
+M:Das ist ___ Mutter. (die Mutter von Jan)::Jans / Jan / Janes / die Jans
+M:___ das dein Opa? – Ja.::Ist / Wer / Sind / Bist
+M:Ist das nicht dein Bruder? – ___, das ist mein Bruder.::Doch / Ja / Nein / Nicht
+M:Hast du keine Schwester? – ___, sie heißt Eva.::Doch / Ja / Nein / Kein
+M:Das ist ___ Tante.::meine / mein / meiner / ich
+M:Ist das ___ Vater?::dein / deine / du / deiner
+M:Das sind ___ Eltern.::meine / mein / meins / ich
+M:Du ___ gut Deutsch.::sprichst / sprechst / spricht / sprechen
+M:Meine Oma ___ Usbekisch und Russisch.::spricht / sprecht / sprichst / spreche
+M:Ihr ___ aber gut Englisch!::sprecht / spricht / sprecht ihr / sprichst
+M:___ du Spanisch? – Nein.::Sprichst / Spricht / Sprechst / Sprechen
+M:Kommt deine Frau aus China? – ___, aus Korea.::Nein / Doch / Ja / Nicht
+M:Wer ist das? – Das ist ___ Tochter.::Annas / Anna / Annes / die Annas
+M:Wie heißen ___ Kinder?::deine / dein / deiner / du
+M:Mein Vater und meine Mutter sind meine ___.::Eltern / Geschwister / Großeltern / Kinder
+M:___ Sie Deutsch? – Ja, ein bisschen.::Sprechen / Spricht / Sprecht / Sprichst
+M:Das ist ___ Sohn. (der Sohn von Eva)::Evas / Eva / Evan / die Evas
+M:Wo wohnt ___ Bruder?::dein / deine / du / deines
+M:Wohnt ihr nicht in München? – ___, wir wohnen in Bonn.::Nein / Doch / Ja / Nicht
+M:___ Sie Frau Weber? – Ja, guten Tag!::Sind / Ist / Seid / Bist
+F:Das ist ___ Bruder. (der Bruder von Lola)::Lolas
+F:Wer ist ___ Vater? (der Vater von Karim)::Karims
+F:Bist du nicht Paul? – ___, ich bin Paul.::Doch
+F:Bist du verheiratet? – ___, ich bin verheiratet.::Ja
+F:Ist das deine Tochter? – ___, das ist meine Enkelin.::Nein
+F:Das ist ___ Onkel. (ich)::mein
+F:Ist das ___ Schwester? (du)::deine
+F:Das sind ___ Großeltern. (ich)::meine
+F:Wie heißt ___ Vater? (du)::dein
+F:Ich ___ drei Sprachen. (sprechen)::spreche
+F:Du ___ sehr gut Deutsch! (sprechen)::sprichst
+F:Er ___ Arabisch und Französisch. (sprechen)::spricht
+F:Ihr ___ zu schnell. (sprechen)::sprecht
+F:___ deine Eltern Englisch? (sprechen)::Sprechen
+F:___ das dein Sohn? (sein)::Ist
+F:Wo wohnen ___ Kinder? (du)::deine
+F:Das ist mein Mann und das ist ___ Tochter. (ich)::meine
+F:Hast du keine Geschwister? – ___, einen Bruder.::Doch
+F:Hier ist ___ Handy. (das Handy von Eva)::Evas
+F:Meine Tante ___ kein Deutsch. (sprechen)::spricht
+
+@4|Definiter Artikel der/das/die · Personalpronomen er/es/sie
+#Aniq artikl: <i>der, das, die</i>|Определённый артикль: <i>der, das, die</i>|The definite article: <i>der, das, die</i>
+uz:Nemis tilida har bir ot uch jinsdan biriga tegishli va artikli shuni ko'rsatadi:<br>• <b>der</b>: erkak jins (der Tisch)<br>• <b>das</b>: o'rta jins (das Bett)<br>• <b>die</b>: ayol jins (die Lampe)<br>Buyumning jinsi mantiqqa bog'liq emas: stol «erkak», chiroq «ayol». Shuning uchun <b>otni doim artikli bilan yodlang</b>: «Tisch» emas, <b>der Tisch</b>.<br><b>der/das/die</b> suhbatdosh qaysi narsa haqida gap ketayotganini bilganda ishlatiladi: aynan shu stol.
+ru:Каждое немецкое существительное относится к одному из трёх родов, и артикль это показывает:<br>• <b>der</b>: мужской род (der Tisch)<br>• <b>das</b>: средний род (das Bett)<br>• <b>die</b>: женский род (die Lampe)<br>Род не всегда совпадает с русским: das Bett (кровать) среднего рода, der Schrank (шкаф) мужского. Поэтому <b>учите слово сразу с артиклем</b>: не «Tisch», а <b>der Tisch</b>.<br><b>der/das/die</b> ставят, когда ясно, о каком предмете речь: именно этот стол.
+en:Every German noun belongs to one of three genders, and the article shows which:<br>• <b>der</b>: masculine (der Tisch)<br>• <b>das</b>: neuter (das Bett)<br>• <b>die</b>: feminine (die Lampe)<br>The gender of a thing is not logical: a table is "masculine", a lamp is "feminine". So <b>always learn a noun with its article</b>: not "Tisch" but <b>der Tisch</b>.<br>Use <b>der/das/die</b> when both speakers know which thing is meant: this particular table.
+T:der;das;die
+R:der Tisch;das Bett;die Lampe
+R:der Stuhl;das Sofa;die Couch
+R:der Schrank;das Bild;die Küche
+R:der Teppich;das Regal;die Uhr
+E:Der Schrank ist sehr groß.|Shkaf juda katta.|Шкаф очень большой.|The wardrobe is very big.
+E:Was kostet das Regal? – Es kostet 89 Euro.|Javon qancha turadi? – 89 yevro.|Сколько стоит полка? – Она стоит 89 евро.|How much is the shelf? – It costs 89 euros.
+E:Die Lampe ist schön, aber zu teuer.|Chiroq chiroyli, lekin juda qimmat.|Лампа красивая, но слишком дорогая.|The lamp is nice but too expensive.
+uz!:Oxiriga qarab artiklni topish mumkin: <b>-ung, -heit, -keit, -in</b> → die (die Wohnung), <b>-chen</b> → das (das Mädchen), ko'p <b>-e</b> bilan tugagan so'zlar → die (die Lampe). Hafta kunlari va oylar → der.
+ru!:Иногда артикль подсказывает окончание: <b>-ung, -heit, -keit, -in</b> → die (die Wohnung), <b>-chen</b> → das (das Mädchen), многие слова на <b>-e</b> → die (die Lampe). Дни недели и месяцы → der.
+en!:The ending can help: <b>-ung, -heit, -keit, -in</b> → die (die Wohnung), <b>-chen</b> → das (das Mädchen), many words in <b>-e</b> → die (die Lampe). Days and months → der.
+#Buyum o'rniga olmosh: <i>er, es, sie</i>|Местоимение вместо предмета: <i>er, es, sie</i>|Pronouns for things: <i>er, es, sie</i>
+uz:Bir otni ikki marta takrorlamaslik uchun olmosh ishlatamiz. Olmosh <b>artiklga mos</b> bo'ladi:<br>• <b>der</b> Tisch → <b>er</b><br>• <b>das</b> Bett → <b>es</b><br>• <b>die</b> Lampe → <b>sie</b><br>Oxirgi harflariga e'tibor bering: de<b>r</b> → e<b>r</b>, da<b>s</b> → e<b>s</b>, d<b>ie</b> → s<b>ie</b>. O'zbekchada hammasi «u», nemischada esa stol haqida gapirsangiz ham <b>er</b> deysiz.
+ru:Чтобы не повторять существительное, используют местоимение. Оно <b>подходит к артиклю</b>:<br>• <b>der</b> Tisch → <b>er</b><br>• <b>das</b> Bett → <b>es</b><br>• <b>die</b> Lampe → <b>sie</b><br>Посмотрите на последние буквы: de<b>r</b> → e<b>r</b>, da<b>s</b> → e<b>s</b>, d<b>ie</b> → s<b>ie</b>. Ориентируйтесь на немецкий род: das Bett (кровать) → es, а не sie.
+en:To avoid repeating a noun, use a pronoun. It <b>matches the article</b>:<br>• <b>der</b> Tisch → <b>er</b><br>• <b>das</b> Bett → <b>es</b><br>• <b>die</b> Lampe → <b>sie</b><br>Look at the last letters: de<b>r</b> → e<b>r</b>, da<b>s</b> → e<b>s</b>, d<b>ie</b> → s<b>ie</b>. English says "it" for all things, but in German a table is <b>er</b>.
+T:Artikel;Pronomen;Beispiel
+R:de<b>r</b> Stuhl;e<b>r</b>;Der Stuhl ist modern. <b>Er</b> kostet 60 Euro.
+R:da<b>s</b> Sofa;e<b>s</b>;Das Sofa ist schön. <b>Es</b> ist aber zu groß.
+R:d<b>ie</b> Uhr;s<b>ie</b>;Die Uhr ist alt. <b>Sie</b> ist sehr teuer.
+E:Wie findest du den Teppich? – Er ist hässlich!|Gilam qanday? – U xunuk!|Как тебе ковёр? – Он ужасный!|What do you think of the carpet? – It's ugly!
+E:Das Bild ist super. Was kostet es?|Rasm zo'r ekan. Qancha turadi?|Картина супер. Сколько она стоит?|The picture is great. How much is it?
+E:Die Lampe ist praktisch und sie ist billig.|Chiroq qulay va arzon.|Лампа практичная и дешёвая.|The lamp is practical and it is cheap.
+uz!:<b>zu teuer</b> = haddan tashqari qimmat (olmayman), <b>sehr teuer</b> = juda qimmat (lekin balki olarman). Farqini unutmang.
+ru!:<b>zu teuer</b> = слишком дорого (не куплю), <b>sehr teuer</b> = очень дорого (но, может, куплю). Не путайте.
+en!:<b>zu teuer</b> = too expensive (I won't buy it), <b>sehr teuer</b> = very expensive (but maybe I will). Don't mix them up.
+M:___ Tisch ist sehr schön.::Der / Das / Die / Dem
+M:___ Bett kostet 300 Euro.::Das / Der / Die / Den
+M:___ Lampe ist modern.::Die / Der / Das / Den
+M:Was kostet ___ Stuhl?::der / das / die / er
+M:Was kostet ___ Bild?::das / der / die / es
+M:Der Schrank ist groß. ___ ist aber teuer.::Er / Es / Sie / Der
+M:Das Sofa ist schön. ___ kostet 450 Euro.::Es / Er / Sie / Das
+M:Die Uhr ist alt. ___ ist nicht schön.::Sie / Er / Es / Die
+M:Wo ist der Teppich? – ___ ist hier.::Er / Sie / Es / Das
+M:Ich finde das Regal praktisch. ___ ist auch nicht teuer.::Es / Er / Sie / Den
+M:Der Sessel ___ 199 Euro.::kostet / kosten / kostest / koste
+M:Die Stühle ___ 240 Euro.::kosten / kostet / koste / kostest
+M:Welches Wort hat den Artikel „die“? ___::Lampe / Tisch / Bett / Stuhl
+M:Welches Wort hat den Artikel „das“? ___::Sofa / Schrank / Couch / Teppich
+M:Welches Wort hat den Artikel „der“? ___::Sessel / Bett / Uhr / Bild
+M:Kaufen wir die Couch? – Nein, sie ist ___ teuer.::zu / viel / gut / mehr
+M:___ Wohnung ist klein.::Die / Der / Das / Es
+M:Das Mädchen heißt Eva. ___ ist drei Jahre alt.::Es / Er / Das / Den
+M:Wie viel kostet die Lampe? – ___ kostet 35 Euro.::Sie / Er / Es / Ihr
+M:___ Küche und das Bad sind modern.::Die / Das / Der / Den
+F:___ Stuhl ist bequem. (d-)::Der
+F:___ Sofa ist zu groß. (d-)::Das
+F:___ Couch ist sehr teuer. (d-)::Die
+F:Wo ist ___ Schrank? (d-)::der
+F:Was kostet ___ Lampe? (d-)::die
+F:Ist ___ Bett neu? (d-)::das
+F:Der Tisch ist alt, aber ___ ist schön.::er
+F:Das Bild ist schön und ___ ist billig.::es
+F:Die Uhr ist modern, aber ___ ist zu teuer.::sie
+F:Der Teppich ist hässlich. ___ ist auch zu klein.::Er
+F:Das Regal ist praktisch. ___ kostet nur 40 Euro.::Es
+F:Die Küche ist neu. ___ ist sehr groß.::Sie
+F:Was ___ der Sessel? (kosten)::kostet
+F:Was ___ die Bilder? (kosten)::kosten
+F:Wie findest du die Lampe? – ___ ist super!::Sie
+F:Der Stuhl kostet 500 Euro? Das ist ___ teuer!::zu
+F:___ Zeitung ist von heute. (d-)::Die
+F:___ Montag ist mein Lieblingstag. (d-)::Der
+F:Wo ist das Handy? – ___ ist im Schrank.::Es
+F:Wo ist der Schlüssel? – ___ ist hier.::Er
+
+@5|Indefiniter Artikel ein/eine · Negativartikel kein/keine · sehen · aus Holz
+#Noaniq artikl: <i>ein, ein, eine</i>|Неопределённый артикль: <i>ein, ein, eine</i>|The indefinite article: <i>ein, ein, eine</i>
+uz:Biror narsani <b>birinchi marta</b> tilga olsangiz yoki «qandaydir bitta» demoqchi bo'lsangiz, noaniq artikl ishlatiladi:<br>• der Tisch → <b>ein</b> Tisch<br>• das Buch → <b>ein</b> Buch<br>• die Uhr → <b>eine</b> Uhr<br>Ko'plikda noaniq artikl <b>yo'q</b>: <i>Das sind Bücher.</i><br>Keyin shu narsa haqida yana gapirsangiz, u endi tanish, shuning uchun <b>der/das/die</b> keladi: <i>Das ist <b>ein</b> Tisch. <b>Der</b> Tisch ist aus Holz.</i>
+ru:Когда предмет упоминается <b>впервые</b> или имеется в виду «какой-то один», ставят неопределённый артикль:<br>• der Tisch → <b>ein</b> Tisch<br>• das Buch → <b>ein</b> Buch<br>• die Uhr → <b>eine</b> Uhr<br>Во множественном числе такого артикля <b>нет</b>: <i>Das sind Bücher.</i><br>Если говорите об этом предмете дальше, он уже известен, и появляется <b>der/das/die</b>: <i>Das ist <b>ein</b> Tisch. <b>Der</b> Tisch ist aus Holz.</i>
+en:When you mention something <b>for the first time</b> or mean "some, any one", use the indefinite article:<br>• der Tisch → <b>ein</b> Tisch<br>• das Buch → <b>ein</b> Buch<br>• die Uhr → <b>eine</b> Uhr<br>There is <b>no</b> indefinite article in the plural: <i>Das sind Bücher.</i><br>If you go on talking about it, it is already known, so you use <b>der/das/die</b>: <i>Das ist <b>ein</b> Tisch. <b>Der</b> Tisch ist aus Holz.</i>
+T:;der;das;die;Plural
+R:+;<b>ein</b> Tisch;<b>ein</b> Buch;<b>eine</b> Uhr;– Bücher
+R:–;<b>kein</b> Tisch;<b>kein</b> Buch;<b>keine</b> Uhr;<b>keine</b> Bücher
+E:Was ist das? – Das ist ein Schlüssel.|Bu nima? – Bu kalit.|Что это? – Это ключ.|What is that? – That is a key.
+E:Das ist eine Tasche. Die Tasche ist braun.|Bu sumka. Sumka jigarrang.|Это сумка. Сумка коричневая.|This is a bag. The bag is brown.
+E:Das sind Bleistifte.|Bular qalamlar.|Это карандаши.|These are pencils.
+#Inkor artikli: <i>kein, kein, keine</i>|Отрицательный артикль: <i>kein, kein, keine</i>|The negative article: <i>kein, kein, keine</i>
+uz:Otni inkor qilish uchun <b>nicht ein</b> demaymiz, <b>kein</b> deymiz. U aynan <b>ein</b> kabi o'zgaradi, boshiga <b>k</b> qo'shiladi xolos: ein → <b>k</b>ein, eine → <b>k</b>eine. Farqi: ko'plikda ham bor: <b>keine</b> Bücher.<br><b>kein yoki nicht?</b><br>• artiklsiz yoki <b>ein</b> li ot oldidan → <b>kein</b>: <i>Das ist kein Tisch.</i><br>• fe'l, sifat, joy oldidan → <b>nicht</b>: <i>Der Tisch ist nicht neu.</i>
+ru:Чтобы отрицать существительное, говорят не «nicht ein», а <b>kein</b>. Оно меняется точно так же, как <b>ein</b>, просто впереди стоит <b>k</b>: ein → <b>k</b>ein, eine → <b>k</b>eine. Отличие: оно есть и во множественном числе: <b>keine</b> Bücher.<br><b>kein или nicht?</b><br>• перед существительным без артикля или с <b>ein</b> → <b>kein</b>: <i>Das ist kein Tisch.</i><br>• с глаголом, прилагательным, местом → <b>nicht</b>: <i>Der Tisch ist nicht neu.</i>
+en:To negate a noun, Germans don't say "nicht ein" but <b>kein</b>. It changes exactly like <b>ein</b>, just with a <b>k</b> in front: ein → <b>k</b>ein, eine → <b>k</b>eine. One difference: it also exists in the plural: <b>keine</b> Bücher.<br><b>kein or nicht?</b><br>• before a noun with <b>ein</b> or no article → <b>kein</b>: <i>Das ist kein Tisch.</i><br>• with a verb, adjective or place → <b>nicht</b>: <i>Der Tisch ist nicht neu.</i>
+E:Ist das ein Bleistift? – Nein, das ist kein Bleistift, das ist ein Kugelschreiber.|Bu qalammi? – Yo'q, bu qalam emas, ruchka.|Это карандаш? – Нет, это не карандаш, а ручка.|Is that a pencil? – No, that's not a pencil, it's a pen.
+E:Das ist keine Uhr, das ist ein Armband.|Bu soat emas, bilaguzuk.|Это не часы, а браслет.|That's not a watch, it's a bracelet.
+E:Das sind keine Stühle, das sind Sessel.|Bular stul emas, kreslo.|Это не стулья, а кресла.|Those aren't chairs, they're armchairs.
+uz!:<b>Ich habe keine Zeit / keine Kinder / kein Geld</b> kabi iboralarda ham doim <b>kein</b>.
+ru!:В выражениях типа <b>Ich habe keine Zeit / keine Kinder / kein Geld</b> тоже всегда <b>kein</b>.
+en!:Phrases like <b>Ich habe keine Zeit / keine Kinder / kein Geld</b> always take <b>kein</b> too.
+#Nimadan yasalgan? <i>aus</i> + material va <i>sehen</i> fe'li|Из чего? <i>aus</i> + материал и глагол <i>sehen</i>|What is it made of? <i>aus</i> + material and the verb <i>sehen</i>
+uz:Materialni aytish uchun yana o'sha <b>aus</b> kerak, artiklsiz: <i>aus Holz</i> (yog'ochdan), <i>aus Glas</i> (shishadan), <i>aus Metall, aus Plastik, aus Papier, aus Stoff</i>.<br><b>sehen</b> (ko'rmoq) fe'lida unli o'zgaradi: <b>e → ie</b>, faqat <b>du</b> va <b>er/es/sie</b> da: du s<b>ie</b>hst, er s<b>ie</b>ht. Bu <b>sprechen</b> (e → i) ga o'xshaydi, lekin bu yerda cho'ziq <b>ie</b>.
+ru:Чтобы назвать материал, нужен тот же предлог <b>aus</b>, без артикля: <i>aus Holz</i> (из дерева), <i>aus Glas</i> (из стекла), <i>aus Metall, aus Plastik, aus Papier, aus Stoff</i>.<br>У глагола <b>sehen</b> (видеть) меняется гласная: <b>e → ie</b>, только в формах <b>du</b> и <b>er/es/sie</b>: du s<b>ie</b>hst, er s<b>ie</b>ht. Это похоже на <b>sprechen</b> (e → i), но здесь долгое <b>ie</b>.
+en:To name a material, use <b>aus</b> again, without an article: <i>aus Holz</i> (made of wood), <i>aus Glas</i> (glass), <i>aus Metall, aus Plastik, aus Papier, aus Stoff</i>.<br>The verb <b>sehen</b> (to see) changes its vowel: <b>e → ie</b>, only for <b>du</b> and <b>er/es/sie</b>: du s<b>ie</b>hst, er s<b>ie</b>ht. It is like <b>sprechen</b> (e → i), but here with a long <b>ie</b>.
+T:;sehen
+R:ich;sehe
+R:du;s<b>ie</b>hst
+R:er / es / sie;s<b>ie</b>ht
+R:wir;sehen
+R:ihr;seht
+R:sie / Sie;sehen
+E:Der Stuhl ist aus Holz und Metall.|Stul yog'och va metalldan.|Стул из дерева и металла.|The chair is made of wood and metal.
+E:Siehst du das Buch? – Ja, es ist dort.|Kitobni ko'ryapsanmi? – Ha, u yerda.|Ты видишь книгу? – Да, она там.|Do you see the book? – Yes, it's there.
+E:Meine Oma sieht nicht gut. Sie braucht eine Brille.|Buvim yaxshi ko'rmaydi. Unga ko'zoynak kerak.|Моя бабушка плохо видит. Ей нужны очки.|My grandma doesn't see well. She needs glasses.
+M:Das ist ___ Tisch.::ein / eine / einen / die
+M:Das ist ___ Lampe.::eine / ein / der / einer
+M:Das ist ___ Buch.::ein / eine / der / die
+M:Das ist ___ Uhr, das ist ein Handy.::keine / kein / nicht / nein
+M:Ist das ein Kugelschreiber? – Nein, das ist ___ Kugelschreiber.::kein / keine / nicht / keinen
+M:Das sind ___ Brillen, das sind Ketten.::keine / kein / nicht / eine
+M:Der Stuhl ist ___ schön.::nicht / kein / keine / nein
+M:Das ist ein Schlüssel. ___ Schlüssel ist neu.::Der / Ein / Das / Eine
+M:Die Tasche ist aus ___.::Stoff / dem Stoff / ein Stoff / der Stoff
+M:Die Flasche ist ___ Glas.::aus / von / bei / als
+M:___ du das Bild? – Ja, es ist schön.::Siehst / Sehst / Sieht / Sehen
+M:Er ___ nicht gut.::sieht / seht / sehe / siehst
+M:Ihr ___ das Haus dort, oder?::seht / sieht / sehen / siehst
+M:Was ist das? – Das ist ___ Feuerzeug.::ein / eine / die / einer
+M:Das sind ___.::Bücher / ein Bücher / eine Bücher / das Bücher
+M:Ich habe leider ___ Zeit.::keine / kein / nicht / nein
+M:Das ist ___ Kette, das ist ein Armband.::keine / kein / nicht / nichts
+M:Das ist eine Brille. ___ Brille ist aus Plastik.::Die / Eine / Das / Der
+M:Ist das Papier? – Nein, das ist ___ Papier, das ist Stoff.::kein / keine / nichts / nein
+M:Das Auto ist ___ neu, es ist alt.::nicht / kein / keine / nein
+F:Das ist ___ Schlüssel. (ein-)::ein
+F:Das ist ___ Tasche. (ein-)::eine
+F:Das ist ___ Handy. (ein-)::ein
+F:Das ist ___ Bleistift, das ist ein Kugelschreiber.::kein
+F:Das ist ___ Brille, das ist eine Kette.::keine
+F:Das sind ___ Stühle, das sind Tische.::keine
+F:Das ist ein Buch. ___ Buch ist von Goethe.::Das
+F:Das ist eine Lampe. ___ Lampe ist aus Glas.::Die
+F:Der Tisch ist ___ Holz.::aus
+F:Die Tasche ist ___ schön, sie ist hässlich.::nicht
+F:___ du die Uhr dort? (sehen)::Siehst
+F:Mein Opa ___ sehr gut. (sehen)::sieht
+F:Wir ___ einen Film. (sehen)::sehen
+F:___ ihr das Hotel? (sehen)::Seht
+F:Wie heißt das auf Deutsch? – Das ist ___ Regenschirm. (ein-)::ein
+F:Ist das Metall? – Nein, das ist ___ Metall, das ist Plastik.::kein
+F:Die Fenster sind ___ Glas.::aus
+F:Er hat ___ Kinder. (kein-)::keine
+F:Das ist ein Computer. ___ Computer ist kaputt.::Der
+F:Ich ___ nichts! Wo ist das Licht? (sehen)::sehe
+
+@6|Singular – Plural · Akkusativ
+#Ko'plik shakllari|Множественное число|Plural forms
+uz:Ko'plikda artikl hamma uchun bitta: <b>die</b>. Lekin otning o'zi besh xil yo'l bilan o'zgaradi:<br>• <b>-(e)n</b>: die Rechnung → die Rechnung<b>en</b><br>• <b>-s</b>: das Handy → die Handy<b>s</b> (ko'proq xorijiy so'zlar)<br>• <b>-e / ¨-e</b>: der Stift → die Stift<b>e</b>, der Stuhl → die St<b>ü</b>hl<b>e</b><br>• <b>-er / ¨-er</b>: das Bild → die Bild<b>er</b>, das Buch → die B<b>ü</b>ch<b>er</b><br>• <b>o'zgarmaydi</b>: der Drucker → die Drucker<br>Qaysi so'z qaysi yo'l bilan o'zgarishini oldindan bilish qiyin. Shuning uchun so'zni uch qism qilib yodlang: <b>der Stuhl, die Stühle</b>.
+ru:Во множественном числе артикль для всех один: <b>die</b>. А само слово меняется пятью способами:<br>• <b>-(e)n</b>: die Rechnung → die Rechnung<b>en</b><br>• <b>-s</b>: das Handy → die Handy<b>s</b> (чаще иностранные слова)<br>• <b>-e / ¨-e</b>: der Stift → die Stift<b>e</b>, der Stuhl → die St<b>ü</b>hl<b>e</b><br>• <b>-er / ¨-er</b>: das Bild → die Bild<b>er</b>, das Buch → die B<b>ü</b>ch<b>er</b><br>• <b>без изменений</b>: der Drucker → die Drucker<br>Заранее угадать трудно, поэтому учите слово сразу с множественным числом: <b>der Stuhl, die Stühle</b>.
+en:In the plural there is only one article: <b>die</b>. The noun itself changes in one of five ways:<br>• <b>-(e)n</b>: die Rechnung → die Rechnung<b>en</b><br>• <b>-s</b>: das Handy → die Handy<b>s</b> (mostly foreign words)<br>• <b>-e / ¨-e</b>: der Stift → die Stift<b>e</b>, der Stuhl → die St<b>ü</b>hl<b>e</b><br>• <b>-er / ¨-er</b>: das Bild → die Bild<b>er</b>, das Buch → die B<b>ü</b>ch<b>er</b><br>• <b>no change</b>: der Drucker → die Drucker<br>It is hard to guess, so learn each noun together with its plural: <b>der Stuhl, die Stühle</b>.
+T:;Singular;Plural
+R:-(e)n;die Lampe;die Lampe<b>n</b>
+R:-s;der Laptop;die Laptop<b>s</b>
+R:-e / ¨-e;der Termin, die Maus;die Termin<b>e</b>, die M<b>ä</b>us<b>e</b>
+R:-er / ¨-er;das Bild, das Passwort;die Bild<b>er</b>, die Passw<b>ö</b>rt<b>er</b>
+R:- / ¨;der Kalender;die Kalender
+E:Hier sind zwei Stifte und drei Bücher.|Bu yerda ikkita ruchka va uchta kitob bor.|Здесь две ручки и три книги.|Here are two pens and three books.
+E:Wo sind die Rechnungen?|Hisob-fakturalar qayerda?|Где счета?|Where are the invoices?
+E:Wir haben heute zwei Termine.|Bugun ikkita uchrashuvimiz bor.|У нас сегодня две встречи.|We have two appointments today.
+uz!:<b>-ung, -heit, -keit</b> bilan tugagan so'zlar ko'plikda doim <b>-en</b> oladi: die Wohnung → die Wohnung<b>en</b>. <b>-in</b> bo'lsa <b>-nen</b>: die Lehrerin → die Lehrerin<b>nen</b>.
+ru!:Слова на <b>-ung, -heit, -keit</b> всегда получают <b>-en</b>: die Wohnung → die Wohnung<b>en</b>. Слова на <b>-in</b> получают <b>-nen</b>: die Lehrerin → die Lehrerin<b>nen</b>.
+en!:Nouns in <b>-ung, -heit, -keit</b> always take <b>-en</b>: die Wohnung → die Wohnung<b>en</b>. Nouns in <b>-in</b> take <b>-nen</b>: die Lehrerin → die Lehrerin<b>nen</b>.
+#Tushum kelishigi (Akkusativ): <i>den, einen, keinen</i>|Винительный падеж (Akkusativ): <i>den, einen, keinen</i>|The accusative case: <i>den, einen, keinen</i>
+uz:Harakat yo'naltirilgan narsa (kimni? nimani?) <b>Akkusativ</b> da turadi. O'zbekchadagi <b>-ni</b> ga o'xshaydi: <i>Men kalit<b>ni</b> qidiryapman</i> = <i>Ich suche <b>den</b> Schlüssel.</i><br>Yaxshi xabar: faqat <b>erkak jins</b> o'zgaradi:<br>• der → <b>den</b>, ein → <b>einen</b>, kein → <b>keinen</b><br>das, die va ko'plik o'zgarmaydi.<br>Akkusativ talab qiladigan fe'llar: <b>haben, brauchen, suchen, sehen, kaufen, finden</b>. <b>sein</b> dan keyin esa doim Nominativ: <i>Das ist ein Kalender.</i>
+ru:Предмет, на который направлено действие (кого? что?), стоит в <b>Akkusativ</b>: <i>Ich suche <b>den</b> Schlüssel.</i> (Я ищу ключ.)<br>Хорошая новость: меняется только <b>мужской род</b>:<br>• der → <b>den</b>, ein → <b>einen</b>, kein → <b>keinen</b><br>das, die и множественное число не меняются.<br>Глаголы с Akkusativ: <b>haben, brauchen, suchen, sehen, kaufen, finden</b>. А после <b>sein</b> всегда Nominativ: <i>Das ist ein Kalender.</i>
+en:The thing the action is directed at (whom? what?) is in the <b>accusative</b>: <i>Ich suche <b>den</b> Schlüssel.</i> (I'm looking for the key.)<br>Good news: only the <b>masculine</b> changes:<br>• der → <b>den</b>, ein → <b>einen</b>, kein → <b>keinen</b><br>das, die and the plural stay the same.<br>Verbs that take the accusative: <b>haben, brauchen, suchen, sehen, kaufen, finden</b>. After <b>sein</b> you always use the nominative: <i>Das ist ein Kalender.</i>
+T:;Nominativ: Das ist …;Akkusativ: Ich habe …
+R:der;der / ein / kein Stift;<b>den / einen / keinen</b> Stift
+R:das;das / ein / kein Tablet;das / ein / kein Tablet
+R:die;die / eine / keine Maus;die / eine / keine Maus
+R:Plural;die / – / keine Stifte;die / – / keine Stifte
+E:Ich brauche einen Drucker.|Menga printer kerak.|Мне нужен принтер.|I need a printer.
+E:Hast du den Laptop? – Nein, ich habe keinen Laptop.|Noutbuk sendami? – Yo'q, menda noutbuk yo'q.|Ноутбук у тебя? – Нет, у меня нет ноутбука.|Do you have the laptop? – No, I don't have a laptop.
+E:Wir suchen das Passwort und die Rechnung.|Biz parol va hisob-fakturani qidiryapmiz.|Мы ищем пароль и счёт.|We are looking for the password and the invoice.
+uz!:Tezkor tekshiruv: gapda <b>-ni</b> qo'yish mumkin bo'lsa va ot <b>der</b> li bo'lsa → <b>-en</b> qo'shing: d<b>en</b>, ein<b>en</b>, kein<b>en</b>.
+ru!:Быстрая проверка: вопрос «кого? что?» + слово с <b>der</b> → добавьте <b>-en</b>: d<b>en</b>, ein<b>en</b>, kein<b>en</b>.
+en!:Quick check: is it the object, and is it a <b>der</b> word? Then add <b>-en</b>: d<b>en</b>, ein<b>en</b>, kein<b>en</b>.
+M:Ich habe ___ Termin.::einen / ein / eine / der
+M:Wir brauchen ___ Drucker.::einen / ein / eine / einer
+M:Er sucht ___ Handy.::das / den / der / dem
+M:Sie hat ___ Laptop. (–)::keinen / kein / keine / nicht
+M:Ich sehe ___ Schlüssel nicht.::den / der / das / dem
+M:Das ist ___ Kalender.::ein / einen / eine / keinen
+M:Hast du ___ Zeit?::keine / kein / keinen / nicht
+M:ein Buch – zwei ___::Bücher / Buche / Büche / Buchs
+M:ein Stuhl – vier ___::Stühle / Stuhle / Stühler / Stuhls
+M:eine Lampe – drei ___::Lampen / Lampes / Lämpe / Lamper
+M:ein Handy – fünf ___::Handys / Handyen / Handye / Händy
+M:ein Drucker – zwei ___::Drucker / Druckers / Drücker / Druckern
+M:eine Maus – viele ___::Mäuse / Mausen / Mause / Mäuser
+M:ein Bild – sechs ___::Bilder / Bilde / Bilds / Bilden
+M:___ Rechnungen sind hier.::Die / Der / Das / Den
+M:Wo sind ___ Stifte?::die / der / den / das
+M:Ich brauche ___ Maus und einen Bildschirm.::eine / einen / ein / der
+M:Kaufst du ___ Tisch? – Ja, er ist schön.::den / der / das / dem
+M:Wir suchen ___ Passwort.::das / den / der / dem
+M:Frau Aliyeva hat heute ___ Termine.::keine / keinen / kein / nicht
+F:Ich brauche ___ Stift. (ein-)::einen
+F:Er hat ___ Computer. (kein-)::keinen
+F:Suchst du ___ Schlüssel? (d-, Singular)::den
+F:Wir haben ___ Tablet. (ein-)::ein
+F:Sie sieht ___ Rechnung nicht. (d-)::die
+F:Haben Sie ___ Kalender? (ein-)::einen
+F:Ich habe ___ Drucker. (kein-, Singular)::keinen
+F:Brauchst du ___ Lampe? (d-)::die
+F:Er kauft ___ Schrank. (d-)::den
+F:Das ist ___ Kugelschreiber. (ein-)::ein
+F:das Buch – die ___::Bücher
+F:der Termin – die ___::Termine
+F:die Uhr – die ___::Uhren
+F:das Bild – die ___::Bilder
+F:der Laptop – die ___::Laptops
+F:der Stuhl – die ___::Stühle
+F:die Wohnung – die ___::Wohnungen
+F:Ich habe ___ Kinder. (kein-)::keine
+F:Wo sind ___ Handys? (d-)::die
+F:Hast du ___ Moment Zeit? (ein-)::einen

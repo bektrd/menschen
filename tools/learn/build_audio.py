@@ -1,7 +1,7 @@
 # «0 dan o'rganish» audiolari: audio/l/<id>.mp3
 # Har bo'lak uchun bir necha Piper varianti (thorsten / kerstin, turli tezlik) yasaladi va Whisper eng to'g'ri tanigani olinadi
 # (tools/build_w.py usuli). Dialogda (" – ") 2-qism boshqa ovozda.
-# id: p<u>-<n> ibora · g<u>-<k>-<j> grammatika misoli · a<k> harf nomi · ae<k> harf misoli · s<k> tovush misoli · q<k> «Eshiting va toping»
+# id: p<u>-<n> ibora · g<u>-<k>-<j> grammatika misoli (Menschen, dars 1–24) · mg<u>-<k>-<j> Momente grammatikasi misoli · a<k> harf nomi · ae<k> harf misoli · s<k> tovush misoli · q<k> «Eshiting va toping»
 import json, subprocess, os, sys, io, wave, re, difflib
 import numpy as np
 from piper import PiperVoice
@@ -9,8 +9,8 @@ from piper.config import SynthesisConfig
 from faster_whisper import WhisperModel
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'audio', 'l'); os.makedirs(OUT, exist_ok=True)
-data = json.loads(subprocess.run(['node', '-e', """global.window=global; require('./learn.js'); require('./grammar.js');
- const G=window.GRAMMAR['a1.1'].map(l=>({u:l.u, ex:l.points.map(p=>(p.ex||[]).map(e=>e[0]))}));
+data = json.loads(subprocess.run(['node', '-e', """global.window=global; require('./learn.js'); require('./grammar.js'); require('./grammar-m.js');
+ const G=[['a1.1','g'],['a1.2','g'],['m1.1','mg'],['m1.2','mg']].flatMap(([b,x])=>window.GRAMMAR[b].map(l=>({u:x+l.u, ex:l.points.map(p=>(p.ex||[]).map(e=>e[0]))})));
  console.log(JSON.stringify({L:window.LEARN, G}))"""], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
 L, G = data['L'], data['G']
 items = []
@@ -18,14 +18,14 @@ for u, xs in L['phrases'].items():
     for n, x in enumerate(xs): items.append((f'p{u}-{n}', x.split('|')[0]))
 for l in G:
     for k, ex in enumerate(l['ex']):
-        for j, e in enumerate(ex): items.append((f"g{l['u']}-{k}-{j}", e))
+        for j, e in enumerate(ex): items.append((f"{l['u']}-{k}-{j}", e))
 for k, x in enumerate(L['alpha']): items += [(f'a{k}', x[1]), (f'ae{k}', x[2])]
 for k, x in enumerate(L['sounds']): items.append((f's{k}', x[1]))
 for k, x in enumerate(L['quiz']): items.append((f'q{k}', x[0]))
 only = [a for a in sys.argv[1:] if not a.startswith('-')]
 if only: items = [x for x in items if any(x[0] == o or (o.endswith('*') and x[0].startswith(o[:-1])) for o in only)]
 TH = PiperVoice.load('/home/claude/voices/de_DE-thorsten-high.onnx'); KE = PiperVoice.load('/home/claude/voices/de_DE-kerstin-medium.onnx')
-ASR = WhisperModel('small', device='cpu', compute_type='int8', download_root='/home/claude/voices/whisper')
+ASR = WhisperModel('/home/claude/voices/whisper-small', device='cpu', compute_type='int8')   # huggingface.co/Systran/faster-whisper-small
 def syn(v, t, ns, ls):
     buf = io.BytesIO()
     with wave.open(buf, 'wb') as f: v.synthesize_wav(t, f, syn_config=SynthesisConfig(length_scale=ls, noise_scale=ns))

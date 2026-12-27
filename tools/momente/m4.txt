@@ -1,0 +1,506 @@
+@19|Imperativ (du / ihr) · Personalpronomen im Akkusativ
+#Do'stga aytamiz: Imperativ (du)|Говорим другу: Imperativ (du)|Talking to a friend: the imperative (du)
+uz:Bitta do'st, bola yoki qarindoshga nimadir qil demoqchi bo'lsangiz, <b>du</b> shaklidan yasang: <b>du</b> ni ham, <b>-st</b> ni ham olib tashlang:<br>• du komm<s>st</s> → <b>Komm!</b><br>• du mach<s>st</s> → <b>Mach!</b><br>• du bring<s>st</s> … mit → <b>Bring</b> … <b>mit!</b><br>Unli o'zgaradigan fe'llar:<br>• <b>e → i / ie</b> saqlanadi: du n<b>imm</b>st → <b>Nimm!</b>, du l<b>ie</b>st → <b>Lies!</b>, du vergisst → <b>Vergiss!</b><br>• <b>a → ä</b> esa yo'qoladi: du w<b>ä</b>schst → <b>Wasch!</b>, du f<b>ä</b>hrst → <b>Fahr!</b><br>O'zagi <b>-t, -d</b> bilan tugasa, <b>-e</b> qo'shiladi: <b>Warte! Arbeite!</b><br>Ikki istisno: <b>Sei!</b> (sein) va <b>Hab!</b> (haben).
+ru:Если вы просите друга, ребёнка или родственника, берите форму <b>du</b> и убирайте и <b>du</b>, и <b>-st</b>:<br>• du komm<s>st</s> → <b>Komm!</b><br>• du mach<s>st</s> → <b>Mach!</b><br>• du bring<s>st</s> … mit → <b>Bring</b> … <b>mit!</b><br>Глаголы с чередованием:<br>• <b>e → i / ie</b> сохраняется: du n<b>imm</b>st → <b>Nimm!</b>, du l<b>ie</b>st → <b>Lies!</b>, du vergisst → <b>Vergiss!</b><br>• <b>a → ä</b> исчезает: du w<b>ä</b>schst → <b>Wasch!</b>, du f<b>ä</b>hrst → <b>Fahr!</b><br>Если основа на <b>-t, -d</b>, добавляется <b>-e</b>: <b>Warte! Arbeite!</b><br>Два исключения: <b>Sei!</b> (sein) и <b>Hab!</b> (haben).
+en:To tell a friend, a child or a relative to do something, take the <b>du</b> form and drop both <b>du</b> and <b>-st</b>:<br>• du komm<s>st</s> → <b>Komm!</b><br>• du mach<s>st</s> → <b>Mach!</b><br>• du bring<s>st</s> … mit → <b>Bring</b> … <b>mit!</b><br>Verbs with a vowel change:<br>• <b>e → i / ie</b> stays: du n<b>imm</b>st → <b>Nimm!</b>, du l<b>ie</b>st → <b>Lies!</b>, du vergisst → <b>Vergiss!</b><br>• <b>a → ä</b> disappears: du w<b>ä</b>schst → <b>Wasch!</b>, du f<b>ä</b>hrst → <b>Fahr!</b><br>If the stem ends in <b>-t</b> or <b>-d</b>, add <b>-e</b>: <b>Warte! Arbeite!</b><br>Two exceptions: <b>Sei!</b> (sein) and <b>Hab!</b> (haben).
+T:du …;Imperativ
+R:du kommst;<b>Komm</b> bitte!
+R:du räumst auf;<b>Räum</b> dein Zimmer <b>auf</b>!
+R:du nimmst;<b>Nimm</b> den Müll mit!
+R:du schläfst;<b>Schlaf</b> gut!
+R:du bist;<b>Sei</b> nicht so laut!
+R:du hast;<b>Hab</b> keine Angst!
+E:Räum bitte dein Zimmer auf!|Iltimos, xonangni yig'ishtir!|Убери, пожалуйста, свою комнату!|Please tidy your room!
+E:Vergiss den Schlüssel nicht!|Kalitni unutma!|Не забудь ключ!|Don't forget the key!
+E:Sei doch nicht so sauer!|Bunchalik jahl qilma!|Ну не злись так!|Don't be so angry!
+uz!:<b>mal</b> va <b>doch</b> so'zlari buyruqni yumshatadi: <b>Komm mal her! Hilf mir doch!</b> Ularsiz buyruq juda qattiq eshitilishi mumkin.
+ru!:Слова <b>mal</b> и <b>doch</b> смягчают просьбу: <b>Komm mal her! Hilf mir doch!</b> Без них приказ может звучать резко.
+en!:The little words <b>mal</b> and <b>doch</b> soften a request: <b>Komm mal her! Hilf mir doch!</b> Without them it can sound harsh.
+#Bir necha kishiga: Imperativ (ihr)|Нескольким друзьям: Imperativ (ihr)|To several friends: the imperative (ihr)
+uz:Bir necha do'st yoki bolaga gapirsangiz, eng oson yo'l: <b>ihr</b> shaklini oling va <b>ihr</b> ni olib tashlang. Boshqa hech narsa o'zgarmaydi:<br>• <s>ihr</s> macht → <b>Macht</b> das Licht aus!<br>• <s>ihr</s> kommt → <b>Kommt</b> bitte!<br>• <s>ihr</s> seid → <b>Seid</b> leise!<br>Endi uchala shaklni bilasiz: <b>Komm!</b> (sen) – <b>Kommt!</b> (sizlar) – <b>Kommen Sie!</b> (Siz).
+ru:Если вы обращаетесь к нескольким друзьям или детям, всё ещё проще: возьмите форму <b>ihr</b> и уберите <b>ihr</b>. Больше ничего не меняется:<br>• <s>ihr</s> macht → <b>Macht</b> das Licht aus!<br>• <s>ihr</s> kommt → <b>Kommt</b> bitte!<br>• <s>ihr</s> seid → <b>Seid</b> leise!<br>Теперь вы знаете все три формы: <b>Komm!</b> (ты) – <b>Kommt!</b> (вы, друзья) – <b>Kommen Sie!</b> (Вы).
+en:When you talk to several friends or children it is even easier: take the <b>ihr</b> form and drop <b>ihr</b>. Nothing else changes:<br>• <s>ihr</s> macht → <b>Macht</b> das Licht aus!<br>• <s>ihr</s> kommt → <b>Kommt</b> bitte!<br>• <s>ihr</s> seid → <b>Seid</b> leise!<br>Now you know all three forms: <b>Komm!</b> (one friend) – <b>Kommt!</b> (several friends) – <b>Kommen Sie!</b> (formal).
+T:Infinitiv;du;ihr;Sie
+R:machen;Mach!;Macht!;Machen Sie!
+R:helfen;H<b>i</b>lf!;Helft!;Helfen Sie!
+R:warten;Wart<b>e</b>!;Wartet!;Warten Sie!
+R:aufstehen;Steh auf!;Steht auf!;Stehen Sie auf!
+R:sein;<b>Sei</b>!;<b>Seid</b>!;<b>Seien Sie</b>!
+E:Kinder, macht bitte die Tür zu!|Bolalar, eshikni yopinglar!|Дети, закройте, пожалуйста, дверь!|Children, please close the door!
+E:Helft mir bitte in der Küche!|Oshxonada menga yordam beringlar!|Помогите мне, пожалуйста, на кухне!|Help me in the kitchen, please!
+E:Seid bitte pünktlich!|Iltimos, o'z vaqtida kelinglar!|Будьте, пожалуйста, вовремя!|Please be on time!
+#Kimni? Kishilik olmoshlari tushumda: <i>mich, dich, ihn …</i>|Кого? Местоимения в Akkusativ: <i>mich, dich, ihn …</i>|Whom? Pronouns in the accusative: <i>mich, dich, ihn …</i>
+uz:O'zbekchadagi <b>-ni</b>: meni, seni, uni. Ko'p fe'llar shu shaklni talab qiladi: <b>sehen, verstehen, kennen, anrufen, abholen, besuchen, lieben, fragen</b>.<br>Yaxshi xabar: <b>es, sie (u), sie (ular), Sie</b> o'zgarmaydi. Yodlash kerak bo'lganlari: <b>mich, dich, ihn, uns, euch</b>.<br><b>ihn</b> buyumlar uchun ham ishlaydi: <i>Wo ist der Müll? – Ich bringe <b>ihn</b> raus.</i> (U <b>der</b> Müll, shuning uchun <b>ihn</b>.)
+ru:Вопрос <b>кого? что?</b>: меня, тебя, его. Эту форму требуют многие глаголы: <b>sehen, verstehen, kennen, anrufen, abholen, besuchen, lieben, fragen</b>.<br>Хорошая новость: <b>es, sie (она), sie (они), Sie</b> не меняются. Выучить нужно <b>mich, dich, ihn, uns, euch</b>.<br><b>ihn</b> используется и для предметов: <i>Wo ist der Müll? – Ich bringe <b>ihn</b> raus.</i> (это <b>der</b> Müll, поэтому <b>ihn</b>.)
+en:The question is <b>whom? what?</b>: me, you, him. Many verbs need this form: <b>sehen, verstehen, kennen, anrufen, abholen, besuchen, lieben, fragen</b>.<br>Good news: <b>es, sie (she), sie (they), Sie</b> don't change. You only need to learn <b>mich, dich, ihn, uns, euch</b>.<br><b>ihn</b> is also used for things: <i>Wo ist der Müll? – Ich bringe <b>ihn</b> raus.</i> (it is <b>der</b> Müll, so <b>ihn</b>.)
+T:Nominativ;Akkusativ;Dativ (L13)
+R:ich;<b>mich</b>;mir
+R:du;<b>dich</b>;dir
+R:er;<b>ihn</b>;ihm
+R:es;es;ihm
+R:sie;sie;ihr
+R:wir;<b>uns</b>;uns
+R:ihr;<b>euch</b>;euch
+R:sie / Sie;sie / Sie;ihnen / Ihnen
+E:Verstehst du mich? – Ja, ich verstehe dich gut.|Meni tushunyapsanmi? – Ha, yaxshi tushunyapman.|Ты меня понимаешь? – Да, я тебя хорошо понимаю.|Do you understand me? – Yes, I understand you well.
+E:Wo ist mein Pullover? – Ich habe ihn gewaschen.|Sviterim qayerda? – Uni yuvdim.|Где мой свитер? – Я его постирала.|Where is my jumper? – I've washed it.
+E:Ich rufe euch morgen an.|Ertaga sizlarga qo'ng'iroq qilaman.|Я позвоню вам завтра.|I'll call you (all) tomorrow.
+uz!:<b>anrufen</b> (qo'ng'iroq qilmoq) o'zbekchada «kim<b>ga</b>», nemischada esa <b>Akkusativ</b>: Ich rufe <b>dich</b> an («dir» emas).
+ru!:<b>anrufen</b> по-русски «звонить <b>кому</b>», а по-немецки <b>Akkusativ</b>: Ich rufe <b>dich</b> an (не «dir»).
+en!:<b>anrufen</b> (to call) takes the <b>accusative</b>: Ich rufe <b>dich</b> an, not "dir". Many learners get this wrong.
+M:___ bitte die Tür zu, Karim!::Mach / Machst / Macht / Machen
+M:___ den Müll raus, Lola!::Bring / Bringst / Bringt / Bringen
+M:___ nicht so laut, Tim!::Sei / Bist / Seid / Bin
+M:Hallo Kinder, ___ bitte nicht so laut!::seid / sei / sind / seien
+M:___ mir bitte, Olim!::Hilf / Helf / Hilfst / Helft
+M:___ dein Buch, Eva!::Lies / Les / Liest / Lese
+M:___ nicht so schnell, Paul!::Fahr / Fähr / Fährst / Fahrt
+M:Kinder, ___ eure Zimmer auf!::räumt / räum / räumst / räumen
+M:Vergiss deine Tasche ___!::nicht / kein / keine / nein
+M:Ich liebe ___! (du)::dich / dir / du / dein
+M:Kannst du ___ abholen? (ich)::mich / mir / ich / mein
+M:Da ist Paul. Siehst du ___?::ihn / ihm / er / es
+M:Wo ist der Schlüssel? – Ich finde ___ nicht.::ihn / es / sie / er
+M:Die Fenster sind schmutzig. Putzt du ___ bitte?::sie / ihn / es / ihnen
+M:Oma, wir besuchen ___ am Sonntag!::dich / dir / du / deine
+M:Rufst du ___ heute Abend an? Wir sind zu Hause.::uns / wir / unser / ihr
+M:Hallo Kinder, ich habe ___ lange nicht gesehen!::euch / ihr / dich / eure
+M:Herr Kaya, ich verstehe ___ leider nicht.::Sie / Ihnen / Ihr / dich
+M:___ hier, Lola! Ich komme gleich.::Warte / Warten / Wartest / Wartet
+M:Das Bad ist schmutzig. Wer putzt ___?::es / ihn / sie / er
+F:___ bitte her, Lola! (kommen)::Komm|Komme
+F:___ keine Angst, Tim! (haben)::Hab|Habe
+F:___ nicht so sauer, Eva! (sein)::Sei
+F:___ den Tisch ab, Paul! (abwischen)::Wisch|Wische
+F:Kinder, ___ bitte das Licht aus! (ausmachen)::macht
+F:Kinder, ___ bitte vorsichtig! (sein)::seid
+F:___ die Tabletten, Papa! (nehmen)::Nimm
+F:___ gut, mein Schatz! (schlafen)::Schlaf|Schlafe
+F:Räum bitte die Küche ___! (aufräumen)::auf
+F:___ mir bitte, Kinder! (helfen)::Helft
+F:Ich verstehe ___ nicht. (du)::dich
+F:Meine Oma besucht ___ oft. (ich)::mich
+F:Kennst du Aziz? – Ja, ich kenne ___ gut.::ihn
+F:Kennst du Dilnoza? – Nein, ich kenne ___ nicht.::sie
+F:Wo ist der Teppich? – Ich habe ___ verkauft.::ihn
+F:Wo ist das Brot? – Ich habe ___ gegessen.::es
+F:Holst du ___ ab? (wir)::uns
+F:Ich rufe ___ morgen an, Kinder! (ihr)::euch
+F:Frau Berger, ich hole ___ am Bahnhof ab. (Sie)::Sie
+F:Wo sind meine Schuhe? – Ich habe ___ geputzt.::sie
+
+@20|Perfekt: nicht trennbare Verben · Wortbildung un-
+#Perfektda <i>ge-</i> siz fe'llar|Глаголы без <i>ge-</i> в Perfekt|Verbs without <i>ge-</i> in the Perfekt
+uz:Ba'zi old qo'shimchalar fe'ldan <b>hech qachon ajralmaydi</b>: <b>be-, ge-, er-, ver-, ent-, zer-</b>. Bunday fe'llarda Partizip II <b>ge- olmaydi</b>:<br>• oddiy fe'llar, oxiri <b>-t</b>: erzählen → <b>erzählt</b>, besuchen → <b>besucht</b><br>• noto'g'ri fe'llar, oxiri <b>-en</b>: bekommen → <b>bekommen</b>, vergessen → <b>vergessen</b>, verstehen → <b>verstanden</b><br>Ko'pchiligi <b>haben</b> bilan keladi, tartib esa o'sha ramka: <i>Olim <b>hat</b> die Stelle <b>bekommen</b>.</i>
+ru:Некоторые приставки <b>никогда не отделяются</b>: <b>be-, ge-, er-, ver-, ent-, zer-</b>. У таких глаголов Partizip II <b>без ge-</b>:<br>• правильные, на <b>-t</b>: erzählen → <b>erzählt</b>, besuchen → <b>besucht</b><br>• неправильные, на <b>-en</b>: bekommen → <b>bekommen</b>, vergessen → <b>vergessen</b>, verstehen → <b>verstanden</b><br>Большинство идёт с <b>haben</b>, порядок слов та же рамка: <i>Olim <b>hat</b> die Stelle <b>bekommen</b>.</i>
+en:Some prefixes <b>never separate</b>: <b>be-, ge-, er-, ver-, ent-, zer-</b>. With these verbs the Partizip II has <b>no ge-</b>:<br>• regular verbs end in <b>-t</b>: erzählen → <b>erzählt</b>, besuchen → <b>besucht</b><br>• irregular verbs end in <b>-en</b>: bekommen → <b>bekommen</b>, vergessen → <b>vergessen</b>, verstehen → <b>verstanden</b><br>Most take <b>haben</b>, and the word order is the usual bracket: <i>Olim <b>hat</b> die Stelle <b>bekommen</b>.</i>
+T:Infinitiv;er / sie hat …
+R:gefallen;gefall<b>en</b>
+R:bekommen;bekomm<b>en</b>
+R:vergessen;vergess<b>en</b>
+R:verstehen;verst<b>and</b>en
+R:beginnen;beg<b>o</b>nn<b>en</b>
+R:erzählen;erzähl<b>t</b>
+R:besuchen;besuch<b>t</b>
+R:bezahlen;bezahl<b>t</b>
+R:verkaufen;verkauf<b>t</b>
+E:Der Film hat mir sehr gut gefallen.|Film menga juda yoqdi.|Фильм мне очень понравился.|I really liked the film.
+E:Ich habe meinen Schlüssel vergessen.|Kalitimni unutib qoldiribman.|Я забыл свой ключ.|I forgot my key.
+E:Sie hat uns von ihrer Reise erzählt.|U bizga sayohati haqida gapirib berdi.|Она рассказала нам о своей поездке.|She told us about her trip.
+uz!:Urg'uga quloq soling: ajralmaydigan old qo'shimchaga urg'u <b>tushmaydi</b>: ver<b>GES</b>sen, be<b>KOM</b>men. Ajraladiganiga esa tushadi: <b>AN</b>rufen.
+ru!:Слушайте ударение: неотделяемая приставка всегда <b>безударная</b>: ver<b>GES</b>sen, be<b>KOM</b>men. Отделяемая, наоборот, ударная: <b>AN</b>rufen.
+en!:Listen to the stress: an inseparable prefix is <b>never stressed</b>: ver<b>GES</b>sen, be<b>KOM</b>men. A separable one is: <b>AN</b>rufen.
+#Partizip II: hamma turlari bitta jadvalda|Partizip II: все типы в одной таблице|Partizip II: all the types in one table
+uz:Endi Partizip II ning hamma turini bilasiz. Asosiy savol: <b>ge qayerda?</b><br>• oldinda: <b>ge</b>macht, <b>ge</b>trunken<br>• o'rtada (ajraladigan fe'l): ein<b>ge</b>kauft, an<b>ge</b>rufen<br>• umuman yo'q: ajralmaydigan fe'llar va <b>-ieren</b>
+ru:Теперь вы знаете все типы Partizip II. Главный вопрос: <b>где стоит ge?</b><br>• в начале: <b>ge</b>macht, <b>ge</b>trunken<br>• в середине (отделяемые): ein<b>ge</b>kauft, an<b>ge</b>rufen<br>• совсем нет: неотделяемые глаголы и глаголы на <b>-ieren</b>
+en:Now you know every type of Partizip II. The key question is: <b>where is the ge?</b><br>• at the front: <b>ge</b>macht, <b>ge</b>trunken<br>• in the middle (separable verbs): ein<b>ge</b>kauft, an<b>ge</b>rufen<br>• nowhere: inseparable verbs and verbs in <b>-ieren</b>
+T:;-t;-en
+R:ge…;<b>ge</b>macht, <b>ge</b>spielt;<b>ge</b>lesen, <b>ge</b>funden
+R:…ge…;ein<b>ge</b>kauft, auf<b>ge</b>räumt;an<b>ge</b>rufen, aus<b>ge</b>sehen
+R:– ge;besucht, erzählt, studiert;bekommen, vergessen, verloren
+E:Ich habe die Rechnung bezahlt und dann eingekauft.|Hisobni to'ladim, keyin bozor qildim.|Я оплатил счёт, а потом сходил за покупками.|I paid the bill and then did the shopping.
+E:Sie hat gut ausgesehen.|U yaxshi ko'rinardi.|Она хорошо выглядела.|She looked good.
+E:Habt ihr das Spiel gewonnen oder verloren?|O'yinda yutdinglarmi yoki yutqazdinglarmi?|Вы выиграли или проиграли?|Did you win or lose the match?
+#Qarama-qarshi ma'no: <i>un-</i>|Противоположное значение: <i>un-</i>|The opposite meaning: <i>un-</i>
+uz:Sifat oldiga <b>un-</b> qo'ysangiz, ma'nosi teskarisiga aylanadi, o'zbekchadagi <b>be-, no-, -siz</b> kabi:<br>• freundlich → <b>un</b>freundlich (nomehribon)<br>• glücklich → <b>un</b>glücklich (baxtsiz)<br>• höflich → <b>un</b>höflich (odobsiz)<br>Lekin hamma sifatga ham qo'shib bo'lmaydi. Ko'plarining o'z juftligi bor: nett ↔ <b>blöd</b>, schön ↔ <b>hässlich</b>, alt ↔ <b>jung</b>, dick ↔ <b>schlank</b>.
+ru:Если поставить перед прилагательным <b>un-</b>, смысл становится противоположным, как русское <b>не-</b>:<br>• freundlich → <b>un</b>freundlich (неприветливый)<br>• glücklich → <b>un</b>glücklich (несчастный)<br>• höflich → <b>un</b>höflich (невежливый)<br>Но так можно не со всеми. У многих есть своя пара: nett ↔ <b>blöd</b>, schön ↔ <b>hässlich</b>, alt ↔ <b>jung</b>, dick ↔ <b>schlank</b>.
+en:Put <b>un-</b> in front of an adjective and you get the opposite, just like in English:<br>• freundlich → <b>un</b>freundlich (unfriendly)<br>• glücklich → <b>un</b>glücklich (unhappy)<br>• höflich → <b>un</b>höflich (impolite)<br>But it doesn't work with every adjective. Many have their own partner: nett ↔ <b>blöd</b>, schön ↔ <b>hässlich</b>, alt ↔ <b>jung</b>, dick ↔ <b>schlank</b>.
+T:Adjektiv;un-
+R:sympathisch;<b>un</b>sympathisch
+R:freundlich;<b>un</b>freundlich
+R:glücklich;<b>un</b>glücklich
+R:pünktlich;<b>un</b>pünktlich
+R:interessant;<b>un</b>interessant
+R:zufrieden;<b>un</b>zufrieden
+E:Der Kellner war sehr unfreundlich.|Ofitsiant juda qo'pol edi.|Официант был очень неприветливый.|The waiter was very unfriendly.
+E:Findest du ihn sympathisch? – Nein, eher unsympathisch.|U senga yoqadimi? – Yo'q, unchalik emas.|Он тебе симпатичен? – Нет, скорее наоборот.|Do you find him likeable? – No, not really.
+E:Sie ist immer unpünktlich.|U doim kechikadi.|Она всегда опаздывает.|She is always late.
+M:Ich habe dein Geschenk ___.::bekommen / gebekommen / bekommt / bekamen
+M:Er hat seine Brille ___.::vergessen / gevergessen / vergisst / vergesst
+M:Das Konzert hat mir gut ___.::gefallen / gegefallen / gefällt / gefallt
+M:Lola hat eine lustige Geschichte ___.::erzählt / geerzählt / erzählen / ergezählt
+M:Wir haben unsere Oma ___.::besucht / gebesucht / besuchen / besuchten
+M:Hast du die Frage ___?::verstanden / geverstanden / versteht / verstehen
+M:Ich habe die Rechnung ___.::bezahlt / gebezahlt / bezahlen / begezahlt
+M:Der Kurs hat schon ___.::begonnen / gebeginnt / beginnt / gebegonnen
+M:Sie haben ihr Auto ___.::verkauft / geverkauft / verkaufen / vergekauft
+M:Welches Verb hat im Perfekt kein „ge-“? ___::besuchen / machen / einkaufen / lesen
+M:Welches Partizip ist richtig? ___::angerufen / geanrufen / anrufen / angeruft
+M:sympathisch ↔ ___::unsympathisch / nichtsympathisch / kein sympathisch / insympathisch
+M:Er lacht nie. Er ist ___.::unglücklich / glücklich / höflich / lustig
+M:Sie kommt immer zu spät. Sie ist ___.::unpünktlich / pünktlich / sportlich / glücklich
+M:schön ↔ ___::hässlich / unschönlich / jung / nett
+M:Ich habe das Buch interessant gefunden, aber mein Bruder hat es ___ gefunden.::uninteressant / uninteressiert / nichtinteressant / interessanter
+M:___ du das Wort verstanden?::Hast / Bist / Hat / Habt
+M:Wir haben das Spiel leider ___.::verloren / geverloren / verliert / verlieren
+M:Der neue Kollege hat sehr nett ___.::ausgesehen / geaussehen / aussehen / ausgeseht
+M:Welcher Satz ist richtig? ___::Sie hat die Stelle bekommen. / Sie hat bekommen die Stelle. / Sie bekommen hat die Stelle. / Sie ist die Stelle bekommen.
+F:Ich habe eine E-Mail ___. (bekommen)::bekommen
+F:Hast du meinen Geburtstag ___? (vergessen)::vergessen
+F:Der Film hat uns nicht ___. (gefallen)::gefallen
+F:Opa hat viel von früher ___. (erzählen)::erzählt
+F:Am Sonntag haben wir Freunde ___. (besuchen)::besucht
+F:Ich habe die Aufgabe nicht ___. (verstehen)::verstanden
+F:Wer hat das Essen ___? (bezahlen)::bezahlt
+F:Er hat sein Fahrrad ___. (verkaufen)::verkauft
+F:Der Unterricht hat um neun ___. (beginnen)::begonnen
+F:Ich ___ die Prüfung nicht vergessen. (haben)::habe
+F:Hast du die Wörter ___? (wiederholen)::wiederholt
+F:Ich habe Lola gestern ___. (anrufen)::angerufen
+F:Wir haben die Wohnung ___. (aufräumen)::aufgeräumt
+F:freundlich ↔ ___::unfreundlich
+F:glücklich ↔ ___::unglücklich
+F:pünktlich ↔ ___::unpünktlich
+F:zufrieden ↔ ___::unzufrieden
+F:Er sagt nie „bitte“ und „danke“. Er ist ___höflich.::un|unhöflich
+F:Sie hat lange Haare und eine Brille ___. (haben)::gehabt
+F:Mein Vater hat in Wien ___. (studieren)::studiert
+
+@21|Modalverben müssen und dürfen
+#<i>müssen</i>: shart, kerak|<i>müssen</i>: должен, нужно|<i>müssen</i>: to have to
+uz:<b>müssen</b> = shart, boshqa iloji yo'q: <i>Ich <b>muss</b> heute <b>arbeiten</b>.</i> (Bugun ishlashim kerak.)<br>Tuslanishi boshqa modal fe'llardek: birlikda umlaut yo'qoladi, ich va er bir xil: ich <b>muss</b>, du <b>musst</b>, er <b>muss</b>.<br><b>müssen yoki sollen?</b> müssen: vaziyat shuni talab qiladi. sollen: kimdir shunday dedi.
+ru:<b>müssen</b> = обязательно, нет выбора: <i>Ich <b>muss</b> heute <b>arbeiten</b>.</i> (Мне нужно сегодня работать.)<br>Формы как у других модальных глаголов: в единственном числе умлаут исчезает, ich и er одинаковы: ich <b>muss</b>, du <b>musst</b>, er <b>muss</b>.<br><b>müssen или sollen?</b> müssen: этого требует ситуация. sollen: так сказал кто-то другой.
+en:<b>müssen</b> = it is necessary, there is no choice: <i>Ich <b>muss</b> heute <b>arbeiten</b>.</i> (I have to work today.)<br>The forms work like the other modal verbs: the umlaut disappears in the singular, and ich and er are the same: ich <b>muss</b>, du <b>musst</b>, er <b>muss</b>.<br><b>müssen or sollen?</b> müssen: the situation demands it. sollen: someone told you to.
+T:;müssen;dürfen
+R:ich;m<b>u</b>ss;d<b>a</b>rf
+R:du;m<b>u</b>sst;d<b>a</b>rfst
+R:er / es / sie / man;m<b>u</b>ss;d<b>a</b>rf
+R:wir;müssen;dürfen
+R:ihr;müsst;dürft
+R:sie / Sie;müssen;dürfen
+E:Ihr müsst eine Fahrkarte kaufen.|Sizlar chipta sotib olishlaring kerak.|Вы должны купить билет.|You have to buy a ticket.
+E:Ich muss morgen früh aufstehen.|Ertaga erta turishim kerak.|Завтра мне нужно рано вставать.|I have to get up early tomorrow.
+E:Musst du am Samstag arbeiten?|Shanba kuni ishlashing kerakmi?|Тебе нужно работать в субботу?|Do you have to work on Saturday?
+#<i>dürfen</i>: ruxsat va taqiq|<i>dürfen</i>: можно и нельзя|<i>dürfen</i>: permission and prohibition
+uz:• <b>dürfen</b> = mumkin, ruxsat bor: <i>Hier <b>darf</b> man <b>parken</b>.</i><br>• <b>nicht / kein + dürfen</b> = mumkin emas, taqiqlangan: <i>Hier <b>darf</b> man <b>nicht rauchen</b>.</i><br>Muloyim ruxsat so'rash: <i><b>Darf</b> ich kurz <b>stören</b>?</i> (Bir daqiqaga mumkinmi?)<br><b>können yoki dürfen?</b> <i>Ich kann schwimmen</i> (suzishni bilaman), <i>Ich darf schwimmen</i> (menga ruxsat berishgan).
+ru:• <b>dürfen</b> = можно, есть разрешение: <i>Hier <b>darf</b> man <b>parken</b>.</i><br>• <b>nicht / kein + dürfen</b> = нельзя, запрещено: <i>Hier <b>darf</b> man <b>nicht rauchen</b>.</i><br>Вежливо спросить разрешения: <i><b>Darf</b> ich kurz <b>stören</b>?</i> (Можно на минутку?)<br><b>können или dürfen?</b> <i>Ich kann schwimmen</i> (я умею плавать), <i>Ich darf schwimmen</i> (мне разрешили).
+en:• <b>dürfen</b> = may, it is allowed: <i>Hier <b>darf</b> man <b>parken</b>.</i><br>• <b>nicht / kein + dürfen</b> = must not, it is forbidden: <i>Hier <b>darf</b> man <b>nicht rauchen</b>.</i><br>To ask politely for permission: <i><b>Darf</b> ich kurz <b>stören</b>?</i> (May I interrupt for a moment?)<br><b>können or dürfen?</b> <i>Ich kann schwimmen</i> (I know how to swim), <i>Ich darf schwimmen</i> (I'm allowed to swim).
+T:+;–
+R:Man <b>darf</b> hier fotografieren.;Man <b>darf</b> hier <b>nicht</b> fotografieren.
+R:Du <b>darfst</b> Eis essen.;Du <b>darfst</b> <b>kein</b> Eis essen.
+E:Im Zug darf man nicht laut telefonieren.|Poyezdda telefonda baland ovozda gaplashish mumkin emas.|В поезде нельзя громко говорить по телефону.|You're not allowed to talk loudly on the phone on the train.
+E:Darf ich hier parken? – Nein, das ist verboten.|Bu yerda mashina qo'ysam bo'ladimi? – Yo'q, taqiqlangan.|Здесь можно парковаться? – Нет, запрещено.|May I park here? – No, it's forbidden.
+E:Meine Kinder dürfen bis neun Uhr spielen.|Bolalarimga soat to'qqizgacha o'ynashga ruxsat bor.|Моим детям можно играть до девяти.|My children are allowed to play until nine.
+#<i>man</i> va «kerak emas» bilan «mumkin emas» farqi|<i>man</i> и разница: «не нужно» и «нельзя»|<i>man</i>, and "don't have to" versus "must not"
+uz:<b>man</b> = umuman odamlar, aniq shaxs emas. Qoidalarni aytishda juda ko'p kerak: <i>Hier darf <b>man</b> nicht rauchen.</i> (Bu yerda chekib bo'lmaydi.) Fe'l <b>er</b> shaklida turadi: man <b>darf</b>, man <b>muss</b>. (der Mann = erkak, bu boshqa so'z!)<br>Eng ko'p xato qilinadigan joy:<br>• <b>nicht müssen</b> = <b>shart emas</b>: <i>Du musst nicht kommen.</i> (Kelishing shart emas.)<br>• <b>nicht dürfen</b> = <b>mumkin emas</b>: <i>Du darfst nicht kommen.</i> (Kelishing mumkin emas.)<br>Ramka hamma modal fe'llarda bir xil: modal fe'l 2-o'rinda, infinitiv oxirida.
+ru:<b>man</b> = люди вообще, не конкретный человек. Очень нужно для правил: <i>Hier darf <b>man</b> nicht rauchen.</i> (Здесь нельзя курить.) Глагол стоит в форме <b>er</b>: man <b>darf</b>, man <b>muss</b>. (der Mann = мужчина, это другое слово!)<br>Самая частая ошибка:<br>• <b>nicht müssen</b> = <b>не обязательно</b>: <i>Du musst nicht kommen.</i> (Тебе не обязательно приходить.)<br>• <b>nicht dürfen</b> = <b>нельзя</b>: <i>Du darfst nicht kommen.</i> (Тебе нельзя приходить.)<br>Рамка у всех модальных глаголов одинаковая: модальный на 2-м месте, инфинитив в конце.
+en:<b>man</b> = people in general, "you" or "one". You need it all the time for rules: <i>Hier darf <b>man</b> nicht rauchen.</i> (You can't smoke here.) The verb is in the <b>er</b> form: man <b>darf</b>, man <b>muss</b>. (der Mann = the man, a different word!)<br>The most common mistake:<br>• <b>nicht müssen</b> = <b>don't have to</b>: <i>Du musst nicht kommen.</i> (You don't have to come.)<br>• <b>nicht dürfen</b> = <b>must not</b>: <i>Du darfst nicht kommen.</i> (You mustn't come.)<br>The bracket is the same for all modal verbs: modal verb in position 2, infinitive at the end.
+T:;Position 2;…;Ende
+R:Man;<b>muss</b>;hier leise;<b>sein</b>.
+R:Hier;<b>darf</b>;man nicht;<b>grillen</b>.
+R:Morgen;<b>müssen</b>;wir nicht;<b>arbeiten</b>.
+E:Auf der Autobahn darf man nicht Fahrrad fahren.|Avtomagistralda velosiped haydash mumkin emas.|По автобану нельзя ездить на велосипеде.|You mustn't ride a bike on the motorway.
+E:Heute ist Sonntag. Ich muss nicht arbeiten.|Bugun yakshanba. Ishlashim shart emas.|Сегодня воскресенье. Мне не нужно работать.|Today is Sunday. I don't have to work.
+E:Man muss einen Helm tragen.|Dubulg'a kiyish shart.|Нужно надевать шлем.|You have to wear a helmet.
+M:Ich ___ jetzt leider gehen.::muss / müss / musst / müssen
+M:Hier ___ man nicht rauchen.::darf / darft / dürft / darfst
+M:Du ___ hier nicht parken!::darfst / dürfst / darf / dürft
+M:Wir ___ leise sein, das Baby schläft.::müssen / müsst / muss / mussen
+M:___ ihr am Wochenende arbeiten?::Müsst / Müssen / Muss / Musst
+M:___ ich Sie etwas fragen?::Darf / Darfe / Dürfe / Dürfen
+M:Kinder unter 12 ___ diesen Film nicht sehen.::dürfen / dürft / darf / darfen
+M:Hier darf man nicht ___.::fotografieren / fotografiert / fotografiere / zu fotografieren
+M:Welcher Satz ist richtig? ___::Man muss einen Helm tragen. / Man muss tragen einen Helm. / Man einen Helm muss tragen. / Man muss einen Helm trägt.
+M:Morgen ist frei. Du ___ nicht früh aufstehen, du kannst lange schlafen.::musst / darfst / kannst / willst
+M:Rote Ampel! Du ___ jetzt nicht gehen!::darfst / musst / willst / möchtest
+M:Bei Rot ___ man stehen bleiben.::muss / darf / kann / will
+M:In der Bibliothek ___ man leise sein.::muss / müssen / musst / müsst
+M:___ wir hier Fußball spielen? – Nein, das ist verboten.::Dürfen / Müssen / Dürft / Darf
+M:Ihr ___ keine Handys benutzen, es ist Prüfung.::dürft / dürfen / darf / darfst
+M:Man ___ hier 50 fahren, nicht schneller.::darf / dürfen / dürft / darfst
+M:Er ___ zum Arzt gehen, er ist krank.::muss / musst / müssen / müsst
+M:Meine Eltern ___ am Samstag nicht arbeiten.::müssen / muss / müsst / musst
+M:Mama, ___ ich noch ein Eis essen? Bitte!::darf / muss / soll / will
+M:Du ___ den Müll trennen.::musst / muss / müsst / müssen
+F:Heute ___ ich bis 20 Uhr arbeiten. (müssen)::muss
+F:___ du morgen früh aufstehen? (müssen)::Musst
+F:Wir ___ noch einkaufen. (müssen)::müssen
+F:Ihr ___ die Regeln lesen. (müssen)::müsst
+F:Man ___ hier leise sein. (müssen)::muss
+F:Hier ___ man nicht grillen. (dürfen)::darf
+F:___ ich hier sitzen? (dürfen)::Darf
+F:Du ___ nicht so schnell fahren. (dürfen)::darfst
+F:Hunde ___ nicht ins Restaurant. (dürfen)::dürfen
+F:___ wir hier parken? (dürfen)::Dürfen
+F:Ihr ___ im Museum nicht essen. (dürfen)::dürft
+F:Man darf hier nicht ___. (Rauchen verboten!)::rauchen
+F:Mein Sohn ___ nicht allein Auto fahren, er ist erst 17. (dürfen)::darf
+F:Du ___ nicht kommen, aber du kannst. (müssen)::musst
+F:Frau Berger, Sie ___ hier unterschreiben. (müssen)::müssen
+F:Meine Tochter ___ jeden Tag Vokabeln lernen. (müssen)::muss
+F:In Deutschland ___ man im Auto den Gurt anlegen. (Pflicht!)::muss
+F:Im Flugzeug darf ___ nicht telefonieren. (= die Leute)::man
+F:Wir müssen den Bus ___. (nehmen)::nehmen
+F:Die Kinder ___ heute bis 21 Uhr spielen. (dürfen)::dürfen
+
+@22|Komparativ und Superlativ · Vergleiche · welch- / dies-
+#Taqqoslash darajalari: <i>billig – billiger – am billigsten</i>|Степени сравнения: <i>billig – billiger – am billigsten</i>|Comparison: <i>billig – billiger – am billigsten</i>
+uz:Sifatning uch darajasi bor:<br>• oddiy: <b>billig</b> (arzon)<br>• <b>Komparativ</b>, + <b>-er</b>: billig<b>er</b> (arzonroq)<br>• <b>Superlativ</b>, <b>am</b> … <b>-sten</b>: <b>am</b> billig<b>sten</b> (eng arzon)<br>Nozik joylari:<br>• qisqa sifatlarda ko'pincha <b>a, o, u → ä, ö, ü</b>: alt → <b>ä</b>lter, groß → gr<b>ö</b>ßer, jung → j<b>ü</b>nger<br>• <b>-t, -d, -s, -ß, -z</b> dan keyin <b>-esten</b>: am ält<b>esten</b> (istisno: am größten)<br>• teuer → teu<b>r</b>er (bitta e tushib qoladi)<br>Uchtasi butunlay noto'g'ri, yodlang: <b>gut – besser – am besten</b>, <b>viel – mehr – am meisten</b>, <b>gern – lieber – am liebsten</b>.
+ru:У прилагательного три степени:<br>• обычная: <b>billig</b> (дешёвый)<br>• <b>Komparativ</b>, + <b>-er</b>: billig<b>er</b> (дешевле)<br>• <b>Superlativ</b>, <b>am</b> … <b>-sten</b>: <b>am</b> billig<b>sten</b> (дешевле всего)<br>Тонкости:<br>• у коротких прилагательных часто <b>a, o, u → ä, ö, ü</b>: alt → <b>ä</b>lter, groß → gr<b>ö</b>ßer, jung → j<b>ü</b>nger<br>• после <b>-t, -d, -s, -ß, -z</b> ставится <b>-esten</b>: am ält<b>esten</b> (исключение: am größten)<br>• teuer → teu<b>r</b>er (одна e выпадает)<br>Три совсем неправильных, выучите: <b>gut – besser – am besten</b>, <b>viel – mehr – am meisten</b>, <b>gern – lieber – am liebsten</b>.
+en:An adjective has three levels:<br>• basic: <b>billig</b> (cheap)<br>• <b>Komparativ</b>, + <b>-er</b>: billig<b>er</b> (cheaper)<br>• <b>Superlativ</b>, <b>am</b> … <b>-sten</b>: <b>am</b> billig<b>sten</b> (the cheapest)<br>The details:<br>• short adjectives often change <b>a, o, u → ä, ö, ü</b>: alt → <b>ä</b>lter, groß → gr<b>ö</b>ßer, jung → j<b>ü</b>nger<br>• after <b>-t, -d, -s, -ß, -z</b> use <b>-esten</b>: am ält<b>esten</b> (exception: am größten)<br>• teuer → teu<b>r</b>er (one e drops out)<br>Three are completely irregular, so learn them: <b>gut – besser – am besten</b>, <b>viel – mehr – am meisten</b>, <b>gern – lieber – am liebsten</b>.
+T:+;++ Komparativ;+++ Superlativ
+R:schön;schön<b>er</b>;am schön<b>sten</b>
+R:warm;w<b>ä</b>rm<b>er</b>;am w<b>ä</b>rm<b>sten</b>
+R:kurz;k<b>ü</b>rz<b>er</b>;am k<b>ü</b>rz<b>esten</b>
+R:teuer;teur<b>er</b>;am teuer<b>sten</b>
+R:hoch;h<b>öh</b>er;am h<b>ö</b>chsten
+R:gut;<b>besser</b>;am <b>besten</b>
+R:viel;<b>mehr</b>;am <b>meisten</b>
+R:gern;<b>lieber</b>;am <b>liebsten</b>
+E:Der rote Mantel ist teurer, aber er ist wärmer.|Qizil palto qimmatroq, lekin issiqroq.|Красное пальто дороже, но оно теплее.|The red coat is more expensive but it is warmer.
+E:Ich trage am liebsten Jeans.|Eng ko'p jinsi kiyishni yoqtiraman.|Больше всего я люблю носить джинсы.|I like wearing jeans best.
+E:Welche Schuhe sind am bequemsten?|Qaysi oyoq kiyim eng qulay?|Какая обувь самая удобная?|Which shoes are the most comfortable?
+uz!:Inglizchadagi «more interesting» kabi emas: nemischada uzun sifatlar ham <b>-er</b> oladi: <b>interessanter</b>, «mehr interessant» emas.
+ru!:Длинные прилагательные тоже получают <b>-er</b>: <b>interessanter</b>, а не «mehr interessant».
+en!:There is no "more interesting" pattern: long adjectives take <b>-er</b> too: <b>interessanter</b>, not "mehr interessant".
+#Solishtirish: <i>als</i> va <i>(genau)so … wie</i>|Сравнение: <i>als</i> и <i>(genau)so … wie</i>|Comparing: <i>als</i> and <i>(genau)so … wie</i>
+uz:• Farqi bor bo'lsa: Komparativ + <b>als</b> («…dan»): <i>Die Jacke ist teur<b>er als</b> der Pullover.</i> (Kurtka sviterdan qimmatroq.)<br>• Bir xil bo'lsa: <b>(genau)so</b> + oddiy sifat + <b>wie</b> («…dek»): <i>Der Rock ist <b>genauso schön wie</b> das Kleid.</i> (Yubka xuddi ko'ylakdek chiroyli.)<br>• Teng emas: <b>nicht so … wie</b>: <i>Das Hemd ist <b>nicht so</b> teuer <b>wie</b> der Anzug.</i><br>Oson belgi: sifatda <b>-er</b> bo'lsa → <b>als</b>, bo'lmasa → <b>wie</b>.
+ru:• Если есть разница: Komparativ + <b>als</b> («чем»): <i>Die Jacke ist teur<b>er als</b> der Pullover.</i> (Куртка дороже, чем свитер.)<br>• Если одинаково: <b>(genau)so</b> + обычное прилагательное + <b>wie</b> («такой же, как»): <i>Der Rock ist <b>genauso schön wie</b> das Kleid.</i> (Юбка такая же красивая, как платье.)<br>• Если не равны: <b>nicht so … wie</b>: <i>Das Hemd ist <b>nicht so</b> teuer <b>wie</b> der Anzug.</i><br>Простая подсказка: есть <b>-er</b> → <b>als</b>, нет → <b>wie</b>.
+en:• If there is a difference: Komparativ + <b>als</b> ("than"): <i>Die Jacke ist teur<b>er als</b> der Pullover.</i> (The jacket is more expensive than the jumper.)<br>• If they are the same: <b>(genau)so</b> + basic adjective + <b>wie</b> ("as … as"): <i>Der Rock ist <b>genauso schön wie</b> das Kleid.</i> (The skirt is just as nice as the dress.)<br>• If they are not equal: <b>nicht so … wie</b>: <i>Das Hemd ist <b>nicht so</b> teuer <b>wie</b> der Anzug.</i><br>An easy clue: with <b>-er</b> → <b>als</b>, without → <b>wie</b>.
+T:;Beispiel
+R:≠;Tee trinke ich <b>lieber als</b> Kaffee.
+R:=;Mein Bruder ist <b>so groß wie</b> ich.
+R:+++;Der blaue Hut ist <b>am schönsten</b>.
+E:Heute ist es kälter als gestern.|Bugun kechagidan sovuqroq.|Сегодня холоднее, чем вчера.|Today it is colder than yesterday.
+E:Online sind die Schuhe genauso teuer wie im Geschäft.|Oyoq kiyim internetda ham do'kondagidek qimmat.|В интернете обувь стоит так же, как в магазине.|Online the shoes are just as expensive as in the shop.
+E:Meine Tasche ist nicht so schwer wie deine.|Mening sumkam senikidek og'ir emas.|Моя сумка не такая тяжёлая, как твоя.|My bag is not as heavy as yours.
+#Qaysi? Bunisi: <i>welch-</i> va <i>dies-</i>|Какой? Этот: <i>welch-</i> и <i>dies-</i>|Which? This one: <i>welch-</i> and <i>dies-</i>
+uz:Bir nechta narsadan birini tanlaganda <b>welch-</b> (qaysi) bilan so'raymiz va <b>dies-</b> (bunisi) yoki <b>der/das/die</b> bilan javob beramiz. Oxiri artikldek o'zgaradi:<br>• de<b>r</b> → welch<b>er</b>? – dies<b>er</b><br>• da<b>s</b> → welch<b>es</b>? – dies<b>es</b><br>• di<b>e</b> → welch<b>e</b>? – dies<b>e</b><br>• Akkusativ, erkak jins: de<b>n</b> → welch<b>en</b>? – dies<b>en</b><br>Kundalik nutqda ko'pincha qisqa javob: <i><b>Der</b> hier! / <b>Den</b> da!</i>
+ru:Когда выбираем из нескольких вещей, спрашиваем с <b>welch-</b> (какой, который), а отвечаем с <b>dies-</b> (этот) или <b>der/das/die</b>. Окончания как у артикля:<br>• de<b>r</b> → welch<b>er</b>? – dies<b>er</b><br>• da<b>s</b> → welch<b>es</b>? – dies<b>es</b><br>• di<b>e</b> → welch<b>e</b>? – dies<b>e</b><br>• Akkusativ, мужской род: de<b>n</b> → welch<b>en</b>? – dies<b>en</b><br>В разговоре часто отвечают коротко: <i><b>Der</b> hier! / <b>Den</b> da!</i>
+en:When choosing between several things, ask with <b>welch-</b> (which) and answer with <b>dies-</b> (this one) or <b>der/das/die</b>. The endings follow the article:<br>• de<b>r</b> → welch<b>er</b>? – dies<b>er</b><br>• da<b>s</b> → welch<b>es</b>? – dies<b>es</b><br>• di<b>e</b> → welch<b>e</b>? – dies<b>e</b><br>• accusative masculine: de<b>n</b> → welch<b>en</b>? – dies<b>en</b><br>In everyday speech the answer is often short: <i><b>Der</b> hier! / <b>Den</b> da!</i>
+T:;Nominativ;Akkusativ
+R:der Hut;Welch<b>er</b> Hut? – Dies<b>er</b>. / Der hier.;Welch<b>en</b> Hut? – Dies<b>en</b>. / Den hier.
+R:das Hemd;Welch<b>es</b> Hemd? – Dies<b>es</b>. / Das hier.;Welch<b>es</b> Hemd? – Dies<b>es</b>.
+R:die Bluse;Welch<b>e</b> Bluse? – Dies<b>e</b>. / Die hier.;Welch<b>e</b> Bluse? – Dies<b>e</b>.
+R:Plural;Welch<b>e</b> Schuhe? – Dies<b>e</b>. / Die hier.;Welch<b>e</b> Schuhe? – Dies<b>e</b>.
+E:Welche Jacke gefällt dir besser? – Diese hier.|Qaysi kurtka senga ko'proq yoqadi? – Mana bunisi.|Какая куртка тебе больше нравится? – Вот эта.|Which jacket do you like better? – This one.
+E:Welchen Pullover nimmst du? – Den blauen.|Qaysi sviterni olasan? – Ko'kini.|Какой свитер ты возьмёшь? – Синий.|Which jumper are you taking? – The blue one.
+E:Dieses Kleid steht dir super!|Bu ko'ylak senga juda yarashibdi!|Это платье тебе очень идёт!|This dress really suits you!
+M:Die Hose ist ___ als der Rock.::billiger / billig / am billigsten / mehr billig
+M:Meine Oma ist ___ als mein Opa.::älter / alter / alt / am ältesten
+M:Der Mantel ist am ___.::wärmsten / wärmer / warmsten / warm
+M:Die Jacke ist ___ als das T-Shirt.::teurer / teuer / mehr teuer / am teuersten
+M:Kaffee schmeckt mir ___ als Tee.::besser / guter / gut / am besten
+M:Ich trinke ___ Wasser als Saft.::lieber / gerner / gern / am liebsten
+M:Wer hat ___ Schuhe, du oder ich?::mehr / vieler / viel / am meisten
+M:Das Kleid ist so schön ___ die Bluse.::wie / als / denn / dann
+M:Heute ist es wärmer ___ gestern.::als / wie / so / dann
+M:Der Hut ist genauso teuer ___ die Mütze.::wie / als / so / wenn
+M:___ T-Shirt gefällt dir?::Welches / Welcher / Welche / Welchen
+M:___ Rock ist neu?::Welcher / Welches / Welche / Welchen
+M:___ Mantel kaufst du?::Welchen / Welcher / Welches / Welche
+M:___ Schuhe findest du schön?::Welche / Welchen / Welcher / Welches
+M:Welche Bluse? – ___ hier.::Diese / Dieser / Dieses / Diesen
+M:Welchen Pullover nimmst du? – ___ hier.::Den / Der / Das / Die
+M:Am ___ esse ich Pizza.::liebsten / gernsten / lieber / liebste
+M:Der Fernsehturm ist ___ als die Kirche.::höher / hocher / hoher / am höchsten
+M:Das Buch ist ___ als der Film.::interessanter / mehr interessant / interessant / am interessantesten
+M:Eva ist 20, Lola ist 22, Nina ist 25. Nina ist ___.::am ältesten / älter / am altesten / alt
+F:Der Pullover ist ___ als das Hemd. (warm)::wärmer
+F:Mein Cousin ist ___ als meine Cousine. (jung)::jünger
+F:Diese Schuhe sind am ___. (schön)::schönsten
+F:Deine Haare sind ___ als meine. (lang)::länger
+F:München ist ___ als Bonn. (groß)::größer
+F:Das rote Kleid gefällt mir am ___. (gut)::besten
+F:Ich trage ___ Hosen als Röcke. (gern)::lieber
+F:Paul verdient ___ als Tim. (viel)::mehr
+F:Der Anzug ist am ___. (teuer)::teuersten
+F:Im Winter sind die Tage ___ als im Sommer. (kurz)::kürzer
+F:Der Rock ist billiger ___ die Hose.::als
+F:Meine Jacke ist genauso alt ___ deine.::wie
+F:Dein Hut ist nicht so groß ___ mein Hut.::wie
+F:Welch___ Hemd kaufst du?::es|welches
+F:Welch___ Hut gefällt dir?::er|welcher
+F:Welch___ Hut nimmst du?::en|welchen
+F:Dies___ Bluse ist zu klein.::e|diese
+F:Dies___ Mantel ist sehr warm. (Nominativ)::er|dieser
+F:Ich nehme dies___ Mantel.::en|diesen
+F:Dies___ Kleid ist schön.::es|dieses
+
+@23|denn · Wechselpräpositionen an, in, auf · -los
+#Sababni aytish: <i>denn</i>|Называем причину: <i>denn</i>|Giving a reason: <i>denn</i>
+uz:<b>denn</b> = chunki. U ikkita to'liq gapni bog'laydi va sababni bildiradi: <i>Wir bleiben zu Hause, <b>denn</b> es regnet.</i><br>Eng yaxshi tomoni: <b>denn</b> dan keyin so'z tartibi <b>o'zgarmaydi</b>. denn «0-o'rin» da turadi, undan keyin ega, keyin fe'l keladi.<br><b>und, oder, aber</b> dan keyin ham tartib shunday, o'zgarmaydi. denn oldidan <b>vergul</b> qo'yishni unutmang.
+ru:<b>denn</b> = потому что, ведь. Оно соединяет два полных предложения и называет причину: <i>Wir bleiben zu Hause, <b>denn</b> es regnet.</i><br>Самое удобное: после <b>denn</b> порядок слов <b>не меняется</b>. denn стоит на «нулевом месте», за ним подлежащее, потом глагол.<br>После <b>und, oder, aber</b> порядок слов тоже не меняется. Перед denn не забудьте <b>запятую</b>.
+en:<b>denn</b> = because. It joins two full sentences and gives the reason: <i>Wir bleiben zu Hause, <b>denn</b> es regnet.</i><br>The best part: the word order after <b>denn</b> <b>does not change</b>. denn is in "position 0", then comes the subject, then the verb.<br>The word order stays the same after <b>und, oder, aber</b> too. Don't forget the <b>comma</b> before denn.
+T:Satz 1;0;1;2 …
+R:Ich nehme den Schirm,;<b>denn</b>;es;<b>regnet</b>.
+R:Wir fahren ans Meer,;<b>denn</b>;wir;<b>haben</b> Urlaub.
+E:Wir gehen nicht spazieren, denn es ist zu kalt.|Sayr qilmaymiz, chunki juda sovuq.|Мы не идём гулять, потому что слишком холодно.|We're not going for a walk because it's too cold.
+E:Ich mag den Frühling, denn dann blühen die Blumen.|Bahorni yoqtiraman, chunki shunda gullar ochiladi.|Я люблю весну, ведь тогда цветут цветы.|I like spring because that's when the flowers bloom.
+E:Er kommt nicht, denn er ist krank.|U kelmaydi, chunki kasal.|Он не придёт, потому что болен.|He isn't coming because he is ill.
+uz!:Savol ichidagi <b>denn</b> «chunki» emas, qiziqishni bildiradi: <b>Was machst du denn hier?</b> (Bu yerda nima qilib yuribsan?)
+ru!:В вопросе <b>denn</b> значит не «потому что», а показывает интерес: <b>Was machst du denn hier?</b> (А что ты тут делаешь?)
+en!:In a question <b>denn</b> doesn't mean "because". It shows interest: <b>Was machst du denn hier?</b> (So what are you doing here?)
+#Qayerga? yoki Qayerda? <i>an, in, auf</i>|Куда? или Где? <i>an, in, auf</i>|Where to? or Where? <i>an, in, auf</i>
+uz:Bu old ko'makchilar <b>ikkita kelishik</b> bilan ishlaydi, qaysi biri kerakligini savol hal qiladi:<br>• <b>Wohin?</b> (qayer<b>ga</b>? harakat bor) → <b>Akkusativ</b>: <i>Wir gehen <b>in den</b> Park.</i><br>• <b>Wo?</b> (qayer<b>da</b>? harakat yo'q) → <b>Dativ</b>: <i>Wir sind <b>im</b> Park.</i><br>O'zbekchada farqni -ga va -da beradi, nemischada esa artikl.<br>Qaysi so'z qaysi joyga?<br>• <b>an</b>: suv bo'yi: ans Meer, an den Strand, an den See<br>• <b>in</b>: ichkariga: ins Kino, in den Wald, in die Berge<br>• <b>auf</b>: ustiga, orolga: auf den Berg, auf die Insel<br>Qisqartmalar: in das = <b>ins</b>, an das = <b>ans</b>, in dem = <b>im</b>, an dem = <b>am</b>.
+ru:Эти предлоги работают с <b>двумя падежами</b>, а какой нужен, решает вопрос:<br>• <b>Wohin?</b> (куда? есть движение) → <b>Akkusativ</b>: <i>Wir gehen <b>in den</b> Park.</i><br>• <b>Wo?</b> (где? движения нет) → <b>Dativ</b>: <i>Wir sind <b>im</b> Park.</i><br>В русском то же самое: в парк, но в парке.<br>Какой предлог к какому месту?<br>• <b>an</b>: у воды: ans Meer, an den Strand, an den See<br>• <b>in</b>: внутрь: ins Kino, in den Wald, in die Berge<br>• <b>auf</b>: на поверхность, на остров: auf den Berg, auf die Insel<br>Сокращения: in das = <b>ins</b>, an das = <b>ans</b>, in dem = <b>im</b>, an dem = <b>am</b>.
+en:These prepositions work with <b>two cases</b>, and the question decides which one:<br>• <b>Wohin?</b> (where to? movement) → <b>accusative</b>: <i>Wir gehen <b>in den</b> Park.</i><br>• <b>Wo?</b> (where? no movement) → <b>dative</b>: <i>Wir sind <b>im</b> Park.</i><br>English does this with "into" and "in", German does it with the article.<br>Which preposition for which place?<br>• <b>an</b>: next to water: ans Meer, an den Strand, an den See<br>• <b>in</b>: inside: ins Kino, in den Wald, in die Berge<br>• <b>auf</b>: on top, islands: auf den Berg, auf die Insel<br>Short forms: in das = <b>ins</b>, an das = <b>ans</b>, in dem = <b>im</b>, an dem = <b>am</b>.
+T:;Wohin? + Akkusativ;Wo? + Dativ
+R:der;in <b>den</b> Wald, an <b>den</b> See;<b>im</b> Wald, <b>am</b> See
+R:das;<b>ins</b> Kino, <b>ans</b> Meer;<b>im</b> Kino, <b>am</b> Meer
+R:die;in <b>die</b> Stadt, auf <b>die</b> Insel;in <b>der</b> Stadt, auf <b>der</b> Insel
+R:Plural;in <b>die</b> Berge;in <b>den</b> Bergen
+R:Land, Stadt;<b>nach</b> Spanien, <b>nach</b> Rom;<b>in</b> Spanien, <b>in</b> Rom
+E:Am Samstag fahren wir an den See.|Shanba kuni ko'lga boramiz.|В субботу мы едем на озеро.|On Saturday we're going to the lake.
+E:Letzten Sommer waren wir am Meer.|O'tgan yozda dengizda edik.|Прошлым летом мы были на море.|Last summer we were at the seaside.
+E:Gehst du mit mir ins Kino? – Nein, ich war gestern im Kino.|Men bilan kinoga borasanmi? – Yo'q, kecha kinoda edim.|Пойдёшь со мной в кино? – Нет, я вчера был в кино.|Will you come to the cinema with me? – No, I was at the cinema yesterday.
+uz!:Fe'l yordam beradi: <b>gehen, fahren, fliegen</b> → Wohin? + Akkusativ. <b>sein, wohnen, bleiben, arbeiten</b> → Wo? + Dativ.
+ru!:Подскажет глагол: <b>gehen, fahren, fliegen</b> → Wohin? + Akkusativ. <b>sein, wohnen, bleiben, arbeiten</b> → Wo? + Dativ.
+en!:The verb helps you: <b>gehen, fahren, fliegen</b> → Wohin? + accusative. <b>sein, wohnen, bleiben, arbeiten</b> → Wo? + dative.
+#Ot + <i>-los</i> = «-siz»|Существительное + <i>-los</i> = «без»|Noun + <i>-los</i> = "without"
+uz:Otga <b>-los</b> qo'shsangiz, «…siz» ma'nosidagi sifat chiqadi:<br>• die Wolke → wolken<b>los</b> (bulutsiz) = <i>ohne Wolken</i><br>• die Arbeit → arbeits<b>los</b> (ishsiz) = <i>ohne Arbeit</i><br>• die Kosten → kosten<b>los</b> (bepul) = <i>ohne Kosten</i><br>Bu endi sifat, shuning uchun <b>kichik harf</b> bilan yoziladi. Ba'zan orada <b>-s-</b> yoki <b>-n-</b> paydo bo'ladi.
+ru:Если к существительному добавить <b>-los</b>, получится прилагательное со значением «без»:<br>• die Wolke → wolken<b>los</b> (безоблачный) = <i>ohne Wolken</i><br>• die Arbeit → arbeits<b>los</b> (безработный) = <i>ohne Arbeit</i><br>• die Kosten → kosten<b>los</b> (бесплатный) = <i>ohne Kosten</i><br>Это уже прилагательное, поэтому пишется <b>с маленькой буквы</b>. Иногда посередине появляется <b>-s-</b> или <b>-n-</b>.
+en:Add <b>-los</b> to a noun and you get an adjective meaning "without", like English "-less":<br>• die Wolke → wolken<b>los</b> (cloudless) = <i>ohne Wolken</i><br>• die Arbeit → arbeits<b>los</b> (unemployed) = <i>ohne Arbeit</i><br>• die Kosten → kosten<b>los</b> (free of charge) = <i>ohne Kosten</i><br>It is now an adjective, so it is written with a <b>small letter</b>. Sometimes an <b>-s-</b> or <b>-n-</b> appears in the middle.
+T:Nomen;+ -los;=
+R:die Wolken;wolken<b>los</b>;ohne Wolken
+R:die Arbeit;arbeits<b>los</b>;ohne Arbeit
+R:die Kosten;kosten<b>los</b>;ohne Kosten
+R:die Pause;pausen<b>los</b>;ohne Pause
+R:der Schlaf;schlaf<b>los</b>;ohne Schlaf
+E:Der Himmel ist heute wolkenlos.|Bugun osmon bulutsiz.|Сегодня небо безоблачное.|The sky is cloudless today.
+E:Der Eintritt ist kostenlos.|Kirish bepul.|Вход бесплатный.|Admission is free.
+E:Mein Nachbar ist seit drei Monaten arbeitslos.|Qo'shnim uch oydan beri ishsiz.|Мой сосед уже три месяца безработный.|My neighbour has been unemployed for three months.
+M:Wir nehmen den Bus, ___ es schneit.::denn / dann / den / oder
+M:Wir fahren weg, denn ___ Urlaub.::wir haben / haben wir / wir Urlaub haben / hat wir
+M:Er trägt eine Mütze, denn ___.::es ist kalt / ist es kalt / es kalt ist / kalt es ist
+M:Am Wochenende fahren wir ___ Meer.::ans / am / im / nach
+M:Wir waren zwei Wochen ___ Meer.::am / ans / ins / an das
+M:Gehst du heute ___ Kino?::ins / im / nach / in der
+M:Gestern war ich ___ Kino.::im / ins / nach / in den
+M:Ich gehe in ___ Stadt.::die / der / dem / den
+M:Ich wohne in ___ Stadt.::der / die / dem / den
+M:Im Winter fahren sie in ___ Berge.::die / den / der / dem
+M:Das Haus ist in ___ Bergen.::den / die / der / dem
+M:Wir fliegen ___ Italien.::nach / in / ins / auf
+M:Wir machen Urlaub ___ einer Insel.::auf / an / in / nach
+M:Kommst du mit in ___ Park?::den / dem / der / die
+M:Meine Kinder sind heute ___ Park.::im / in den / ins / in die
+M:ohne Pause = ___::pausenlos / pauselos / unpause / pausenlose
+M:Das WLAN ist ___. Sie zahlen nichts.::kostenlos / kosten / teuer / kostenvoll
+M:Keine Wolke am Himmel! Es ist ___.::wolkenlos / wolkig / bewölkt / wolkenvoll
+M:Wir fahren an ___ Strand.::den / dem / der / das
+M:Lola liegt an ___ Strand. (= am Strand)::dem / den / der / das
+F:Ich nehme eine Jacke mit, ___ es ist kalt. (Grund)::denn
+F:Sie lernt Deutsch, ___ sie möchte in Wien studieren. (Grund)::denn
+F:Wir gehen ___ Theater. (in das)::ins
+F:Er war gestern ___ Theater. (in dem)::im
+F:Im Juli fahren wir ___ Meer. (an das)::ans
+F:Letzte Woche waren wir ___ See. (an dem)::am
+F:Ich gehe in ___ Wald. (der Wald)::den
+F:Die Kinder sind in ___ Schule. (die Schule)::der
+F:Wir fliegen auf ___ Insel. (die Insel)::die
+F:Er arbeitet auf ___ Insel. (die Insel)::der
+F:Im Sommer wandern wir in ___ Bergen. (Wo?)::den
+F:Im August fahren wir in ___ Berge. (Wohin?)::die
+F:Ich fahre morgen ___ Hamburg. (Wohin?)::nach
+F:Meine Tante wohnt ___ Hamburg. (Wo?)::in
+F:Wir gehen an ___ Fluss. (der Fluss, Wohin?)::den
+F:Heute gibt es keine Wolken. Der Himmel ist ___.::wolkenlos
+F:ohne Kosten = ___::kostenlos
+F:ohne Schlaf = schlaf___::los|schlaflos
+F:Er hat keine Arbeit. Er ist ___los.::arbeits|arbeitslos
+F:Die Katze sitzt auf ___ Dach. (das Dach, Wo?)::dem
+
+@24|Ordinalzahlen und Datum · Konjunktiv II: würde
+#Tartib sonlar: <i>der erste, zweite, dritte …</i>|Порядковые числительные: <i>der erste, zweite, dritte …</i>|Ordinal numbers: <i>der erste, zweite, dritte …</i>
+uz:Sanani aytish uchun tartib son kerak («birinchi, ikkinchi…»):<br>• <b>1–19</b>: son + <b>-te</b>: vier<b>te</b>, zehn<b>te</b>, fünfzehn<b>te</b><br>• <b>20 dan boshlab</b>: son + <b>-ste</b>: zwanzig<b>ste</b>, einunddreißig<b>ste</b><br>To'rtta istisnoni yodlang: <b>erste</b> (1.), <b>dritte</b> (3.), <b>siebte</b> (7.), <b>achte</b> (8., bitta t).<br>Yozuvda raqamdan keyin nuqta qo'yiladi: <b>3.</b> = dritte.<br><i>Welcher Tag ist heute? – Heute ist <b>der dritte</b> Mai.</i>
+ru:Чтобы назвать дату, нужны порядковые числительные («первый, второй…»):<br>• <b>1–19</b>: число + <b>-te</b>: vier<b>te</b>, zehn<b>te</b>, fünfzehn<b>te</b><br>• <b>с 20</b>: число + <b>-ste</b>: zwanzig<b>ste</b>, einunddreißig<b>ste</b><br>Четыре исключения надо выучить: <b>erste</b> (1.), <b>dritte</b> (3.), <b>siebte</b> (7.), <b>achte</b> (8., одна t).<br>На письме после цифры ставится точка: <b>3.</b> = dritte.<br><i>Welcher Tag ist heute? – Heute ist <b>der dritte</b> Mai.</i>
+en:To say a date you need ordinal numbers ("first, second…"):<br>• <b>1–19</b>: number + <b>-te</b>: vier<b>te</b>, zehn<b>te</b>, fünfzehn<b>te</b><br>• <b>from 20</b>: number + <b>-ste</b>: zwanzig<b>ste</b>, einunddreißig<b>ste</b><br>Learn four exceptions: <b>erste</b> (1.), <b>dritte</b> (3.), <b>siebte</b> (7.), <b>achte</b> (8., only one t).<br>In writing, put a full stop after the figure: <b>3.</b> = dritte.<br><i>Welcher Tag ist heute? – Heute ist <b>der dritte</b> Mai.</i>
+T:1. – 19. + -te;ab 20. + -ste
+R:1. der <b>erste</b>;20. der zwanzig<b>ste</b>
+R:2. der zwei<b>te</b>;21. der einundzwanzig<b>ste</b>
+R:3. der <b>dritte</b>;25. der fünfundzwanzig<b>ste</b>
+R:7. der <b>siebte</b>;30. der dreißig<b>ste</b>
+R:8. der <b>achte</b>;31. der einunddreißig<b>ste</b>
+E:Heute ist der erste Januar.|Bugun birinchi yanvar.|Сегодня первое января.|Today is the first of January.
+E:Der vierzehnte Februar ist Valentinstag.|O'n to'rtinchi fevral – Valentin kuni.|Четырнадцатое февраля – День святого Валентина.|The fourteenth of February is Valentine's Day.
+E:Morgen ist der einundzwanzigste März. Dann feiern wir Navruz.|Ertaga yigirma birinchi mart. Navro'zni nishonlaymiz.|Завтра двадцать первое марта. Мы празднуем Навруз.|Tomorrow is the twenty-first of March. We'll celebrate Navruz.
+#Qachon? <i>am …ten</i>, <i>vom … bis (zum)</i>|Какого числа? <i>am …ten</i>, <i>vom … bis (zum)</i>|On what date? <i>am …ten</i>, <i>vom … bis (zum)</i>
+uz:<b>Wann?</b> (qachon?) savoliga sana <b>am</b> bilan aytiladi va oxiriga <b>-n</b> qo'shiladi:<br>• der dritte Mai → <b>am</b> dritte<b>n</b> Mai<br>• der zwanzigste Juni → <b>am</b> zwanzigste<b>n</b> Juni<br>Oraliq: <b>vom</b> dritte<b>n</b> <b>bis (zum)</b> elfte<b>n</b> April.<br>Taqqoslang: <i>Heute <b>ist der</b> fünfte Mai.</i> – <i>Ich habe <b>am</b> fünfte<b>n</b> Mai Geburtstag.</i>
+ru:На вопрос <b>Wann?</b> (какого числа?) дата отвечает с <b>am</b>, а в конце добавляется <b>-n</b>:<br>• der dritte Mai → <b>am</b> dritte<b>n</b> Mai<br>• der zwanzigste Juni → <b>am</b> zwanzigste<b>n</b> Juni<br>Промежуток: <b>vom</b> dritte<b>n</b> <b>bis (zum)</b> elfte<b>n</b> April.<br>Сравните: <i>Heute <b>ist der</b> fünfte Mai.</i> – <i>Ich habe <b>am</b> fünfte<b>n</b> Mai Geburtstag.</i>
+en:To answer <b>Wann?</b> (when?), use <b>am</b> with the date and add <b>-n</b>:<br>• der dritte Mai → <b>am</b> dritte<b>n</b> Mai<br>• der zwanzigste Juni → <b>am</b> zwanzigste<b>n</b> Juni<br>A period: <b>vom</b> dritte<b>n</b> <b>bis (zum)</b> elfte<b>n</b> April.<br>Compare: <i>Heute <b>ist der</b> fünfte Mai.</i> – <i>Ich habe <b>am</b> fünfte<b>n</b> Mai Geburtstag.</i>
+T:Welcher Tag ist heute?;Wann?
+R:<b>der</b> zweite Juli;<b>am</b> zweite<b>n</b> Juli
+R:<b>der</b> sechzehnte August;<b>am</b> sechzehnte<b>n</b> August
+R:<b>der</b> dreißigste Oktober;<b>am</b> dreißigste<b>n</b> Oktober
+R:5.–9. Mai;<b>vom</b> fünfte<b>n</b> <b>bis zum</b> neunte<b>n</b> Mai
+E:Wann hast du Geburtstag? – Am siebten September.|Tug'ilgan kuning qachon? – Yettinchi sentabrda.|Когда у тебя день рождения? – Седьмого сентября.|When is your birthday? – On the seventh of September.
+E:Der Kurs geht vom zweiten bis zum dreißigsten März.|Kurs ikkinchi martdan o'ttizinchi martgacha davom etadi.|Курс идёт со второго по тридцатое марта.|The course runs from the second to the thirtieth of March.
+E:Herzlichen Glückwunsch zum Geburtstag!|Tug'ilgan kuning bilan!|С днём рождения!|Happy birthday!
+uz!:Oy nomini alohida aytsangiz <b>im</b> (im Mai), aniq sanani aytsangiz <b>am</b> (am ersten Mai).
+ru!:Просто месяц: <b>im</b> (im Mai), конкретное число: <b>am</b> (am ersten Mai).
+en!:Just the month takes <b>im</b> (im Mai), an exact date takes <b>am</b> (am ersten Mai).
+#Orzu va istaklar: <i>würde</i> + infinitiv|Мечты и желания: <i>würde</i> + инфинитив|Wishes and dreams: <i>würde</i> + infinitive
+uz:«…gan bo'lardim» deyish uchun <b>würde</b> ishlatiladi: <i>Ich <b>würde</b> gern nach Japan <b>reisen</b>.</i> (Yaponiyaga borishni istardim.)<br>Tuzilishi modal fe'llardek ramka: <b>würde</b> 2-o'rinda, infinitiv oxirida. er shaklida <b>-t yo'q</b>: er würd<b>e</b> (möchte kabi).<br>Istak kuchi uch darajada:<br>• <b>würde gern</b> = jon deb …<br>• <b>würde lieber</b> = undan ko'ra … afzal<br>• <b>würde am liebsten</b> = hammasidan ham … istardim<br>Muloyim taklif uchun ham mos: <i>Was <b>würdest</b> du gern <b>machen</b>?</i>
+ru:Чтобы сказать «я бы …», используют <b>würde</b>: <i>Ich <b>würde</b> gern nach Japan <b>reisen</b>.</i> (Я бы с удовольствием съездил в Японию.)<br>Получается рамка, как с модальными глаголами: <b>würde</b> на 2-м месте, инфинитив в конце. В форме er <b>нет -t</b>: er würd<b>e</b> (как möchte).<br>Три степени желания:<br>• <b>würde gern</b> = с удовольствием бы<br>• <b>würde lieber</b> = лучше бы, скорее бы<br>• <b>würde am liebsten</b> = больше всего хотел бы<br>Подходит и для вежливого вопроса: <i>Was <b>würdest</b> du gern <b>machen</b>?</i>
+en:To say what you would like to do, use <b>würde</b>: <i>Ich <b>würde</b> gern nach Japan <b>reisen</b>.</i> (I would love to travel to Japan.)<br>It forms the same bracket as a modal verb: <b>würde</b> in position 2, the infinitive at the end. The er form has <b>no -t</b>: er würd<b>e</b> (like möchte).<br>Three strengths of wish:<br>• <b>würde gern</b> = would like to<br>• <b>würde lieber</b> = would rather<br>• <b>würde am liebsten</b> = would like most of all to<br>It also works for polite questions: <i>Was <b>würdest</b> du gern <b>machen</b>?</i>
+T:;„würde“
+R:ich;würd<b>e</b>
+R:du;würd<b>est</b>
+R:er / es / sie;würd<b>e</b>
+R:wir;würd<b>en</b>
+R:ihr;würd<b>et</b>
+R:sie / Sie;würd<b>en</b>
+E:Ich würde gern ein großes Fest feiern.|Katta bayram qilishni istardim.|Я бы с удовольствием устроил большой праздник.|I would love to have a big party.
+E:Wir würden lieber zu Hause bleiben.|Biz uyda qolishni afzal ko'rardik.|Мы бы лучше остались дома.|We would rather stay at home.
+E:Am liebsten würde er jeden Tag Fußball spielen.|U hammasidan ham har kuni futbol o'ynashni istardi.|Больше всего он хотел бы каждый день играть в футбол.|Most of all he would like to play football every day.
+M:Heute ist der ___ Mai. (3.)::dritte / dreite / dritten / drei
+M:Heute ist der ___ April. (1.)::erste / einste / ersten / eins
+M:Morgen ist der ___ Juni. (20.)::zwanzigste / zwanzigte / zwanzigsten / zwanzig
+M:Ich habe am ___ Juli Geburtstag. (7.)::siebten / siebte / sieben / siebensten
+M:Die Party ist ___ zehnten Mai.::am / im / um / der
+M:Der Kurs geht ___ ersten bis zum zehnten März.::vom / am / im / um
+M:Wann ist Weihnachten? – ___ Dezember.::Im / Am / Um / Vom
+M:der 8. März = der ___ März::achte / achtte / achten / achtste
+M:der 31. Dezember = der ___ Dezember::einunddreißigste / einunddreißigte / einunddreißig / dreißigerste
+M:am 16. August = am ___ August::sechzehnten / sechzehnte / sechzehnsten / sechzehn
+M:Ich ___ gern nach Paris fahren.::würde / wurde / würdest / würdet
+M:Was ___ du gern machen?::würdest / würdst / würdet / würde
+M:Er ___ lieber schlafen.::würde / würdet / würdest / würden
+M:___ ihr gern in Berlin leben?::Würdet / Würden / Würdest / Würde
+M:Wir würden gern mehr ___.::reisen / reist / gereist / zu reisen
+M:Welcher Satz ist richtig? ___::Ich würde gern ein Picknick machen. / Ich würde machen gern ein Picknick. / Ich gern würde ein Picknick machen. / Ich würde gern ein Picknick mache.
+M:Tee ist gut, aber Kaffee ist besser: Ich würde ___ Kaffee trinken.::lieber / gern als / besser / liebsten
+M:___ würde ich den ganzen Tag schlafen.::Am liebsten / Liebsten / Lieber als / Am gernsten
+M:Meine Eltern ___ gern ein Haus kaufen.::würden / würdet / würde / würdest
+M:Du hast Geburtstag? ___!::Herzlichen Glückwunsch / Gute Besserung / Gute Reise / Guten Appetit
+F:Heute ist der ___ Mai. (2.)::zweite
+F:Heute ist der ___ Juni. (4.)::vierte
+F:Morgen ist der ___ Oktober. (1.)::erste
+F:Gestern war der ___ November. (25.)::fünfundzwanzigste
+F:Ich bin am ___ März geboren. (3.)::dritten
+F:Das Fest ist am ___ Juli. (12.)::zwölften
+F:Wir haben am ___ August geheiratet. (30.)::dreißigsten
+F:Die Ferien gehen ___ ersten bis zum zehnten Januar.::vom
+F:Wann hast du Geburtstag? – ___ fünften April.::Am
+F:Die Schule beginnt im ___. (Monat nach August)::September
+F:Ich ___ gern Gitarre spielen. („würde“)::würde
+F:___ du gern im Ausland arbeiten? („würde“)::Würdest
+F:Meine Schwester ___ gern Ärztin werden. („würde“)::würde
+F:Wir ___ am liebsten ans Meer fahren. („würde“)::würden
+F:Ihr ___ gern länger bleiben, oder? („würde“)::würdet
+F:Was würden Sie gern ___? (essen)::essen
+F:Ich würde lieber Pizza ___ Suppe essen.::als
+F:Am ___ würde ich jeden Tag feiern. (gern, Superlativ)::liebsten
+F:Ich würde ___ mit dir tanzen. (= Ich möchte das!)::gern|gerne
+F:Der ___ Tag im Jahr ist der 1. Januar. (1.)::erste

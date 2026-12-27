@@ -1,0 +1,510 @@
+@7|Modalverb können · Satzklammer · lesen, treffen, fahren
+#Modal fe'l <i>können</i> (qila olmoq)|Модальный глагол <i>können</i> (мочь, уметь)|The modal verb <i>können</i> (can)
+uz:<b>können</b> ikki ma'noda ishlatiladi:<br>• <b>qobiliyat</b>: <i>Ich kann schwimmen.</i> (Suza olaman.)<br>• <b>imkoniyat, iltimos</b>: <i>Können Sie das bitte wiederholen?</i> (Qaytara olasizmi?)<br>Tuslanishida ikki narsaga e'tibor bering: birlikda unli <b>ö → a</b> ga aylanadi, <b>ich</b> va <b>er/es/sie</b> shakllari esa <b>bir xil va qo'shimchasiz</b>: ich <b>kann</b>, er <b>kann</b>. «er kannt» degan shakl yo'q.
+ru:<b>können</b> используется в двух значениях:<br>• <b>умение</b>: <i>Ich kann schwimmen.</i> (Я умею плавать.)<br>• <b>возможность, просьба</b>: <i>Können Sie das bitte wiederholen?</i> (Можете повторить?)<br>В спряжении важны две вещи: в единственном числе <b>ö → a</b>, а формы <b>ich</b> и <b>er/es/sie</b> <b>одинаковые и без окончания</b>: ich <b>kann</b>, er <b>kann</b>. Формы «er kannt» не существует.
+en:<b>können</b> has two main uses:<br>• <b>ability</b>: <i>Ich kann schwimmen.</i> (I can swim.)<br>• <b>possibility, request</b>: <i>Können Sie das bitte wiederholen?</i> (Can you repeat that, please?)<br>Watch two things: in the singular <b>ö → a</b>, and the forms for <b>ich</b> and <b>er/es/sie</b> are <b>the same and have no ending</b>: ich <b>kann</b>, er <b>kann</b>. There is no form "er kannt".
+T:;können
+R:ich;k<b>a</b>nn
+R:du;k<b>a</b>nnst
+R:er / es / sie;k<b>a</b>nn
+R:wir;können
+R:ihr;könnt
+R:sie / Sie;können
+E:Meine Schwester kann sehr gut kochen.|Opam juda yaxshi ovqat pishira oladi.|Моя сестра очень хорошо умеет готовить.|My sister can cook very well.
+E:Könnt ihr Schach spielen?|Shaxmat o'ynay olasizlarmi?|Вы умеете играть в шахматы?|Can you (all) play chess?
+E:Ich kann leider nicht Ski fahren.|Afsuski, chang'i ucha olmayman.|К сожалению, я не умею кататься на лыжах.|Unfortunately I can't ski.
+uz!:Qanchalik yaxshi? <b>super / sehr gut / gut / nicht so gut / gar nicht</b>: <i>Ich kann gar nicht singen.</i> = Umuman ashula ayta olmayman.
+ru!:Насколько хорошо? <b>super / sehr gut / gut / nicht so gut / gar nicht</b>: <i>Ich kann gar nicht singen.</i> = Я совсем не умею петь.
+en!:How well? <b>super / sehr gut / gut / nicht so gut / gar nicht</b>: <i>Ich kann gar nicht singen.</i> = I can't sing at all.
+#Gap ramkasi (Satzklammer)|Рамка предложения (Satzklammer)|The sentence bracket (Satzklammer)
+uz:Modal fe'l bilan gapda <b>ikkita fe'l</b> bo'ladi va ular bir-biridan uzoqda turadi:<br>• <b>können</b> tuslanadi va <b>2-o'rinda</b> turadi (ha/yo'q savolida 1-o'rinda)<br>• asosiy fe'l <b>infinitivda</b>, gapning <b>eng oxirida</b><br>Qolgan hamma so'z ikki fe'l orasiga joylashadi, xuddi ramka ichidagidek: <i>Ich <b>kann</b> heute leider nicht <b>kommen</b>.</i> O'zbekchada ham «kela olmayman» gap oxirida turadi, shuning uchun ikkinchi qismi sizga tanish.
+ru:С модальным глаголом в предложении <b>два глагола</b>, и они стоят далеко друг от друга:<br>• <b>können</b> спрягается и стоит на <b>2-м месте</b> (в вопросе «да/нет» на 1-м)<br>• основной глагол в <b>инфинитиве</b> стоит в <b>самом конце</b><br>Все остальные слова оказываются между ними, как в рамке: <i>Ich <b>kann</b> heute leider nicht <b>kommen</b>.</i>
+en:With a modal verb there are <b>two verbs</b> in the sentence, and they stand far apart:<br>• <b>können</b> is conjugated and stands in <b>position 2</b> (position 1 in a yes/no question)<br>• the main verb is in the <b>infinitive</b> at the <b>very end</b><br>Everything else goes in between, like in a frame: <i>Ich <b>kann</b> heute leider nicht <b>kommen</b>.</i>
+T:Position 1;Position 2;…;Ende
+R:Ich;<b>kann</b>;gut Gitarre;<b>spielen</b>.
+R:Wer;<b>kann</b>;das;<b>machen</b>?
+R:;<b>Kannst</b> du;am Samstag;<b>kommen</b>?
+E:Kannst du Fahrrad fahren?|Velosiped hayday olasanmi?|Ты умеешь кататься на велосипеде?|Can you ride a bike?
+E:Mein Bruder kann drei Sprachen sprechen.|Akam uch tilda gapira oladi.|Мой брат умеет говорить на трёх языках.|My brother can speak three languages.
+E:Was könnt ihr gut machen?|Nimani yaxshi qila olasizlar?|Что вы хорошо умеете делать?|What can you do well?
+#Unlisi o'zgaradigan fe'llar: <i>lesen, treffen, fahren</i>|Глаголы с чередованием гласной: <i>lesen, treffen, fahren</i>|Verbs with a vowel change: <i>lesen, treffen, fahren</i>
+uz:<b>sprechen</b> va <b>sehen</b> ni bilasiz. Shunga o'xshash fe'llar ko'p, ular uch guruhga bo'linadi. O'zgarish <b>faqat du va er/es/sie</b> da:<br>• <b>e → ie</b>: lesen → du l<b>ie</b>st, er l<b>ie</b>st; sehen → er s<b>ie</b>ht<br>• <b>e → i</b>: treffen → du tr<b>i</b>ffst, er tr<b>i</b>fft; sprechen → er spr<b>i</b>cht<br>• <b>a → ä</b>: fahren → du f<b>ä</b>hrst, er f<b>ä</b>hrt; schlafen → er schl<b>ä</b>ft<br><b>lesen</b> ning o'zagi -s bilan tugagani uchun du va er shakllari bir xil: <b>liest</b>.
+ru:<b>sprechen</b> и <b>sehen</b> вы уже знаете. Таких глаголов много, они делятся на три группы. Гласная меняется <b>только у du и er/es/sie</b>:<br>• <b>e → ie</b>: lesen → du l<b>ie</b>st, er l<b>ie</b>st; sehen → er s<b>ie</b>ht<br>• <b>e → i</b>: treffen → du tr<b>i</b>ffst, er tr<b>i</b>fft; sprechen → er spr<b>i</b>cht<br>• <b>a → ä</b>: fahren → du f<b>ä</b>hrst, er f<b>ä</b>hrt; schlafen → er schl<b>ä</b>ft<br>Основа <b>lesen</b> кончается на -s, поэтому формы du и er совпадают: <b>liest</b>.
+en:You already know <b>sprechen</b> and <b>sehen</b>. There are many verbs like them, in three groups. The vowel changes <b>only for du and er/es/sie</b>:<br>• <b>e → ie</b>: lesen → du l<b>ie</b>st, er l<b>ie</b>st; sehen → er s<b>ie</b>ht<br>• <b>e → i</b>: treffen → du tr<b>i</b>ffst, er tr<b>i</b>fft; sprechen → er spr<b>i</b>cht<br>• <b>a → ä</b>: fahren → du f<b>ä</b>hrst, er f<b>ä</b>hrt; schlafen → er schl<b>ä</b>ft<br>The stem of <b>lesen</b> ends in -s, so the du and er forms are the same: <b>liest</b>.
+T:;lesen;treffen;fahren
+R:ich;lese;treffe;fahre
+R:du;l<b>ie</b>st;tr<b>i</b>ffst;f<b>ä</b>hrst
+R:er / es / sie;l<b>ie</b>st;tr<b>i</b>fft;f<b>ä</b>hrt
+R:wir;lesen;treffen;fahren
+R:ihr;lest;trefft;fahrt
+R:sie / Sie;lesen;treffen;fahren
+E:Er liest gern Krimis.|U detektiv o'qishni yoqtiradi.|Он любит читать детективы.|He likes reading crime novels.
+E:Triffst du oft Freunde?|Do'stlaring bilan tez-tez uchrashasanmi?|Ты часто встречаешься с друзьями?|Do you often meet friends?
+E:Meine Tochter fährt jeden Tag Fahrrad.|Qizim har kuni velosiped haydaydi.|Моя дочь каждый день катается на велосипеде.|My daughter rides her bike every day.
+uz!:<b>gern</b> = yoqtirib. Fe'ldan keyin keladi: <i>Ich lese <b>gern</b>.</i> (O'qishni yoqtiraman.) Yoqtirmasangiz: <i>Ich lese <b>nicht gern</b>.</i>
+ru!:<b>gern</b> = с удовольствием, стоит после глагола: <i>Ich lese <b>gern</b>.</i> (Я люблю читать.) Если не любите: <i>Ich lese <b>nicht gern</b>.</i>
+en!:<b>gern</b> goes after the verb and means you like doing it: <i>Ich lese <b>gern</b>.</i> If you don't: <i>Ich lese <b>nicht gern</b>.</i>
+M:Ich ___ nicht singen.::kann / kannt / könne / kannst
+M:___ du Gitarre spielen?::Kannst / Kann / Könnst / Könnt
+M:Er ___ super tanzen.::kann / kannt / könnt / kannst
+M:Wir ___ kein Französisch.::können / könnt / kann / kannen
+M:___ ihr schwimmen?::Könnt / Können / Kannt / Kannst
+M:Ich kann gut Tennis ___.::spielen / spiele / spielt / zu spielen
+M:Kannst du mir bitte ___?::helfen / hilfst / helfe / hilft
+M:Welcher Satz ist richtig? ___::Er kann sehr gut kochen. / Er kann kochen sehr gut. / Er kocht kann sehr gut. / Er sehr gut kann kochen.
+M:Mein Vater ___ jeden Tag Zeitung.::liest / lest / lesst / leset
+M:Du ___ zu schnell Auto!::fährst / fahrst / fährt / fahrt
+M:Sie ___ am Abend Freunde. (Anna)::trifft / trefft / treffe / triffst
+M:Ihr ___ gern Ski, oder?::fahrt / fährt / fahren / fährst
+M:Ich ___ gern Comics.::lese / liese / liest / lesen
+M:___ du heute deine Oma?::Triffst / Treffst / Trefft / Trifft
+M:Mein Sohn ___ viel.::schläft / schlaft / schlafst / schläfst
+M:Wer ___ das machen?::kann / kannt / können / kannst
+M:Wir ___ gern Freunde.::treffen / triffen / trifft / trefft
+M:Können Sie das bitte ___?::wiederholen / wiederholt / wiederhole / wiederholst
+M:Er ___ gern Filme.::sieht / seht / sehe / siehst
+M:Meine Freunde ___ gut malen.::können / könnt / kann / kannen
+F:Ich ___ gut kochen. (können)::kann
+F:___ du Klavier spielen? (können)::Kannst
+F:Meine Eltern ___ sehr gut tanzen. (können)::können
+F:Mein Opa ___ kein Englisch sprechen. (können)::kann
+F:Ihr ___ super Deutsch sprechen! (können)::könnt
+F:___ Sie Ski fahren? (können)::Können
+F:Wir ___ heute nicht kommen. (können)::können
+F:Kannst du gut ___? (du malst)::malen
+F:Du ___ aber viel! (lesen)::liest
+F:Meine Mutter ___ gern Bücher. (lesen)::liest
+F:Er ___ heute seine Freunde. (treffen)::trifft
+F:Du ___ sehr gut Fahrrad. (fahren)::fährst
+F:Mein Bruder ___ gern Auto. (fahren)::fährt
+F:Ihr ___ viel Zeitung. (lesen)::lest
+F:Wann ___ du deine Freundin? (treffen)::triffst
+F:Das Baby ___ gut. (schlafen)::schläft
+F:Ich ___ oft Freunde. (treffen)::treffe
+F:Wir ___ gern Ski. (fahren)::fahren
+F:Ich spiele ___ Fußball. (= Ich mag das.)::gern|gerne
+F:Du ___ schon gut Deutsch. (sprechen)::sprichst
+
+@8|Verbposition im Satz · temporale Präpositionen am, um · wissen
+#Gapda fe'lning o'rni: doim 2-o'rin|Место глагола: всегда второе|Verb position: always second
+uz:Darak gapda <b>fe'l har doim 2-o'rinda</b> turadi. 1-o'ringa esa istalgan qismni qo'yish mumkin: egani, vaqtni yoki joyni. Vaqtni oldinga chiqarsangiz, <b>ega fe'ldan keyin</b> o'tadi:<br>• <i><b>Ich habe</b> am Montag keine Zeit.</i><br>• <i>Am Montag <b>habe ich</b> keine Zeit.</i><br>Ma'no bir xil, faqat urg'u o'zgaradi. Diqqat: «2-o'rin» ikkinchi so'z degani emas, ikkinchi <b>bo'lak</b> degani: <i>Am Montag</i> ikki so'z, lekin bitta bo'lak.
+ru:В утверждении <b>глагол всегда стоит на 2-м месте</b>. На 1-е место можно поставить что угодно: подлежащее, время или место. Если впереди время, <b>подлежащее переходит за глагол</b>:<br>• <i><b>Ich habe</b> am Montag keine Zeit.</i><br>• <i>Am Montag <b>habe ich</b> keine Zeit.</i><br>Смысл тот же, меняется только акцент. Внимание: «2-е место» значит не второе слово, а второй <b>член предложения</b>: <i>Am Montag</i> это два слова, но одно место.
+en:In a statement <b>the verb is always in position 2</b>. You can put almost anything in position 1: the subject, a time or a place. If the time comes first, <b>the subject moves behind the verb</b>:<br>• <i><b>Ich habe</b> am Montag keine Zeit.</i><br>• <i>Am Montag <b>habe ich</b> keine Zeit.</i><br>The meaning is the same, only the emphasis changes. Note: "position 2" doesn't mean the second word but the second <b>part</b>: <i>Am Montag</i> is two words but one part.
+T:Position 1;Position 2;…
+R:Wir;<b>gehen</b>;heute Abend ins Kino.
+R:Heute Abend;<b>gehen</b>;wir ins Kino.
+R:Leider;<b>habe</b>;ich keine Zeit.
+R:Am Freitag um acht;<b>spielt</b>;Olim Fußball.
+E:Morgen habe ich leider keine Zeit.|Afsuski, ertaga vaqtim yo'q.|Завтра у меня, к сожалению, нет времени.|Unfortunately I have no time tomorrow.
+E:Am Samstag gehen wir schwimmen.|Shanba kuni suzishga boramiz.|В субботу мы идём плавать.|On Saturday we're going swimming.
+E:Vielleicht kommt Lola auch.|Balki Lola ham kelar.|Может быть, Лола тоже придёт.|Maybe Lola will come too.
+#Qachon? – <i>am, um, in der</i>|Когда? – <i>am, um, in der</i>|When? – <i>am, um, in der</i>
+uz:Vaqtni aytishda uchta old ko'makchi:<br>• <b>am</b> + kun va kun qismi: <i>am Montag, am Wochenende, am Morgen, am Abend</i><br>• <b>um</b> + soat: <i>um acht Uhr, um halb zehn</i><br>• istisno: <b>in der</b> Nacht (kechasi)<br><b>heute, morgen, jetzt</b> oldidan hech narsa kerak emas.<br><b>Soatni aytish:</b> 7:15 = Viertel <b>nach</b> sieben, 7:30 = <b>halb acht</b> (!), 7:45 = Viertel <b>vor</b> acht. <b>halb acht</b> so'zma-so'z «sakkizning yarmi», ya'ni 7:30.
+ru:Для времени нужны три предлога:<br>• <b>am</b> + день и часть дня: <i>am Montag, am Wochenende, am Morgen, am Abend</i><br>• <b>um</b> + час: <i>um acht Uhr, um halb zehn</i><br>• исключение: <b>in der</b> Nacht (ночью)<br>Перед <b>heute, morgen, jetzt</b> предлог не нужен.<br><b>Который час:</b> 7:15 = Viertel <b>nach</b> sieben, 7:30 = <b>halb acht</b> (как русское «половина восьмого»), 7:45 = Viertel <b>vor</b> acht.
+en:You need three prepositions for time:<br>• <b>am</b> + day and part of the day: <i>am Montag, am Wochenende, am Morgen, am Abend</i><br>• <b>um</b> + clock time: <i>um acht Uhr, um halb zehn</i><br>• exception: <b>in der</b> Nacht (at night)<br>No preposition before <b>heute, morgen, jetzt</b>.<br><b>Telling the time:</b> 7:15 = Viertel <b>nach</b> sieben, 7:30 = <b>halb acht</b> (careful: "half to eight", not half past eight!), 7:45 = Viertel <b>vor</b> acht.
+T:Wann?;
+R:<b>am</b>;Dienstag / Samstag / Wochenende
+R:<b>am</b>;Vormittag / Nachmittag / Abend
+R:<b>in der</b>;Nacht
+R:<b>um</b>;drei Uhr / halb vier / Viertel vor fünf
+E:Wann treffen wir uns? – Am Freitag um sieben.|Qachon uchrashamiz? – Juma kuni yettida.|Когда встречаемся? – В пятницу в семь.|When shall we meet? – On Friday at seven.
+E:Der Film beginnt um halb neun.|Film sakkiz yarimda boshlanadi.|Фильм начинается в половине девятого.|The film starts at half past eight.
+E:In der Nacht schlafe ich, am Vormittag lerne ich.|Kechasi uxlayman, ertalab dars qilaman.|Ночью я сплю, а в первой половине дня учусь.|At night I sleep, in the morning I study.
+uz!:Bir narsani birga qo'llang: <b>am Montag um neun Uhr</b>. Avval kun (am), keyin soat (um).
+ru!:Предлоги можно сочетать: <b>am Montag um neun Uhr</b>. Сначала день (am), потом час (um).
+en!:You can combine them: <b>am Montag um neun Uhr</b>. First the day (am), then the time (um).
+#<i>wissen</i> fe'li (bilmoq)|Глагол <i>wissen</i> (знать)|The verb <i>wissen</i> (to know)
+uz:<b>wissen</b> = biror ma'lumotni bilmoq. Birlikda butunlay o'zgacha: ich <b>weiß</b>, du <b>weißt</b>, er <b>weiß</b>. Modal fe'llardagidek, <b>ich</b> va <b>er</b> shakli bir xil va qo'shimchasiz.<br>Eng ko'p kerak bo'ladigan javob: <b>Das weiß ich nicht.</b> yoki <b>Ich weiß nicht.</b> (Bilmayman.)
+ru:<b>wissen</b> = знать какую-то информацию. В единственном числе форма особая: ich <b>weiß</b>, du <b>weißt</b>, er <b>weiß</b>. Как у модальных глаголов, формы <b>ich</b> и <b>er</b> одинаковы и без окончания.<br>Самый нужный ответ: <b>Das weiß ich nicht.</b> или <b>Ich weiß nicht.</b> (Я не знаю.)
+en:<b>wissen</b> = to know a piece of information. The singular is special: ich <b>weiß</b>, du <b>weißt</b>, er <b>weiß</b>. As with modal verbs, the <b>ich</b> and <b>er</b> forms are the same and have no ending.<br>The most useful answer: <b>Das weiß ich nicht.</b> or <b>Ich weiß nicht.</b> (I don't know.)
+T:;wissen
+R:ich;<b>weiß</b>
+R:du;<b>weißt</b>
+R:er / es / sie;<b>weiß</b>
+R:wir;wissen
+R:ihr;wisst
+R:sie / Sie;wissen
+E:Weißt du, wie spät es ist?|Soat necha bo'lganini bilasanmi?|Ты знаешь, который час?|Do you know what time it is?
+E:Wo ist Paul? – Ich weiß es nicht.|Paul qayerda? – Bilmayman.|Где Пауль? – Я не знаю.|Where is Paul? – I don't know.
+E:Mein Lehrer weiß alles!|O'qituvchim hamma narsani biladi!|Мой учитель знает всё!|My teacher knows everything!
+M:Am Montag ___ keine Zeit.::habe ich / ich habe / haben ich / ich haben
+M:Heute Abend ___ ins Theater.::gehen wir / wir gehen / geht wir / wir geht
+M:Welcher Satz ist richtig? ___::Morgen spielt Aziz Tennis. / Morgen Aziz spielt Tennis. / Morgen Aziz Tennis spielt. / Morgen Tennis Aziz spielt.
+M:Der Kurs ist ___ Mittwoch.::am / um / in / im
+M:Der Film beginnt ___ acht Uhr.::um / am / in / im
+M:Was machst du ___ Wochenende?::am / um / in der / im
+M:___ Nacht schlafe ich.::In der / Am / Um / Im
+M:Ich habe ___ Nachmittag einen Termin.::am / um / in / im
+M:7:30 Uhr = halb ___::acht / sieben / neun / sechs
+M:9:45 Uhr = Viertel vor ___::zehn / neun / elf / acht
+M:3:15 Uhr = Viertel ___ drei::nach / vor / halb / um
+M:Ich ___ es nicht.::weiß / weiße / wisse / weißt
+M:___ du die Antwort?::Weißt / Weiß / Wisst / Wissen
+M:Ihr ___ das doch!::wisst / wissen / weißt / wisset
+M:Wir ___ das leider auch nicht.::wissen / weißen / wisst / weiß
+M:Leider ___ ich keine Zeit.::habe / haben / hat / hast
+M:Hast du ___ Freitag Zeit?::am / um / im / in
+M:Wann kommt Anna? – ___ halb sechs.::Um / Am / Im / In der
+M:Am Samstag ___ Karim Fußball.::spielt / spielen / er spielt / spiele
+M:Hast du ___ Abend Zeit? – Ja, gern.::am / um / in der / im
+F:Wir gehen ___ Samstag ins Kino.::am
+F:Der Zug fährt ___ 14 Uhr.::um
+F:___ der Nacht ist es ruhig.::In
+F:Was machst du ___ Abend?::am
+F:Das Konzert beginnt ___ halb acht.::um
+F:___ Wochenende besuche ich meine Eltern.::Am
+F:Kommst du ___ Donnerstag um drei Uhr?::am
+F:Morgen ___ wir ins Museum. (gehen)::gehen
+F:Am Dienstag ___ ich Deutschkurs. (haben)::habe
+F:Um neun Uhr ___ der Unterricht. (beginnen)::beginnt
+F:Ich ___ das nicht. (wissen)::weiß
+F:___ du, wo Lola ist? (wissen)::Weißt
+F:Er ___ sehr viel. (wissen)::weiß
+F:Meine Eltern ___ das schon. (wissen)::wissen
+F:___ ihr die Adresse? (wissen)::Wisst
+F:10:30 Uhr = halb ___::elf
+F:4:45 Uhr = Viertel ___ fünf::vor
+F:12:15 Uhr = ___ nach zwölf::Viertel
+F:Am Sonntag schlafe ___ lange. (Subjekt: 1. Person Singular)::ich
+F:Vielleicht ___ Timur auch. (kommen)::kommt
+
+@9|mögen und „möchte“ · essen, nehmen, finden · Nomen + Nomen
+#Yoqtirmoq va xohlamoq: <i>mögen</i>, „<i>möchte</i>“|Нравится и хочется: <i>mögen</i>, „<i>möchte</i>“|Liking and wanting: <i>mögen</i>, "<i>möchte</i>"
+uz:Bu ikki so'z o'xshash, ma'nosi boshqa:<br>• <b>mögen</b> = umuman yoqtirmoq: <i>Ich <b>mag</b> Käse.</i> (Pishloqni yaxshi ko'raman.)<br>• <b>möchte</b> = hozir istamoq, muloyim: <i>Ich <b>möchte</b> einen Kaffee.</i> (Bitta kofe istardim.)<br>Kafe va restoranda doim <b>möchte</b> deng, bu odobli eshitiladi.<br>Tuslanishi: <b>mögen</b> birlikda <b>mag, magst, mag</b>. <b>möchte</b> da esa er shaklida <b>-t qo'shilmaydi</b>: er möcht<b>e</b>.
+ru:Эти слова похожи, но значат разное:<br>• <b>mögen</b> = любить, нравится вообще: <i>Ich <b>mag</b> Käse.</i> (Я люблю сыр.)<br>• <b>möchte</b> = хотел бы сейчас, вежливо: <i>Ich <b>möchte</b> einen Kaffee.</i> (Я бы хотел кофе.)<br>В кафе и ресторане всегда говорите <b>möchte</b>, это звучит вежливо.<br>Формы: у <b>mögen</b> в единственном числе <b>mag, magst, mag</b>. У <b>möchte</b> в форме er <b>-t не добавляется</b>: er möcht<b>e</b>.
+en:These two look alike but mean different things:<br>• <b>mögen</b> = to like in general: <i>Ich <b>mag</b> Käse.</i> (I like cheese.)<br>• <b>möchte</b> = would like, right now and politely: <i>Ich <b>möchte</b> einen Kaffee.</i> (I'd like a coffee.)<br>In a café or restaurant always say <b>möchte</b>. It sounds polite.<br>Forms: <b>mögen</b> has <b>mag, magst, mag</b> in the singular. With <b>möchte</b> the er form has <b>no -t</b>: er möcht<b>e</b>.
+T:;mögen;„möchte“
+R:ich;<b>mag</b>;möcht<b>e</b>
+R:du;<b>magst</b>;möcht<b>est</b>
+R:er / es / sie;<b>mag</b>;möcht<b>e</b>
+R:wir;mögen;möcht<b>en</b>
+R:ihr;mögt;möcht<b>et</b>
+R:sie / Sie;mögen;möcht<b>en</b>
+E:Magst du Fisch? – Nein, ich mag keinen Fisch.|Baliqni yoqtirasanmi? – Yo'q, baliqni yoqtirmayman.|Ты любишь рыбу? – Нет, я не люблю рыбу.|Do you like fish? – No, I don't like fish.
+E:Was möchten Sie trinken? – Ein Mineralwasser, bitte.|Nima ichasiz? – Mineral suv, iltimos.|Что будете пить? – Минеральную воду, пожалуйста.|What would you like to drink? – A mineral water, please.
+E:Mein Sohn möchte einen Apfel.|O'g'lim olma istayapti.|Мой сын хочет яблоко.|My son would like an apple.
+#Unli o'zgaradi: <i>essen, nehmen</i> va <i>finden</i>|Чередование гласной: <i>essen, nehmen</i> и <i>finden</i>|Vowel change: <i>essen, nehmen</i> and also <i>finden</i>
+uz:Restoranda kerak bo'ladigan fe'llar:<br>• <b>essen</b> (yemoq), e → i: du <b>isst</b>, er <b>isst</b><br>• <b>nehmen</b> (olmoq, buyurtma qilmoq), e → i va harflar ham o'zgaradi: du ni<b>mm</b>st, er ni<b>mm</b>t<br>• <b>trinken</b> (ichmoq): oddiy, o'zgarmaydi<br><b>finden</b> (… deb hisoblamoq) ning o'zagi -d bilan tugaydi, shuning uchun <b>e</b> qo'shiladi: du find<b>e</b>st, er find<b>e</b>t. <i>Wie findest du die Suppe?</i> = Sho'rva senga yoqdimi?
+ru:Глаголы, которые нужны в ресторане:<br>• <b>essen</b> (есть), e → i: du <b>isst</b>, er <b>isst</b><br>• <b>nehmen</b> (брать, заказывать), e → i, меняются и согласные: du ni<b>mm</b>st, er ni<b>mm</b>t<br>• <b>trinken</b> (пить): обычный глагол, без изменений<br>Основа <b>finden</b> (считать, находить) кончается на -d, поэтому вставляется <b>e</b>: du find<b>e</b>st, er find<b>e</b>t. <i>Wie findest du die Suppe?</i> = Как тебе суп?
+en:Verbs you need in a restaurant:<br>• <b>essen</b> (to eat), e → i: du <b>isst</b>, er <b>isst</b><br>• <b>nehmen</b> (to take, to order), e → i, and the consonants change too: du ni<b>mm</b>st, er ni<b>mm</b>t<br>• <b>trinken</b> (to drink): regular, no change<br>The stem of <b>finden</b> (to think of, to find) ends in -d, so an <b>e</b> is added: du find<b>e</b>st, er find<b>e</b>t. <i>Wie findest du die Suppe?</i> = What do you think of the soup?
+T:;essen;nehmen;finden
+R:ich;esse;nehme;finde
+R:du;<b>isst</b>;n<b>imm</b>st;find<b>e</b>st
+R:er / es / sie;<b>isst</b>;n<b>imm</b>t;find<b>e</b>t
+R:wir;essen;nehmen;finden
+R:ihr;esst;nehmt;find<b>e</b>t
+R:sie / Sie;essen;nehmen;finden
+E:Was isst du zum Frühstück? – Brot mit Käse.|Nonushtaga nima yeysan? – Non bilan pishloq.|Что ты ешь на завтрак? – Хлеб с сыром.|What do you eat for breakfast? – Bread and cheese.
+E:Ich nehme den Salat und mein Mann nimmt die Suppe.|Men salat olaman, erim esa sho'rva oladi.|Я возьму салат, а мой муж возьмёт суп.|I'll have the salad and my husband will have the soup.
+E:Sie isst kein Fleisch, sie ist Vegetarierin.|U go'sht yemaydi, u vegetarian.|Она не ест мясо, она вегетарианка.|She doesn't eat meat, she's a vegetarian.
+#Qo'shma otlar: <i>der Apfelkuchen</i>|Сложные слова: <i>der Apfelkuchen</i>|Compound nouns: <i>der Apfelkuchen</i>
+uz:Nemischada ikki otni qo'shib bitta uzun so'z yasash mumkin. Qoida oddiy:<br>• <b>artiklni oxirgi so'z belgilaydi</b>: der Apfel + <b>der</b> Kuchen = <b>der</b> Apfelkuchen, das Gemüse + <b>die</b> Suppe = <b>die</b> Gemüsesuppe<br>• <b>asosiy ma'no ham oxirgi so'zda</b>: Apfelkuchen pirog (olmali), olma emas<br>Ba'zan orada qo'shimcha harf chiqadi: Tomate + <b>n</b> + Salat = Tomate<b>n</b>salat. Hammasi bitta so'z bo'lib yoziladi, bosh harf faqat boshida.
+ru:В немецком из двух существительных легко сделать одно длинное. Правило простое:<br>• <b>артикль определяет последнее слово</b>: der Apfel + <b>der</b> Kuchen = <b>der</b> Apfelkuchen, das Gemüse + <b>die</b> Suppe = <b>die</b> Gemüsesuppe<br>• <b>главный смысл тоже в последнем слове</b>: Apfelkuchen это пирог (яблочный), а не яблоко<br>Иногда посередине появляется буква: Tomate + <b>n</b> + Salat = Tomate<b>n</b>salat. Пишется всё слитно, с одной большой буквой в начале.
+en:In German you can join two nouns into one long word. The rule is simple:<br>• <b>the last word decides the article</b>: der Apfel + <b>der</b> Kuchen = <b>der</b> Apfelkuchen, das Gemüse + <b>die</b> Suppe = <b>die</b> Gemüsesuppe<br>• <b>the main meaning is in the last word too</b>: an Apfelkuchen is a cake (with apples), not an apple<br>Sometimes a letter is added in the middle: Tomate + <b>n</b> + Salat = Tomate<b>n</b>salat. It is written as one word with one capital letter at the start.
+T:1;+ 2;=
+R:der Käse;<b>das</b> Brot;<b>das</b> Käsebrot
+R:das Obst;<b>der</b> Salat;<b>der</b> Obstsalat
+R:der Fisch;<b>die</b> Suppe;<b>die</b> Fischsuppe
+R:die Zwiebel;<b>der</b> Kuchen;<b>der</b> Zwiebelkuchen
+R:die Tomate;<b>die</b> Suppe;<b>die</b> Tomate<b>n</b>suppe
+E:Ich hätte gern ein Käsebrot.|Menga pishloqli non bering, iltimos.|Мне, пожалуйста, бутерброд с сыром.|I'd like a cheese sandwich, please.
+E:Der Kartoffelsalat schmeckt super!|Kartoshka salati juda mazali!|Картофельный салат очень вкусный!|The potato salad tastes great!
+E:Magst du Schokoladeneis?|Shokoladli muzqaymoqni yoqtirasanmi?|Ты любишь шоколадное мороженое?|Do you like chocolate ice cream?
+M:Ich ___ Schokolade.::mag / möge / magt / mögen
+M:___ du Käse?::Magst / Mag / Mögst / Mögt
+M:Er ___ keinen Fisch.::mag / magt / mögt / magst
+M:Wir ___ Pizza.::mögen / mögt / mag / magen
+M:Ich ___ bitte einen Kaffee.::möchte / mag / mögen / möchtet
+M:Was ___ Sie trinken?::möchten / möchtet / möchte / möchtest
+M:Sie ___ einen Tee. (Frau Kaya, sie)::möchte / möchtet / möchtest / möchten
+M:Du ___ zu viel Zucker!::isst / esst / ist / isse
+M:Mein Mann ___ kein Fleisch.::isst / esst / esse / essen
+M:Ich ___ die Suppe, bitte.::nehme / nimme / nimmt / nehmt
+M:Was ___ du? Den Salat?::nimmst / nehmst / nimmt / nehmt
+M:Sie ___ das Steak. (Eva)::nimmt / nehmt / nehmet / nimmst
+M:Wie ___ du das Essen?::findest / findst / findet / finde
+M:der Apfel + der Saft = ___::der Apfelsaft / das Apfelsaft / der Saftapfel / die Apfelsaft
+M:das Gemüse + die Suppe = ___::die Gemüsesuppe / das Gemüsesuppe / die Suppengemüse / der Gemüsesuppe
+M:die Butter + das Brot = ___::das Butterbrot / die Butterbrot / das Brotbutter / der Butterbrot
+M:die Tomate + der Salat = ___::der Tomatensalat / die Tomatensalat / der Tomatesalat / das Tomatensalat
+M:Ihr ___ gern Eis, oder?::esst / isst / essen / ist
+M:Ein Apfelkuchen ist ein ___.::Kuchen / Apfel / Baum / Saft
+M:___ ihr noch etwas Brot?::Möchtet / Möchten / Möchte / Möchtest
+F:Ich ___ keinen Kaffee. (mögen)::mag
+F:___ ihr Fisch? (mögen)::Mögt
+F:Meine Kinder ___ kein Gemüse. (mögen)::mögen
+F:Du ___ Tee, oder? (mögen)::magst
+F:Ich ___ gern ein Eis. („möchte“)::möchte
+F:Was ___ du essen? („möchte“)::möchtest
+F:Er ___ ein Glas Wasser. („möchte“)::möchte
+F:Wir ___ bitte zahlen. („möchte“)::möchten
+F:Lola ___ jeden Tag einen Apfel. (essen)::isst
+F:Was ___ du am Morgen? (essen)::isst
+F:Wir ___ um sieben Uhr. (essen)::essen
+F:Ich ___ den Fisch. (nehmen)::nehme
+F:Er ___ einen Hamburger. (nehmen)::nimmt
+F:___ du auch einen Salat? (nehmen)::Nimmst
+F:Wie ___ ihr die Pizza? (finden)::findet
+F:der Käse + das Brot = das ___::Käsebrot
+F:der Fisch + die Suppe = die ___::Fischsuppe
+F:das Obst + der Salat = ___ Obstsalat (Artikel)::der
+F:der Apfel + die Torte = ___ Apfeltorte (Artikel)::die
+F:die Schokolade + der Kuchen = der ___::Schokoladenkuchen
+
+@10|Trennbare Verben
+#Ajraladigan fe'llar: <i>ankommen, abholen, einsteigen</i>|Отделяемые глаголы: <i>ankommen, abholen, einsteigen</i>|Separable verbs: <i>ankommen, abholen, einsteigen</i>
+uz:Ba'zi fe'llar ikki qismdan iborat: old qo'shimcha + fe'l. Masalan <b>an</b> + kommen = <b>an</b>kommen (yetib kelmoq). Lug'atda birga yoziladi, gapda esa <b>ajraladi</b>:<br>• fe'l tuslanadi va <b>2-o'rinda</b> turadi<br>• old qo'shimcha <b>gapning oxiriga</b> ketadi<br><i>Der Zug <b>kommt</b> um neun Uhr <b>an</b>.</i><br>Old qo'shimcha ma'noni butunlay o'zgartiradi: steigen (ko'tarilmoq), <b>ein</b>steigen (transportga chiqmoq), <b>aus</b>steigen (tushmoq), <b>um</b>steigen (boshqasiga o'tirmoq). Shuning uchun gapni <b>oxirigacha</b> tinglash kerak!
+ru:Некоторые глаголы состоят из двух частей: приставка + глагол. Например, <b>an</b> + kommen = <b>an</b>kommen (прибывать). В словаре они пишутся вместе, а в предложении <b>разделяются</b>:<br>• глагол спрягается и стоит на <b>2-м месте</b><br>• приставка уходит <b>в конец предложения</b><br><i>Der Zug <b>kommt</b> um neun Uhr <b>an</b>.</i><br>Приставка полностью меняет смысл: steigen (подниматься), <b>ein</b>steigen (садиться в транспорт), <b>aus</b>steigen (выходить), <b>um</b>steigen (пересаживаться). Поэтому немцев надо слушать <b>до конца</b>!
+en:Some verbs have two parts: prefix + verb. For example <b>an</b> + kommen = <b>an</b>kommen (to arrive). In the dictionary they are one word, but in a sentence they <b>split</b>:<br>• the verb is conjugated and stands in <b>position 2</b><br>• the prefix goes to <b>the end of the sentence</b><br><i>Der Zug <b>kommt</b> um neun Uhr <b>an</b>.</i><br>The prefix changes the meaning completely: steigen (to climb), <b>ein</b>steigen (to get on), <b>aus</b>steigen (to get off), <b>um</b>steigen (to change trains). So always listen <b>to the very end</b>!
+T:;an|kommen;ab|holen;ein|kaufen
+R:ich;komme … <b>an</b>;hole … <b>ab</b>;kaufe … <b>ein</b>
+R:du;kommst … <b>an</b>;holst … <b>ab</b>;kaufst … <b>ein</b>
+R:er / es / sie;kommt … <b>an</b>;holt … <b>ab</b>;kauft … <b>ein</b>
+R:wir;kommen … <b>an</b>;holen … <b>ab</b>;kaufen … <b>ein</b>
+R:ihr;kommt … <b>an</b>;holt … <b>ab</b>;kauft … <b>ein</b>
+R:sie / Sie;kommen … <b>an</b>;holen … <b>ab</b>;kaufen … <b>ein</b>
+E:Ich rufe dich morgen an.|Ertaga senga qo'ng'iroq qilaman.|Я позвоню тебе завтра.|I'll call you tomorrow.
+E:Der Bus fährt um zehn Uhr ab.|Avtobus soat o'nda jo'naydi.|Автобус отправляется в десять часов.|The bus leaves at ten o'clock.
+E:Mein Bruder holt mich vom Bahnhof ab.|Akam meni vokzaldan olib ketadi.|Брат встретит меня на вокзале.|My brother is picking me up from the station.
+uz!:Qaysi old qo'shimchalar ajraladi? <b>ab-, an-, auf-, aus-, ein-, mit-, um-, zurück-, fern-</b>. Talaffuzda urg'u shu qo'shimchaga tushadi: <b>AN</b>kommen. Bu yaxshi belgi: urg'uli bo'lsa, ajraladi.
+ru!:Какие приставки отделяются? <b>ab-, an-, auf-, aus-, ein-, mit-, um-, zurück-, fern-</b>. На них падает ударение: <b>AN</b>kommen. Это хорошая подсказка: ударная приставка отделяется.
+en!:Which prefixes separate? <b>ab-, an-, auf-, aus-, ein-, mit-, um-, zurück-, fern-</b>. They carry the stress: <b>AN</b>kommen. That's a good clue: a stressed prefix separates.
+#Savolda va modal fe'l bilan|В вопросе и с модальным глаголом|In questions and with a modal verb
+uz:Savolda ham qoida o'sha: old qo'shimcha <b>oxirida</b> qoladi:<br>• <i>Wann <b>kommst</b> du <b>an</b>?</i><br>• <i><b>Steigen</b> wir hier <b>aus</b>?</i><br>Lekin gapda <b>modal fe'l</b> bo'lsa (können, möchte), fe'l oxirida infinitivda turadi va <b>ajralmaydi, birga yoziladi</b>:<br>• <i>Kannst du mich <b>abholen</b>?</i><br>• <i>Ich möchte noch <b>einkaufen</b>.</i>
+ru:В вопросе правило то же: приставка остаётся <b>в конце</b>:<br>• <i>Wann <b>kommst</b> du <b>an</b>?</i><br>• <i><b>Steigen</b> wir hier <b>aus</b>?</i><br>Но если есть <b>модальный глагол</b> (können, möchte), основной глагол стоит в конце в инфинитиве и <b>не разделяется, пишется слитно</b>:<br>• <i>Kannst du mich <b>abholen</b>?</i><br>• <i>Ich möchte noch <b>einkaufen</b>.</i>
+en:The rule is the same in questions: the prefix stays <b>at the end</b>:<br>• <i>Wann <b>kommst</b> du <b>an</b>?</i><br>• <i><b>Steigen</b> wir hier <b>aus</b>?</i><br>But with a <b>modal verb</b> (können, möchte) the main verb stands at the end in the infinitive and <b>stays in one piece</b>:<br>• <i>Kannst du mich <b>abholen</b>?</i><br>• <i>Ich möchte noch <b>einkaufen</b>.</i>
+T:Position 1;Position 2;…;Ende
+R:Ich;<b>rufe</b>;dich heute Abend;<b>an</b>.
+R:Wann;<b>fliegt</b>;ihr;<b>ab</b>?
+R:;<b>Holst</b> du;die Kinder;<b>ab</b>?
+R:Ich;<b>kann</b>;dich nicht;<b>abholen</b>.
+E:Wo steigen wir um? – In Köln.|Qayerda boshqa poyezdga o'tiramiz? – Kölnda.|Где мы пересаживаемся? – В Кёльне.|Where do we change trains? – In Cologne.
+E:Kaufst du heute ein?|Bugun bozor-o'char qilasanmi?|Ты сегодня идёшь за покупками?|Are you doing the shopping today?
+E:Kann ich dich später anrufen?|Senga keyinroq qo'ng'iroq qilsam bo'ladimi?|Можно я позвоню тебе позже?|Can I call you later?
+M:Der Zug kommt um 9:20 Uhr ___.::an / ab / ein / um
+M:Ich ___ dich heute Abend an.::rufe / anrufe / ruft / rufen
+M:Wann ___ du ab?::fliegst / abfliegst / fliegt / fliege
+M:Holst du mich am Bahnhof ___?::ab / an / aus / ein
+M:Wir ___ in Frankfurt um.::steigen / umsteigen / steigt / steige
+M:Kannst du mich vom Flughafen ___?::abholen / holst ab / abholst / holen ab
+M:Bitte ___ Sie hier aus!::steigen / aussteigen / steigt / steigst
+M:Am Samstag kaufen wir immer ___.::ein / an / auf / ab
+M:Er ___ jeden Abend fern.::sieht / fernsieht / seht / sehen
+M:Welcher Satz ist richtig? ___::Sie ruft ihre Mutter an. / Sie anruft ihre Mutter. / Sie ruft an ihre Mutter. / Sie ihre Mutter anruft.
+M:Der Bus ___ um sieben Uhr ab.::fährt / abfährt / fahrt / fahre
+M:Ich möchte heute noch ___.::einkaufen / kaufe ein / kaufen ein / eingekauft
+M:Wann ___ ihr an?::kommt / ankommt / kommen / komme
+M:Der Zug ist da. Wir steigen jetzt ___!::ein / an / fern / zurück
+M:Das ist unsere Haltestelle. Wir steigen hier ___.::aus / auf / fern / an
+M:___ du heute deine Eltern an?::Rufst / Anrufst / Ruft / Rufe
+M:Mein Mann ___ die Kinder ab.::holt / abholt / holen / holst
+M:Mit dem Zug nach Bonn? – Ja, aber du ___ in Köln um.::steigst / umsteigst / steigt / steigen
+M:„ankommen“: ich ___::komme an / ankomme / komme / an komme ich
+M:Ihr könnt hier nicht ___.::aussteigen / steigt aus / aussteigt / steigen aus
+F:Der Zug nach Dresden fährt gleich ___. (abfahren)::ab
+F:Wann kommst du in Berlin ___? (ankommen)::an
+F:Heute Abend ___ ich meine Schwester an. (anrufen)::rufe
+F:Er ___ seine Freundin vom Bahnhof ab. (abholen)::holt
+F:Wir ___ in Ulm um. (umsteigen)::steigen
+F:Kaufst du heute ___? (einkaufen)::ein
+F:Hier steigen wir ___! Das ist unsere Station. (aussteigen)::aus
+F:Das Flugzeug fliegt um 12 Uhr ___. (abfliegen)::ab
+F:Am Abend ___ ich oft fern. (fernsehen)::sehe
+F:Mein Vater ___ jeden Abend fern. (fernsehen)::sieht
+F:Kannst du mich bitte ___? (anrufen)::anrufen
+F:Ich möchte heute nicht ___. (einkaufen)::einkaufen
+F:Wo ___ wir um? (umsteigen)::steigen
+F:Steigt bitte ___! Der Zug fährt gleich ab. (einsteigen)::ein
+F:Meine Eltern ___ um 18 Uhr an. (ankommen)::kommen
+F:Wann ___ du mich ab? (abholen)::holst
+F:Ihr ___ zu viel ein! (einkaufen)::kauft
+F:Rufen Sie mich bitte ___! (anrufen)::an
+F:Der Bus kommt heute zu spät ___. (ankommen)::an
+F:Können wir hier ___? (aussteigen)::aussteigen
+
+@11|Perfekt mit haben · von … bis, ab · letzt-
+#O'tgan zamon: Perfekt <i>haben</i> bilan|Прошедшее время: Perfekt с <i>haben</i>|Talking about the past: Perfekt with <i>haben</i>
+uz:Nemislar o'tgan ish haqida gapirganda <b>Perfekt</b> ishlatadi. U ikki qismdan iborat:<br>• <b>haben</b> tuslanadi va <b>2-o'rinda</b> turadi<br>• asosiy fe'l <b>Partizip II</b> shaklida, <b>gapning oxirida</b><br><i>Ich <b>habe</b> gestern Pizza <b>gegessen</b>.</i> (Kecha pitsa yedim.)<br>Bu yana o'sha «ramka»: hamma narsa ikki fe'l orasida. Partizip hech qachon o'zgarmaydi, faqat haben shaxsga qarab o'zgaradi.
+ru:О прошлом немцы говорят с помощью <b>Perfekt</b>. Он состоит из двух частей:<br>• <b>haben</b> спрягается и стоит на <b>2-м месте</b><br>• основной глагол в форме <b>Partizip II</b> стоит <b>в конце</b><br><i>Ich <b>habe</b> gestern Pizza <b>gegessen</b>.</i> (Вчера я ел пиццу.)<br>Это снова «рамка»: всё остальное между двумя глаголами. Partizip никогда не меняется, меняется только haben.
+en:To talk about the past, Germans use the <b>Perfekt</b>. It has two parts:<br>• <b>haben</b> is conjugated and stands in <b>position 2</b><br>• the main verb becomes the <b>Partizip II</b> and stands <b>at the end</b><br><i>Ich <b>habe</b> gestern Pizza <b>gegessen</b>.</i> (I ate pizza yesterday.)<br>It is the same "bracket" again: everything else goes between the two verbs. The Partizip never changes, only haben does.
+T:Position 1;Position 2;…;Ende
+R:Ich;<b>habe</b>;gestern viel;<b>gearbeitet</b>.
+R:Was;<b>hast</b>;du am Sonntag;<b>gemacht</b>?
+R:;<b>Haben</b> Sie;gut;<b>geschlafen</b>?
+E:Am Wochenende haben wir Freunde getroffen.|Dam olish kunlari do'stlarimiz bilan uchrashdik.|На выходных мы встречались с друзьями.|At the weekend we met friends.
+E:Was hast du gestern gemacht? – Ich habe Deutsch gelernt.|Kecha nima qilding? – Nemis tilini o'rgandim.|Что ты вчера делал? – Учил немецкий.|What did you do yesterday? – I studied German.
+E:Hast du schon gefrühstückt?|Nonushta qilib bo'ldingmi?|Ты уже завтракал?|Have you had breakfast yet?
+#Partizip II qanday yasaladi?|Как образуется Partizip II?|How to form the Partizip II
+uz:To'rt xil fe'l bor:<br>• <b>oddiy fe'llar</b>: <b>ge-</b> + o'zak + <b>-t</b>: machen → <b>ge</b>mach<b>t</b>, lernen → <b>ge</b>lern<b>t</b>, arbeiten → <b>ge</b>arbeit<b>et</b><br>• <b>noto'g'ri fe'llar</b>: <b>ge-</b> + … + <b>-en</b>, unli ko'pincha o'zgaradi: essen → <b>ge</b>gess<b>en</b>, trinken → <b>ge</b>tr<b>u</b>nk<b>en</b>. Bularni yodlash kerak.<br>• <b>ajraladigan fe'llar</b>: <b>ge</b> o'rtaga tushadi: einkaufen → ein<b>ge</b>kauft, fernsehen → fern<b>ge</b>sehen<br>• <b>-ieren</b> bilan tugaganlar: <b>ge-</b> yo'q, faqat <b>-t</b>: telefonieren → telefonier<b>t</b>
+ru:Есть четыре типа глаголов:<br>• <b>правильные</b>: <b>ge-</b> + основа + <b>-t</b>: machen → <b>ge</b>mach<b>t</b>, lernen → <b>ge</b>lern<b>t</b>, arbeiten → <b>ge</b>arbeit<b>et</b><br>• <b>неправильные</b>: <b>ge-</b> + … + <b>-en</b>, гласная часто меняется: essen → <b>ge</b>gess<b>en</b>, trinken → <b>ge</b>tr<b>u</b>nk<b>en</b>. Их надо выучить.<br>• <b>отделяемые</b>: <b>ge</b> встаёт в середину: einkaufen → ein<b>ge</b>kauft, fernsehen → fern<b>ge</b>sehen<br>• <b>на -ieren</b>: без <b>ge-</b>, только <b>-t</b>: telefonieren → telefonier<b>t</b>
+en:There are four types of verbs:<br>• <b>regular</b>: <b>ge-</b> + stem + <b>-t</b>: machen → <b>ge</b>mach<b>t</b>, lernen → <b>ge</b>lern<b>t</b>, arbeiten → <b>ge</b>arbeit<b>et</b><br>• <b>irregular</b>: <b>ge-</b> + … + <b>-en</b>, often with a new vowel: essen → <b>ge</b>gess<b>en</b>, trinken → <b>ge</b>tr<b>u</b>nk<b>en</b>. Learn these by heart.<br>• <b>separable</b>: <b>ge</b> goes in the middle: einkaufen → ein<b>ge</b>kauft, fernsehen → fern<b>ge</b>sehen<br>• <b>verbs in -ieren</b>: no <b>ge-</b>, only <b>-t</b>: telefonieren → telefonier<b>t</b>
+T:;Infinitiv;Partizip II
+R:ge…t;machen, kochen, spielen;<b>ge</b>mach<b>t</b>, <b>ge</b>koch<b>t</b>, <b>ge</b>spiel<b>t</b>
+R:ge…en;lesen, schreiben, sehen;<b>ge</b>les<b>en</b>, <b>ge</b>schr<b>ie</b>b<b>en</b>, <b>ge</b>seh<b>en</b>
+R:ge…en;essen, trinken, schlafen;<b>ge</b>gess<b>en</b>, <b>ge</b>trunk<b>en</b>, <b>ge</b>schlaf<b>en</b>
+R:…ge…;aufräumen, anrufen;auf<b>ge</b>räum<b>t</b>, an<b>ge</b>ruf<b>en</b>
+R:-iert;studieren, fotografieren;studier<b>t</b>, fotografier<b>t</b>
+E:Wir haben zusammen gekocht und dann ferngesehen.|Birga ovqat pishirdik, keyin televizor ko'rdik.|Мы вместе готовили, а потом смотрели телевизор.|We cooked together and then watched TV.
+E:Ich habe zwei E-Mails geschrieben.|Ikkita xat yozdim.|Я написал два письма.|I wrote two emails.
+E:Sie hat in Samarkand studiert.|U Samarqandda o'qigan.|Она училась в университете в Самарканде.|She studied in Samarkand.
+uz!:Yangi fe'lni darrov uchtalik qilib yodlang: <b>trinken – trinkt – hat getrunken</b>.
+ru!:Новый глагол сразу учите тройкой: <b>trinken – trinkt – hat getrunken</b>.
+en!:Learn each new verb as a set of three: <b>trinken – trinkt – hat getrunken</b>.
+#Qachondan qachongacha? <i>von … bis, ab</i>|С какого по какое? <i>von … bis, ab</i>|From when to when? <i>von … bis, ab</i>
+uz:Vaqt oralig'ini aytish uchun:<br>• <b>von … bis</b>: boshi va oxiri ma'lum: <i><b>von</b> 9 <b>bis</b> 12 Uhr</i> (9 dan 12 gacha), <i><b>von</b> Montag <b>bis</b> Freitag</i><br>• <b>ab</b>: faqat boshi ma'lum: <i><b>ab</b> 18 Uhr</i> (18 dan boshlab), <i><b>ab</b> Montag</i><br>Ish vaqtini so'rash: <i>Wann haben Sie geöffnet?</i> (Qachon ochiqsiz?)
+ru:Чтобы назвать промежуток времени:<br>• <b>von … bis</b>: известны начало и конец: <i><b>von</b> 9 <b>bis</b> 12 Uhr</i> (с 9 до 12), <i><b>von</b> Montag <b>bis</b> Freitag</i><br>• <b>ab</b>: известно только начало: <i><b>ab</b> 18 Uhr</i> (начиная с 18), <i><b>ab</b> Montag</i><br>Спросить о часах работы: <i>Wann haben Sie geöffnet?</i>
+en:To talk about a period of time:<br>• <b>von … bis</b>: you know the start and the end: <i><b>von</b> 9 <b>bis</b> 12 Uhr</i> (from 9 to 12), <i><b>von</b> Montag <b>bis</b> Freitag</i><br>• <b>ab</b>: you only know the start: <i><b>ab</b> 18 Uhr</i> (from 6 pm on), <i><b>ab</b> Montag</i><br>To ask about opening hours: <i>Wann haben Sie geöffnet?</i>
+T:Wann?;
+R:<b>von</b> 8 Uhr <b>bis</b> 17 Uhr;● ———— ●
+R:<b>ab</b> 17 Uhr;● ————→
+E:Die Bibliothek ist von 10 bis 20 Uhr geöffnet.|Kutubxona 10 dan 20 gacha ochiq.|Библиотека открыта с 10 до 20 часов.|The library is open from 10 am to 8 pm.
+E:Ab Montag arbeite ich wieder.|Dushanbadan boshlab yana ishlayman.|С понедельника я снова работаю.|I'm back at work from Monday.
+E:Ich habe von eins bis drei geschlafen.|Birdan uchgacha uxladim.|Я спал с часу до трёх.|I slept from one to three.
+#O'tgan … : <i>letzten, letztes, letzte</i>|Прошлый: <i>letzten, letztes, letzte</i>|Last …: <i>letzten, letztes, letzte</i>
+uz:«O'tgan hafta», «o'tgan yil» demoqchi bo'lsangiz, old ko'makchi kerak emas, faqat <b>letzt-</b> + to'g'ri qo'shimcha:<br>• der (Montag, Monat) → letzt<b>en</b><br>• das (Jahr, Wochenende) → letzt<b>es</b><br>• die (Woche) → letzt<b>e</b><br>Bu Akkusativ, shuning uchun erkak jinsda <b>-en</b> (d<b>en</b> kabi). Xuddi shu yo'l bilan: nächst<b>en</b> Montag, jed<b>en</b> Tag.
+ru:Чтобы сказать «на прошлой неделе», «в прошлом году», предлог не нужен, только <b>letzt-</b> + нужное окончание:<br>• der (Montag, Monat) → letzt<b>en</b><br>• das (Jahr, Wochenende) → letzt<b>es</b><br>• die (Woche) → letzt<b>e</b><br>Это Akkusativ, поэтому в мужском роде <b>-en</b> (как d<b>en</b>). Точно так же: nächst<b>en</b> Montag, jed<b>en</b> Tag.
+en:To say "last week" or "last year" you need no preposition, just <b>letzt-</b> + the right ending:<br>• der (Montag, Monat) → letzt<b>en</b><br>• das (Jahr, Wochenende) → letzt<b>es</b><br>• die (Woche) → letzt<b>e</b><br>This is the accusative, so the masculine has <b>-en</b> (like d<b>en</b>). It works the same with nächst<b>en</b> Montag and jed<b>en</b> Tag.
+T:der;das;die
+R:letzt<b>en</b> Dienstag;letzt<b>es</b> Jahr;letzt<b>e</b> Woche
+R:letzt<b>en</b> Monat;letzt<b>es</b> Wochenende;letzt<b>e</b> Nacht
+E:Letzte Woche habe ich viel gearbeitet.|O'tgan hafta ko'p ishladim.|На прошлой неделе я много работал.|Last week I worked a lot.
+E:Letztes Jahr haben sie geheiratet.|Ular o'tgan yili turmush qurishdi.|В прошлом году они поженились.|They got married last year.
+E:Letzten Freitag haben wir Tennis gespielt.|O'tgan juma tennis o'ynadik.|В прошлую пятницу мы играли в теннис.|Last Friday we played tennis.
+M:Ich ___ gestern Fußball gespielt.::habe / bin / hat / haben
+M:Was ___ du am Sonntag gemacht?::hast / hat / haben / habt
+M:Wir haben Pizza ___.::gegessen / geesst / gegesst / geessen
+M:Sie hat einen Brief ___.::geschrieben / geschreibt / geschreiben / schrieben
+M:Er hat gestern ___.::eingekauft / geeinkauft / einkauft / einkaufen
+M:Hast du die Zeitung ___?::gelesen / gelest / geliest / lesen
+M:Ich habe mit Lola ___.::telefoniert / getelefoniert / telefonieren / getelefont
+M:Habt ihr gut ___?::geschlafen / geschlaft / schlafen / geschläft
+M:Welcher Satz ist richtig? ___::Ich habe gestern Tee getrunken. / Ich habe getrunken gestern Tee. / Ich getrunken habe gestern Tee. / Ich habe gestern Tee trinken.
+M:Wir haben am Abend ___.::ferngesehen / gefernsehen / fernsehen / ferngeseht
+M:Das Geschäft ist ___ 9 bis 18 Uhr geöffnet.::von / seit / um / am
+M:___ Montag bin ich im Urlaub, zwei Wochen lang.::Ab / Von / Bis / Um
+M:Der Kurs geht von 18 ___ 20 Uhr.::bis / ab / um / von
+M:___ Woche habe ich viel gelernt.::Letzte / Letzten / Letztes / Letzter
+M:___ Jahr haben wir ein Haus gekauft.::Letztes / Letzten / Letzte / Letzter
+M:___ Montag habe ich meine Oma besucht.::Letzten / Letztes / Letzte / Letzter
+M:Hast du schon die Küche ___?::aufgeräumt / geaufräumt / aufräumt / aufgeraumen
+M:Sie ___ zwei Jahre in Wien gearbeitet. (Olga und Ivan)::haben / hat / habt / sind
+M:Ich habe viele Fotos gemacht. Ich habe alles ___.::fotografiert / gefotografiert / fotografieren / gefotograft
+M:Er hat einen Kaffee ___.::getrunken / getrinkt / getrinken / trinken
+F:Ich ___ gestern lange geschlafen. (haben)::habe
+F:Wir ___ am Samstag gegrillt. (haben)::haben
+F:___ ihr schon gegessen? (haben)::Habt
+F:Was hast du ___? (machen)::gemacht
+F:Er hat Suppe ___. (kochen)::gekocht
+F:Sie hat ein Buch ___. (lesen)::gelesen
+F:Ich habe Tee ___. (trinken)::getrunken
+F:Wir haben Brot und Käse ___. (einkaufen)::eingekauft
+F:Hast du deine Mutter ___? (anrufen)::angerufen
+F:Mein Bruder hat in Berlin ___. (studieren)::studiert
+F:Wir haben Karten ___. (spielen)::gespielt
+F:Lola hat eine Nachricht ___. (schreiben)::geschrieben
+F:Haben Sie den Film ___? (sehen)::gesehen
+F:Der Laden ist von 8 ___ 20 Uhr geöffnet.::bis
+F:Ich arbeite ___ Montag bis Donnerstag.::von
+F:Das Museum ist ___ 10 Uhr geöffnet. (10 Uhr → …)::ab
+F:Letzt___ Jahr habe ich in Köln gewohnt.::es|letztes
+F:Letzt___ Woche habe ich Lola getroffen.::e|letzte
+F:Letzt___ Dienstag habe ich nicht gearbeitet.::en|letzten
+F:Ich habe gestern viel ___. (arbeiten)::gearbeitet
+
+@12|Perfekt mit sein · Präteritum war/hatte · im, seit · nach
+#Perfekt <i>sein</i> bilan|Perfekt с <i>sein</i>|Perfekt with <i>sein</i>
+uz:Ko'p fe'llar <b>haben</b> oladi, lekin ba'zilari <b>sein</b> bilan keladi. Qaysilari?<br>• <b>harakat, A → B</b>: gehen, fahren, fliegen, kommen, laufen, reisen, ankommen<br>• <b>holat o'zgarishi</b>: aufstehen (turmoq), einschlafen (uxlab qolmoq)<br>• <b>uchta maxsus fe'l</b>: bleiben (qolmoq), sein (bo'lmoq), passieren (sodir bo'lmoq)<br><i>Ich <b>bin</b> nach Buchara <b>gefahren</b>.</i><br>O'zingizga savol bering: odam bir joydan boshqa joyga ko'chdimi? Ha bo'lsa → <b>sein</b>.
+ru:Большинство глаголов берёт <b>haben</b>, но некоторые идут с <b>sein</b>. Какие?<br>• <b>движение из A в B</b>: gehen, fahren, fliegen, kommen, laufen, reisen, ankommen<br>• <b>смена состояния</b>: aufstehen (вставать), einschlafen (засыпать)<br>• <b>три особых глагола</b>: bleiben (оставаться), sein (быть), passieren (случаться)<br><i>Ich <b>bin</b> nach Buchara <b>gefahren</b>.</i><br>Спросите себя: человек переместился из одного места в другое? Если да → <b>sein</b>.
+en:Most verbs take <b>haben</b>, but some go with <b>sein</b>. Which ones?<br>• <b>movement from A to B</b>: gehen, fahren, fliegen, kommen, laufen, reisen, ankommen<br>• <b>change of state</b>: aufstehen (to get up), einschlafen (to fall asleep)<br>• <b>three special verbs</b>: bleiben (to stay), sein (to be), passieren (to happen)<br><i>Ich <b>bin</b> nach Buchara <b>gefahren</b>.</i><br>Ask yourself: did the person move from one place to another? If so → <b>sein</b>.
+T:Infinitiv;sein + Partizip II
+R:gehen;ist <b>ge</b>g<b>a</b>ng<b>en</b>
+R:fahren;ist <b>ge</b>fahr<b>en</b>
+R:fliegen;ist <b>ge</b>fl<b>o</b>g<b>en</b>
+R:kommen;ist <b>ge</b>komm<b>en</b>
+R:laufen;ist <b>ge</b>lauf<b>en</b>
+R:an|kommen;ist an<b>ge</b>komm<b>en</b>
+R:auf|stehen;ist auf<b>ge</b>st<b>a</b>nd<b>en</b>
+R:bleiben;ist <b>ge</b>bl<b>ie</b>b<b>en</b>
+R:passieren;ist passier<b>t</b>
+E:Wir sind im Sommer nach Chiwa gefahren.|Yozda Xivaga bordik.|Летом мы ездили в Хиву.|In summer we went to Khiva.
+E:Wann bist du heute aufgestanden?|Bugun qachon turding?|Во сколько ты сегодня встал?|When did you get up today?
+E:Gestern bin ich zu Hause geblieben.|Kecha uyda qoldim.|Вчера я остался дома.|Yesterday I stayed at home.
+uz!:<b>tanzen</b> ham harakat, lekin odam boshqa joyga ko'chmaydi: <i>Ich <b>habe</b> getanzt</i>. Eng ishonchli yo'l: fe'lni ist/hat bilan birga yodlash.
+ru!:<b>tanzen</b> тоже движение, но место не меняется: <i>Ich <b>habe</b> getanzt</i>. Самый надёжный способ: учить глагол сразу с ist или hat.
+en!:<b>tanzen</b> is movement too, but you don't change place: <i>Ich <b>habe</b> getanzt</i>. The safest way is to learn each verb together with ist or hat.
+#Qisqa o'tgan zamon: <i>war, hatte</i>|Короткое прошедшее: <i>war, hatte</i>|The short past forms: <i>war, hatte</i>
+uz:<b>sein</b> va <b>haben</b> fe'llari uchun nemislar Perfekt o'rniga qisqaroq <b>Präteritum</b> ni ishlatadi:<br>• ich bin gewesen → <b>ich war</b> (bo'ldim, edim)<br>• ich habe gehabt → <b>ich hatte</b> (bor edi)<br><b>ich</b> va <b>er/es/sie</b> shakllari bir xil: ich war, er war; ich hatte, er hatte. «er wart» degan xato ko'p uchraydi, ehtiyot bo'ling.
+ru:Для глаголов <b>sein</b> и <b>haben</b> немцы вместо Perfekt используют более короткий <b>Präteritum</b>:<br>• ich bin gewesen → <b>ich war</b> (я был)<br>• ich habe gehabt → <b>ich hatte</b> (у меня был)<br>Формы <b>ich</b> и <b>er/es/sie</b> одинаковы: ich war, er war; ich hatte, er hatte. Форма «er wart» частая ошибка, будьте внимательны.
+en:For <b>sein</b> and <b>haben</b>, Germans use the shorter <b>Präteritum</b> instead of the Perfekt:<br>• ich bin gewesen → <b>ich war</b> (I was)<br>• ich habe gehabt → <b>ich hatte</b> (I had)<br>The <b>ich</b> and <b>er/es/sie</b> forms are the same: ich war, er war; ich hatte, er hatte. "er wart" is a common mistake, so be careful.
+T:;sein;haben
+R:ich;<b>war</b>;<b>hatte</b>
+R:du;<b>warst</b>;<b>hattest</b>
+R:er / es / sie;<b>war</b>;<b>hatte</b>
+R:wir;<b>waren</b>;<b>hatten</b>
+R:ihr;<b>wart</b>;<b>hattet</b>
+R:sie / Sie;<b>waren</b>;<b>hatten</b>
+E:Wo warst du gestern? – Ich war im Kino.|Kecha qayerda eding? – Kinoda edim.|Где ты был вчера? – Я был в кино.|Where were you yesterday? – I was at the cinema.
+E:Wir hatten viel Spaß.|Juda maza qildik.|Нам было очень весело.|We had a lot of fun.
+E:Das Wetter war schön, aber ich hatte keine Zeit.|Ob-havo yaxshi edi, lekin vaqtim yo'q edi.|Погода была хорошая, но у меня не было времени.|The weather was nice but I had no time.
+#Vaqt: <i>im</i> va <i>seit</i>|Время: <i>im</i> и <i>seit</i>|Time: <i>im</i> and <i>seit</i>
+uz:• <b>im</b> + oy va fasl: <i>im Januar, im Sommer</i><br>• <b>seit</b> = «…dan beri», ish o'tmishda boshlangan va <b>hali ham davom etyapti</b>: <i>seit 2020, seit Montag</i><br>Muhim: <b>seit</b> bilan fe'l <b>hozirgi zamonda</b> turadi: <i>Ich <b>wohne</b> seit 2020 in Berlin.</i> (2020-yildan beri Berlinda yashayman.)<br>Yilni aytishda old ko'makchi kerak emas: <i>Ich bin <b>2005</b> geboren.</i>
+ru:• <b>im</b> + месяц и время года: <i>im Januar, im Sommer</i><br>• <b>seit</b> = «с … (и до сих пор)», действие началось в прошлом и <b>ещё продолжается</b>: <i>seit 2020, seit Montag</i><br>Важно: с <b>seit</b> глагол стоит <b>в настоящем времени</b>: <i>Ich <b>wohne</b> seit 2020 in Berlin.</i> (Я живу в Берлине с 2020 года.)<br>Перед годом предлог не нужен: <i>Ich bin <b>2005</b> geboren.</i>
+en:• <b>im</b> + month and season: <i>im Januar, im Sommer</i><br>• <b>seit</b> = "since": something started in the past and <b>is still going on</b>: <i>seit 2020, seit Montag</i><br>Important: with <b>seit</b> the verb is in the <b>present tense</b>: <i>Ich <b>wohne</b> seit 2020 in Berlin.</i> (I have lived in Berlin since 2020.)<br>No preposition before a year: <i>Ich bin <b>2005</b> geboren.</i>
+T:Wann?;
+R:<b>um</b>;8 Uhr
+R:<b>am</b>;Montag, Abend
+R:<b>im</b>;März, Herbst
+R:<b>seit</b>;1998, gestern (→ heute)
+E:Im Winter fahren wir in die Berge.|Qishda tog'ga boramiz.|Зимой мы ездим в горы.|In winter we go to the mountains.
+E:Ich lerne seit September Deutsch.|Sentabrdan beri nemis tilini o'rganyapman.|Я учу немецкий с сентября.|I have been learning German since September.
+E:Mein Geburtstag ist im Mai.|Tug'ilgan kunim mayda.|Мой день рождения в мае.|My birthday is in May.
+#Qayerga? – <i>nach</i> yoki <i>in die</i>|Куда? – <i>nach</i> или <i>in die</i>|Where to? – <i>nach</i> or <i>in die</i>
+uz:Shahar yoki mamlakatga borish:<br>• artiklsiz nomlar → <b>nach</b>: <i>nach Wien, nach Italien, nach Usbekistan</i><br>• artiklli mamlakatlar → <b>in</b> + Akkusativ: <i>in <b>die</b> Schweiz, in <b>die</b> Türkei, in <b>die</b> USA</i><br>Taqqoslang: <i>Woher? <b>aus</b> Wien. Wo? <b>in</b> Wien. Wohin? <b>nach</b> Wien.</i><br>Uyga = <b>nach Hause</b>, uyda = <b>zu Hause</b>.
+ru:Поездка в город или страну:<br>• названия без артикля → <b>nach</b>: <i>nach Wien, nach Italien, nach Usbekistan</i><br>• страны с артиклем → <b>in</b> + Akkusativ: <i>in <b>die</b> Schweiz, in <b>die</b> Türkei, in <b>die</b> USA</i><br>Сравните: <i>Woher? <b>aus</b> Wien. Wo? <b>in</b> Wien. Wohin? <b>nach</b> Wien.</i><br>Домой = <b>nach Hause</b>, дома = <b>zu Hause</b>.
+en:Going to a city or country:<br>• names without an article → <b>nach</b>: <i>nach Wien, nach Italien, nach Usbekistan</i><br>• countries with an article → <b>in</b> + accusative: <i>in <b>die</b> Schweiz, in <b>die</b> Türkei, in <b>die</b> USA</i><br>Compare: <i>Woher? <b>aus</b> Wien. Wo? <b>in</b> Wien. Wohin? <b>nach</b> Wien.</i><br>(Going) home = <b>nach Hause</b>, at home = <b>zu Hause</b>.
+T:Woher?;Wo?;Wohin?
+R:<b>aus</b> Bremen;<b>in</b> Bremen;<b>nach</b> Bremen
+R:<b>aus der</b> Schweiz;<b>in der</b> Schweiz;<b>in die</b> Schweiz
+E:Letzten Sommer sind wir nach Griechenland geflogen.|O'tgan yozda Gretsiyaga uchdik.|Прошлым летом мы летали в Грецию.|Last summer we flew to Greece.
+E:Im August fahre ich in die Türkei.|Avgustda Turkiyaga boraman.|В августе я еду в Турцию.|In August I'm going to Turkey.
+E:Ich bin müde und gehe jetzt nach Hause.|Charchadim, hozir uyga ketaman.|Я устал и сейчас иду домой.|I'm tired and I'm going home now.
+M:Wir ___ nach Wien geflogen.::sind / haben / seid / hatten
+M:Ich ___ um sieben Uhr aufgestanden.::bin / habe / war / hatte
+M:Er ist nach Hause ___.::gegangen / gegeht / gehen / gegingen
+M:Sie ___ gestern viel gearbeitet. (Eva)::hat / ist / sind / war
+M:Was ist denn ___?::passiert / gepassiert / passieren / gepasst
+M:Wir sind zwei Wochen in Rom ___.::geblieben / gebleibt / bleiben / gebleiben
+M:___ ihr mit dem Zug gefahren?::Seid / Habt / Sind / Haben
+M:Gestern ___ ich im Theater.::war / hatte / wart / bin
+M:Letztes Jahr ___ wir kein Auto.::hatten / waren / hattet / haben
+M:Wo ___ du am Samstag?::warst / war / wart / hattest
+M:Er ___ leider keine Zeit.::hatte / hattet / war / hattest
+M:___ Sommer ist es hier sehr heiß.::Im / Am / Um / In
+M:Ich habe ___ Dezember Geburtstag.::im / am / um / seit
+M:Ich wohne ___ 2019 in Leipzig.::seit / im / ab / am
+M:Wir fahren im Juli ___ Spanien.::nach / in / aus / zu
+M:Meine Tante fliegt ___ Schweiz.::in die / nach / nach der / in der
+M:Der Zug ist pünktlich ___.::angekommen / geankommt / ankommen / angekommt
+M:Ihr ___ gestern sehr müde.::wart / war / waren / hattet
+M:Ich ___ seit drei Jahren Deutsch.::lerne / habe gelernt / lernte / gelernt
+M:Im Herbst bin ich viel im Park ___.::gelaufen / gelauft / laufen / geliefen
+F:Ich ___ nach München gefahren. (sein)::bin
+F:Wir ___ ins Kino gegangen. (sein)::sind
+F:___ du mit dem Bus gekommen? (sein)::Bist
+F:Er ist nach Istanbul ___. (fliegen)::geflogen
+F:Wann bist du gestern nach Hause ___? (kommen)::gekommen
+F:Wir sind am Sonntag zu Hause ___. (bleiben)::geblieben
+F:Heute bin ich spät ___. (aufstehen)::aufgestanden
+F:Letztes Jahr ___ ich in Paris. (sein, Präteritum)::war
+F:Wo ___ ihr gestern? (sein, Präteritum)::wart
+F:Wir ___ viel Glück. (haben, Präteritum)::hatten
+F:___ du früher ein Fahrrad? (haben, Präteritum)::Hattest
+F:Das Essen ___ super! (sein, Präteritum)::war
+F:Meine Eltern ___ im Urlaub. (sein, Präteritum)::waren
+F:___ Winter fahre ich gern Ski.::Im
+F:Unser Kurs beginnt ___ September.::im
+F:Wir sind ___ 2015 verheiratet. (und heute auch noch)::seit
+F:Morgen fliege ich ___ Taschkent.::nach
+F:Im Mai fahren wir in ___ Türkei.::die
+F:Ich bin müde. Ich gehe jetzt nach ___.::Hause
+F:Ich habe gestern Tennis gespielt und ___ dann nach Hause gegangen. (sein)::bin

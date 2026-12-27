@@ -1,0 +1,473 @@
+@13|es gibt + Akkusativ · Verben mit Dativ · mir, dir, ihm …
+#Bor va yo'q: <i>es gibt</i> + Akkusativ|Есть и нет: <i>es gibt</i> + Akkusativ|There is / there are: <i>es gibt</i> + accusative
+uz:Biror joyda nima borligini aytish uchun <b>es gibt</b> ishlatamiz: <i>In Taschkent <b>gibt es</b> eine U-Bahn.</i> (Toshkentda metro bor.)<br>Ikki narsani eslab qoling:<br>• <b>gibt</b> hech qachon o'zgarmaydi: bitta narsa bo'lsa ham, ko'p bo'lsa ham <b>es gibt</b><br>• keyin doim <b>Akkusativ</b> keladi, ya'ni erkak jins <b>einen / keinen</b> oladi: <i>Es gibt <b>einen</b> Park, aber <b>keinen</b> Hafen.</i><br>«Yo'q» demoqchi bo'lsangiz, <b>kein-</b> qo'ying.
+ru:Чтобы сказать, что где-то есть, используют <b>es gibt</b>: <i>In Taschkent <b>gibt es</b> eine U-Bahn.</i> (В Ташкенте есть метро.)<br>Запомните две вещи:<br>• <b>gibt</b> никогда не меняется: и для одного предмета, и для многих <b>es gibt</b><br>• дальше всегда <b>Akkusativ</b>, то есть мужской род получает <b>einen / keinen</b>: <i>Es gibt <b>einen</b> Park, aber <b>keinen</b> Hafen.</i><br>Если чего-то нет, поставьте <b>kein-</b>.
+en:To say what there is in a place, use <b>es gibt</b>: <i>In Taschkent <b>gibt es</b> eine U-Bahn.</i> (There is an underground in Tashkent.)<br>Remember two things:<br>• <b>gibt</b> never changes: it is <b>es gibt</b> for one thing and for many<br>• the <b>accusative</b> always follows, so the masculine takes <b>einen / keinen</b>: <i>Es gibt <b>einen</b> Park, aber <b>keinen</b> Hafen.</i><br>If there isn't any, use <b>kein-</b>.
+T:Es gibt …;+;–
+R:der Markt;<b>einen</b> Markt;<b>keinen</b> Markt
+R:das Museum;<b>ein</b> Museum;<b>kein</b> Museum
+R:die Brücke;<b>eine</b> Brücke;<b>keine</b> Brücke
+R:Plural;<b>viele</b> Cafés;<b>keine</b> Cafés
+E:Gibt es hier einen Supermarkt?|Bu yerda supermarket bormi?|Здесь есть супермаркет?|Is there a supermarket here?
+E:In meiner Stadt gibt es viele Parks, aber kein Theater.|Mening shahrimda park ko'p, lekin teatr yo'q.|В моём городе много парков, но нет театра.|In my city there are many parks but no theatre.
+E:Hier gibt es leider keine Bäckerei.|Afsuski, bu yerda non do'koni yo'q.|К сожалению, здесь нет булочной.|Unfortunately there is no bakery here.
+#Kimga? Kishilik olmoshlari jo'nalishda: <i>mir, dir, ihm, ihr …</i>|Кому? Местоимения в Dativ: <i>mir, dir, ihm, ihr …</i>|To whom? Pronouns in the dative: <i>mir, dir, ihm, ihr …</i>
+uz:<b>Dativ</b> o'zbekchadagi <b>-ga</b> ga o'xshaydi: kimga?<br>• <b>mir</b> = menga, <b>dir</b> = senga<br>• <b>ihm</b> = unga (erkak), <b>ihr</b> = unga (ayol)<br>• <b>uns</b> = bizga, <b>euch</b> = sizlarga<br>• <b>ihnen</b> = ularga, <b>Ihnen</b> = Sizga<br>Yodlash oson bo'lishi uchun juft qilib ayting: <i>ich – mir, du – dir, er – ihm, sie – ihr, wir – uns, ihr – euch, sie – ihnen, Sie – Ihnen</i>.<br>Bu shakllarni siz allaqachon ishlatgansiz: <i>Wie geht es <b>dir</b>? Wie geht es <b>Ihnen</b>?</i>
+ru:<b>Dativ</b> отвечает на вопрос <b>кому?</b><br>• <b>mir</b> = мне, <b>dir</b> = тебе<br>• <b>ihm</b> = ему, <b>ihr</b> = ей<br>• <b>uns</b> = нам, <b>euch</b> = вам (друзьям)<br>• <b>ihnen</b> = им, <b>Ihnen</b> = Вам<br>Чтобы легче запомнить, проговаривайте парами: <i>ich – mir, du – dir, er – ihm, sie – ihr, wir – uns, ihr – euch, sie – ihnen, Sie – Ihnen</i>.<br>Эти формы вы уже использовали: <i>Wie geht es <b>dir</b>? Wie geht es <b>Ihnen</b>?</i>
+en:The <b>dative</b> answers the question <b>to whom?</b><br>• <b>mir</b> = (to) me, <b>dir</b> = (to) you<br>• <b>ihm</b> = (to) him, <b>ihr</b> = (to) her<br>• <b>uns</b> = (to) us, <b>euch</b> = (to) you all<br>• <b>ihnen</b> = (to) them, <b>Ihnen</b> = (to) you, formal<br>To remember them, say them in pairs: <i>ich – mir, du – dir, er – ihm, sie – ihr, wir – uns, ihr – euch, sie – ihnen, Sie – Ihnen</i>.<br>You have already used these forms: <i>Wie geht es <b>dir</b>? Wie geht es <b>Ihnen</b>?</i>
+T:Nominativ;Dativ;Das gefällt …
+R:ich;<b>mir</b>;Das gefällt <b>mir</b>.
+R:du;<b>dir</b>;Das gefällt <b>dir</b>.
+R:er / es;<b>ihm</b>;Das gefällt <b>ihm</b>.
+R:sie;<b>ihr</b>;Das gefällt <b>ihr</b>.
+R:wir;<b>uns</b>;Das gefällt <b>uns</b>.
+R:ihr;<b>euch</b>;Das gefällt <b>euch</b>.
+R:sie;<b>ihnen</b>;Das gefällt <b>ihnen</b>.
+R:Sie;<b>Ihnen</b>;Das gefällt <b>Ihnen</b>.
+E:Wie geht es deiner Schwester? – Danke, es geht ihr gut.|Singling qalay? – Rahmat, unga yaxshi.|Как дела у твоей сестры? – Спасибо, у неё всё хорошо.|How is your sister? – She's fine, thanks.
+E:Kannst du uns helfen?|Bizga yordam bera olasanmi?|Ты можешь нам помочь?|Can you help us?
+#Dativ talab qiladigan fe'llar: <i>gefallen, danken, helfen, gehören</i>|Глаголы с Dativ: <i>gefallen, danken, helfen, gehören</i>|Verbs with the dative: <i>gefallen, danken, helfen, gehören</i>
+uz:Ko'p fe'llar Akkusativ oladi, lekin mana bu to'rttasi doim <b>Dativ</b> bilan keladi:<br>• <b>gefallen</b> (yoqmoq): <i>Die Stadt gefällt <b>mir</b>.</i> Tuzilishi o'zbekchadagidek: shahar <b>menga</b> yoqadi.<br>• <b>helfen</b> (yordam bermoq): <i>Ich helfe <b>dir</b>.</i><br>• <b>danken</b> (rahmat aytmoq): <i>Wir danken <b>Ihnen</b>.</i><br>• <b>gehören</b> (tegishli bo'lmoq): <i>Das Auto gehört <b>ihm</b>.</i><br><b>gefallen</b> da fe'l yoqadigan narsaga moslashadi: bitta narsa <b>gefällt</b>, ko'p narsa <b>gefallen</b>: <i>Die Häuser <b>gefallen</b> mir.</i>
+ru:Многие глаголы требуют Akkusativ, но эти четыре всегда идут с <b>Dativ</b>:<br>• <b>gefallen</b> (нравиться): <i>Die Stadt gefällt <b>mir</b>.</i> Как в русском: город нравится <b>мне</b>.<br>• <b>helfen</b> (помогать): <i>Ich helfe <b>dir</b>.</i><br>• <b>danken</b> (благодарить): <i>Wir danken <b>Ihnen</b>.</i> (в русском «кого», в немецком «кому»!)<br>• <b>gehören</b> (принадлежать): <i>Das Auto gehört <b>ihm</b>.</i><br>У <b>gefallen</b> глагол зависит от того, что нравится: одно <b>gefällt</b>, много <b>gefallen</b>: <i>Die Häuser <b>gefallen</b> mir.</i>
+en:Many verbs take the accusative, but these four always go with the <b>dative</b>:<br>• <b>gefallen</b> (to please): <i>Die Stadt gefällt <b>mir</b>.</i> Literally: the city is pleasing <b>to me</b>.<br>• <b>helfen</b> (to help): <i>Ich helfe <b>dir</b>.</i><br>• <b>danken</b> (to thank): <i>Wir danken <b>Ihnen</b>.</i><br>• <b>gehören</b> (to belong to): <i>Das Auto gehört <b>ihm</b>.</i><br>With <b>gefallen</b> the verb agrees with the thing you like: one thing <b>gefällt</b>, several things <b>gefallen</b>: <i>Die Häuser <b>gefallen</b> mir.</i>
+T:Verb;Beispiel
+R:gefallen (gefällt);Berlin gefällt <b>mir</b> sehr gut.
+R:helfen (hilft);Er hilft <b>ihr</b>.
+R:danken;Ich danke <b>euch</b>.
+R:gehören;Gehört das Handy <b>dir</b>?
+E:Wie gefällt dir Samarkand? – Es gefällt mir super!|Samarqand senga yoqdimi? – Menga juda yoqdi!|Как тебе Самарканд? – Мне очень нравится!|How do you like Samarkand? – I love it!
+E:Gehört die Tasche Ihnen? – Ja, sie gehört mir.|Bu sumka Siznikimi? – Ha, meniki.|Эта сумка принадлежит Вам? – Да, она моя.|Does the bag belong to you? – Yes, it's mine.
+E:Mein Bruder hilft mir oft.|Akam menga tez-tez yordam beradi.|Брат часто мне помогает.|My brother often helps me.
+uz!:<b>Ich danke dir</b> va <b>danke</b> bir xil ma'noda. <b>helfen</b> da unli o'zgaradi: du <b>hilfst</b>, er <b>hilft</b>.
+ru!:<b>Ich danke dir</b> и просто <b>danke</b> значат одно и то же. У <b>helfen</b> меняется гласная: du <b>hilfst</b>, er <b>hilft</b>.
+en!:<b>Ich danke dir</b> and plain <b>danke</b> mean the same. <b>helfen</b> changes its vowel: du <b>hilfst</b>, er <b>hilft</b>.
+M:In der Stadt gibt es ___ Fluss.::einen / ein / eine / einer
+M:Hier gibt es leider ___ Park.::keinen / kein / keine / nicht
+M:Gibt es hier ___ Museum?::ein / einen / eine / einem
+M:In Berlin ___ viele Museen.::gibt es / geben es / gibt / es geben
+M:Es gibt dort ___ Cafés, wir können nicht frühstücken.::keine / kein / keinen / viele
+M:Die Altstadt gefällt ___ sehr. (ich)::mir / mich / ich / mein
+M:Wie gefällt ___ das Hotel, Frau Sommer?::Ihnen / Sie / dir / Ihr
+M:Paul ist neu hier. Ich helfe ___.::ihm / ihn / ihr / er
+M:Lola ist krank. Ich helfe ___.::ihr / ihm / sie / ihnen
+M:Meine Eltern lieben Wien. Die Stadt gefällt ___.::ihnen / sie / ihr / euch
+M:Das Auto ___ meinem Chef.::gehört / gehören / hört / gefallen
+M:Die Häuser ___ mir gut.::gefallen / gefällt / gefallt / gefällen
+M:Wir ___ dir für die Hilfe!::danken / danke / dankt / bedanken
+M:Kinder, gehört der Ball ___?::euch / ihr / dir / Ihnen
+M:Du bist so nett! Ich danke ___.::dir / dich / du / deiner
+M:Können Sie ___ bitte helfen? Wir sind neu hier.::uns / wir / unser / euch
+M:Wie geht es ___, Olim?::dir / du / dich / dein
+M:Er ___ seiner Oma gern.::hilft / helft / hilfst / helfe
+M:Welcher Satz ist richtig? ___::Der Turm gefällt ihm. / Der Turm gefällt ihn. / Der Turm gefällt er. / Der Turm gefallen ihm.
+M:Es gibt hier ___ Brücken.::viele / eine / einen / keinen
+F:Gibt es hier ___ Hafen? (ein-)::einen
+F:In unserem Dorf gibt es ___ Schule. (ein-)::eine
+F:Hier gibt es ___ Bahnhof. (kein-)::keinen
+F:Es gibt in der Stadt ___ Theater. (kein-, Singular)::kein
+F:Was ___ es in deiner Stadt?::gibt
+F:Köln gefällt ___. (ich)::mir
+F:Gefällt ___ das Bild? (du)::dir
+F:Der Park gefällt ___ gut. (er)::ihm
+F:Das Kleid gefällt ___ nicht. (sie, Singular)::ihr
+F:Die Wohnung gefällt ___. (wir)::uns
+F:Wie gefällt ___ das Essen? (ihr)::euch
+F:Ich danke ___, Herr Kaya. (Sie)::Ihnen
+F:Meine Kinder lernen viel. Ich helfe ___. (sie, Plural)::ihnen
+F:Die Bilder ___ mir. (gefallen)::gefallen
+F:Diese Farbe ___ mir nicht. (gefallen)::gefällt
+F:Wem ___ das Fahrrad? (gehören)::gehört
+F:___ du mir bitte? (helfen)::Hilfst
+F:Das Handy ___ mir nicht. (gehören)::gehört
+F:Er ___ mir oft in der Küche. (helfen)::hilft
+F:Wie geht es ___, Frau Berger?::Ihnen
+
+@14|Lokale Präpositionen + Dativ (Wo?)
+#Qayerda? To'qqizta old ko'makchi|Где? Девять предлогов|Where? Nine prepositions
+uz:Narsa yoki odam <b>qayerda</b> turganini aytish uchun (Wo?) to'qqizta old ko'makchi bor:<br>• <b>in</b> = ichida, <b>auf</b> = ustida (tegib turadi), <b>über</b> = tepasida (tegmaydi), <b>unter</b> = tagida<br>• <b>an</b> = yonida, tegib yoki juda yaqin (devorda, daryo bo'yida)<br>• <b>vor</b> = oldida, <b>hinter</b> = orqasida<br>• <b>neben</b> = yonida, <b>zwischen</b> = (ikki narsa) orasida<br>O'zbekchada bu so'zlar otdan keyin keladi (mashina <b>oldida</b>), nemischada esa <b>otdan oldin</b>: <i><b>vor</b> dem Auto</i>.
+ru:Чтобы сказать, <b>где</b> находится предмет или человек (Wo?), есть девять предлогов:<br>• <b>in</b> = в, <b>auf</b> = на (касается), <b>über</b> = над (не касается), <b>unter</b> = под<br>• <b>an</b> = у, на (вплотную: на стене, у реки)<br>• <b>vor</b> = перед, <b>hinter</b> = за<br>• <b>neben</b> = рядом с, <b>zwischen</b> = между (двумя)
+en:To say <b>where</b> something or someone is (Wo?), there are nine prepositions:<br>• <b>in</b> = in, <b>auf</b> = on (touching), <b>über</b> = above (not touching), <b>unter</b> = under<br>• <b>an</b> = at, on, by (touching or very close: on the wall, by the river)<br>• <b>vor</b> = in front of, <b>hinter</b> = behind<br>• <b>neben</b> = next to, <b>zwischen</b> = between (two things)
+T:Präposition;Beispiel
+R:<b>in</b>;Die Milch ist <b>im</b> Kühlschrank.
+R:<b>auf</b>;Das Buch liegt <b>auf</b> dem Tisch.
+R:<b>über</b>;Die Lampe hängt <b>über</b> dem Tisch.
+R:<b>unter</b>;Die Katze ist <b>unter</b> dem Bett.
+R:<b>an</b>;Das Bild hängt <b>an</b> der Wand.
+R:<b>vor</b>;Das Auto steht <b>vor</b> dem Haus.
+R:<b>hinter</b>;Der Garten ist <b>hinter</b> dem Haus.
+R:<b>neben</b>;Die Post ist <b>neben</b> der Bank.
+R:<b>zwischen</b>;Das Café ist <b>zwischen</b> der Post und dem Hotel.
+E:Wo ist mein Schlüssel? – Er liegt unter der Zeitung.|Kalitim qayerda? – Gazeta tagida yotibdi.|Где мой ключ? – Он лежит под газетой.|Where is my key? – It's under the newspaper.
+E:Der Bahnhof ist neben dem Park.|Vokzal parkning yonida.|Вокзал рядом с парком.|The station is next to the park.
+E:Wir treffen uns vor dem Kino.|Kinoteatr oldida uchrashamiz.|Мы встречаемся перед кинотеатром.|We're meeting in front of the cinema.
+#Wo? savoliga Dativ: <i>dem, der, den</i>|На вопрос Wo? – Dativ: <i>dem, der, den</i>|Wo? takes the dative: <i>dem, der, den</i>
+uz:Bu old ko'makchilar <b>Wo?</b> (qayerda?) savoliga javob bersa, artikl <b>Dativ</b> ga o'zgaradi:<br>• der → <b>dem</b>, ein → <b>einem</b><br>• das → <b>dem</b>, ein → <b>einem</b><br>• die → <b>der</b>, eine → <b>einer</b><br>• die (ko'plik) → <b>den</b> … + otga <b>-n</b>: die Bäume → zwischen <b>den</b> Bäume<b>n</b><br>Ikki qisqartma: <b>in dem = im</b>, <b>an dem = am</b>.<br>die → der ga adashmang: <i>die Bank</i>, lekin <i>neben <b>der</b> Bank</i>. Bu yerda der erkak jins emas, ayol jinsining Dativi!
+ru:Если эти предлоги отвечают на вопрос <b>Wo?</b> (где?), артикль меняется на <b>Dativ</b>:<br>• der → <b>dem</b>, ein → <b>einem</b><br>• das → <b>dem</b>, ein → <b>einem</b><br>• die → <b>der</b>, eine → <b>einer</b><br>• die (мн. число) → <b>den</b> … + <b>-n</b> у слова: die Bäume → zwischen <b>den</b> Bäume<b>n</b><br>Два сокращения: <b>in dem = im</b>, <b>an dem = am</b>.<br>Не пугайтесь: <i>die Bank</i>, но <i>neben <b>der</b> Bank</i>. Здесь der это не мужской род, а Dativ женского!
+en:When these prepositions answer the question <b>Wo?</b> (where?), the article changes to the <b>dative</b>:<br>• der → <b>dem</b>, ein → <b>einem</b><br>• das → <b>dem</b>, ein → <b>einem</b><br>• die → <b>der</b>, eine → <b>einer</b><br>• die (plural) → <b>den</b> … + <b>-n</b> on the noun: die Bäume → zwischen <b>den</b> Bäume<b>n</b><br>Two short forms: <b>in dem = im</b>, <b>an dem = am</b>.<br>Don't be confused: <i>die Bank</i>, but <i>neben <b>der</b> Bank</i>. Here der is not masculine but the feminine dative!
+T:;Nominativ;Wo? + Dativ
+R:der;der / ein Park;neben <b>dem</b> / <b>einem</b> Park
+R:das;das / ein Hotel;hinter <b>dem</b> / <b>einem</b> Hotel
+R:die;die / eine Kirche;vor <b>der</b> / <b>einer</b> Kirche
+R:Plural;die / – Autos, Häuser;zwischen <b>den</b> / – Häuser<b>n</b>
+E:Die Apotheke ist an der Ampel links.|Dorixona svetofor yonida, chapda.|Аптека у светофора слева.|The pharmacy is on the left at the traffic lights.
+E:Ich warte im Café auf dich.|Seni kafeda kutaman.|Я жду тебя в кафе.|I'll wait for you in the café.
+E:Der Spielplatz ist hinter den Häusern.|Bolalar maydonchasi uylar orqasida.|Детская площадка за домами.|The playground is behind the houses.
+uz!:Ko'plikda ot -s yoki -n bilan tugasa, yana -n qo'shilmaydi: zwischen den Autos, neben den Frauen.
+ru!:Если слово во множественном числе кончается на -s или -n, ещё одна -n не нужна: zwischen den Autos, neben den Frauen.
+en!:If the plural already ends in -s or -n, no extra -n is added: zwischen den Autos, neben den Frauen.
+#Yo'l ko'rsatish|Как объяснить дорогу|Giving directions
+uz:Yo'l so'rash va ko'rsatishda kerak bo'ladigan tayyor iboralar:<br>• <i>Entschuldigung, wo ist hier die Post?</i> (Kechirasiz, pochta qayerda?)<br>• <b>geradeaus</b> = to'g'riga, <b>(nach) links</b> = chapga, <b>(nach) rechts</b> = o'ngga<br>• <i>die erste / zweite Straße links</i> = chapdagi birinchi / ikkinchi ko'cha<br>Mo'ljalni Dativ bilan ayting: <i><b>An der</b> Ampel rechts, dann ist das Hotel <b>neben dem</b> Kino.</i>
+ru:Готовые фразы, чтобы спросить и объяснить дорогу:<br>• <i>Entschuldigung, wo ist hier die Post?</i> (Извините, где здесь почта?)<br>• <b>geradeaus</b> = прямо, <b>(nach) links</b> = налево, <b>(nach) rechts</b> = направо<br>• <i>die erste / zweite Straße links</i> = первая / вторая улица налево<br>Ориентиры называйте в Dativ: <i><b>An der</b> Ampel rechts, dann ist das Hotel <b>neben dem</b> Kino.</i>
+en:Useful phrases for asking and giving directions:<br>• <i>Entschuldigung, wo ist hier die Post?</i> (Excuse me, where is the post office?)<br>• <b>geradeaus</b> = straight on, <b>(nach) links</b> = left, <b>(nach) rechts</b> = right<br>• <i>die erste / zweite Straße links</i> = the first / second street on the left<br>Name landmarks in the dative: <i><b>An der</b> Ampel rechts, dann ist das Hotel <b>neben dem</b> Kino.</i>
+E:Gehen Sie geradeaus und dann die zweite Straße links.|To'g'riga yuring, keyin chapdagi ikkinchi ko'chaga.|Идите прямо, а потом вторая улица налево.|Go straight on and then take the second street on the left.
+E:Tut mir leid, ich bin auch nicht von hier.|Kechirasiz, men ham bu yerlik emasman.|Извините, я тоже не местный.|Sorry, I'm not from here either.
+M:Das Café ist neben ___ Bank.::der / die / dem / den
+M:Das Auto steht vor ___ Haus.::dem / das / der / den
+M:Wir treffen uns an ___ Ampel.::der / die / dem / den
+M:Die Post ist ___ dem Hotel und der Kirche. (in der Mitte)::zwischen / neben / hinter / auf
+M:Der Kaffee ist ___ Küche.::in der / in die / im / in den
+M:Mein Bruder ist ___ Supermarkt.::im / in der / in den / in das
+M:Die Lampe hängt ___ dem Tisch, nicht darauf.::über / auf / in / zwischen
+M:Die Uhr hängt ___ der Wand.::an / auf / in / unter
+M:Die Schuhe stehen ___ dem Bett. Ich sehe sie nicht.::unter / über / an / zwischen
+M:Hinter ___ Bäumen ist ein See.::den / die / der / dem
+M:Neben ___ Schule ist ein Park.::einer / eine / einem / einen
+M:Vor ___ Kaufhaus ist eine Bushaltestelle.::einem / ein / einer / einen
+M:in dem = ___::im / am / in / ins
+M:Die Kinder sind ___ Garten.::im / in der / in den / auf
+M:Das Kino ist zwischen ___ Post und dem Bahnhof.::der / die / dem / den
+M:Das Buch liegt ___ dem Tisch. (oben drauf)::auf / über / unter / in
+M:Zwischen den ___ ist kein Platz.::Häusern / Häuser / Haus / Hause
+M:Gehen Sie ___ und dann links.::geradeaus / gerade / neben / hinter
+M:Mein Fahrrad steht ___ der Garage, nicht davor.::hinter / vor / zwischen / über
+M:Wo ist Papa? – ___ Auto.::Im / In die / In das / In der
+F:Der Park ist hinter ___ Museum. (d-)::dem
+F:Die Bäckerei ist neben ___ Apotheke. (d-)::der
+F:Ich warte vor ___ Bahnhof. (d-)::dem
+F:Das Handy liegt auf ___ Tisch. (d-)::dem
+F:Die Katze schläft unter ___ Couch. (d-)::der
+F:Der See ist zwischen ___ Bergen. (d-, Plural)::den
+F:Der Laden ist neben ___ Restaurant. (ein-)::einem
+F:Wir wohnen neben ___ Kirche. (ein-)::einer
+F:Das Auto steht vor ___ Baum. (ein-)::einem
+F:Olim ist ___ Büro. (in dem)::im
+F:Wir sind ___ Meer. (an dem)::am
+F:Das Bild hängt an ___ Wand. (d-)::der
+F:Hinter den Häuser___ ist ein Spielplatz.::n|häusern
+F:Das Hotel ist ___ dem Kino und dem Park. (in der Mitte)::zwischen
+F:Das Flugzeug fliegt ___ der Stadt. (↑, nicht auf)::über
+F:Die Milch steht ___ Kühlschrank. (in dem)::im
+F:An der Kreuzung gehen Sie nach ___. (←)::links
+F:Die Bank ist an der Ecke ___. (→)::rechts
+F:Vor ___ Schule steht ein Bus. (d-, Singular)::der
+F:Wo ist Lola? – Sie ist in ___ Schule. (d-)::der
+
+@15|Possessivartikel sein / ihr (Nominativ und Akkusativ)
+#Uning: <i>sein</i> va <i>ihr</i>|Его и её: <i>sein</i> и <i>ihr</i>|His and her: <i>sein</i> and <i>ihr</i>
+uz:O'zbekchada «uning» bitta, nemischada esa <b>egasining jinsiga</b> qarab ikkita so'z bor:<br>• egasi erkak (er) → <b>sein</b>: <i>Paul und <b>sein</b> Zimmer</i><br>• egasi ayol (sie) → <b>ihr</b>: <i>Anna und <b>ihr</b> Zimmer</i><br>• egasi bir necha kishi (sie, ular) → yana <b>ihr</b>: <i>die Kinder und <b>ihr</b> Zimmer</i><br>Demak, ikki qadam: 1) egasi kim? sein yoki ihr. 2) keyingi ot qaysi jins? Shunga qarab qo'shimcha.
+ru:Выбор слова зависит от <b>владельца</b>, как «его» и «её» в русском:<br>• владелец мужчина (er) → <b>sein</b>: <i>Paul und <b>sein</b> Zimmer</i><br>• владелец женщина (sie) → <b>ihr</b>: <i>Anna und <b>ihr</b> Zimmer</i><br>• владельцев несколько (sie, они) → тоже <b>ihr</b>: <i>die Kinder und <b>ihr</b> Zimmer</i><br>Значит, два шага: 1) кто владелец? sein или ihr. 2) какого рода следующее слово? От этого зависит окончание.
+en:The word depends on the <b>owner</b>, just like "his" and "her" in English:<br>• the owner is a man (er) → <b>sein</b>: <i>Paul und <b>sein</b> Zimmer</i><br>• the owner is a woman (sie) → <b>ihr</b>: <i>Anna und <b>ihr</b> Zimmer</i><br>• there are several owners (sie, they) → also <b>ihr</b>: <i>die Kinder und <b>ihr</b> Zimmer</i><br>So there are two steps: 1) who is the owner? sein or ihr. 2) what gender is the next noun? That decides the ending.
+T:;er →;sie →
+R:der Sessel;<b>sein</b> Sessel;<b>ihr</b> Sessel
+R:das Zimmer;<b>sein</b> Zimmer;<b>ihr</b> Zimmer
+R:die Lampe;<b>seine</b> Lampe;<b>ihre</b> Lampe
+R:Plural;<b>seine</b> Bilder;<b>ihre</b> Bilder
+E:Das ist Aziz und das ist seine Wohnung.|Bu Aziz, bu esa uning kvartirasi.|Это Азиз, а это его квартира.|This is Aziz and this is his flat.
+E:Lola wohnt in Bonn. Ihr Balkon ist sehr groß.|Lola Bonnda yashaydi. Uning balkoni juda katta.|Лола живёт в Бонне. Её балкон очень большой.|Lola lives in Bonn. Her balcony is very big.
+E:Meine Nachbarn sind nett. Ihre Kinder sind auch nett.|Qo'shnilarim yaxshi. Ularning bolalari ham yaxshi.|Мои соседи милые. Их дети тоже милые.|My neighbours are nice. Their children are nice too.
+uz!:Katta harfga e'tibor bering: <b>Ihr</b> Zimmer = Sizning xonangiz, <b>ihr</b> Zimmer = uning (ayol) yoki ularning xonasi.
+ru!:Обратите внимание на большую букву: <b>Ihr</b> Zimmer = Ваша комната, <b>ihr</b> Zimmer = её или их комната.
+en!:Watch the capital letter: <b>Ihr</b> Zimmer = your room (formal), <b>ihr</b> Zimmer = her or their room.
+#Akkusativda: <i>seinen, ihren</i>|В Akkusativ: <i>seinen, ihren</i>|In the accusative: <i>seinen, ihren</i>
+uz:Egalik so'zlari <b>ein / kein</b> kabi o'zgaradi. Akkusativda yana faqat <b>erkak jins</b> o'zgaradi va <b>-en</b> oladi:<br>• <i>Das ist <b>sein</b> Teppich.</i> (Nominativ)<br>• <i>Ich mag <b>seinen</b> Teppich.</i> (Akkusativ)<br>das, die va ko'plik ikkala kelishikda bir xil: <i>Das ist ihr Bett. Ich mag ihr Bett.</i><br>Bu qoida <b>mein, dein, unser, Ihr</b> uchun ham amal qiladi: <i>Ich suche mein<b>en</b> Schlüssel.</i>
+ru:Притяжательные слова меняются как <b>ein / kein</b>. В Akkusativ снова меняется только <b>мужской род</b>, он получает <b>-en</b>:<br>• <i>Das ist <b>sein</b> Teppich.</i> (Nominativ)<br>• <i>Ich mag <b>seinen</b> Teppich.</i> (Akkusativ)<br>das, die и множественное число одинаковы в обоих падежах: <i>Das ist ihr Bett. Ich mag ihr Bett.</i><br>То же правило для <b>mein, dein, unser, Ihr</b>: <i>Ich suche mein<b>en</b> Schlüssel.</i>
+en:Possessives change like <b>ein / kein</b>. In the accusative, again only the <b>masculine</b> changes and takes <b>-en</b>:<br>• <i>Das ist <b>sein</b> Teppich.</i> (nominative)<br>• <i>Ich mag <b>seinen</b> Teppich.</i> (accusative)<br>das, die and the plural are the same in both cases: <i>Das ist ihr Bett. Ich mag ihr Bett.</i><br>The same rule works for <b>mein, dein, unser, Ihr</b>: <i>Ich suche mein<b>en</b> Schlüssel.</i>
+T:;Nominativ (Das ist / sind …);Akkusativ (Ich finde … schön)
+R:der;sein / ihr Schrank;sein<b>en</b> / ihr<b>en</b> Schrank
+R:das;sein / ihr Sofa;sein / ihr Sofa
+R:die;seine / ihre Küche;seine / ihre Küche
+R:Plural;seine / ihre Stühle;seine / ihre Stühle
+E:Wie findest du seinen Schreibtisch?|Uning yozuv stoli senga yoqdimi?|Как тебе его письменный стол?|What do you think of his desk?
+E:Sie sucht ihren Schlüssel und er sucht seine Brille.|U (qiz) kalitini, u (yigit) ko'zoynagini qidiryapti.|Она ищет свой ключ, а он ищет свои очки.|She is looking for her key and he is looking for his glasses.
+E:Ich finde ihr Wohnzimmer gemütlich.|Menimcha, uning mehmonxonasi shinam.|По-моему, её гостиная уютная.|I think her living room is cosy.
+M:Das ist Karim und das ist ___ Zimmer.::sein / ihr / seine / ihre
+M:Das ist Eva und das ist ___ Balkon.::ihr / sein / ihre / ihren
+M:Paul hat eine Schwester. ___ Schwester heißt Mia.::Seine / Sein / Ihre / Ihr
+M:Anna hat zwei Kinder. ___ Kinder sind klein.::Ihre / Ihr / Seine / Sein
+M:Meine Eltern haben ein Haus. ___ Haus ist alt.::Ihr / Sein / Ihre / Seine
+M:Ich finde ___ Teppich schön. (Karim)::seinen / sein / seine / ihren
+M:Ich mag ___ Sessel. (Eva, Singular)::ihren / ihr / ihre / seinen
+M:Kennst du ___ Bruder? (Lola)::ihren / ihr / ihre / seinen
+M:Wie findest du ___ Küche? (Paul)::seine / sein / seinen / ihre
+M:Herr Weber sucht ___ Schlüssel. (= der Schlüssel von Herrn Weber)::seinen / sein / seine / ihren
+M:Frau Weber sucht ___ Brille. (= die Brille von Frau Weber)::ihre / ihr / ihren / seine
+M:Das ist Tim und das sind ___ Bücher.::seine / sein / seinen / ihre
+M:Lola ist da. Aber wo ist ___ Tasche?::ihre / ihr / seine / ihren
+M:Der Junge spielt mit dem Ball. Das ist ___ Ball.::sein / seine / seinen / ihr
+M:Frau Kaya, ist das ___ Auto?::Ihr / Ihren / Ihre / dein
+M:Paul liebt ___ Frau. (= Pauls Frau)::seine / sein / ihre / seinen
+M:Eva liebt ___ Mann. (= Evas Mann)::ihren / ihr / seinen / ihre
+M:Ich finde ___ Bett zu klein. (Paul)::sein / seinen / seine / ihr
+M:Aziz und Dilnoza zeigen uns ___ Wohnung.::ihre / ihr / seine / ihren
+M:Er hat ein Arbeitszimmer. ___ Schreibtisch ist neu.::Sein / Seinen / Seine / Ihr
+F:Das ist Olim. Das ist ___ Haus. (Olims Haus)::sein
+F:Das ist Nina. Das ist ___ Zimmer. (Ninas Zimmer)::ihr
+F:Das ist Nina. Das ist ___ Lampe. (Ninas Lampe)::ihre
+F:Das ist Olim. Das ist ___ Couch. (Olims Couch)::seine
+F:Ich mag ___ Garten. (Nina)::ihren
+F:Ich mag ___ Balkon. (Olim)::seinen
+F:Ich finde ___ Bilder toll. (Olim)::seine
+F:Wie findest du ___ Badezimmer? (Nina)::ihr
+F:Paul sucht ___ Handy. (Pauls Handy)::sein
+F:Lola besucht ___ Vater. (Lolas Vater)::ihren
+F:Karim ruft ___ Mutter an. (Karims Mutter)::seine
+F:Die Kinder spielen in Ruhe. Das ist ___ Zimmer. (die Kinder)::ihr
+F:Meine Nachbarn verkaufen ___ Auto. (die Nachbarn)::ihr
+F:Tim trinkt ___ Kaffee ohne Zucker. (Tims Kaffee)::seinen
+F:Eva hat einen Hund. ___ Hund heißt Rex. (Evas Hund)::Ihr
+F:Eva hat eine Katze. ___ Katze heißt Mia. (Evas Katze)::Ihre
+F:Mein Chef ist nett, aber ___ Büro ist klein. (der Chef)::sein
+F:Ich suche ___ Schlüssel. (ich)::meinen
+F:Hast du ___ Pass dabei? (du)::deinen
+F:Nina zeigt mir ___ Fotos. (Ninas Fotos)::ihre
+
+@16|Temporale Präpositionen in, vor, nach + Dativ
+#Qancha vaqtdan keyin? – <i>in</i> + Dativ|Через сколько? – <i>in</i> + Dativ|How soon? – <i>in</i> + dative
+uz:Kelajakdagi vaqtni <b>hozirdan boshlab</b> sanasak, <b>in</b> ishlatiladi: <i>in einer Stunde</i> = bir soatdan keyin, <i>in drei Tagen</i> = uch kundan keyin.<br>Savol: <b>Wann?</b> Artikl <b>Dativ</b> da:<br>• der Monat → in ein<b>em</b> Monat<br>• das Jahr → in ein<b>em</b> Jahr<br>• die Woche → in ein<b>er</b> Woche<br>• ko'plik → in zwei Monate<b>n</b> (otga -n)<br>Diqqat: <b>in einer Stunde</b> «bir soat ichida» emas, «bir soatdan <b>keyin</b>» degani.
+ru:Если считать время в будущем <b>от настоящего момента</b>, нужен <b>in</b>: <i>in einer Stunde</i> = через час, <i>in drei Tagen</i> = через три дня.<br>Вопрос: <b>Wann?</b> Артикль в <b>Dativ</b>:<br>• der Monat → in ein<b>em</b> Monat<br>• das Jahr → in ein<b>em</b> Jahr<br>• die Woche → in ein<b>er</b> Woche<br>• множественное → in zwei Monate<b>n</b> (добавляется -n)<br>Внимание: <b>in einer Stunde</b> это не «в течение часа», а «<b>через</b> час».
+en:When you count future time <b>from now</b>, use <b>in</b>: <i>in einer Stunde</i> = in an hour, <i>in drei Tagen</i> = in three days.<br>The question is <b>Wann?</b> The article is in the <b>dative</b>:<br>• der Monat → in ein<b>em</b> Monat<br>• das Jahr → in ein<b>em</b> Jahr<br>• die Woche → in ein<b>er</b> Woche<br>• plural → in zwei Monate<b>n</b> (add -n)<br>It works just like English "in an hour", counted from now.
+T:Wann?;+ Dativ
+R:der Monat;in ein<b>em</b> Monat
+R:das Jahr;in ein<b>em</b> Jahr
+R:die Minute, Stunde, Woche;in ein<b>er</b> Minute, Stunde, Woche
+R:Plural;in fünf Minuten, in drei Tage<b>n</b>, in zwei Jahre<b>n</b>
+E:Der Techniker kommt in einer Stunde.|Usta bir soatdan keyin keladi.|Мастер придёт через час.|The technician is coming in an hour.
+E:In drei Wochen habe ich Prüfung.|Uch haftadan keyin imtihonim bor.|Через три недели у меня экзамен.|I have an exam in three weeks.
+E:Das Essen ist in zehn Minuten fertig.|Ovqat o'n daqiqadan keyin tayyor bo'ladi.|Еда будет готова через десять минут.|The food will be ready in ten minutes.
+#Oldin va keyin: <i>vor, nach</i> + Dativ|До и после: <i>vor, nach</i> + Dativ|Before and after: <i>vor, nach</i> + dative
+uz:Biror voqeadan <b>oldin</b> yoki <b>keyin</b> demoqchi bo'lsangiz:<br>• <b>vor</b> = oldin: <i>vor <b>dem</b> Essen</i> (ovqatdan oldin)<br>• <b>nach</b> = keyin: <i>nach <b>der</b> Arbeit</i> (ishdan keyin)<br>Ikkalasi ham doim <b>Dativ</b> oladi: d<b>em</b> / d<b>em</b> / d<b>er</b> / d<b>en</b>.<br><b>vor</b> + vaqt miqdori boshqa ma'no beradi: <i>vor einer Stunde</i> = bir soat <b>oldin</b> (o'tmishda). Uni <b>in einer Stunde</b> (bir soatdan keyin) bilan juft qilib yodlang.
+ru:Чтобы сказать «до» или «после» какого-то события:<br>• <b>vor</b> = до, перед: <i>vor <b>dem</b> Essen</i> (перед едой)<br>• <b>nach</b> = после: <i>nach <b>der</b> Arbeit</i> (после работы)<br>Оба предлога всегда требуют <b>Dativ</b>: d<b>em</b> / d<b>em</b> / d<b>er</b> / d<b>en</b>.<br><b>vor</b> + отрезок времени значит другое: <i>vor einer Stunde</i> = час <b>назад</b>. Учите в паре с <b>in einer Stunde</b> (через час).
+en:To say "before" or "after" an event:<br>• <b>vor</b> = before: <i>vor <b>dem</b> Essen</i> (before the meal)<br>• <b>nach</b> = after: <i>nach <b>der</b> Arbeit</i> (after work)<br>Both always take the <b>dative</b>: d<b>em</b> / d<b>em</b> / d<b>er</b> / d<b>en</b>.<br><b>vor</b> + an amount of time means something else: <i>vor einer Stunde</i> = an hour <b>ago</b>. Learn it as a pair with <b>in einer Stunde</b> (in an hour).
+T:;vor / nach + Dativ
+R:der Termin, der Kurs;vor / nach <b>dem</b> Termin, <b>dem</b> Kurs
+R:das Gespräch, das Essen;vor / nach <b>dem</b> Gespräch, <b>dem</b> Essen
+R:die Arbeit, die Pause;vor / nach <b>der</b> Arbeit, <b>der</b> Pause
+R:die Ferien (Plural);vor / nach <b>den</b> Ferien
+E:Nach dem Kurs gehe ich einkaufen.|Kursdan keyin bozorga boraman.|После курса я иду за покупками.|After the course I go shopping.
+E:Können wir vor der Pause sprechen?|Tanaffusdan oldin gaplashsak bo'ladimi?|Мы можем поговорить до перерыва?|Can we talk before the break?
+E:Ich habe vor zwei Tagen angerufen.|Men ikki kun oldin qo'ng'iroq qilgandim.|Я звонил два дня назад.|I called two days ago.
+uz!:Soat aytishda ham shu so'zlar: <b>zehn vor acht</b> (7:50), <b>zehn nach acht</b> (8:10). Bu yerda artikl yo'q.
+ru!:Эти же слова нужны, чтобы назвать время: <b>zehn vor acht</b> (7:50), <b>zehn nach acht</b> (8:10). Здесь артикля нет.
+en!:You use the same words for clock times: <b>zehn vor acht</b> (7:50), <b>zehn nach acht</b> (8:10). There is no article here.
+#Qaysi birini tanlayman? Vaqt old ko'makchilari jadvali|Что выбрать? Все предлоги времени|Which one? All the time prepositions
+uz:Endi <b>Wann?</b> savoliga javob beradigan hamma old ko'makchilarni bilasiz. Bitta jadvalda takrorlaymiz.
+ru:Теперь вы знаете все предлоги, которые отвечают на вопрос <b>Wann?</b> Повторим их в одной таблице.
+en:Now you know all the prepositions that answer the question <b>Wann?</b> Here they are in one table.
+T:Präposition;Wann?;
+R:<b>um</b>;um neun Uhr;Uhrzeit
+R:<b>am</b>;am Montag, am Abend;Tag
+R:<b>im</b>;im Mai, im Winter;Monat, Jahreszeit
+R:<b>von … bis</b>;von 9 bis 17 Uhr;● — ●
+R:<b>ab</b>;ab Montag;● —→
+R:<b>seit</b>;seit 2020;● —→ heute
+R:<b>in</b>;in einer Stunde;heute → ●
+R:<b>vor</b>;vor dem Termin;→ ●
+R:<b>nach</b>;nach dem Termin;● →
+E:Passt es Ihnen am Dienstag um zehn? – Ja, gern.|Sizga seshanba soat o'n to'g'ri keladimi? – Ha, bemalol.|Вам удобно во вторник в десять? – Да, конечно.|Does Tuesday at ten suit you? – Yes, that's fine.
+E:Ich muss den Termin leider verschieben.|Afsuski, uchrashuvni boshqa vaqtga ko'chirishim kerak.|К сожалению, мне нужно перенести встречу.|I'm afraid I have to postpone the appointment.
+M:Der Kurs beginnt ___ einer Stunde.::in / am / im / um
+M:In ___ Woche fahre ich nach Wien.::einer / eine / einem / einen
+M:In ___ Monat habe ich Urlaub.::einem / einen / einer / ein
+M:In drei ___ kommt meine Tante.::Tagen / Tage / Tag / Tags
+M:Vor ___ Termin trinke ich einen Kaffee.::dem / der / den / das
+M:Nach ___ Arbeit gehe ich ins Fitnessstudio.::der / die / dem / den
+M:Nach ___ Essen spülen wir.::dem / das / der / den
+M:Vor ___ Ferien haben wir viele Tests.::den / die / der / dem
+M:Die Waschmaschine ist kaputt. Der Techniker kommt ___ zwei Tagen, am Freitag.::in / vor / um / seit
+M:Es ist 10 Uhr. In 30 Minuten ist es ___.::halb elf / halb zehn / halb zwölf / zehn vor elf
+M:7:50 Uhr = zehn ___ acht::vor / nach / in / um
+M:Ich habe ___ einer Woche angerufen, aber niemand ist gekommen.::vor / in / nach / ab
+M:Wann ist das Gespräch? – ___ Donnerstag.::Am / In / Vor / Um
+M:___ dem Kurs habe ich keine Zeit, aber danach gern.::Vor / Nach / Am / Um
+M:In zwei ___ bin ich mit der Ausbildung fertig.::Jahren / Jahre / Jahr / Jahrs
+M:Kommen Sie bitte ___ zehn Minuten wieder!::in / am / vor / um
+M:Nach ___ Film gehen wir essen.::dem / der / den / das
+M:Vor ___ Prüfung lerne ich viel.::der / die / dem / den
+M:Wann haben Sie Zeit? – ___ Mai.::Im / Am / Um / In
+M:Zuerst Kurs, dann Pause: Die Pause ist ___ dem Kurs.::nach / vor / in / seit
+F:Ich komme ___ fünf Minuten. (jetzt + 5 Min.)::in
+F:Der Zug fährt in ___ Stunde. (ein-)::einer
+F:In ___ Jahr bin ich fertig. (ein-)::einem
+F:Wir ziehen in zwei Monate___ um.::n|monaten
+F:Vor ___ Frühstück mache ich Sport. (d-)::dem
+F:Nach ___ Pause geht es weiter. (d-)::der
+F:Nach ___ Unterricht gehe ich nach Hause. (d-)::dem
+F:Vor ___ Reise kaufe ich einen Koffer. (d-)::der
+F:Nach ___ Gesprächen bin ich müde. (d-, Plural)::den
+F:Erst essen, dann schlafen: Ich schlafe ___ dem Essen.::nach
+F:Erst Hände waschen, dann essen: Ich wasche ___ dem Essen die Hände.::vor
+F:Heute ist Montag. ___ zwei Tagen ist Mittwoch.::In
+F:8:10 Uhr = zehn ___ acht::nach
+F:Heute ist Freitag. Am Mittwoch, also ___ zwei Tagen, war ich im Kino.::vor
+F:Passt es Ihnen ___ Freitag?::am
+F:Der Termin ist ___ 15 Uhr.::um
+F:___ Juli habe ich Geburtstag.::Im
+F:In einer Woche oder in zwei ___? (Woche)::Wochen
+F:Der Fernseher ist kaputt. Ich brauche in ein___ Woche einen neuen.::er|einer
+F:Nach ___ Konzert fahren wir mit dem Taxi. (d-)::dem
+
+@17|werden · Modalverb wollen · mit / ohne
+#<i>werden</i>: bo'lmoq (kelajakda)|<i>werden</i>: стать|<i>werden</i>: to become
+uz:Kelajakdagi kasb yoki o'zgarish haqida gapirganda <b>werden</b> ishlatiladi: <i>Ich werde Ärztin.</i> (Shifokor bo'laman.) <i>Er wird 20.</i> (U 20 ga to'ladi.)<br>Tuslanishi noto'g'ri, <b>du</b> va <b>er/es/sie</b> ni alohida yodlang: du <b>wirst</b>, er <b>wird</b>.<br>Kasb oldidan bu yerda ham artikl yo'q.
+ru:О будущей профессии или изменении говорят с <b>werden</b>: <i>Ich werde Ärztin.</i> (Я стану врачом.) <i>Er wird 20.</i> (Ему исполняется 20.)<br>Глагол неправильный, формы <b>du</b> и <b>er/es/sie</b> выучите отдельно: du <b>wirst</b>, er <b>wird</b>.<br>Перед профессией артикля здесь тоже нет.
+en:Use <b>werden</b> to talk about a future job or a change: <i>Ich werde Ärztin.</i> (I'm going to be a doctor.) <i>Er wird 20.</i> (He is turning 20.)<br>It is irregular, so learn the <b>du</b> and <b>er/es/sie</b> forms separately: du <b>wirst</b>, er <b>wird</b>.<br>There is no article before the job here either.
+T:;werden
+R:ich;werde
+R:du;<b>wirst</b>
+R:er / es / sie;<b>wird</b>
+R:wir;werden
+R:ihr;werdet
+R:sie / Sie;werden
+E:Meine Schwester wird Lehrerin.|Singlim o'qituvchi bo'ladi.|Моя сестра станет учительницей.|My sister is going to be a teacher.
+E:Wann wirst du achtzehn?|Qachon o'n sakkizga to'lasan?|Когда тебе исполнится восемнадцать?|When do you turn eighteen?
+E:Mein Traum: Ich werde Pilot.|Orzuim: uchuvchi bo'laman.|Моя мечта: я стану пилотом.|My dream: I'm going to be a pilot.
+#<i>wollen</i>: qat'iy istak va reja|<i>wollen</i>: твёрдое желание и план|<i>wollen</i>: firm wishes and plans
+uz:<b>wollen</b> = istamoq, niyat qilmoq. U <b>können</b> kabi modal fe'l, shuning uchun ramka hosil qiladi: <b>will</b> 2-o'rinda, asosiy fe'l oxirida infinitivda: <i>Ich <b>will</b> unbedingt Deutsch <b>lernen</b>.</i><br>Birlikda <b>o → i</b>: ich <b>will</b>, du <b>willst</b>, er <b>will</b>. Yana ich va er bir xil, qo'shimchasiz.<br><b>will yoki möchte?</b> will qat'iy reja yoki kuchli istak, <b>möchte</b> muloyim istak. Do'konda «Ich will Brot» deyish qo'pol eshitiladi, <i>Ich <b>möchte</b> Brot</i> deng.
+ru:<b>wollen</b> = хотеть, намереваться. Это модальный глагол, как <b>können</b>, поэтому образует рамку: <b>will</b> на 2-м месте, основной глагол в конце в инфинитиве: <i>Ich <b>will</b> unbedingt Deutsch <b>lernen</b>.</i><br>В единственном числе <b>o → i</b>: ich <b>will</b>, du <b>willst</b>, er <b>will</b>. Формы ich и er снова одинаковы и без окончания.<br><b>will или möchte?</b> will это твёрдый план или сильное желание, <b>möchte</b> вежливое желание. В магазине «Ich will Brot» звучит грубо, говорите <i>Ich <b>möchte</b> Brot</i>.
+en:<b>wollen</b> = to want, to intend. It is a modal verb like <b>können</b>, so it forms the bracket: <b>will</b> in position 2 and the main verb at the end in the infinitive: <i>Ich <b>will</b> unbedingt Deutsch <b>lernen</b>.</i><br>In the singular <b>o → i</b>: ich <b>will</b>, du <b>willst</b>, er <b>will</b>. Again ich and er are the same, with no ending.<br><b>will or möchte?</b> will is a firm plan or strong wish, <b>möchte</b> is a polite wish. In a shop "Ich will Brot" sounds rude: say <i>Ich <b>möchte</b> Brot</i>. And careful: German <b>will</b> is not English "will"!
+T:;wollen
+R:ich;w<b>i</b>ll
+R:du;w<b>i</b>llst
+R:er / es / sie;w<b>i</b>ll
+R:wir;wollen
+R:ihr;wollt
+R:sie / Sie;wollen
+E:Ich will in Deutschland studieren.|Germaniyada o'qimoqchiman.|Я хочу учиться в Германии.|I want to study in Germany.
+E:Wollt ihr heute Abend mitkommen?|Bugun kechqurun biz bilan bormoqchimisizlar?|Хотите пойти с нами сегодня вечером?|Do you want to come along tonight?
+E:Mein Sohn will Fußballspieler werden.|O'g'lim futbolchi bo'lmoqchi.|Мой сын хочет стать футболистом.|My son wants to become a footballer.
+#Bilan va -siz: <i>mit</i> + Dativ, <i>ohne</i> + Akkusativ|С и без: <i>mit</i> + Dativ, <i>ohne</i> + Akkusativ|With and without: <i>mit</i> + dative, <i>ohne</i> + accusative
+uz:Ma'nosi qarama-qarshi, kelishigi ham boshqa-boshqa:<br>• <b>mit</b> (bilan) + <b>Dativ</b>: mit d<b>em</b> / ein<b>em</b> / mein<b>em</b> Freund, mit d<b>er</b> / ein<b>er</b> Freundin, mit d<b>en</b> Kinder<b>n</b><br>• <b>ohne</b> (-siz) + <b>Akkusativ</b>: ohne d<b>en</b> / ein<b>en</b> / mein<b>en</b> Freund, ohne mein<b>e</b> Freundin, ohne mein<b>e</b> Kinder<br>Umumiy narsalarda artikl umuman kerak emas: <i>Kaffee <b>mit</b> Milch, aber <b>ohne</b> Zucker</i>.
+ru:Значения противоположные, и падежи тоже разные:<br>• <b>mit</b> (с) + <b>Dativ</b>: mit d<b>em</b> / ein<b>em</b> / mein<b>em</b> Freund, mit d<b>er</b> / ein<b>er</b> Freundin, mit d<b>en</b> Kinder<b>n</b><br>• <b>ohne</b> (без) + <b>Akkusativ</b>: ohne d<b>en</b> / ein<b>en</b> / mein<b>en</b> Freund, ohne mein<b>e</b> Freundin, ohne mein<b>e</b> Kinder<br>Если речь о продуктах вообще, артикль не нужен: <i>Kaffee <b>mit</b> Milch, aber <b>ohne</b> Zucker</i>.
+en:Opposite meanings, and different cases too:<br>• <b>mit</b> (with) + <b>dative</b>: mit d<b>em</b> / ein<b>em</b> / mein<b>em</b> Freund, mit d<b>er</b> / ein<b>er</b> Freundin, mit d<b>en</b> Kinder<b>n</b><br>• <b>ohne</b> (without) + <b>accusative</b>: ohne d<b>en</b> / ein<b>en</b> / mein<b>en</b> Freund, ohne mein<b>e</b> Freundin, ohne mein<b>e</b> Kinder<br>With things in general you need no article: <i>Kaffee <b>mit</b> Milch, aber <b>ohne</b> Zucker</i>.
+T:;mit + Dativ;ohne + Akkusativ
+R:der Hund;mit <b>dem</b> / <b>meinem</b> Hund;ohne <b>den</b> / <b>meinen</b> Hund
+R:das Handy;mit <b>dem</b> / <b>meinem</b> Handy;ohne <b>das</b> / <b>mein</b> Handy
+R:die Familie;mit <b>der</b> / <b>meiner</b> Familie;ohne <b>die</b> / <b>meine</b> Familie
+R:Plural;mit <b>den</b> / <b>meinen</b> Freunde<b>n</b>;ohne <b>die</b> / <b>meine</b> Freunde
+E:Ich will mit meiner Familie ans Meer fahren.|Oilam bilan dengizga bormoqchiman.|Я хочу поехать с семьёй на море.|I want to go to the seaside with my family.
+E:Ohne mein Handy gehe ich nie aus dem Haus.|Telefonimsiz hech qachon uydan chiqmayman.|Без телефона я никогда не выхожу из дома.|I never leave the house without my phone.
+E:Fährst du mit dem Bus oder mit dem Fahrrad?|Avtobusda borasanmi yoki velosipeddami?|Ты едешь на автобусе или на велосипеде?|Do you go by bus or by bike?
+uz!:Transport ham <b>mit</b> bilan: <b>mit dem</b> Auto, <b>mit der</b> U-Bahn. Faqat piyoda boshqacha: <b>zu Fuß</b>.
+ru!:Транспорт тоже с <b>mit</b>: <b>mit dem</b> Auto, <b>mit der</b> U-Bahn. Только пешком иначе: <b>zu Fuß</b>.
+en!:Transport also goes with <b>mit</b>: <b>mit dem</b> Auto, <b>mit der</b> U-Bahn. Only walking is different: <b>zu Fuß</b>.
+M:Ich ___ unbedingt nach Berlin fahren.::will / wolle / willt / wollen
+M:___ du nach der Schule studieren?::Willst / Wollst / Will / Wollt
+M:Meine Tochter ___ Ärztin werden.::will / willt / wollt / willst
+M:Wir ___ ein Haus kaufen.::wollen / wollt / willen / will
+M:Er ___ nächstes Jahr 30.::wird / werdet / wirst / werde
+M:Was ___ du von Beruf? – Ich lerne noch. Ich will Koch werden.::wirst / werdest / wird / werde
+M:Ich will Pilot ___.::werden / werde / sein werden / wird
+M:Welcher Satz ist richtig? ___::Ich will im Sommer Deutsch lernen. / Ich will lernen im Sommer Deutsch. / Ich will im Sommer Deutsch lerne. / Ich lernen will im Sommer Deutsch.
+M:Ich fahre mit ___ Bruder in Urlaub.::meinem / meinen / mein / meiner
+M:Sie geht nie ohne ___ Hund spazieren.::ihren / ihrem / ihr / ihrer
+M:Kaffee mit Milch, aber ___ Zucker, bitte. Zucker ist nicht gesund.::ohne / mit / aus / für
+M:Wir fahren mit ___ U-Bahn.::der / die / dem / den
+M:Er kommt mit ___ Kindern.::seinen / seine / seinem / seiner
+M:Ohne ___ Brille sehe ich nichts.::meine / meiner / meinem / meinen
+M:Ich spiele gern mit ___ Freunden.::meinen / meine / meinem / meiner
+M:___ ihr mit uns essen gehen?::Wollt / Wollen / Willst / Willt
+M:Ich gehe mit ___ Freundin ins Kino.::einer / eine / einem / einen
+M:Ohne ___ Pass kannst du nicht fliegen.::deinen / deinem / dein / deine
+M:Ihr ___ bestimmt gute Lehrer!::werdet / wird / werden / wirst
+M:Im Geschäft, höflich: Ich ___ bitte zwei Brötchen.::möchte / will / wolle / muss
+F:Ich ___ ein Jahr in Wien leben. (wollen)::will
+F:Wohin ___ du reisen? (wollen)::willst
+F:Karim ___ Ingenieur werden. (wollen)::will
+F:___ ihr heute grillen? (wollen)::Wollt
+F:Meine Eltern ___ umziehen. (wollen)::wollen
+F:Meine Tochter ___ morgen fünf Jahre alt. (werden)::wird
+F:Du ___ bestimmt ein super Arzt! (werden)::wirst
+F:Ich ___ Mechaniker. (werden)::werde
+F:Wir ___ langsam alt. (werden)::werden
+F:Ich fahre mit ___ Auto. (d-)::dem
+F:Er tanzt mit ___ Frau. (sein-)::seiner
+F:Sie lebt mit ___ Mann in Bonn. (ihr-)::ihrem
+F:Wir spielen mit ___ Kindern. (d-)::den
+F:Ohne ___ Lehrer lernen wir nicht so gut. (unser-, Singular)::unseren
+F:Ich gehe nie ohne ___ Handy aus dem Haus. (mein-)::mein
+F:Ohne ___ Frau fahre ich nicht. (mein-)::meine
+F:Tee ___ Zucker, bitte. Ich mag keinen Zucker.::ohne
+F:Er will Arzt ___.::werden
+F:Ich möchte mit ___ Chef sprechen. (mein-)::meinem
+F:Sie will nicht ohne ___ Freund feiern. (ihr-)::ihren
+
+@18|Imperativ (Sie) · Modalverb sollen
+#Buyruq va maslahat: Imperativ (Sie)|Просьба и совет: Imperativ (Sie)|Requests and advice: the imperative (Sie)
+uz:Notanish odamga iltimos, maslahat yoki ko'rsatma berish uchun <b>Imperativ</b> kerak. Yasash juda oson: <b>fe'l + Sie</b>, fe'l <b>1-o'rinda</b>:<br>• <i>Sie trinken viel Wasser.</i> → <i><b>Trinken Sie</b> viel Wasser!</i> (Ko'p suv iching!)<br>Ajraladigan fe'lda old qo'shimcha yana oxirida: <i><b>Stehen Sie</b> bitte <b>auf</b>!</i><br><b>sein</b> fe'li boshqacha: <b>Seien Sie</b> pünktlich!<br>Buyruq qo'pol eshitilmasligi uchun <b>bitte</b> qo'shing.
+ru:Чтобы попросить, посоветовать или дать указание незнакомому человеку, нужен <b>Imperativ</b>. Образуется очень просто: <b>глагол + Sie</b>, глагол на <b>1-м месте</b>:<br>• <i>Sie trinken viel Wasser.</i> → <i><b>Trinken Sie</b> viel Wasser!</i> (Пейте много воды!)<br>У отделяемых глаголов приставка опять в конце: <i><b>Stehen Sie</b> bitte <b>auf</b>!</i><br>Глагол <b>sein</b> особый: <b>Seien Sie</b> pünktlich!<br>Чтобы звучало вежливо, добавьте <b>bitte</b>.
+en:To ask, advise or instruct someone you don't know well, use the <b>imperative</b>. It is very easy: <b>verb + Sie</b>, with the verb in <b>position 1</b>:<br>• <i>Sie trinken viel Wasser.</i> → <i><b>Trinken Sie</b> viel Wasser!</i> (Drink lots of water!)<br>With separable verbs the prefix goes to the end again: <i><b>Stehen Sie</b> bitte <b>auf</b>!</i><br><b>sein</b> is special: <b>Seien Sie</b> pünktlich!<br>Add <b>bitte</b> to sound polite.
+T:Aussage;Imperativ
+R:Sie bleiben im Bett.;<b>Bleiben Sie</b> im Bett!
+R:Sie rufen den Arzt an.;<b>Rufen Sie</b> den Arzt <b>an</b>!
+R:Sie arbeiten nicht so viel.;<b>Arbeiten Sie</b> nicht so viel!
+R:Sie sind vorsichtig.;<b>Seien Sie</b> vorsichtig!
+E:Nehmen Sie die Tabletten nach dem Essen!|Tabletkalarni ovqatdan keyin iching!|Принимайте таблетки после еды!|Take the tablets after meals!
+E:Sprechen Sie bitte langsam.|Iltimos, sekin gapiring.|Говорите, пожалуйста, медленно.|Please speak slowly.
+E:Machen Sie jeden Tag einen Spaziergang!|Har kuni sayr qiling!|Гуляйте каждый день!|Go for a walk every day!
+uz!:Savol bilan adashtirmang: <b>Trinken Sie Tee?</b> (Choy ichasizmi?) va <b>Trinken Sie Tee!</b> (Choy iching!). Tartib bir xil, farqi ohang va belgida.
+ru!:Не путайте с вопросом: <b>Trinken Sie Tee?</b> (Вы пьёте чай?) и <b>Trinken Sie Tee!</b> (Пейте чай!). Порядок слов одинаковый, разница в интонации и знаке.
+en!:Don't confuse it with a question: <b>Trinken Sie Tee?</b> (Do you drink tea?) and <b>Trinken Sie Tee!</b> (Drink tea!). The word order is the same, only the intonation and the punctuation differ.
+#<i>sollen</i>: birovning maslahatini yetkazish|<i>sollen</i>: передаём чужой совет|<i>sollen</i>: passing on someone's advice
+uz:Shifokor sizga: <i>«Trinken Sie viel Tee!»</i> dedi. Siz buni uyda aytib beryapsiz: <i>Der Arzt sagt, ich <b>soll</b> viel Tee <b>trinken</b>.</i> (Shifokor ko'p choy ichishim kerak dedi.)<br><b>sollen</b> aynan shuning uchun: <b>boshqa odam aytgan</b> maslahat, topshiriq yoki iltimosni yetkazish.<br>U modal fe'l, demak ramka bor: soll 2-o'rinda, infinitiv oxirida. Tuslanishi oson, unli o'zgarmaydi: ich <b>soll</b>, du <b>sollst</b>, er <b>soll</b>.<br>Maslahat so'rash: <i>Was <b>soll</b> ich <b>machen</b>?</i> (Nima qilay?)
+ru:Врач сказал вам: <i>«Trinken Sie viel Tee!»</i> Дома вы пересказываете: <i>Der Arzt sagt, ich <b>soll</b> viel Tee <b>trinken</b>.</i> (Врач сказал, чтобы я пил много чая.)<br><b>sollen</b> нужен именно для этого: передать совет, поручение или просьбу <b>другого человека</b>.<br>Это модальный глагол, значит, есть рамка: soll на 2-м месте, инфинитив в конце. Формы простые, гласная не меняется: ich <b>soll</b>, du <b>sollst</b>, er <b>soll</b>.<br>Спросить совета: <i>Was <b>soll</b> ich <b>machen</b>?</i> (Что мне делать?)
+en:The doctor told you: <i>"Trinken Sie viel Tee!"</i> At home you report it: <i>Der Arzt sagt, ich <b>soll</b> viel Tee <b>trinken</b>.</i> (The doctor says I should drink a lot of tea.)<br>That is what <b>sollen</b> is for: passing on advice, a task or a request from <b>another person</b>.<br>It is a modal verb, so there is a bracket: soll in position 2, the infinitive at the end. The forms are easy, the vowel doesn't change: ich <b>soll</b>, du <b>sollst</b>, er <b>soll</b>.<br>To ask for advice: <i>Was <b>soll</b> ich <b>machen</b>?</i> (What should I do?)
+T:;sollen
+R:ich;soll
+R:du;sollst
+R:er / es / sie;soll
+R:wir;sollen
+R:ihr;sollt
+R:sie / Sie;sollen
+E:Mein Arzt sagt, ich soll mehr schlafen.|Shifokorim ko'proq uxlashim kerak dedi.|Мой врач говорит, что мне нужно больше спать.|My doctor says I should sleep more.
+E:Du sollst Mama anrufen.|Onamga qo'ng'iroq qilishing kerak ekan.|Мама просила, чтобы ты ей позвонил.|You're supposed to call Mum.
+E:Ich habe Kopfschmerzen. Was soll ich tun?|Boshim og'riyapti. Nima qilay?|У меня болит голова. Что мне делать?|I have a headache. What should I do?
+M:___ viel Wasser!::Trinken Sie / Sie trinken / Trinkt Sie / Trinken
+M:___ Sie bitte leise!::Seien / Sind / Sein / Seid
+M:Stehen Sie bitte ___!::auf / an / ein / ab
+M:___ Sie nicht so viel!::Arbeiten / Arbeitet / Arbeite / Arbeitest
+M:Rufen Sie bitte bei der Firma ___!::an / auf / ab / aus
+M:Mein Arzt sagt, ich ___ viel Wasser trinken.::soll / solle / sollst / sollt
+M:Du ___ mehr Sport machen, sagt der Trainer.::sollst / soll / sollt / sollest
+M:Was ___ ich nur machen?::soll / solle / sollen / sollt
+M:Die Ärztin sagt, wir ___ mehr Obst essen.::sollen / sollt / soll / sollst
+M:Ihr ___ leise sein, sagt Papa.::sollt / sollen / sollst / soll
+M:Arzt: „Nehmen Sie diese Tabletten!“ – Er sagt, ich soll diese Tabletten ___.::nehmen / nehme / nehmen Sie / nimmst
+M:Welcher Satz ist richtig? ___::Ich soll viel Tee trinken. / Ich soll trinken viel Tee. / Ich trinke soll viel Tee. / Ich soll viel Tee trinke.
+M:___ Sie bitte Platz!::Nehmen / Nimm / Nehmt / Nimmt
+M:Mein Chef sagt, ich soll pünktlich ___.::sein / bin / seien / ist
+M:Haben Sie Fieber? Dann ___ zum Arzt!::gehen Sie / Sie gehen / geht Sie / gehen
+M:Machen Sie bitte das Fenster ___!::zu / aus / ein / ab
+M:Meine Mutter sagt, ich soll die Küche ___.::aufräumen / räume auf / räumen auf / aufgeräumt
+M:Er ___ weniger Kaffee trinken, sagt der Arzt.::soll / sollt / solle / sollst
+M:___ Sie keine Angst!::Haben / Habt / Hab / Hat
+M:Lehrer: „Lernen Sie die Wörter!“ – Was sagt er? – Wir ___ die Wörter lernen.::sollen / können / möchten / dürfen
+F:___ Sie bitte langsam! (sprechen)::Sprechen
+F:___ Sie viel Obst! (essen)::Essen
+F:___ Sie ruhig! (sein)::Seien
+F:Steigen Sie hier ___! (aussteigen)::aus
+F:Kommen ___ bitte herein!::Sie
+F:Bleiben Sie heute zu Hause und ___ Sie viel! (schlafen)::schlafen
+F:Ich ___ viel Tee trinken, sagt meine Oma. (sollen)::soll
+F:Du ___ zum Chef kommen. (sollen)::sollst
+F:Olim ___ nicht so viel rauchen. (sollen)::soll
+F:Wir ___ Übungen machen. (sollen)::sollen
+F:Ihr ___ die Hausaufgaben machen. (sollen)::sollt
+F:Was ___ ich kochen? (sollen)::soll
+F:Der Arzt sagt, ich soll keinen Alkohol ___. (trinken)::trinken
+F:Mein Lehrer sagt, ich soll mehr ___. (er: „Lesen Sie mehr!“)::lesen
+F:Die Ärztin sagt, sie ___ die Medikamente nehmen. (Frau Kurz, sollen)::soll
+F:___ Sie bitte hier! (warten)::Warten
+F:Rufen Sie bitte den Arzt ___! (anrufen)::an
+F:Wann ___ ich morgen kommen? (sollen)::soll
+F:___ Sie einen Spaziergang! (machen)::Machen
+F:Meine Freunde sagen, ich soll nicht so viel ___. (arbeiten)::arbeiten
