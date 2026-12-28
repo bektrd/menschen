@@ -787,3 +787,4 @@ html.tg #crumb:not(.root){display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}
 @media(max-width:430px){.gtbl td,.gtbl th{padding:8px 7px;font-size:.84rem}}
 #opts button[style*=background] [class^=a-]{color:inherit}
+.fb-x{display:block;margin-top:4px;font-size:.98rem;font-weight:600;color:var(--mute)}.fb-x b{color:var(--ink)}

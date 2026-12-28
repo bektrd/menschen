@@ -49,6 +49,7 @@ const T = {
   noWords: "Tanlangan shartlarga mos so'z topilmadi.|Нет слов по выбранным условиям.|No words match your selection.",
   findDe: "Nemischasini toping|Найдите немецкий вариант|Find the German word", findTr: "Tarjimasini toping|Найдите перевод|Find the translation",
   typePh: "Javobni yozing…|Введите ответ…|Type your answer…", check: "Tekshirish|Проверить|Check", next: "Keyingi ↵|Далее ↵|Next ↵",
+  qzPick: "Siz tanladingiz:|Вы выбрали:|You chose:", qzWrote: "Siz yozdingiz:|Вы написали:|You wrote:",
   right: "✔ To'g'ri!|✔ Верно!|✔ Correct!", wrongA: "✘ To'g'ri javob: |✘ Правильный ответ: |✘ Correct answer: ",
   saving: "Natija saqlanmoqda…|Сохранение результата…|Saving result…", saveErr: "Saqlashda xato: |Ошибка сохранения: |Save error: ",
   result: "Natija|Результат|Result", newTest: "Yangi test|Новый тест|New test", reviewM: "Xatolar ustida ishlash|Работа над ошибками|Review mistakes",
@@ -456,7 +457,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && ACC
 const wdn = () => t('wdays').split(',');
 
 /* ---------- yordamchilar ---------- */
-const norm = s => s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/ё/g,'е').replace(/[’'`.?!]/g,'').replace(/\s+/g,' ').trim();
+const norm = s => s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/ё/g,'е').replace(/é/g,'e').replace(/[’'`.?!]/g,'').replace(/\s+/g,' ').trim();
 function accepts(tx, lang) {
   const out = new Set([tx]);
   for (let p of (lang == 'de' ? tx.split(' / ') : tx.split(/[;\/,]/))) {
@@ -1047,7 +1048,7 @@ const CATS2 = {
   society: "kultur,religion,politik,wirtschaft,umwelt,heimat,generation,gesundheit,natur,region,grenze,recht",
   sport: "yoga,fitness,kickboxen,basketball,handball,volleyball,marathon,radtour,training,ball,frisbee,tour,spaziergang,bewegung",
   leisure: "chor,lifestyle,mode",
-  place: "seniorenheim,klub,studio,fitnessstudio,bar,boutique,eiscafe,kiosk,zoo,tierpark,kaufhaus,warenhaus,lokal,billigladen,platz,kreuzung,ecke,brunnen",
+  place: "seniorenheim,klub,studio,fitnessstudio,bar,boutique,eiscafé,kiosk,zoo,tierpark,kaufhaus,warenhaus,lokal,billigladen,platz,kreuzung,ecke,brunnen",
   nature: "see,strand,dschungel,wüste,insel,mond,stern,luft,rauch",
   weather: "hagel,schneemann",
   event: "ausstellung,volksfest,festival,grillfest,veranstaltung,treffen,ereignis,aktion,feiertag,unfall",
@@ -1135,7 +1136,7 @@ function pickWrong(w, pools, n, key, tr = true) {
   const a = String(key(w)), an = norm(a), al = a.length || 1, at = tr ? toks(a) : null, sh = shapeOf(a), c = catOf(w), rc = !c.startsWith('pos:'), p = posW(w), m = mkOf(w), f = foldW(w), out = [], seen = new Set([an]);
   const near = pools.length > 1 ? new Set(pools[0]) : null, own = pools.length > 1 ? pools[pools.length - 2] : pools[0], wide = pools[pools.length - 1], fam = typeof w.id == 'number' ? bookOf(w)[0] : '';
   const score = (x, k) => { const r = k.length / al, lk = alike(f, foldW(x));
-    return (rc && catOf(x) == c ? 2.6 : 0) + (x.u == w.u && x.b == w.b ? 1.5 : 0) + (near?.has(x) ? 1 : 0) + (x.u <= w.u ? .7 : 0) + (lk >= .4 ? 2.4 * lk : 0) + 1.6 * (r < 1 ? r : 1 / r) + (shapeOf(k) == sh ? 1.4 : 0) + Math.random() * 2.4 };
+    return (rc && catOf(x) == c ? 3.8 : 0) + (x.u == w.u && x.b == w.b ? 1.5 : 0) + (near?.has(x) ? 1 : 0) + (x.u <= w.u ? .7 : 0) + (lk >= .4 ? 2.4 * lk : 0) + 1.6 * (r < 1 ? r : 1 / r) + (shapeOf(k) == sh ? 1.4 : 0) + Math.random() * 2.4 };
   const add = (list, ok) => {
     if (out.length >= n) return; const xs = [];
     for (const x of list) { if (!ok(x) || x.id === w.id) continue; const k = String(key(x) || ''); if (!k || clash(x, w) || (at && subset(toks(k), at))) continue; xs.push([score(x, k), x, norm(k)]) }
@@ -1150,7 +1151,8 @@ function pickWrong(w, pools, n, key, tr = true) {
   return out;
 }
 // tanlash savoli: a — variantdagi to'g'ri javob, full — to'liq shakli (javobdan keyin ko'rsatiladi)
-const mkOpts = (w, pools, n, to) => { const a = optTx(w, to); return { a, full: w[to], opts: shuffle([a, ...pickWrong(w, pools, n, x => optTx(x, to), to != 'de').map(x => optTx(x, to))]) } };
+// om — variant matni → so'z: xato tanlansa, tanlangan so'zning ma'nosi ham ko'rsatiladi
+const mkOpts = (w, pools, n, to) => { const a = optTx(w, to), ws = pickWrong(w, pools, n, x => optTx(x, to), to != 'de'); return { a, full: w[to], opts: shuffle([a, ...ws.map(x => optTx(x, to))]), om: new Map(ws.map(x => [optTx(x, to), x])) } };
 const allLesenWords = () => LB.flatMap(b => LLS(b.id).flatMap(l => lWords(b.id, l.u)));
 function startQuiz(o) {
   const un = [...o.units], bw = bookWords(o.book); let ws = bw.filter(w => un.includes(w.u));
@@ -1179,7 +1181,7 @@ function quiz() {
   if (r0) {   // ko'rish rejimi: o'sha savoldagi javobni qayta chizish
     if (q.opts) document.querySelectorAll('#opts button').forEach(b => { b.disabled = true; if (b.textContent == q.a) { b.style.background = 'var(--ok-fill)'; b.style.color = '#fff' } else if (!r0.ok && b.textContent == r0.g) { b.style.background = 'var(--bad-fill)'; b.style.color = '#fff' } });
     else { $('#ti').value = r0.g ?? ''; $('#ti').disabled = true; $('#tf button').disabled = true }
-    $('#fb').className = r0.ok ? 'ok' : 'bad'; $('#fb').innerHTML = qzFb(q, r0.ok); qzRep(q, r0.g); if (!r0.ok && !q.opts && to == 'de') artFb(q, r0.g ?? '');
+    $('#fb').className = r0.ok ? 'ok' : 'bad'; $('#fb').innerHTML = qzFb(q, r0.ok, r0.g); qzRep(q, r0.g); if (!r0.ok && !q.opts && to == 'de') artFb(q, r0.g ?? '');
     const nx = $('#next'); nx.style.display = 'inline-block'; nx.focus();
     nx.onclick = () => { if (rv < QZ.i) { QZ.rv = rv + 1; if (QZ.rv == QZ.i && !QZ.res[QZ.i]) QZ.rv = null; quiz() } else { QZ.rv = null; next() } };
     return;
@@ -1190,7 +1192,7 @@ function quiz() {
     if (q.opts) document.querySelectorAll('#opts button').forEach(b => { b.disabled = true; if (b.textContent == q.a) { b.style.background = 'var(--ok-fill)'; b.style.color = '#fff' } });
     if (btn && !ok) { btn.style.background = 'var(--bad-fill)'; btn.style.color = '#fff' }
     (btn || $('#ti'))?.classList.add(ok ? 'fx-ok' : 'fx-bad');
-    $('#fb').className = ok ? 'ok' : 'bad'; $('#fb').innerHTML = qzFb(q, ok);
+    $('#fb').className = ok ? 'ok' : 'bad'; $('#fb').innerHTML = qzFb(q, ok, g);
     const run = qzRun(), sEl = $('#qzS'); if (sEl) { sEl.hidden = run < 3; sEl.textContent = '🔥 ' + run; sEl.classList.remove('bump'); void sEl.offsetWidth; if (run >= 3) sEl.classList.add('bump') }
     if (ok && run >= 5 && run % 5 == 0) $('#fb').insertAdjacentHTML('beforeend', ` <span class="qz-run">🔥 ${t('qzRun', { n: run })}</span>`);
     qzRep(q, g);
@@ -1201,8 +1203,14 @@ function quiz() {
   $('#next').onclick = next;
 }
 // yozma javob: so'z to'g'ri, faqat artikl xato yoki tushib qolgan bo'lsa — alohida aytamiz (javob baribir xato hisoblanadi)
+// xato javobda: tanlangan (yoki yozilgan) so'z aslida nimani bildiradi — "der Bahnsteig, -e = perron"
+function qzPicked(q, g) {
+  if (!g || q.dir == 'g') return ''; const [f, to] = q.dir.split('-'), L = to == 'de' ? f : to; let x = q.om?.get(g);
+  if (!x && !q.opts && to == 'de') { const n = norm(g), b = QZ.o.book, hit = w => w.id !== q.id && norm(optDe(w.de)) == n; x = WORDS.find(w => bookOf(w) == b && hit(w)) || WORDS.find(hit) }
+  return x && x[L] ? `<span class="fb-x">${t(q.opts ? 'qzPick' : 'qzWrote')} <b lang="de">${artHtml(x.de)}</b> = ${esc(x[L])}</span>` : '';
+}
 // javobdan keyingi matn. Nemischadan tarjimada rasm (emoji) faqat shu yerda chiqadi: savolda tursa, so'zni bilmasdan ham topsa bo'ladi
-const qzFb = (q, ok) => (q.emoji && q.dir.startsWith('de-') ? em(q.emoji) + ' ' : '') + (ok ? esc(t('right')) + (q.full && q.full != q.a ? ` <b lang="de">${artHtml(q.full)}</b>` : '') : esc(t('wrongA')) + (q.dir.endsWith('-de') ? `<b lang="de">${artHtml(q.full || q.a)}</b>` : esc(q.full || q.a)));
+const qzFb = (q, ok, g) => (q.emoji && q.dir.startsWith('de-') ? em(q.emoji) + ' ' : '') + (ok ? esc(t('right')) + (q.full && q.full != q.a ? ` <b lang="de">${artHtml(q.full)}</b>` : '') : esc(t('wrongA')) + (q.dir.endsWith('-de') ? `<b lang="de">${artHtml(q.full || q.a)}</b>` : esc(q.full || q.a)) + (ok ? '' : qzPicked(q, g)));
 const qzRun = () => { let n = 0; for (let i = (QZ?.res || []).length - 1; i >= 0 && QZ.res[i].ok; i--) n++; return n };
 function artFb(q, g) {
   const gm = norm(g).match(/^(der|die|das|den|dem|des) (.+)$/), gn = gm ? gm[2] : norm(g);

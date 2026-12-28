@@ -9,7 +9,7 @@ src=open(ROOT+'/vocab.js',encoding='utf-8').read()
 V=json.loads(src[src.index('window.VOCAB'):].split('=',1)[1].strip().rstrip(';'))
 if len(sys.argv)>1: V=[w for w in V if str(w['id']) in sys.argv[1:]]
 TH=PiperVoice.load('/home/claude/voices/de_DE-thorsten-high.onnx'); KE=PiperVoice.load('/home/claude/voices/de_DE-kerstin-medium.onnx')
-ASR=WhisperModel('small',device='cpu',compute_type='int8')
+ASR=WhisperModel('/home/claude/voices/whisper-small',device='cpu',compute_type='int8')
 def say(w):
     s=w['de'].split(' / ')[0]; s=re.sub(r'\((Sg|Pl)\.\)','',s)
     s=re.sub(r'^(der|die|das)/(der|die|das) ',r'\1 ',s)

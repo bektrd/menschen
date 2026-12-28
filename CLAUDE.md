@@ -64,11 +64,12 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - **Parol tiklash**: email yo'q, shuning uchun "Parolni unutdingizmi?" admin Telegram'iga yo'naltiradi (`site_settings.support_telegram`). Admin `admin_set_password` bilan yangi parol qo'yadi (≥6 belgi); eski parolni hech kim ko'ra olmaydi.
 
 ## Holat va keyingi ishlar
-- Tayyor: Menschen A1.1 (357 so'z) va A1.2 (452), Momente A1 (1306), grammatika (Menschen 24 dars, Momente 24 dars), 600 gap, 120 audio, 25 imtihon varianti, 12 video dars, kunlik dars va yo'l xaritasi, Arena, bot, admin panel.
+- Tayyor: Menschen A1.1 (357 so'z) va A1.2 (452), Momente A1 (1365), grammatika (Menschen 24 dars, Momente 24 dars), 600 gap, 120 audio, 25 imtihon varianti, 12 video dars, kunlik dars va yo'l xaritasi, Arena, bot, admin panel.
 - Tarjimalar Claude tomonidan yozilgan, to'liq tekshirilmagan.
-- Keyingi: Google Play (Android ilovasi tayyor, hisob kerak); Momente Lektion 20 lug'ati; A1.2 (13–24) uchun video darslar; premium nimani ochishini hal qilish; admin panelini 3 tilga o'tkazish.
+- Keyingi: Google Play (Android ilovasi tayyor, hisob kerak); A1.2 (13–24) uchun video darslar; premium nimani ochishini hal qilish; admin panelini 3 tilga o'tkazish.
 
 ## Darsliklar (Wortschatz bo'limlari)
+- **Yangi so'z qo'shish tartibi:** `vocab.js` oxiriga (id, u, b, de, uz, e, ru, en, `c` — mavzu, kerak bo'lsa `g` — sinonim guruhi) → `vocab_units` ga (Supabase va `.sql` fayl) → `python3 tools/build_w.py <id…>` (ovoz) → `node tools/optcheck.js app.js new` → `index.html` dagi so'z soni va versiya.
 - `vocab.js` boshida `window.BOOKS` ro'yxati bor: `{ id: 'a1.1', name: 'Menschen', level: 'A1.1' }`. `soon: true` bo'lsa, kartochka "Tez orada" bo'lib turadi va ochilmaydi.
 - Yangi darslik qo'shish: `BOOKS` dagi yozuvdan `soon` ni olib tashlang, so'zlarni `VOCAB` oxiriga yangi `id` bilan va `"b": "a1.2"` bilan qo'shing. `b` yo'q so'zlar birinchi darslikka tegishli.
 - Dars mavzulari (`TT`) faqat birinchi darslik uchun. Boshqa darsliklar uchun `BOOKS` yozuviga `topics: { uz: {13: '...'}, ru: {...}, en: {...} }` qo'shing (A1.2 da bor).
@@ -165,9 +166,10 @@ Bekzodning qoidasi: **"less guess, more think"** — javob taxmin bilan emas, bi
 | Variantlar **o'zaro ham** solishtiriladi: bir so'z ikki kitobda ikki xil yozilgan bo'lsa yoki sinonim bo'lsa, birga chiqmaydi | `clash` (`wHeads`, `wMean`, `g`) |
 | Variantlar o'quvchining o'z kitobidan (A1.2 da mavzusi bir xil A1.1 so'zlari ham). Boshqa kitob — faqat yetmay qolsa | `pickWrong` |
 | So'z turkumi (`posW`) va jins belgisi (`mkOf`) bir xil. Ustunlik: bir mavzu, shu dars, o'tilgan darslar, yozilishi o'xshash so'z (`alike`), uzunligi va shakli yaqin | `pickWrong` → `score` |
+| Xato javobda tanlangan (yozma testda yozilgan) so'zning ma'nosi ham chiqadi: «Siz tanladingiz: der Bahnsteig, -e = perron» | `qzPicked`, `q.om` |
 | Nemischadan tarjimada emoji savolda **ko'rsatilmaydi**, javobdan keyin chiqadi (Arena'da umuman yo'q) | `quiz()`, `qzFb` |
 - Takror so'zlarni lug'atdan **o'chirmang**: foydalanuvchilar kitob bo'yicha o'qiydi.
-- Yangi savol joyi qo'shsangiz `mkOpts(w, [tanlangan, kitob, WORDS], nechta_xato, to)` ni ishlating: `{ a, full, opts }`. `pickWrong` ni o'zingiz chaqirsangiz, nemischa matn uchun `optDe` va oxirgi argument `false`.
+- Yangi savol joyi qo'shsangiz `mkOpts(w, [tanlangan, kitob, WORDS], nechta_xato, to)` ni ishlating: `{ a, full, opts, om }`. `pickWrong` ni o'zingiz chaqirsangiz, nemischa matn uchun `optDe` va oxirgi argument `false`.
 - Toifa: so'zdagi `c` (A1.2), keyin `CATS`, keyin `CATS2` (Momente). Otlar artiklsiz kichik harfda, qolganlari oldidan `~`. **Yangi so'z qo'shsangiz toifasini ham yozing**, aks holda variantlari mavzusiz chiqadi. `g` — sinonim guruhi.
 - Tekshirish: `node tools/optcheck.js app.js new` — "bir so'z ikki marta", "ikki sinonim", "ko'plik aralash", "kam variant" qatorlari chiqmasligi kerak.
 - Tarjimalar: o'zbekchasida ruscha yoki kam tushuniladigan so'z ishlatmang (masalan "jambon", "vetchina" o'rniga "dudlangan go'sht"). Kerak bo'lsa ruscha so'zni qavsda bering. Nemischa misol yoki "—" bilan izoh yozmang.
@@ -216,11 +218,11 @@ Bekzodning qoidasi: **"less guess, more think"** — javob taxmin bilan emas, bi
 | **Reyting** | `ball.sql` | Tablar: Umumiy, Wortschatz, Grammatik, Lesen, Sätze, Hören, Artikel, Arena. Bo'lim koeffitsiyenti: artikel 0.5, saetze 1.2, hoeren 1.4 (⭐⭐ ×1.3, ⭐⭐⭐ ×1.6) |
 
 ## Momente A1 (2026-12-19)
-- `BOOKS`: `m1.1` (Momente A1.1, Lektion 1–12) va `m1.2` (Momente A1.2, Lektion 13–24), so'zlar `VOCAB` da id **810–2115**, `"b": "m1.1" | "m1.2"`. Manba: Bekzod yuborgan "Momente A1 Lernwortschatz" PDF'lari (4 tilli jadval). **Lektion 20 PDF'i yo'q edi** — kelganda oxiriga yangi id bilan `u: 20` qo'shing va `topics` ga 20 ni yozing.
+- `BOOKS`: `m1.1` (Momente A1.1, Lektion 1–12) va `m1.2` (Momente A1.2, Lektion 13–24), so'zlar `VOCAB` da id **810–2174**, `"b": "m1.1" | "m1.2"`. Manba: Bekzod yuborgan "Momente A1 Lernwortschatz" PDF'lari (4 tilli jadval). **Lektion 20** (59 so'z) keyinroq, 2026-12-28 da qo'shildi — id **2116–2174**, shuning uchun ro'yxat oxirida turadi.
 - Fokus Beruf bo'limlari oldingi lektionga qo'shilgan (15, 18, 21, 24) — mavzu nomida "· Fokus Beruf: ..." bor.
-- L1–12 PDF'larida ko'plik shakli yo'q (manbaning o'zida), L13–24 da bor (`der Anwalt, ¨-e`).
+- L1–12 va L14 PDF'larida ko'plik shakli yo'q edi; 2026-12-28 da Claude qo'shdi (412 ta ot, Menschen va L13–24 dagi shakllar bilan solishtirilgan). Sanalmaydigan otlarda `(Sg.)`, oylar va mamlakatlarda belgi yo'q.
 - Bir darslik ichida takrorlangan so'z bir marta olingan. Menschen'da ham bor so'zlarning emoji va toifasi (`e`, `c`, `g`) o'shandan olingan, qolganiga emoji qo'lda qo'yilgan.
-- `vocab_units` (Supabase) ga 810–2115 qo'shilgan. Audio: `audio/w/810…2115.mp3` — Menschen'da bir xil talaffuzli so'z bo'lsa nusxa, aks holda `tools/build_w.py` usulida yasalgan.
+- `vocab_units` (Supabase, `momente.sql`) ga 810–2174 qo'shilgan. Audio: `audio/w/810…2174.mp3` — Menschen'da bir xil talaffuzli so'z bo'lsa nusxa, aks holda `tools/build_w.py` usulida yasalgan.
 - Ikki darslikdagi bir xil so'z: Arena'da bir marta chiqadi (`liveQuestions`), Der·Die·Das o'yinida ham (`artWords`, ikki artiklli `der/die Bekannte` o'yinga kirmaydi — `ARTAMB`).
 - Test natijasi `units`: Menschen — `A1.1: 1,2` (eski format), boshqa darsliklar — `Momente A1.1: 1,2` (`bookTag`). "Yangi test" tugmasi shu prefiksdan darslikni topadi.
 
@@ -257,7 +259,7 @@ GitHub Pages yangilanish paytida bir lahza 503 berishi, telefon interneti uzilis
 ## 2026-12-21 (2): 8 ta yangilik
 | Nima | Qayerda | Qisqacha |
 |---|---|---|
-| **Emoji** | `vocab.js` | 2115 so'zning hammasida `e` bor (Menschen'dagi 403 tasi to'ldirildi) |
+| **Emoji** | `vocab.js` | 2174 so'zning hammasida `e` bor (Menschen'dagi 403 tasi to'ldirildi) |
 | **"Xato bormi?"** | `reports.sql`, app.js `repLink/repOpen/qzRep`, admin `#/admin/reports[/done]` | Savol ostidagi 🚩 tugma → `report_item(p_item, p_kind, p_reason, p_ctx, p_note)` (kuniga 30 ta, bir savolga bitta qator). Sabablar: tr / two / audio / other. Adminga bot xabari (`_tg_push(..., 'report')`, tugma `admin/reports`). Admin: `admin_reports`, `admin_resolve_report(p_id, p_all)`, `admin_report_count` |
 | **Artikl tekshiruvi** | app.js `artFb` | Yozma javob …→DE: so'z to'g'ri, artikl xato/yo'q bo'lsa — alohida izoh. Javob baribir xato hisoblanadi |
 | **Aqlli takrorlash** | app.js `srsState/srsDue/reviewPage/startReview`, `#/review` (pastki menyuda «Takrorlash») | Leitner: 6 quti, muddat 1/2/4/8/16/32 kun. Wortschatz testlaridan (`ATT`) hisoblanadi, bazada alohida jadval yo'q. To'g'ri — keyingi quti (muddatning yarmidan oldin qayta to'g'ri topilsa oshmaydi), xato — 1-quti. Natija `attempts`: `units: '🔁 Takrorlash · N'`, `mode: choice|type`, `direction: '<til>:<yo'nalish>'` |
@@ -314,7 +316,7 @@ So'rovnomada eng ko'p shikoyat «nimadan boshlashni bilmadim» edi. Yechim: 3 sa
 | Keyingi qadam | `planNextHtml()`, `planBar()` | Natija sahifasida katta tugma; grammatika va video sahifasida pastdagi panel (`#plBar`) |
 | Kun yakuni | `#/day`: `dayPage()` | Bugungi natija, ertangi reja, ulashish; hammasi tugasa konfetti |
 | Yo'l xaritasi | `#/learn` (Menschen), `#/learn/m` (Momente): `learnHome()` | 24 bekat: `STN` (Berlin … Neuschwanstein). Hech narsa qulflanmagan. Bekat o'tildi = so'zlarning 85%i to'g'ri topilgan + grammatika testi ≥ 80% (`stOf`) |
-| Dars sahifasi | `#/learn/<n>`, `#/learn/m<n>`, `#/learn/0` (alifbo): `learnLesson`, `alphaPage` | Video faqat Menschen 1–12 da, grammatika ikkala kitobda 1–24. Momente 20 da lug'at yo'q, faqat grammatika va gaplar (`chainUnits` grammatikasi bor darsni ham oladi). Mehmonga ham ochiq |
+| Dars sahifasi | `#/learn/<n>`, `#/learn/m<n>`, `#/learn/0` (alifbo): `learnLesson`, `alphaPage` | Video faqat Menschen 1–12 da, grammatika ikkala kitobda 1–24. `chainUnits` lug'ati yo'q, lekin grammatikasi bor darsni ham oladi. Mehmonga ham ochiq |
 | Qidiruv | `srOpen()`: 🔍, `/` tugmasi, bosh sahifadagi maydon | So'z (4 tilda), dars, grammatika, bo'lim, gap |
 | Ilova sahifasi | `#/app[/apk]`: `appPage(sub)`, `iosGuide()`, `iosSteps(k)` | **Android** — APK yuklash tugmasi va 3 qadam (`#/app/apk` ochilsa yuklash o'zi boshlanadi), Chrome taklif qilsa PWA ham. Samsung telefonda (`SMSG`: UA yoki `userAgentData` modeli) «Avtomatik bloklovchi» haqida izoh (`samNote`): One UI 6.1.1+ da u boshidan yoqilgan va APK'ni to'sadi. **iPhone** — Safari ichida butun ekranli rasmli yo'riqnoma. **Telegram ichida** — ikkalasi ham tashqi brauzerda ochiladi (`tgOut`): Telegram'ning o'z `addToHomeScreen` oynasi ishlatilmaydi (iPhone'da yo'q tugmani ko'rsatadi, Android'da bosh ekran qulflangan bo'lsa ishlamaydi) |
 | Admin | `admin_plan_stats()` | «O'sish» bo'limida: nima uchun o'rganishadi, qaysi darajadan, kuniga qancha |

@@ -1,4 +1,4 @@
--- diePerspektive: Momente A1.1 / A1.2 so'zlari (id 810–2115) uchun dars raqami — ball tizimidagi dars koeffitsiyenti shundan olinadi.
+-- diePerspektive: Momente A1.1 / A1.2 so'zlari (id 810–2174; Lektion 20 — 2116–2174, 2026-12-28 da qo'shilgan) uchun dars raqami — ball tizimidagi dars koeffitsiyenti shundan olinadi.
 -- ball.sql dan keyin. Qayta ishga tushirish xavfsiz.
 insert into public.vocab_units(id, u)
 select g, r.u from (values
@@ -24,6 +24,7 @@ select g, r.u from (values
   (1907,1972,21),
   (1973,2014,22),
   (2015,2058,23),
-  (2059,2115,24)
+  (2059,2115,24),
+  (2116,2174,20)
 ) r(a, b, u), generate_series(r.a, r.b) g
 on conflict (id) do update set u = excluded.u;
