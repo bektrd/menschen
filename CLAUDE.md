@@ -157,14 +157,20 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Arena havolasi: `config.js` da `window.TG_APP_URL = "https://t.me/<bot>/<app>"` bo'lsa, ulashish havolasi `...?startapp=<kod>`; Telegram'da ochilganda `start_param` orqali xonaga olib boradi. Bo'lmasa sayt havolasi `#/live/<kod>`.
 - Kirish talab qiladigan sahifaga kirilmagan holda kelinsa, manzil `sessionStorage.mz_next` ga saqlanadi va kirgandan keyin o'sha yerga qaytariladi.
 
-## Variantlar va so'z toifalari (app.js: CATS, pickWrong)
-- Test variantlari bir mavzudan olinadi: "der Donnerstag" uchun boshqa hafta kunlari, "der Schinken" uchun ovqatlar va hokazo. Wortschatz testi, Lesen testi, Arena va Lesen'dagi bo'shliqli mashqlar shu qoidaga amal qiladi.
-- `CATS`: toifa → so'z bosh shakllari (artiklsiz, kichik harf). Otlar artiklsiz yoziladi, fe'l, sifat va iboralar oldidan `~` qo'yiladi (masalan `~rot`, `~guten tag`).
-- `pickWrong(w, pools, n, key)`: avval shu toifadan, keyin shu so'z turkumidan (ot, fe'l, ibora), oxirida istalgan so'zdan tanlaydi. `pools` — avval tanlangan darslar, keyin butun kitob.
-- So'zda `c` maydoni bo'lsa (A1.2), toifa shu yerdan olinadi, `CATS` ga qaralmaydi. `g` — sinonim guruhi: bir guruhdagi so'zlar (Müll/Abfall, Doktor/Arzt, Frühjahr/Frühling…) bir-biriga variant bo'lib chiqmaydi.
-- `pickWrong` bir xil bosh so'zli yoki biror tilda tarjimasi bir xil (katta-kichik harf, umlautga qaramay) so'zni variantga qo'ymaydi — bitta savolda ikkita to'g'ri javob bo'lmasligi uchun.
-- Yangi so'z qo'shilsa va u hech qaysi toifaga tushmasa, u o'z turkumi (ot yoki fe'l) bo'yicha guruhlanadi. Yaxshiroq natija uchun uni `CATS` dagi mos qatorga ham yozing.
-- Tarjimalar: o'zbekchasida ruscha yoki kam tushuniladigan so'z ishlatmang (masalan "jambon", "vetchina" o'rniga "dudlangan go'sht"). Kerak bo'lsa ruscha so'zni qavsda bering.
+## Test variantlari (app.js: CATS, pickWrong, mkOpts) — 2026-12-28 qayta yozildi
+Bekzodning qoidasi: **"less guess, more think"** — javob taxmin bilan emas, bilib topilsin.
+| Qoida | Qayerda |
+|---|---|
+| Hamma nemischa variant bir xil ko'rinishda: ko'plik, (Sg.), qavs, juftining ikkinchisi, `ab.holen` dagi nuqta yozilmaydi. To'liq shakl (`das Gleis, -e`) javobdan keyin chiqadi | `optDe`, `optTx`, `q.full`, `qzFb` |
+| Variantlar **o'zaro ham** solishtiriladi: bir so'z ikki kitobda ikki xil yozilgan bo'lsa yoki sinonim bo'lsa, birga chiqmaydi | `clash` (`wHeads`, `wMean`, `g`) |
+| Variantlar o'quvchining o'z kitobidan (A1.2 da mavzusi bir xil A1.1 so'zlari ham). Boshqa kitob — faqat yetmay qolsa | `pickWrong` |
+| So'z turkumi (`posW`) va jins belgisi (`mkOf`) bir xil. Ustunlik: bir mavzu, shu dars, o'tilgan darslar, yozilishi o'xshash so'z (`alike`), uzunligi va shakli yaqin | `pickWrong` → `score` |
+| Nemischadan tarjimada emoji savolda **ko'rsatilmaydi**, javobdan keyin chiqadi (Arena'da umuman yo'q) | `quiz()`, `qzFb` |
+- Takror so'zlarni lug'atdan **o'chirmang**: foydalanuvchilar kitob bo'yicha o'qiydi.
+- Yangi savol joyi qo'shsangiz `mkOpts(w, [tanlangan, kitob, WORDS], nechta_xato, to)` ni ishlating: `{ a, full, opts }`. `pickWrong` ni o'zingiz chaqirsangiz, nemischa matn uchun `optDe` va oxirgi argument `false`.
+- Toifa: so'zdagi `c` (A1.2), keyin `CATS`, keyin `CATS2` (Momente). Otlar artiklsiz kichik harfda, qolganlari oldidan `~`. **Yangi so'z qo'shsangiz toifasini ham yozing**, aks holda variantlari mavzusiz chiqadi. `g` — sinonim guruhi.
+- Tekshirish: `node tools/optcheck.js app.js new` — "bir so'z ikki marta", "ikki sinonim", "ko'plik aralash", "kam variant" qatorlari chiqmasligi kerak.
+- Tarjimalar: o'zbekchasida ruscha yoki kam tushuniladigan so'z ishlatmang (masalan "jambon", "vetchina" o'rniga "dudlangan go'sht"). Kerak bo'lsa ruscha so'zni qavsda bering. Nemischa misol yoki "—" bilan izoh yozmang.
 
 ## Bot orqali xabar (tg.sql + Edge Function tg-bot)
 - Ro'yxat `tg_users`:
@@ -244,9 +250,7 @@ GitHub Pages yangilanish paytida bir lahza 503 berishi, telefon interneti uzilis
 - Admin → Foydalanuvchilar: qidiruv, saralash, filtr, har betda 20 ta (`UL`, `uList`).
 - `t()` biror tilda matn bo'lmasa o'zbekchasini ko'rsatadi (kalit nomini emas).
 
-## Test variantlari va "Oldingi" tugmasi (2026-12-21)
-- `pickWrong` qayta yozildi: jins belgisi (`mkOf`: "(ayol)/(erkak)/(female)/(жен.)") bir xil, so'z turkumi (`posW`: ot / fe'l / ibora / boshqa, tarjimadan ham) bir xil, avval **shu darsning o'zidan** (`unitPool`), keyin tanlangan darslar → kitob → hamma so'zlar. Tarjimasida umumiy so'z bo'lgan variantlar chiqmaydi (`toks`, `STOPT`), uzunligi yaqinlari afzal.
-- Tarjimalarga nemischa misol yoki "—" bilan izoh yozmang: to'g'ri javob boshqalardan ajralib qoladi.
+## "Oldingi" tugmasi (2026-12-21)
 - Wortschatz testida "← Oldingi" (`#prevQ`): oldingi savollarni ko'rish rejimi (`QZ.rv`), javob o'zgarmaydi. "Keyingi" yoki Enter oldinga qaytaradi.
 - Momente tarjimalari 2026-12-21 da qo'lda tekshirildi (≈300 tuzatish: jarrang→jigarrang, olmoq→qila olmoq, zakuska→ishtaha ochar taom va h.k.).
 

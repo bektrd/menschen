@@ -882,7 +882,7 @@ function startReview() {
   const L = RV.lang, qs = shuffle(ws.slice()).map(w => {
     const d = RV.dir == 'a' ? 'de-' + L : RV.dir == 'b' ? L + '-de' : (Math.random() < .5 ? 'de-' + L : L + '-de'), [f, to] = d.split('-'), a = w[to], bw = bookWords(bookOf(w));
     const it = { id: w.id, dir: d, q: w[f], a, acc: accepts(a, to), emoji: w.e };
-    if (RV.mode == 'choice') it.opts = shuffle([...pickWrong(w, [bw, WORDS], 3, x => x[to]).map(x => x[to]), a]);
+    if (RV.mode == 'choice') Object.assign(it, mkOpts(w, [bw, WORDS], 3, to));
     return it;
   });
   QZ = { qs, o: { kind: 'review', mode: RV.mode, lang: L, dir: RV.dir, book: bookOf(ws[0]), units: new Set() }, i: 0, res: [], done: false }; location.hash = '#/quiz';
@@ -905,7 +905,7 @@ function cardsPage() {
     ${dont.length ? `<div class="tw" style="margin-top:12px"><table>${dont.map(x => `<tr><td>${em(x.e)}</td><td><b lang="de">${artHtml(x.de)}</b></td><td>${esc(x[L])}</td></tr>`).join('')}</table></div>` : ''}
     <p class="row" style="gap:8px">${dont.length ? `<button type="button" id="cdAgain">🔁 ${t('cdAgain', { n: dont.length })}</button><button type="button" class="alt" id="cdTest">✍ ${t('cdTest')}</button>` : ''}<a class="btn alt" href="${C.o.from == 'review' ? '#/review' : C.o.url || '#/words/' + S.book}">${t('back')}</a></p></div>`;
     if ($('#cdAgain')) $('#cdAgain').onclick = () => startCards(dont, C.o);
-    if ($('#cdTest')) $('#cdTest').onclick = () => { const L2 = L, qs = dont.map(x => { const a = x[L2], bw = bookWords(bookOf(x)); return { id: x.id, dir: 'de-' + L2, q: x.de, a, acc: accepts(a, L2), emoji: x.e, opts: shuffle([...pickWrong(x, [bw, WORDS], 3, y => y[L2]).map(y => y[L2]), a]) } });
+    if ($('#cdTest')) $('#cdTest').onclick = () => { const L2 = L, qs = dont.map(x => { const a = x[L2], bw = bookWords(bookOf(x)); return { id: x.id, dir: 'de-' + L2, q: x.de, a, acc: accepts(a, L2), emoji: x.e, ...mkOpts(x, [bw, WORDS], 3, L2) } });
       QZ = { qs, o: { kind: 'review', mode: 'choice', lang: L2, dir: 'a', book: bookOf(dont[0]), units: new Set() }, i: 0, res: [], done: false }; location.hash = '#/quiz' };
     return;
   }
@@ -1019,50 +1019,138 @@ const CATS = {
   social: '~einladen,~sich verabreden,~treffen,~feiern,~schenken,~lieben,~lachen,~besichtigen,~schmecken',
   travelv: '~abfahren,~ankommen,~einsteigen,~aussteigen,~umsteigen,~abholen,~mitbringen,~losgehen,~losfahren,~zurückkommen,~mitkommen,~fahren,~fliegen'
 };
-const CATM = new Map(); Object.entries(CATS).forEach(([c, s]) => s.split(',').forEach(h => { h = h.trim(); if (h && !CATM.has(h)) CATM.set(h, c) }));
-const isNoun = de => /^\(?(der|die|das)\)?(\/(der|die|das))?\s/i.test(String(de).trim());
+// Momente so'zlari (2026-12-28): mavzusi yozilmagan 640 ta so'z uchun toifalar. Yangi so'z qo'shsangiz, shu yerga ham yozing
+const CATS2 = {
+  job: "paketzusteller,paketzustellerin,friseurin,kellnerin,ingenieurin,kfz-mechatroniker,kfz-mechatronikerin,studentin,journalistin,architektin,ärztin,verkäuferin,schülerin,rentner,rentnerin,krankenschwester,tierarzt,tierärztin,schauspielerin,sängerin,kaufmann,kauffrau,kaufleute,versicherungskaufmann,versicherungskauffrau,versicherungskaufleute,dj,kinderarzt,kinderärztin,kursleiter,kursleiterin,anwalt,anwältin,handwerker,handwerkerin,astronaut,astronautin,polizist,polizistin,influencer,influencerin,krankenpfleger,krankenpflegerin,politikerin,chefin,koch,köchin,fahrerin,coach,trainer,trainerin",
+  people: "partner,partnerin,single,mitglied,person,senioren,freundin,kollegin,besucher,besucherin,leute,profi,nachbarin,bekannte,mieter,mieterin,mitmensch",
+  family: "enkelkind,verwandte",
+  work: "job,stelle,praktikum,arbeitsplatz,versicherung,start-up,halbtagsstelle,teilzeit,vorstellungsgespräch,berufsleben,marketing,selbstständigkeit,abteilung,projektleitung,bürogemeinschaft,besprechung,homeoffice,teamarbeit,workshop,konferenz,erfahrung",
+  workroom: "einzelbüro,zweierbüro,großraumbüro,empfang,kantine,kopierraum,teeküche",
+  office: "briefumschlag,tacker,papierkorb,lautsprecher,locher,ordner,notizzettel,schere,headset,textmarker,bleistift,notiz,kalender",
+  study: "satz,punkt,rätsel,wort,online-wörterbuch,studium,semester,studienplatz,note,abschluss,doktorarbeit,unterstrich,anrede,einleitung,liste,informatik,architektur",
+  media: "gespräch,interview,nachricht,gruß,chat,umfrage,kommentar,forum,kompliment,small talk,video,serie,programm,roman,märchen,gedicht,witz,kinderfilm,kunst,bild",
+  country: "türkei,usa,norwegen,~eritrea,~spanien,~frankreich,~polen,~italien",
+  lang: "~chinesisch,~polnisch,~türkisch",
+  animal: "tier,vogel,hai,kamel,katze,haustier,insekt",
+  thing: "spiegel,kamera,kette,geldbeutel,taschentuch,streichholz,bürste,seife,sonnenbrille,rucksack,tüte,leine,ding",
+  tech: "tablet,tastatur,wlan,passwort,akku,software,datei,netz,modell",
+  house: "tür,waschmaschine,steckdose,klingel,dachgeschoss,mauer,wohngemeinschaft,mietpreis,terrasse,reparatur",
+  food: "marmelade,/ das ketchup,müsli,nusskuchen,apfelkuchen,schokoladenkuchen,tomatensalat,nudel,soße,huhn,vanille,erdbeere,zitrone,zitronenkuchen,honig,grillfleisch,tofu",
+  drink: "orangensaft",
+  meal: "vorspeise,hauptgericht,dessert,nachtisch,menü",
+  amount: "kugel,stück,menge,paar",
+  money: "produkt,produktname,angebot,qualität",
+  material: "kunststoff",
+  timeu: "uhrzeit,wochentag,wochentage,datum,anfang,~übermorgen",
+  idea: "vorschlag,tipp,ratschlag,grund,ziel,lösung,möglichkeit,situation,konflikt,bitte,wahnsinn,herkunft",
+  feeling: "liebe,freude,sympathie,ruhe,albtraum,freiheit,kuss,gott,vorsicht",
+  society: "kultur,religion,politik,wirtschaft,umwelt,heimat,generation,gesundheit,natur,region,grenze,recht",
+  sport: "yoga,fitness,kickboxen,basketball,handball,volleyball,marathon,radtour,training,ball,frisbee,tour,spaziergang,bewegung",
+  leisure: "chor,lifestyle,mode",
+  place: "seniorenheim,klub,studio,fitnessstudio,bar,boutique,eiscafe,kiosk,zoo,tierpark,kaufhaus,warenhaus,lokal,billigladen,platz,kreuzung,ecke,brunnen",
+  nature: "see,strand,dschungel,wüste,insel,mond,stern,luft,rauch",
+  weather: "hagel,schneemann",
+  event: "ausstellung,volksfest,festival,grillfest,veranstaltung,treffen,ereignis,aktion,feiertag,unfall",
+  travel: "flug,abendflug,fahrt,ausgang,halt,richtung,verspätung,verkehr,lichtsignal",
+  transport: "intercity,maschine,boot,roller,verkehrsmittel",
+  clothes: "jeans,kleidungsstück,billigkleidung,anzug,stiefel,klamotten,sachen",
+  ill: "übergewicht,krankheit,erkältung",
+  med: "hustensaft",
+  body: "herz,körperteil,stimme",
+  rules: "hausordnung,verbot",
+  modal: "~sein,~haben",
+  travelv: "~abfliegen,~starten,~einfahren,~landen,~weiterfahren,~zurückfahren,~abbiegen,~umziehen,~herkommen",
+  flowv: "~enden,~beginnen,~anfangen,~stattfinden,~klappen,~bestehen,~schaffen",
+  comm: "~sagen,~nennen,~bitten,~anrufen,~erklären,~vorschlagen,~absagen,~zuhören,~zurückrufen,~kommunizieren,~präsentieren,~ausmachen,~wünschen,~notieren,~zeigen",
+  mindv: "~glauben,~planen,~kennen,~wissen,~sehen,~schauen,~versuchen,~aussehen,~ausschauen,~bedeuten",
+  social: "~besuchen,~kennenlernen,~umarmen,~mitmachen,~zusammenleben,~betreuen,~unterstützen,~stören,~zusammengehören,~anbieten",
+  workv: "~studieren,~gründen,~übernehmen,~lösen,~benutzen,~nutzen,~verwenden,~bestellen,~mieten,~tauschen",
+  hobby: "~surfen,~angeln,~zelten,~faulenzen,~fasten,~auflegen,~mixen,~rad",
+  chore: "~abwaschen,~rausbringen,~ausräumen,~wischen,~wegwerfen,~abladen,~werfen,~öffnen,~aufmachen,~nähen",
+  daily: "~anziehen",
+  wear: "~zusammenpassen",
+  weatherv: "~donnern,~blitzen,~hageln",
+  rulesv: "~beachten,~vermeiden",
+  illv: "~wehtun,~sterben",
+  pron: "~mein,~dein,~kein,~man,~dir,~er,~das,~unser,~viele,~viel,~alles,~ganze,~ein,~dieser,~mancher,~eigene",
+  qword: "~welche,~welcher,~wohin,~was für",
+  adv: "~wirklich,~da,~so,~dann,~danach,~bald,~fast,~etwa,~ziemlich,~besonders,~überhaupt,~dabei,~damit,~sogar,~genug,~nämlich,~zweimal,~meistens,~wohl,~irgendwie,~eigentlich,~niemals,~unterwegs,~online,~dagegen,~darin,~gar nicht",
+  chara: "~fit,~nervös,~sauer,~böse,~verrückt,~einsam,~witzig,~doof,~kommunikativ,~selbstständig,~intelligent,~jung,~allein",
+  adj: "~perfekt,~cool,~weit,~frei,~okay,~eilig,~üblich,~mini,~unglaublich,~schwierig,~mega,~stark,~verfügbar,~still,~wunderbar,~weltweit,~geteilt,~beruflich,~halbtags,~verschieden,~inklusive,~anders",
+  prep: "~zu,~seit,~bis,~durch,~pro,~von,~als",
+  number: "~erste,~zweite,~dritte,~halb,~viertel",
+  greet: "~entschuldigung,~tschüss,~oh,~ach,~hilfe,~achtung,~danke schön,~viele grüße,~liebe grüße,~bis dann,~bis gleich,~guten appetit,~hier bitte,~alles gute,~sehr geehrte/r,~oje",
+  phq: "~wie geht's dir,~woher kommst du,~wer ist das,~wer sind sie,~wie alt seid ihr,~lebt ihr zusammen,~was macht ihr beruflich,~welche sprachen sprichst du,~wie viel kostet er denn,~wie schreibt man das,~was kann ich für sie tun,~was machst du gern,~wie viel uhr ist es,~darf man das",
+  pha: "~sehr gut,~es geht,~nicht so gut,~und dir,~auch super,~ich weiß nicht,~weiß ich noch nicht,~geht so nicht,~alles klar,~oh ja,~na gut,~gute idee,~tut mir leid,~keine lust,~auf jeden fall,~noch einmal,~schau doch mal",
+  pact: "~hunger haben,~telefonieren mit,~zeit haben,~in die tasche packen,~freunde treffen,~im internet surfen,~spaß machen,~tennis spielen,~gitarre spielen,~eine pause machen,~einen spaziergang machen,~hausaufgaben machen,~eine serie schauen,~zeitung lesen,~recht haben,~geld verdienen,~leise sein,~los sein,~da sein,~geschieden sein,~sich bedanken,~sich freuen,~sich kümmern,~sich halten",
+  padv: "~in der freizeit,~am wochenende,~in der nacht,~zum frühstück,~schon wieder,~noch mal,~auch nicht,~alle drei,~wir alle,~ein paar,~zu wenig,~zu viel,~zum beispiel,~nach hause,~im freien,~am liebsten,~am meisten,~auf deutsch,~von beruf,~und so weiter,~keine kinder",
+  popen: "~ich bin,~mein name ist,~ich glaube,~ich finde,~ist,~es gibt,~es ist,~es geht um,~lust auf,~sie lernt deutsch,~er kommt aus der schweiz"
+};
+const CATM = new Map(); [...Object.entries(CATS), ...Object.entries(CATS2)].forEach(([c, s]) => s.split(',').forEach(h => { h = h.trim(); if (h && !CATM.has(h)) CATM.set(h, c) }));
+// "der Small Talk" — ot; "die Zeitung lesen", "das weiß ich noch nicht" — ot emas
+const isNoun = de => /^\(?([Dd]er|[Dd]ie|[Dd]as)\)?(\/(der|die|das))?(\s+[A-ZÄÖÜ][^\s]*)+$/.test(String(de).split(/,| \/ /)[0].replace(/\s*\([^)]*\)$/, '').trim()) || /^der \/ das /.test(de);
 const headOf = de => String(de).replace(/^\(?(der|die|das)\)?(\/(der|die|das))?\s+/i, '').replace(/\(.*?\)/g, '').split(/,| \/ /)[0].replace(/[.?!]|\.\.\./g, '').replace(/\s+/g, ' ').trim().toLowerCase();
 const posOf = de => { if (isNoun(de)) return 'n'; const h = headOf(de); return /\s/.test(h) ? 'p' : /^[a-zäöü]/.test(String(de).trim()) && /(en|ern|eln|n)$/.test(h) ? 'v' : 'o' };
 const catOf = w => w._c || (w._c = w.c || CATM.get((isNoun(w.de) ? '' : '~') + headOf(w.de)) || 'pos:' + posOf(w.de));
-// noto'g'ri variantlar (2026-12-21 qayta yozildi): javobni bilmasdan "mantiq bilan" topib bo'lmasin.
-//  • Jins belgisi bir xil: "(ayol)/(erkak)/(female)/(жен.)" bor so'zga faqat shunday so'zlar, yo'q so'zga — belgisizlar.
-//  • So'z turkumi bir xil (ot / fe'l / ibora / boshqa) — tarjimadan ham aniqlanadi ("to …", "-moq").
-//  • Avval shu darsning o'zidan (bir mavzu), keyin tanlangan darslar, kitob, hamma so'zlar.
-//  • Ikki to'g'ri javob chiqmasin: bir xil so'z, sinonim guruhi (g), bir xil tarjima yoki tarjimada umumiy so'z ("pirog" ~ "olmali pirog").
-//  • Uzunligi javobga yaqin variantlar afzal (bitta qisqa yoki juda uzun variant ko'zga tashlanmasin).
+// Test variantlari (2026-12-28 qayta yozildi): taxmin bilan emas, bilib topilsin.
+//  • Hamma variant BIR XIL ko'rinishda: nemischa variantda ko'plik, (Sg.), qavs va juftining ikkinchisi yozilmaydi (optDe).
+//    To'liq shakl ("das Gleis, -e") javobdan keyin ko'rsatiladi.
+//  • Variantlar to'g'ri javob bilan ham, O'ZARO ham solishtiriladi (clash): bir so'z ikki kitobda ikki xil yozilgan bo'lsa ham bir marta chiqadi,
+//    sinonimlar ham birga chiqmaydi (ikkalasi bir ma'noda bo'lsa, ikkalasi ham xato ekani bilinib qoladi).
+//  • O'z kitobidan (A1.2 da mavzusi bir xil A1.1 so'zlari ham); yetmasa shu kitobning ikkinchi qismidan, eng oxirida boshqa kitobdan.
+//  • So'z turkumi va jins belgisi bir xil. Ustunlik: bir mavzu, shu dars, o'tilgan darslar, yozilishi o'xshash so'zlar (Küche – Kuchen),
+//    uzunligi va yozilish shakli (qavs, "/") javobga yaqin bo'lganlar.
 const MKRE = /\((?:[^)]*\b)?(ayol|erkak|female|male|жен|муж|женщина|мужчина)\b[^)]*\)/i;
 const mkOf = x => x._mk ?? (x._mk = (() => { for (const l of ['uz', 'en', 'ru']) { const m = MKRE.exec(String(x[l] || '')); if (m) return /ayol|female|жен/i.test(m[1]) ? 'f' : 'm' } return '' })());
+const SMALLW = new Set('adv,adj,adjp,adjh,prep,prepL,pron,number,where,dir,timeu,chara,color,weathera,qword,state,feel'.split(','));
 const posW = x => x._p || (x._p = (() => {
   const de = String(x.de || '').trim(), en = String(x.en || '').trim().toLowerCase(), uz = String(x.uz || '').trim().toLowerCase();
   if (isNoun(de)) return 'n';
-  if (/[.?!]$|\.\.\.|…/.test(de) || de.split(/\s+/).length >= 3) return 'p';
+  const c = catOf(x), nw = de.replace(/\(.*?\)/g, '').replace(/^sich /, '').trim().split(/\s+/).length; if (c == 'greet') return 'p';   // "Hallo" va "Guten Tag" bir guruhda
+  if (SMALLW.has(c) && !/[.?!]$/.test(de) && nw <= 3 && !/^to\s/.test(en)) return 'o';   // "ein bisschen" ~ "sehr", "oft"
+  if (/[.?!]$|\.\.\.|…/.test(de) || nw >= 3) return 'p';
   if (/^to\s/.test(en) || /(moq|mak)(\s*\(|$|\s*\/)/.test(uz)) return 'v';
   return posOf(de) == 'p' ? 'p' : 'o';
 })());
 const TOKRE = /[^\p{L}'ʼ‘’-]+/u;
-const STOPT = new Set("qilmoq bo'lmoq etmoq olmoq bermoq kelmoq ketmoq kerak bilan uchun yoki emas juda biror narsa make have with from that this what быть делать очень что-то который with your take".split(' '));
-const toks = s => new Set(String(s || '').toLowerCase().replace(/\(.*?\)/g, ' ').split(TOKRE).filter(t => t.length >= 4 && t[0] != '-' && !STOPT.has(t)));
-const UNITP = new Map();
-const unitPool = (w, big) => { const k = (w.b || '') + ':' + w.u + ':' + big.length; if (!UNITP.has(k)) UNITP.set(k, big.filter(x => (x.b || '') == (w.b || '') && x.u == w.u)); return UNITP.get(k) };
-function pickWrong(w, pools, n, key) {
-  const c = catOf(w), p = posW(w), m = mkOf(w), a = String(key(w)), al = a.length || 1, out = [], seen = new Set([norm(a)]);
-  const hw = headOf(w.de), tr = ['uz', 'ru', 'en'].map(l => norm(String(w[l] || ''))), at = toks(a);
-  const twin = x => (w.g && x.g == w.g) || headOf(x.de) == hw || ['uz', 'ru', 'en'].some((l, i) => tr[i] && norm(String(x[l] || '')) == tr[i]) || [...toks(key(x))].some(t => at.has(t));
-  const good = (x, strictMk) => { const k = key(x); return x.id != w.id && k && !seen.has(norm(String(k))) && !twin(x) && (!strictMk || mkOf(x) == m) };
-  const near = x => { const r = String(key(x)).length / al; return r >= .5 && r <= 2 };
-  const add = (list, strictMk = true) => {
-    if (out.length >= n) return;
-    const xs = shuffle(list.filter(x => good(x, strictMk))); xs.sort((x, y) => near(y) - near(x));
-    for (const x of xs) { if (out.length >= n) return; const k = norm(String(key(x))); if (seen.has(k)) continue; seen.add(k); out.push(x) }
+const STOPT = new Set("qilmoq bo'lmoq etmoq olmoq bermoq kelmoq ketmoq kerak bilan uchun yoki emas juda biror narsa make have with from that this what быть делать очень что-то который with your take the and для или как она они".split(' '));
+const toks = s => new Set(String(s || '').toLowerCase().replace(/\(.*?\)/g, ' ').split(TOKRE).filter(t => t.length >= 3 && t[0] != '-' && !STOPT.has(t)));
+const subset = (a, b) => { const [x, y] = a.size <= b.size ? [a, b] : [b, a]; if (!x.size) return false; for (const t of x) if (!y.has(t)) return false; return true };
+// nemischa so'zning variantdagi ko'rinishi: "der Arzt, ¨-e / die Ärztin, -nen" → "der Arzt", "kommen (aus)" → "kommen", "auf.hängen (die Wäsche)" → "aufhängen"
+const optDe = de => {
+  let x = String(de || '').trim(); const p = x.split(' / ')[0];
+  if (isNoun(p)) x = p.split(',')[0].replace(/^\((der|die|das)\)\s+/i, '');
+  return x.replace(/\s*\([^)]*\)$/, '').replace(/([a-zäöüß])\.(?=[a-zäöüß])/g, '$1').trim() || String(de);
+};
+const optTx = (w, to) => to == 'de' ? optDe(w.de) : String(w[to] || '');
+// so'zning hamma bosh shakllari va ma'nolari (3 tilda, qavssiz, "/" va "," bo'yicha bo'lingan) — ikki so'z "bir xil"mi, shu bilan tekshiriladi
+const wHeads = w => w._h || (w._h = [...new Set(String(w.de).replace(/\(.*?\)/g, ' ').split(' / ').map(p => norm(headOf(p.trim())).replace(/^sich /, '')).filter(h => h && !/^(der|die|das)$/.test(h)))]);
+const wMean = w => w._mn || (w._mn = new Set(['uz', 'ru', 'en'].flatMap(l => String(w[l] || '').replace(/\(.*?\)/g, ' ').split(/[\/;,]/).map(x => norm(x)).filter(x => x.length > 1).map(x => l + x))));
+const clash = (x, y) => { if (x.id === y.id || (x.g && x.g == y.g)) return true; const h = wHeads(y); if (wHeads(x).some(k => h.includes(k))) return true; const m = wMean(y); for (const k of wMean(x)) if (m.has(k)) return true; return false };
+const foldW = w => w._f || (w._f = (h => posW(w) == 'v' ? h.replace(/e?n$/, '') : h)(headOf(w.de).replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ß/g, 'ss')));
+const alike = (a, b) => { const m = Math.min(a.length, b.length); let i = 0, j = 0; while (i < m && a[i] == b[i]) i++; while (j < m - i && a[a.length - 1 - j] == b[b.length - 1 - j]) j++; return i + j < 3 ? 0 : (i + j) / Math.max(a.length, b.length) };
+const shapeOf = s => (/\(/.test(s) ? 1 : 0) + (/ \/ |[;,]/.test(s) ? 2 : 0) + (/[.?!…]$/.test(s) ? 4 : 0);
+// pools: tordan kengga ([tanlangan darslar, kitob, hamma so'zlar]); key(x) — variant matni; tr — matn tarjima tilida (nemischa emas)
+function pickWrong(w, pools, n, key, tr = true) {
+  const a = String(key(w)), an = norm(a), al = a.length || 1, at = tr ? toks(a) : null, sh = shapeOf(a), c = catOf(w), rc = !c.startsWith('pos:'), p = posW(w), m = mkOf(w), f = foldW(w), out = [], seen = new Set([an]);
+  const near = pools.length > 1 ? new Set(pools[0]) : null, own = pools.length > 1 ? pools[pools.length - 2] : pools[0], wide = pools[pools.length - 1], fam = typeof w.id == 'number' ? bookOf(w)[0] : '';
+  const score = (x, k) => { const r = k.length / al, lk = alike(f, foldW(x));
+    return (rc && catOf(x) == c ? 2.6 : 0) + (x.u == w.u && x.b == w.b ? 1.5 : 0) + (near?.has(x) ? 1 : 0) + (x.u <= w.u ? .7 : 0) + (lk >= .4 ? 2.4 * lk : 0) + 1.6 * (r < 1 ? r : 1 / r) + (shapeOf(k) == sh ? 1.4 : 0) + Math.random() * 2.4 };
+  const add = (list, ok) => {
+    if (out.length >= n) return; const xs = [];
+    for (const x of list) { if (!ok(x) || x.id === w.id) continue; const k = String(key(x) || ''); if (!k || clash(x, w) || (at && subset(toks(k), at))) continue; xs.push([score(x, k), x, norm(k)]) }
+    xs.sort((x, y) => y[0] - x[0]);
+    for (const [, x, k] of xs) { if (out.length >= n) return; if (seen.has(k) || out.some(y => clash(x, y))) continue; seen.add(k); out.push(x) }
   };
-  const big = pools[pools.length - 1] || [], up = w.u != null ? unitPool(w, big) : [];
-  const tiers = [up, ...pools];
-  for (const pl of tiers) add(pl.filter(x => catOf(x) == c && posW(x) == p));
-  for (const pl of tiers) add(pl.filter(x => posW(x) == p));
-  for (const pl of pools) add(pl);
-  for (const pl of pools) add(pl, false);
+  const same = x => posW(x) == p && mkOf(x) == m;
+  // o'z kitobi + shu kitobning oldingi qismidagi mavzusi bir xil so'zlar (A1.2 o'quvchisi A1.1 so'zlarini o'tgan)
+  add(fam && rc ? own.concat(WORDS.filter(x => x.u < w.u && catOf(x) == c && bookOf(x)[0] == fam && bookOf(x) != bookOf(w))) : own, same);
+  if (fam) add(WORDS, x => bookOf(x)[0] == fam && same(x));
+  add(wide, same); add(own, x => mkOf(x) == m); add(wide, x => mkOf(x) == m); add(wide, () => true);
   return out;
 }
+// tanlash savoli: a — variantdagi to'g'ri javob, full — to'liq shakli (javobdan keyin ko'rsatiladi)
+const mkOpts = (w, pools, n, to) => { const a = optTx(w, to); return { a, full: w[to], opts: shuffle([a, ...pickWrong(w, pools, n, x => optTx(x, to), to != 'de').map(x => optTx(x, to))]) } };
 const allLesenWords = () => LB.flatMap(b => LLS(b.id).flatMap(l => lWords(b.id, l.u)));
 function startQuiz(o) {
   const un = [...o.units], bw = bookWords(o.book); let ws = bw.filter(w => un.includes(w.u));
@@ -1073,7 +1161,7 @@ function startQuiz(o) {
   const L = o.lang, qs = ws.map(w => {
     const d = o.dir == 'a' ? 'de-' + L : o.dir == 'b' ? L + '-de' : (Math.random() < .5 ? 'de-' + L : L + '-de'), [f, to] = d.split('-'), a = w[to];
     const it = { id: w.id, dir: d, q: w[f], a, acc: accepts(a, to), emoji: o.emo ? w.e : '' };
-    if (o.mode == 'choice') it.opts = shuffle([...pickWrong(w, [pool, bw, WORDS], o.n - 1, x => x[to]).map(x => x[to]), a]);
+    if (o.mode == 'choice') Object.assign(it, mkOpts(w, [pool, bw, WORDS], o.n - 1, to));
     return it;
   });
   QZ = { qs, o: { ...o }, i: 0, res: [], done: false }; location.hash = '#/quiz';
@@ -1084,14 +1172,14 @@ function quiz() {
   const rv = QZ.rv != null && QZ.res[QZ.rv] ? QZ.rv : null; if (rv == null) QZ.rv = null;
   const qi = rv ?? QZ.i, q = QZ.qs[qi], o = QZ.o, to = q.dir.split('-')[1], g = q.dir == 'g', r0 = rv != null ? QZ.res[rv] : null;
   app.innerHTML = `<div class="card qz" style="text-align:center"><div class="mute row qz-h" style="justify-content:space-between"><span>${qi + 1} / ${QZ.qs.length}${r0 ? ` · <b>${t('qzReview')}</b>` : ''}</span>${(n => `<span id="qzS" class="qz-st"${!r0 && n >= 3 ? '' : ' hidden'}>🔥 ${n}</span>`)(qzRun())}<span id="qzT">⏱ ${mmss(Math.round((QZ.ms || 0) / 1000))}</span></div><div class="bar"><i style="width:${QZ.i / QZ.qs.length * 100}%"></i></div>
-  ${q.emoji ? `<div class="qz-e">${em(q.emoji)}</div>` : '<div class="qz-e no"></div>'}<div class="qz-q${g ? ' qg' : ''}" lang="${g ? 'de' : ''}">${g ? esc(q.q).replace('___', '<span class="gap">___</span>') : q.dir.startsWith('de-') ? artHtml(q.q) + ` <button type="button" class="say"${typeof q.id == 'number' ? ` data-wid="${q.id}"` : ''} data-sayw="${esc(String(q.q).split(/,| \/ /)[0])}" aria-label="🔊">🔊</button>` : esc(q.q)}</div><div class="mute">${g ? t('gHint') : to == 'de' ? t('findDe') : t('findTr')}</div>
+  ${q.emoji && !q.dir.startsWith('de-') ? `<div class="qz-e">${em(q.emoji)}</div>` : '<div class="qz-e no"></div>'}<div class="qz-q${g ? ' qg' : ''}" lang="${g ? 'de' : ''}">${g ? esc(q.q).replace('___', '<span class="gap">___</span>') : q.dir.startsWith('de-') ? artHtml(q.q) + ` <button type="button" class="say"${typeof q.id == 'number' ? ` data-wid="${q.id}"` : ''} data-sayw="${esc(String(q.q).split(/,| \/ /)[0])}" aria-label="🔊">🔊</button>` : esc(q.q)}</div><div class="mute">${g ? t('gHint') : to == 'de' ? t('findDe') : t('findTr')}</div>
   ${q.opts ? `<div class="opts" id="opts">${q.opts.map(x => `<button class="alt">${to == 'de' ? artHtml(x) : esc(x)}</button>`).join('')}</div>` : `<form id="tf"><input type="text" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false"${to == 'de' ? ' lang="de"' : ''} placeholder="${t('typePh')}"><button>${t('check')}</button></form>${to == 'de' ? umBar() : ''}`}
   <p id="fb" style="min-height:2em;font-size:1.1rem"></p><div class="row qz-nav" style="justify-content:center">${qi > 0 ? `<button type="button" class="alt" id="prevQ">${t('qzPrev')}</button>` : ''}<button id="next" style="display:none">${t('next')}</button></div></div>`;
   if ($('#prevQ')) $('#prevQ').onclick = () => { QZ.rv = qi - 1; quiz() };
   if (r0) {   // ko'rish rejimi: o'sha savoldagi javobni qayta chizish
     if (q.opts) document.querySelectorAll('#opts button').forEach(b => { b.disabled = true; if (b.textContent == q.a) { b.style.background = 'var(--ok-fill)'; b.style.color = '#fff' } else if (!r0.ok && b.textContent == r0.g) { b.style.background = 'var(--bad-fill)'; b.style.color = '#fff' } });
     else { $('#ti').value = r0.g ?? ''; $('#ti').disabled = true; $('#tf button').disabled = true }
-    $('#fb').className = r0.ok ? 'ok' : 'bad'; $('#fb').textContent = r0.ok ? t('right') : t('wrongA') + q.a; qzRep(q, r0.g); if (!r0.ok && !q.opts && to == 'de') artFb(q, r0.g ?? '');
+    $('#fb').className = r0.ok ? 'ok' : 'bad'; $('#fb').innerHTML = qzFb(q, r0.ok); qzRep(q, r0.g); if (!r0.ok && !q.opts && to == 'de') artFb(q, r0.g ?? '');
     const nx = $('#next'); nx.style.display = 'inline-block'; nx.focus();
     nx.onclick = () => { if (rv < QZ.i) { QZ.rv = rv + 1; if (QZ.rv == QZ.i && !QZ.res[QZ.i]) QZ.rv = null; quiz() } else { QZ.rv = null; next() } };
     return;
@@ -1102,7 +1190,7 @@ function quiz() {
     if (q.opts) document.querySelectorAll('#opts button').forEach(b => { b.disabled = true; if (b.textContent == q.a) { b.style.background = 'var(--ok-fill)'; b.style.color = '#fff' } });
     if (btn && !ok) { btn.style.background = 'var(--bad-fill)'; btn.style.color = '#fff' }
     (btn || $('#ti'))?.classList.add(ok ? 'fx-ok' : 'fx-bad');
-    $('#fb').className = ok ? 'ok' : 'bad'; $('#fb').textContent = ok ? t('right') : t('wrongA') + q.a;
+    $('#fb').className = ok ? 'ok' : 'bad'; $('#fb').innerHTML = qzFb(q, ok);
     const run = qzRun(), sEl = $('#qzS'); if (sEl) { sEl.hidden = run < 3; sEl.textContent = '🔥 ' + run; sEl.classList.remove('bump'); void sEl.offsetWidth; if (run >= 3) sEl.classList.add('bump') }
     if (ok && run >= 5 && run % 5 == 0) $('#fb').insertAdjacentHTML('beforeend', ` <span class="qz-run">🔥 ${t('qzRun', { n: run })}</span>`);
     qzRep(q, g);
@@ -1113,6 +1201,8 @@ function quiz() {
   $('#next').onclick = next;
 }
 // yozma javob: so'z to'g'ri, faqat artikl xato yoki tushib qolgan bo'lsa — alohida aytamiz (javob baribir xato hisoblanadi)
+// javobdan keyingi matn. Nemischadan tarjimada rasm (emoji) faqat shu yerda chiqadi: savolda tursa, so'zni bilmasdan ham topsa bo'ladi
+const qzFb = (q, ok) => (q.emoji && q.dir.startsWith('de-') ? em(q.emoji) + ' ' : '') + (ok ? esc(t('right')) + (q.full && q.full != q.a ? ` <b lang="de">${artHtml(q.full)}</b>` : '') : esc(t('wrongA')) + (q.dir.endsWith('-de') ? `<b lang="de">${artHtml(q.full || q.a)}</b>` : esc(q.full || q.a)));
 const qzRun = () => { let n = 0; for (let i = (QZ?.res || []).length - 1; i >= 0 && QZ.res[i].ok; i--) n++; return n };
 function artFb(q, g) {
   const gm = norm(g).match(/^(der|die|das|den|dem|des) (.+)$/), gn = gm ? gm[2] : norm(g);
@@ -1317,7 +1407,7 @@ function lesenLesson(b, u) {
   for (const s of shuffle(sents.slice())) { if (cloze.length >= 8) break; const tk = s.match(/[A-Za-zÄÖÜäöüß]+(?:-[A-Za-zÄÖÜäöüß]+)*/g) || [];
     const cand = shuffle(tk.filter(x => x.length > 3 && ix.one.get(x.toLowerCase()))); if (!cand.length) continue; const ans = cand[0], w = ix.one.get(ans.toLowerCase());
     const form = x => { const f = x.de.split(',')[0].replace(/^(der|die|das)\s+/, '').split(' / ')[0].trim(); return f && !/\s/.test(f) && !f.endsWith('-') && f.toLowerCase() != ans.toLowerCase() ? f : '' };
-    const wrong = pickWrong(w, [ws], 3, form).map(form);
+    const wrong = pickWrong(w, [ws], 3, form, false).map(form);
     cloze.push({ q: s.trim().replace(new RegExp(`(^|[^A-Za-zÄÖÜäöüß])${ans}(?![A-Za-zÄÖÜäöüß])`), `$1___`), a: ans, o: shuffle([ans, ...wrong]), w }) }
   app.innerHTML = `${lsHead('l' + u, `<span lang="de">Lektion ${l.u}</span>`, esc(l.title), `${esc(lbName(b))} · Lesen`)}
   <div class="card ltext"><div class="row" style="justify-content:space-between;gap:8px;align-items:center"><h2 style="margin:0">📖 ${t('lText')}</h2><span class="row" style="gap:6px"><button type="button" class="pill sm" id="lSay">🔊 ${t('lListen')}</button><button type="button" class="pill sm" id="lFs" title="A+">A⁺</button><button type="button" class="pill sm" id="lHl" aria-pressed="true">🖍</button></span></div>
@@ -1364,7 +1454,7 @@ function startLesenQuiz(b, u) {
   const qs = ws.map(w => {
     const d = LS_.dir == 'a' ? 'de-' + L : LS_.dir == 'b' ? L + '-de' : (Math.random() < .5 ? 'de-' + L : L + '-de'), [f, to] = d.split('-'), a = w[to];
     const it = { id: w.id, dir: d, q: w[f], a, acc: accepts(a, to), emoji: '' };
-    if (LS_.mode == 'choice') it.opts = shuffle([...pickWrong(w, [all, allLesenWords(), WORDS], 5, x => x[to]).map(x => x[to]), a]);
+    if (LS_.mode == 'choice') Object.assign(it, mkOpts(w, [all, allLesenWords(), WORDS], 5, to));
     return it;
   });
   QZ = { qs, o: { kind: 'lesen', book: b, u, mode: LS_.mode, lang: L, dir: LS_.dir }, i: 0, res: [], done: false }; location.hash = '#/quiz';
@@ -1396,7 +1486,7 @@ const lvUnits = lv => [...new Set(BOOKS.filter(b => !b.soon && lv.includes(b.lev
 function liveQuestions(s0) {
   const s = lvNorm(s0), U = new Set(s.units), inU = u => !U.size || U.has(+u), G = { vocab: [], grammar: [], lesen: [], saetze: [], artikel: [], hoeren: [] };
   const mb = BOOKS.filter(b => !b.soon && s.lv.includes(b.level)), lbs = LB.filter(b => !b.soon && s.lv.includes(b.level));
-  if (s.types.includes('vocab')) { const seen = new Set(); mb.forEach(b => { const all = bookWords(b.id), ws = all.filter(w => inU(w.u)); ws.forEach(w => { const k = w.de.toLowerCase(); if (seen.has(k)) return; seen.add(k); G.vocab.push({ k: 'v', w, pool: ws.length >= 4 ? ws : all, bw: all }) }) }) }   // ikki darslikdagi bir xil so'z bir marta
+  if (s.types.includes('vocab')) { const seen = new Set(); mb.forEach(b => { const all = bookWords(b.id), ws = all.filter(w => inU(w.u)); ws.forEach(w => { const k = wHeads(w)[0]; if (seen.has(k)) return; seen.add(k); G.vocab.push({ k: 'v', w, pool: ws.length >= 4 ? ws : all, bw: all }) }) }) }   // ikki darslikdagi bir xil so'z bir marta
   if (s.types.includes('lesen')) lbs.forEach(b => LLS(b.id).forEach(l => { const ws = lWords(b.id, l.u); ws.forEach(w => G.lesen.push({ k: 'v', w, pool: ws, bw: ws })) }));
   if (s.types.includes('grammar')) mb.forEach(b => gLessons(b.id).filter(l => !l.ref && inU(l.u)).forEach(l => l.mc.forEach(m => G.grammar.push({ k: 'g', m }))));
   const mbi = new Set(mb.map(b => b.id));
@@ -1412,9 +1502,9 @@ function liveQuestions(s0) {
     if (it.k == 's') { const x = it.x, o = shuffle([x.de, ...x.ds.map(d => x.raw.replace(/\[[^\]]+\]/, d))]); qs.push({ k: 's', p: { uz: x.uz, ru: x.ru, en: x.en }, o }); ans.push(o.indexOf(x.de)); continue }
     if (it.k == 'h') { const ord = shuffle([0, 1, 2, 3]); qs.push({ k: 'h', au: it.h.id, p: it.q.q, o: ord.map(j => it.q.o[j]) }); ans.push(ord.indexOf(it.q.a)); continue }
     if (it.k == 'g') { const o = shuffle(it.m[1].map((x, j) => [x, j])).slice(0, 4); if (!o.some(x => x[1] == it.m[2])) o[0] = [it.m[1][it.m[2]], it.m[2]]; const oo = shuffle(o); qs.push({ k: 'g', p: it.m[0], o: oo.map(x => x[0]) }); ans.push(oo.findIndex(x => x[1] == it.m[2])); continue }
-    const w = it.w, de2x = Math.random() < .5, key = x => de2x ? x.uz : x.de, wr = pickWrong(w, [it.pool, it.bw, allL], 3, key);
+    const w = it.w, de2x = Math.random() < .5, key = x => de2x ? x.uz : optDe(x.de), wr = pickWrong(w, [it.pool, it.bw, allL], 3, key, de2x);
     const all = shuffle([w, ...wr]), tr = x => ({ uz: x.uz, ru: x.ru, en: x.en });
-    qs.push({ k: de2x ? 'd' : 'x', p: de2x ? w.de : tr(w), o: all.map(x => de2x ? tr(x) : x.de), e: w.e || '' }); ans.push(all.indexOf(w));
+    qs.push({ k: de2x ? 'd' : 'x', p: de2x ? w.de : tr(w), o: all.map(x => de2x ? tr(x) : optDe(x.de)), e: de2x ? '' : w.e || '' }); ans.push(all.indexOf(w));
   }
   return { qs, ans };
 }
@@ -2803,7 +2893,7 @@ async function guestFlush() {
 }
 function quickQuiz(n) {
   const L = LANG, pool = WORDS.filter(w => !w.b && w.u <= 3 && w[L] && w.de.length < 26), bw = bookWords('a1.1');
-  const qs = shuffle(pool.slice()).slice(0, n).map(w => ({ id: w.id, dir: 'de-' + L, q: w.de, a: w[L], acc: accepts(w[L], L), emoji: w.e, opts: shuffle([...pickWrong(w, [bw, WORDS], 3, x => x[L]).map(x => x[L]), w[L]]) }));
+  const qs = shuffle(pool.slice()).slice(0, n).map(w => ({ id: w.id, dir: 'de-' + L, q: w.de, a: w[L], acc: accepts(w[L], L), emoji: w.e, ...mkOpts(w, [pool, bw, WORDS], 3, L) }));
   QZ = { qs, o: { kind: 'quick', guest: !ME, mode: 'choice', lang: L, dir: 'a', book: 'a1.1', units: new Set([1, 2, 3]) }, i: 0, res: [], done: false };
   location.hash = '#/quiz';
 }

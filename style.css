@@ -476,7 +476,7 @@ button.wrong,.sz-o.wrong,.pill.bad-b{animation:fxShake .42s ease-in-out}
 .nv-u:hover{background:color-mix(in srgb,var(--ink) 12%,transparent)}
 .av{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--avc,#b5432f);color:#fff;font:800 .95rem/1 var(--f);text-transform:uppercase;overflow:hidden}
 .av img{width:100%;height:100%;object-fit:cover;display:block}
-.um-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nv-u{min-width:0;flex:0 1 auto}.nv-u .av,.nv-b{flex:none}.um-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dotb{position:absolute;top:-2px;right:-3px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--acc-fill);color:#fff;font:800 .69rem/19px var(--f);text-align:center;box-shadow:0 0 0 2px var(--solid)}
 .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-4px}
 @media(max-width:1200px){.nv-links{margin-left:8px}.nv-l{padding:0 11px}.nv-l .ic{display:none}}html.tgpc .nv-l{padding:0 11px}@media(max-width:1420px){html.tgpc .nv-l .ic{display:none}}
@@ -775,7 +775,7 @@ body.focus{--tab:0px}
 @media(min-width:860px) and (max-width:959px){.nv{gap:4px;padding:0 12px}.nv-links{margin-left:2px;gap:0}.nv-l{padding:0 8px;font-size:.9rem}.nv-seg.top button{min-width:34px;padding:0 6px}.nv-w{font-size:1.06rem}.nv-logo{gap:8px}}
 @media(max-width:339px){.nv .um-name{display:none}.nv .nv-u{padding:0 5px}}
 @media(max-width:449px){#nav:not(.in) .nv{padding:0 12px;gap:6px}#nav:not(.in) .nv-w{font-size:1.1rem}#nav:not(.in) .nv-logo{gap:9px}#nav:not(.in) .nv-seg button{min-width:36px;padding:0 7px}}
-@media(max-width:389px){#nav:not(.in) #tgTheme{display:none}.nv{padding:0 12px;gap:6px}.nv-logo{gap:9px}.nv-w{font-size:1.1rem}.um-name{max-width:86px}}
+@media(max-width:389px){#nav:not(.in) #tgTheme{display:none}.nv{padding:0 12px;gap:6px}.nv-logo{gap:7px}.nv-logo img{width:36px;height:36px}.nv-w{font-size:1.02rem}.nv-u{gap:7px;padding-right:12px}.um-name{max-width:86px}}
 html.tg{--sb:max(var(--tg-safe-area-inset-bottom,0px),env(safe-area-inset-bottom,0px))}
 html.tgfs{--st:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px))}
 html.tg #crumb:not(.root){display:none}
@@ -786,3 +786,4 @@ html.tg #crumb:not(.root){display:none}
 /* harakatni kamaytirish so'ralgan bo'lsa */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}
 @media(max-width:430px){.gtbl td,.gtbl th{padding:8px 7px;font-size:.84rem}}
+#opts button[style*=background] [class^=a-]{color:inherit}

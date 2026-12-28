@@ -178,7 +178,7 @@ function planGo(k) {
 }
 let PLRUN = null;   // qaysi qadam sahifasi ochiq (grammatika / video) — pastdagi yordamchi panel uchun
 function planQuiz(ws, dirOf, kind) {   // so'zlar testi (tanlash, 4 ta variant)
-  const L = LANG, mk = (w, d) => { const [f, to] = d.split('-'), a = w[to]; return { id: w.id, dir: d, q: w[f], a, acc: accepts(a, to), emoji: d.startsWith('de-') ? '' : w.e, opts: shuffle([...pickWrong(w, [bookWords(bookOf(w)), WORDS], 3, x => x[to]).map(x => x[to]), a]) } };
+  const L = LANG, mk = (w, d) => { const [f, to] = d.split('-'), a = w[to]; return { id: w.id, dir: d, q: w[f], a, acc: accepts(a, to), emoji: w.e, ...mkOpts(w, [bookWords(bookOf(w)), WORDS], 3, to) } };
   const qs = kind == 'new' ? [...shuffle(ws.slice()).map(w => mk(w, 'de-' + L)), ...shuffle(ws.slice()).map(w => mk(w, L + '-de'))] : shuffle(ws.slice()).map((w, i) => mk(w, dirOf(i)));
   const b = bookOf(ws[0]); QZ = { qs, o: { kind: kind == 'review' ? 'review' : 'plan', mode: 'choice', lang: L, dir: 'mix', book: b, units: new Set(ws.map(w => w.u)), plan: 1 }, i: 0, res: [], done: false }; location.hash = '#/quiz';
 }
@@ -279,7 +279,7 @@ function obTest(fam) {
   const out = [], L = LANG; for (let u = 1; u <= 23; u += 2) {
     const wb = bookOfU(fam, u), g = lnG(wb, u);
     if (((u - 1) / 2) % 2 == 0 && g) { const q = g.mc[Math.random() * Math.min(20, g.mc.length) | 0], ord = shuffle(q[1].map((_, i) => i)); out.push({ u, de: 1, q: q[0], o: ord.map(i => q[1][i]), a: ord.indexOf(q[2]) }) }
-    else { const ws = lnWords(wb, u).filter(w => w.de.length < 26 && w[L]); if (!ws.length) continue; const w = ws[Math.random() * ws.length | 0], o = shuffle([...pickWrong(w, [bookWords(wb), WORDS], 3, x => x.de).map(x => x.de), w.de]); out.push({ u, q: w[L], o, a: o.indexOf(w.de) }) }
+    else { const ws = lnWords(wb, u).filter(w => w.de.length < 26 && w[L]); if (!ws.length) continue; const w = ws[Math.random() * ws.length | 0], m = mkOpts(w, [bookWords(wb), WORDS], 3, 'de'); out.push({ u, q: w[L], o: m.opts, a: m.opts.indexOf(m.a) }) }
   } return out;
 }
 
