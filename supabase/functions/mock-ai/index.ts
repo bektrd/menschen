@@ -28,27 +28,43 @@ async function rpc(fn: string, args: unknown, auth?: string) {
 }
 
 type Part = { text: string } | { inlineData: { mimeType: string; data: string } };
-// Model band bo'lsa (503) yoki javob bermasa, kuchliroq modellar qayta so'raladi; "lite" — faqat eng oxirgi chora (bahosi qo'polroq). Hammasi 130 soniyaga sig'adi.
-async function gemini(sys: string, parts: Part[], schema: unknown, ms = 45000) {
-  const t0 = Date.now(), lite = MODELS.filter((m) => m.includes('lite')), big = MODELS.filter((m) => !m.includes('lite')), plan = [...big, ...big, ...big, ...lite, ...lite], dead = new Set<string>();
-  let last = 'no_model';
-  for (let i = 0; i < plan.length; i++) {
-    const m = plan[i], left = 130000 - (Date.now() - t0); if (dead.has(m)) continue;
-    if (left < 12000) break; const big1 = !m.includes('lite') && lite.length > 0; if (big1 && left < 58000) continue;   // oxirgi 40 soniya "lite" uchun qoladi
-    if (i && i % Math.max(1, big.length) === 0 && !m.includes('lite')) await new Promise((ok) => setTimeout(ok, 2500 * (i / Math.max(1, big.length))));
-    try {
-      const r = await fetch(`${GAPI}/models/${m}:generateContent`, {
-        method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': GKEY }, signal: AbortSignal.timeout(Math.min(ms, left - (big1 ? 40000 : 5000))),
-        body: JSON.stringify({ system_instruction: { parts: [{ text: sys }] }, contents: [{ role: 'user', parts }], generationConfig: { temperature: 0.2, responseMimeType: 'application/json', responseSchema: schema, maxOutputTokens: 12000 } }),
-      });
-      const j: any = await r.json().catch(() => ({}));
-      if (!r.ok) { last = `${m}:${r.status}:${j?.error?.status ?? ''}`; console.error('gemini', last, JSON.stringify(j).slice(0, 300)); if (r.status !== 503 && r.status !== 500) dead.add(m); continue }
-      const txt = (j?.candidates?.[0]?.content?.parts ?? []).filter((p: any) => !p.thought && typeof p.text === 'string').map((p: any) => p.text).join('');
-      const s = txt.replace(/^\s*```(?:json)?/i, '').replace(/```\s*$/, '').trim();
-      return { ok: true, o: JSON.parse(s.slice(s.indexOf('{'), s.lastIndexOf('}') + 1)), model: m };
-    } catch (e) { last = `${m}:${String(e).slice(0, 80)}`; console.error('gemini', last) }
-  }
-  return { ok: false, err: last };
+type Ans = { ok: true; o: any; model: string } | { ok: false; err: string };
+// Kuchli modellar bepul kalitda ba'zan band bo'ladi (503 yoki uzoq kutish). Baho bir marta qo'yilgani uchun kuchlisi afzal:
+//   1-model darhol so'raladi; u xato bersa yoki `hedge` ms ichida javob bermasa, 2-model ham yonma-yon so'raladi, birinchi javob olinadi;
+//   "lite" zaxirada (`spareAt` ms dan keyin): kuchlilar SOFT gacha javob bermasa, uning bahosi olinadi.
+// t0 — so'rov kelgan payt: ovoz yuklanishi ham shu vaqtga kiradi (Supabase 150 soniyada uzadi).
+function gemini(sys: string, parts: Part[], schema: unknown, t0 = Date.now(), hedge = 15000, spareAt = 40000): Promise<Ans> {
+  const SOFT = t0 + 100000, END = t0 + 130000, big = MODELS.filter((m) => !m.includes('lite')), lite = MODELS.filter((m) => m.includes('lite'));
+  const head = `{"system_instruction":${JSON.stringify({ parts: [{ text: sys }] })},"contents":${JSON.stringify([{ role: 'user', parts }])},"generationConfig":`;
+  const conf = (think: string) => JSON.stringify({ temperature: 0.2, responseMimeType: 'application/json', responseSchema: schema, maxOutputTokens: 16000, ...(think ? { thinkingConfig: { thinkingLevel: think } } : {}) }) + '}';
+  const all = new AbortController(); let over = false, spare: Ans | null = null, last = 'no_model', bad = 0, busy = big.length, run = big.length + lite.length;
+  return new Promise((done) => {
+    const fin = (x: Ans) => { if (over) return; over = true; clearTimeout(t1); clearTimeout(t2); all.abort(); done(x) };
+    const check = () => { if (spare && (!busy || Date.now() >= SOFT)) fin(spare); else if (!run) fin({ ok: false, err: last }) };
+    const t1 = setTimeout(check, Math.max(0, SOFT - Date.now())), t2 = setTimeout(() => fin(spare ?? { ok: false, err: last }), Math.max(0, END - Date.now()));
+    const nap = (ms: number, or = () => false) => new Promise<void>((ok) => { const t = Date.now() + ms, f = () => { if (over || Date.now() >= t || or()) ok(); else setTimeout(f, 200) }; f() });
+    const lane = async (m: string, small: boolean) => {
+      let think = small ? 'medium' : '';   // kuchlilarda odatdagisi o'zi "medium", lite'da "minimal"
+      for (let k = 0; !over && END - Date.now() > 10000 && k < 6; k++) {
+        try {
+          const r = await fetch(`${GAPI}/models/${m}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': GKEY }, body: head + conf(think),
+            signal: AbortSignal.any([all.signal, AbortSignal.timeout(Math.min(small ? 50000 : 80000, END - Date.now() - 2000))]) });
+          const j: any = await r.json().catch(() => ({}));
+          if (!r.ok) {
+            last = `${m}:${r.status}:${j?.error?.status ?? ''}`; console.error('gemini', last, JSON.stringify(j).slice(0, 300)); if (!small) bad++;
+            if (r.status === 400 && think) { think = ''; continue } if (r.status !== 503 && r.status !== 500) break; await nap(2500 * (k + 1)); continue;
+          }
+          const s = (j?.candidates?.[0]?.content?.parts ?? []).filter((p: any) => !p.thought && typeof p.text === 'string').map((p: any) => p.text).join('').replace(/^\s*```(?:json)?/i, '').replace(/```\s*$/, '').trim();
+          const x: Ans = { ok: true, o: JSON.parse(s.slice(s.indexOf('{'), s.lastIndexOf('}') + 1)), model: m }; console.log('gemini', m, `${Date.now() - t0} ms`);
+          if (small) spare = x; else return fin(x); break;
+        } catch (e) { if (over) return; last = `${m}:${String(e).slice(0, 80)}`; console.error('gemini', last); if (!small) { bad++; think = 'low' } }
+      }
+      if (over) return; run--; if (!small) busy--; check();
+    };
+    big.forEach(async (m, i) => { if (i) await nap(hedge * i, () => bad >= i); if (!over) lane(m, false) });
+    lite.forEach(async (m) => { if (big.length) await nap(spareAt, () => !busy); if (!over) lane(m, true) });
+    if (!run) check();
+  });
 }
 const S = { type: 'STRING' }, G = { type: 'STRING', enum: ['A', 'B', 'C', 'D'] }, arr = (items: unknown) => ({ type: 'ARRAY', items }), obj = (p: Record<string, unknown>) => ({ type: 'OBJECT', properties: p, required: Object.keys(p), propertyOrdering: Object.keys(p) });
 const ERRS = arr(obj({ wrong: S, right: S, why: S }));
@@ -198,13 +214,17 @@ function speakClean(o: any, log: any[], has: boolean[]) {
     errors: (Array.isArray(o?.errors) ? o.errors : []).slice(0, 12).map((e: any) => ({ wrong: str(e?.wrong, 200), right: str(e?.right, 200), why: str(e?.why, 400) })).filter((e: any) => e.wrong && e.right && e.wrong.trim() !== e.right.trim()) } };
 }
 const b64 = (u: Uint8Array) => { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(s) };
-async function speakRun(task: any, log: any[], lang: string, au: (Uint8Array | null)[], mime = 'audio/mp3') {
+async function speakRun(task: any, log: any[], lang: string, au: (Uint8Array | null)[], mime = 'audio/mp3', t0 = Date.now()) {
   const has = au.map((x) => !!x && x.length > 2000), { sys, parts } = speakPrompt(task, log, lang, has), send: Part[] = [];
   parts.forEach((x, i) => { send.push({ text: x }); if (has[i]) send.push({ inlineData: { mimeType: mime, data: b64(au[i]!) } }) });
-  const g: any = await gemini(sys, send, S_SCHEMA, 75000); return g.ok ? { ok: true, model: g.model, ...speakClean(g.o, log, has) } : { ok: false, err: g.err };
+  const g: any = await gemini(sys, send, S_SCHEMA, t0, 30000, 50000); return g.ok ? { ok: true, model: g.model, ...speakClean(g.o, log, has) } : { ok: false, err: g.err };
 }
 
+// javob berishdan oldin yuborilgan narsani oxirigacha o'qish: aks holda katta fayl yuborayotgan brauzer javobni ko'rmay osilib qoladi
+async function drain(req: Request) { try { const rd = req.body?.getReader(); let n = 0; while (rd) { const { done, value } = await rd.read(); if (done) break; n += value.length; if (n > 2e7) { await rd.cancel(); break } } } catch { /* uzilgan */ } }
+
 Deno.serve(async (req) => {
+  const T0 = Date.now();
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
   if (req.method !== 'POST') return out({ error: 'method' }, 405);
   if (!GKEY) return out({ error: 'no_key' });
@@ -221,7 +241,7 @@ Deno.serve(async (req) => {
   }
   const auth = req.headers.get('authorization') ?? '';
   const ur = await fetch(`${SB_URL}/auth/v1/user`, { headers: { apikey: SB_KEY, authorization: auth } });
-  if (!ur.ok) return out({ error: 'auth' }, 401);
+  if (!ur.ok) { await drain(req); return out({ error: 'auth' }, 401) }
   const form = (req.headers.get('content-type') ?? '').includes('multipart/form-data') ? await req.formData().catch(() => null) : null;
   const b: any = form ? Object.fromEntries([...form.entries()].filter(([, v]) => typeof v === 'string')) : await req.json().catch(() => ({}));
   const id = Number(b?.id), lang = lng(b?.lang);
@@ -231,7 +251,7 @@ Deno.serve(async (req) => {
     const c = await rpc('mock_ai_claim', { p_id: id, p_part: 'schreiben' }, auth);
     if (!c.ok) { const m = String(c.j?.message ?? c.j ?? ''); return out({ error: ['busy', 'running', 'not_found', 'auth'].find((k) => m.includes(k)) ?? 'claim' }) }
     if (c.j?.status !== 'claimed') return out({ score: c.j?.score, detail: c.j?.detail, status: c.j?.status });
-    const text = str(c.j.answers?.text, 5000), { sys, user } = writePrompt(c.j.task, text, lang), g: any = await gemini(sys, [{ text: user }], W_SCHEMA);
+    const text = str(c.j.answers?.text, 5000), { sys, user } = writePrompt(c.j.task, text, lang), g: any = await gemini(sys, [{ text: user }], W_SCHEMA, T0);
     if (!g.ok) { await rpc('mock_ai_finish', { p_id: id, p_ok: false, p_score: null, p_detail: null, p_err: g.err }); return out({ error: 'ai_fail' }) }
     const r = writeClean(g.o, c.j.task, text), detail = { ...r.detail, lang, model: g.model };
     const f = await rpc('mock_ai_finish', { p_id: id, p_ok: true, p_score: r.score, p_detail: detail, p_err: null });
@@ -249,7 +269,7 @@ Deno.serve(async (req) => {
     const c = await rpc('mock_ai_claim', { p_id: id, p_part: 'sprechen' }, auth);
     if (!c.ok) { const m = String(c.j?.message ?? c.j ?? ''); return out({ error: ['busy', 'running', 'not_found', 'auth'].find((k) => m.includes(k)) ?? 'claim' }) }
     if (c.j?.status !== 'claimed') return out({ score: c.j?.score, detail: c.j?.detail, status: c.j?.status });
-    const r: any = await speakRun(c.j.task, Array.isArray(c.j.answers?.log) ? c.j.answers.log : [], lang, au);
+    const r: any = await speakRun(c.j.task, Array.isArray(c.j.answers?.log) ? c.j.answers.log : [], lang, au, 'audio/mp3', T0);
     if (!r.ok) { await rpc('mock_ai_finish', { p_id: id, p_ok: false, p_score: null, p_detail: null, p_err: r.err }); return out({ error: 'ai_fail' }) }
     const detail = { ...r.detail, lang, model: r.model }, f = await rpc('mock_ai_finish', { p_id: id, p_ok: true, p_score: r.score, p_detail: detail, p_err: null });
     if (!f.ok) console.error('finish', f.status, JSON.stringify(f.j).slice(0, 200));

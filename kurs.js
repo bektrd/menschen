@@ -421,7 +421,7 @@ document.addEventListener('keydown', e => { if (e.key == '/' && ME && !/^(input|
    iPhone: Safari → Ulashish → Bosh ekranga. Tugmaning joyi Safari versiyasiga bog'liq: 27+ — manzilning chapidagi menyu, 26 — o'ngdagi •••, 18 va eski — o'rtadagi Ulashish.
    Telegram ichidan ikkalasi ham tashqi brauzerda ochiladi (#/app/apk — yuklash o'zi boshlanadi). Telegram'ning o'z «bosh ekranga qo'shish» oynasi ishlatilmaydi:
    iPhone'da u yo'q tugmani ko'rsatadi, Android'da bosh ekran qulflangan bo'lsa ishlamaydi. */
-const APK = { v: 1, url: 'app/diePerspektive.apk', size: '0,2 MB' };
+const APK = { v: 2, url: 'app/diePerspektive.apk', size: '0,2 MB' };
 const UA = navigator.userAgent, ANDROID = /android/i.test(UA), IPAD = /ipad/i.test(UA) || (navigator.platform == 'MacIntel' && navigator.maxTouchPoints > 1), SAF = +(/Version\/(\d+)/.exec(UA) || [])[1] || 0;
 const IOSB = /CriOS|EdgiOS|FxiOS|OPiOS|YaBrowser/.test(UA) ? 'chrome' : SAF && /Safari\//.test(UA) ? 'safari' : 'inapp';   // iPhone: qaysi brauzer
 const PHL = l => { const k = /^ru/i.test(navigator.language) ? 1 : /^en/i.test(navigator.language) ? 2 : l == 'ios' ? 1 : 0; return k };   // telefon tizimining tili (iPhone'da o'zbekcha yo'q — ruscha)
