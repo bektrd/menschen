@@ -1,0 +1,167 @@
+{
+ "install": "Serving...\nPerforming Incremental Install\nSuccess\nInstall command complete in 1964 ms",
+ "start": "perspektive.app/.MainActivity (has extras) } Status: ok LaunchState: COLD Activity: com.dieperspektive.app/.MainActivity TotalTime: 3530 WaitTime: 3817 Complete",
+ "cdp": true,
+ "info": {
+  "h": "http://localhost:8080/",
+  "ua": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36 dPApp/2",
+  "w": 412,
+  "hh": 867,
+  "sh": 915,
+  "app": "object",
+  "v": 2,
+  "sw": true,
+  "dark": true,
+  "sai": "0px",
+  "len": 435,
+  "ov": 0
+ },
+ "register": [
+  [
+   "u",
+   "p",
+   "p2"
+  ],
+  [
+   360,
+   1191
+  ],
+  [
+   559,
+   "nofab kb"
+  ],
+  "#/start"
+ ],
+ "home": [
+  "#/",
+  "nofab tabbed",
+  867,
+  867.4285888671875
+ ],
+ "orqaga-oyna": [
+  true,
+  "#/"
+ ],
+ "pages": [
+  [
+   "#/learn",
+   0
+  ],
+  [
+   "#/vocab",
+   0
+  ],
+  [
+   "#/me",
+   0
+  ],
+  [
+   "#/app",
+   0
+  ]
+ ],
+ "back": [
+  [
+   "#/learn",
+   "com.dieperspektive.app"
+  ],
+  [
+   "#/",
+   "com.dieperspektive.app"
+  ],
+  [
+   "#/",
+   "com.google.android.apps.nexuslauncher"
+  ],
+  [
+   "#/",
+   "com.google.android.apps.nexuslauncher"
+  ],
+  [
+   "qaytdi",
+   "#/",
+   "com.dieperspektive.app/.MainActivity"
+  ]
+ ],
+ "confirm": "#/quiz",
+ "external": [
+  "com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity",
+  "http://localhost:8080/#/"
+ ],
+ "deeplink": "#/learn/5",
+ "video": [
+  [
+   0.137065,
+   67.472,
+   true
+  ],
+  [
+   false,
+   "#/learn/1",
+   412,
+   867
+  ]
+ ],
+ "file": [
+  "com.google.android.providers.media.module/com.android.providers.media.photopicker.PhotoPickerGetContentActivity",
+  "com.dieperspektive.app/.MainActivity"
+ ],
+ "light": "light",
+ "rotate": [
+  412,
+  867,
+  "#/"
+ ],
+ "bridge": "0 function",
+ "share": [
+  "nusxa ok",
+  "com.android.intentresolver/.ChooserActivity",
+  "com.dieperspektive.app/.MainActivity"
+ ],
+ "bosh-qiymat": [
+  "com.dieperspektive.app/.MainActivity",
+  "#/"
+ ],
+ "tiklash": [
+  true,
+  "",
+  "http://localhost:8080/#/learn/3"
+ ],
+ "saqlanish": "XATO WebSocketConnectionClosedException('Connection to remote host was lost.')",
+ "server-503": [
+  true,
+  [
+   "http://localhost:8080/",
+   true
+  ]
+ ],
+ "mikrofon": [
+  "com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity",
+  true,
+  "live",
+  "kamera: NotFoundError",
+  [
+   48000,
+   "running",
+   "live",
+   true
+  ],
+  "com.dieperspektive.app/.MainActivity"
+ ],
+ "offline": [
+  "d complete in 748 ms",
+  "com.dieperspektive.app/.MainActivity"
+ ],
+ "real": "com.dieperspektive.app/.MainActivity",
+ "imzolangan": [
+  "amed Install\nSuccess",
+  "com.dieperspektive.app/.MainActivity",
+  [
+   "versionCode=2",
+   "versionName=1.1"
+  ]
+ ],
+ "native": [],
+ "crash": [],
+ "jslog": []
+}
