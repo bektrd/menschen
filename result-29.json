@@ -1,0 +1,21 @@
+{
+ "install": "Serving...\nPerforming Incremental Install\nUnknown command: install-incremental\nPerforming Streamed Install\nSuccess",
+ "start": "tivity (has extras) } Status: ok LaunchState: WARM Activity: com.google.android.apps.nexuslauncher/.NexusLauncherActivity TotalTime: 1676 WaitTime: 775 Complete",
+ "cdp": false,
+ "offline": [
+  "amed Install\nSuccess",
+  "com.dieperspektive.app/.MainActivity"
+ ],
+ "real": "com.dieperspektive.app/.MainActivity",
+ "imzolangan": [
+  "amed Install\nSuccess",
+  "com.dieperspektive.app/.MainActivity",
+  [
+   "versionCode=2",
+   "versionName=1.1"
+  ]
+ ],
+ "native": [],
+ "crash": [],
+ "jslog": []
+}
