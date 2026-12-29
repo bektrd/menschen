@@ -250,7 +250,7 @@ function tyDone() {
   const Z = TY, { it, r, ag } = Z, F = $('#tyF'), er = tyFails(Z), ok = !er.length && !Z.hint; Z.done = true; Z.ms += Math.min(Date.now() - Z.ts, 120000); tyDraw(); tyMsg(''); hap('ok'); $('#tyBox').classList.add('ok'); $('#tyU').hidden = true;
   if (r == 3) {
     const wr = {}; er.forEach(e => { if (e.tok) wr[e.k] = e.tok }); const word = w => w.ch.join('');
-    if (!ag) { Z.res.push({ id: it.id, d: 's', k: 'wr', q: tyTr(Z), a: it.de, g: (Z.hint ? '💡 ' : '') + Z.D.map(w => wr[Z.W.indexOf(w)] || word(w)).join(' '), ok, ...(Z.hint ? { h: 1 } : {}) }); if (!ok) Z.steps.push([Z.xs.indexOf(it), 3, 1]) }
+    if (!ag) { Z.res.push({ id: it.id, d: 's', k: 'wr', q: tyTr(Z), a: it.de, g: (Z.hint ? '💡 ' : '') + Z.D.map(w => wr[Z.W.indexOf(w)] || word(w)).join(' '), ok, ...(Z.hint ? { h: 1 } : {}) }); mqKeep(tyAtt(Z)); if (!ok) Z.steps.push([Z.xs.indexOf(it), 3, 1]) }
     $('#tyQ').insertAdjacentHTML('afterbegin', tyPlayB()); $('#tyP').onclick = () => { clearTimeout(Z.tm); tySound(it.au, it.de); $('#tyI').focus() }; tySound(it.au, it.de);
     F.innerHTML = ok ? `<p class="ok"><b>✓ ${t('tyOk')}</b></p>` : `<p class="bad">${Object.keys(wr).length ? `${t('tyBad')} ${Object.entries(wr).map(([k, x]) => `<span lang="de"><s>${esc(x)}</s> → <b>${esc(word(Z.W[k]).replace(/[^\p{L}\p{N}-]+$/u, ''))}</b></span>`).join(', ')}` : t('tyHinted')}</p>${ag ? '' : `<p class="mute">${t('tyBack')}</p>`}`;
     F.innerHTML += `<div class="ty-go">${ok ? '' : repLink(it.w ? it.w.id : it.id, it.w ? 'vocab' : 'saetze', { q: tyTr(Z), a: it.de, de: it.de, k: 'wr' })}<button type="button" class="cta" id="tyGo" data-kb>${t('plNext')}${ic('right')}</button></div>`; $('#tyGo').onclick = () => { tyNext(); $('#tyI')?.focus() };
@@ -262,10 +262,17 @@ function tyNext() { const Z = TY; if (!Z || !Z.done) return; clearTimeout(Z.tm);
 setInterval(() => { const el = $('#tyT'); if (el && TY) el.textContent = mmss(Math.round((TY.ms + (TY.done ? 0 : Math.min(Date.now() - TY.ts, 120000))) / 1000)) }, 1000);
 async function tySave(quiet) {   // quiet: sahifadan chiqib ketilganda ishlangan qismi jimgina saqlanadi
   const Z = TY; if (!Z || Z.saving) return; Z.saving = true; clearTimeout(Z.tm); TYA?.pause(); document.onkeydown = null; TY = null; kbOff(); const url = Z.o.url || '#/saetze'; if (!Z.res.length) return quiet ? 0 : location.hash = url;
-  const a = { units: Z.o.mist ? `Sätze · ${t('mistCard')}` : `${(Z.o.lv || Z.xs[0].lv).toUpperCase()} · ${Z.o.part == 'w' ? 'Wörter' : 'Sätze'}${Z.o.les ? ' · L' + Z.o.les : ''}`, mode: 'saetze', direction: Z.o.lv || Z.xs[0].lv, total: Z.res.length, correct: Z.res.filter(x => x.ok).length, answers: Z.res, duration: Math.max(1, Math.round(Z.ms / 1000)) };
-  await mqSave(a, url, quiet);
+  await mqSave(tyAtt(Z), url, quiet);
 }
-async function mqSave(a, url, quiet) { try { const s = await (quiet ? DB.save(a) : withBusy(DB.save(a))); Object.keys(LBC).forEach(x => delete LBC[x]); if (quiet) return; FRESH = String(s.id); location.hash = '#/result/' + s.id } catch (e) { toast(t('saveErr') + e.message); if (!quiet) location.hash = url } }
+const tyAtt = Z => ({ units: Z.o.mist ? `Sätze · ${t('mistCard')}` : `${(Z.o.lv || Z.xs[0].lv).toUpperCase()} · ${Z.o.part == 'w' ? 'Wörter' : 'Sätze'}${Z.o.les ? ' · L' + Z.o.les : ''}`, mode: 'saetze', direction: Z.o.lv || Z.xs[0].lv, total: Z.res.length, correct: Z.res.filter(x => x.ok).length, answers: Z.res, duration: Math.max(1, Math.round(Z.ms / 1000)) });
+// Ilova yoki sahifa yopilib qolsa ham ishlangani yo'qolmasin: har javobdan keyin shu qurilmada saqlab turiladi, keyingi ochilishda (yoki internet qaytgach) bazaga yoziladi
+const MQK = () => 'mz_mq_' + ME, mqDrop = () => { try { localStorage.removeItem(MQK()) } catch { } }, mqKeep = a => { if (ME && a.answers.length) jset(MQK(), { ...a, at: Date.now() }) };
+async function mqFlush() {   // app.js DB.init dan chaqiriladi
+  if (!ME || TY || ART) return; const d = LS(MQK(), null); if (!d?.answers?.length) return;
+  const w = 90000 - (Date.now() - d.at); if (w > 0) return setTimeout(mqFlush, w + 500);   // boshqa oynada hozir ishlanayotgan bo'lishi mumkin
+  mqDrop(); const { at, ...a } = d; try { await DB.save(a); Object.keys(LBC).forEach(x => delete LBC[x]) } catch { jset(MQK(), d) }
+}
+async function mqSave(a, url, quiet) { mqDrop(); try { const s = await (quiet ? DB.save(a) : withBusy(DB.save(a))); Object.keys(LBC).forEach(x => delete LBC[x]); if (quiet) return; FRESH = String(s.id); location.hash = '#/result/' + s.id } catch (e) { mqKeep(a); setTimeout(mqFlush, 95000); toast(t('saveErr') + e.message); if (!quiet) location.hash = url } }
 // tugma bosilganda klaviatura yopilib qolmasin
 document.addEventListener('mousedown', e => { if (e.target.closest?.('[data-kb],[data-um]')) e.preventDefault() });
 
@@ -310,7 +317,7 @@ function artStart(mist) {
   if (mode == 'type') { kbHold(); tySound(`audio/w/${xs[0].w.id}.mp3`, '', 1, true) } app.onclick = null; if (location.hash == '#/artikel/play') artPlay(); else location.hash = '#/artikel/play';
 }
 const artTop = A => `<div class="art-top"><span>${A.o.mode == 'blitz' ? `⏱ <b id="artT">${Math.max(0, Math.ceil((A.end - Date.now()) / 1000))}</b>` : A.o.mode == 'lives' ? `<b id="artL">${'❤'.repeat(A.lives)}${'🤍'.repeat(3 - A.lives)}</b>` : `<b id="adN">${A.i + 1}</b> / ${A.max}`}</span><span>⭐ <b id="artS">${A.score}</b><span class="art-combo" id="adC">${A.combo > 2 ? ` 🔥×${A.combo}` : ''}</span></span></div>`;
-function artPut(A, x, g) { const ok = g == x.art; A.lock = true; hap(ok ? 'ok' : 'bad'); A.res.push({ id: x.id, d: 'art', q: x.noun, a: x.art + ' ' + x.noun, g, ok }); if (ok) { A.combo++; A.score++ } else { A.combo = 0; if (A.o.mode == 'lives') A.lives-- } return ok }
+function artPut(A, x, g) { const ok = g == x.art; A.lock = true; hap(ok ? 'ok' : 'bad'); A.res.push({ id: x.id, d: 'art', q: x.noun, a: x.art + ' ' + x.noun, g, ok }); if (ok) { A.combo++; A.score++ } else { A.combo = 0; if (A.o.mode == 'lives') A.lives-- } mqKeep(artAtt(A)); return ok }
 function artPlay() {
   const A = ART; if (!A) return location.hash = '#/artikel'; if (A.o.mode == 'type') return artType(); const x = A.pool[A.i % A.pool.length];
   app.innerHTML = `<div class="card art-game">${artTop(A)}<div class="art-word" lang="de">${esc(x.noun)}</div><div class="mute art-tr">${A.o.tr ? esc(x.w[LANG] || x.w.uz) : ''}</div>
@@ -365,8 +372,9 @@ function adFin(g) {   // g — yozilgani; to'liq bo'lmasa vaqt tugagan
 async function artEnd(quiet) {
   const A = ART; if (!A || A.saving) return; A.saving = true; clearInterval(A.tm); clearTimeout(A.tm); TYA?.pause(); document.onkeydown = null; ART = null; kbOff(); if (!A.res.length) return quiet ? 0 : location.hash = '#/artikel';
   if (!A.mist && !quiet && (A.o.mode == 'blitz' || A.o.mode == 'lives') && A.score > artBest(A.o.mode)) jset('mz_artbest_' + ME + '_' + A.o.mode, A.score);
-  await mqSave({ units: A.mist ? `Der·Die·Das · ${t('mistCard')}` : `${A.o.lv ? A.o.lv.toUpperCase() : 'A1'} · Der·Die·Das`, mode: 'artikel', direction: A.o.mode, total: A.res.length, correct: A.res.filter(r => r.ok).length, answers: A.res, duration: Math.round((Date.now() - A.t0) / 1000) }, '#/artikel', quiet);
+  await mqSave(artAtt(A), '#/artikel', quiet);
 }
+const artAtt = A => ({ units: A.mist ? `Der·Die·Das · ${t('mistCard')}` : `${A.o.lv ? A.o.lv.toUpperCase() : 'A1'} · Der·Die·Das`, mode: 'artikel', direction: A.o.mode, total: A.res.length, correct: A.res.filter(r => r.ok).length, answers: A.res, duration: Math.round((Date.now() - A.t0) / 1000) });
 // boshqa sahifaga o'tilganda: ishlangan qismi yo'qolmaydi, jimgina saqlanadi
 const mqLeave = (r, p) => { if (TY && !(r == 'saetze' && p == 'play')) tySave(true); if (ART && !(r == 'artikel' && p == 'play')) artEnd(true); if (EXM && !(r == 'exam' && p == 'x')) exmEnd(true) };
 

@@ -397,7 +397,7 @@ const DB = {
         if (PROF?.blocked) { await SB.auth.signOut(); ME = null; UID = null; PROF = null; BLOCKED = true; return }
         if (PROF?.username) ME = PROF.username; ALV = lvlOf(PROF?.role); ADMIN = ALV >= 1; heartbeat() }
     } else ME = localStorage.getItem('mz_me');
-    if (ME) await DB.load();
+    if (ME) { await DB.load(); mqFlush() }
   },
   async signUp(u, p) {
     if (SB) {

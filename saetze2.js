@@ -152,7 +152,7 @@ window.SAETZE2 = {
 "Seit gestern habe ich starke Halsschmerzen. ¦ Kechadan beri tomog'im qattiq og'riyapti. ¦ Со вчерашнего дня у меня сильно болит горло. ¦ I've had a bad sore throat since yesterday.",
 "Der Arzt hat mir ein Medikament verschrieben. ¦ Shifokor menga dori yozib berdi. ¦ Врач выписал мне лекарство. ¦ The doctor prescribed me some medicine.",
 "Nehmen Sie die Tropfen vor dem Schlafen. ¦ Tomchi dorini uxlashdan oldin iching. ¦ Принимайте капли перед сном. ¦ Take the drops before going to sleep.",
-"Ich bin gegen Nüsse allergisch. ¦ Yong'oqqa allergiyam bor. ¦ У меня аллергия на орехи. ¦ I'm allergic to nuts.",
+"Ich bin gegen Erdnüsse allergisch. ¦ Yeryong'oqqa allergiyam bor. ¦ У меня аллергия на арахис. ¦ I'm allergic to peanuts.",
 "Wir ernähren uns gesund. ¦ Biz sog'lom ovqatlanamiz. ¦ Мы питаемся правильно. ¦ We eat healthily.",
 "Hast du dich schon ausgeruht? ¦ Dam olib bo'ldingmi? ¦ Ты уже отдохнул? ¦ Have you had a rest yet?",
 "An deiner Stelle würde ich zum Arzt gehen. ¦ Sening o'rningda men shifokorga borardim. ¦ На твоём месте я бы пошёл к врачу. ¦ If I were you, I'd go to the doctor.",
