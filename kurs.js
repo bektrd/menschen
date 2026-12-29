@@ -8,9 +8,8 @@ window.T2 = {
   tVocabS: "{n} so'z, testlar va kartochkalar|{n} слов, тесты и карточки|{n} words, tests and flashcards",
   tGramS: "{n} mavzu: qoida va mashqlar|{n} тем: правила и упражнения|{n} topics: rules and practice",
   tLesenS: "Matnlar: so'zni bosing, tarjimasi chiqadi|Тексты: нажмите слово — перевод|Texts: tap a word to translate",
-  tSzS: "{n} gap, 5 xil mashq|{n} предложений, 5 видов|{n} sentences, 5 drills", tHrS: "{n} audio, 3 daraja|{n} аудио, 3 уровня|{n} audios, 3 levels",
-  tArt: "Artikllar|Артикли|Articles", tArtS: "60 soniyalik blits o'yin|Блиц на 60 секунд|A 60-second blitz", tArenaS: "Do'stlar bilan jonli bellashuv|Живая битва с друзьями|Live battle with friends",
-  tFix: "Xatolarim|Мои ошибки|My mistakes", tFixS: "{n} ta so'zni qayta ishlash|Повторить слов: {n}|{n} words to fix", tFix0: "Hozircha xato yo'q|Ошибок пока нет|No mistakes yet",
+  tSzS: "So'z va gaplarni nemischa yozing|Пишите слова и фразы по-немецки|Write words and sentences in German", tHrS: "{n} audio, 3 daraja|{n} аудио, 3 уровня|{n} audios, 3 levels",
+  tArt: "Artikllar|Артикли|Articles", tArtS: "Yozish, blits, 3 jon va oddiy|Письмо, блиц, 3 жизни и обычный|Type it, blitz, 3 lives or calm", tArenaS: "Do'stlar bilan jonli bellashuv|Живая битва с друзьями|Live battle with friends",
   tRevS: "Bugun {n} ta so'z kutmoqda|Сегодня ждут: {n} сл.|{n} words waiting today", tRev0: "So'zlar esdan chiqmasin|Чтобы слова не забывались|So words don't fade",
   tFrS: "Bellashing va yozishing|Соревнуйтесь и общайтесь|Compete and chat", tResS: "{n} ta test ishladingiz|Пройдено тестов: {n}|{n} tests taken",
   stBall: "ball|баллов|points", stTest: "test|тестов|tests", stRank: "{n}-o'rin|{n} место|#{n}",
@@ -56,7 +55,7 @@ window.T2 = {
   dyTomS0: "Lektion {u} davomi: yangi so'zlar va mashq|Продолжение Lektion {u}: новые слова и практика|More of Lektion {u}: new words and practice",
   dyMore: "Yana mashq qilaman|Хочу ещё|Practise more", dyHome: "Bosh sahifaga|На главную|Home", dyShare: "Do'stlarga ulashish|Поделиться|Share", dyShareT: "Bugungi nemis tili darsim tugadi: {n} ta javob, {s} kun ketma-ket! Sen ham qo'shil:|Сегодняшний урок немецкого готов: {n} ответов, {s} дн. подряд! Присоединяйся:|Today's German lesson is done: {n} answers, a {s}-day streak! Join me:",
   // dars sahifasi
-  lsBack: "Yo'l xaritasi|Карта пути|Map", lsGram: "Qoida|Правило|Rule", lsPract: "Mashqlar|Практика|Practice", lsState: "Bu bekat holati|Прогресс станции|This stop's progress", lsW: "So'zlar testi|Тест по словам|Word test", lsS: "Gaplar testi|Тест по предложениям|Sentence test", lsG: "Grammatika testi|Тест по грамматике|Grammar test", lsC: "Kartochkalar|Карточки|Flashcards", lsA: "der · die · das|der · die · das|der · die · das",
+  lsBack: "Yo'l xaritasi|Карта пути|Map", lsGram: "Qoida|Правило|Rule", lsPract: "Mashqlar|Практика|Practice", lsState: "Bu bekat holati|Прогресс станции|This stop's progress", lsW: "So'zlar testi|Тест по словам|Word test", lsS: "Gaplarni yozish|Пишем предложения|Write sentences", lsG: "Grammatika testi|Тест по грамматике|Grammar test", lsC: "Kartochkalar|Карточки|Flashcards", lsA: "der · die · das|der · die · das|der · die · das",
   lsNoG: "Bu darslik uchun grammatika tez orada qo'shiladi.|Грамматика для этого учебника скоро появится.|Grammar for this textbook is coming soon.",
   // ilova sahifasi
   apT: "Telefoningizga o'rnating|Установите на телефон|Install on your phone", apBan: "Telefoningizga o'rnating|Установите на телефон|Get it on your phone", apBanS: "Bir bosishda, to'liq ekranda ochiladi|Одно касание, весь экран|One tap, full screen", apHow: "O'rnatish|Установить|Install",
@@ -126,7 +125,7 @@ async function planSet(p) {
   p = { ...p, at: p.at || Date.now() }; jset(planKey(), p); if (PROF) PROF.plan = p; PLC = null;
   if (SB) { try { await SB.rpc('set_my_plan', { p }) } catch { } } return p;
 }
-const PSZ = { 5: { rev: 8, nw: 5, sent: 6, hor: 2 }, 10: { rev: 10, nw: 8, sent: 6, hor: 4 }, 15: { rev: 15, nw: 12, sent: 10, hor: 6 } };
+const PSZ = { 5: { rev: 8, nw: 5, sent: 3, hor: 2 }, 10: { rev: 10, nw: 8, sent: 4, hor: 4 }, 15: { rev: 15, nw: 12, sent: 6, hor: 6 } };   // sent: har gap 3 bosqichda yoziladi
 const numIds = xs => { const s = new Set(); xs.forEach(a => (a.answers || []).forEach(x => { if (typeof x.id == 'number' && WMAP[x.id]) s.add(x.id) })); return s };
 const skipKey = () => 'mz_skip_' + ME;
 const skipGet = () => { const s = LS(skipKey(), {}); return s.d == tashDate() ? s : { d: tashDate() } };
@@ -173,7 +172,7 @@ function planGo(k) {
   if (s.k == 'gram') { PLRUN = 'gram'; return location.hash = `#/grammar/${s.b}/${s.u}` }
   if (s.k == 'rev') return planQuiz(s.ids.map(i => WMAP[i]), i => i % 2 ? L + '-de' : 'de-' + L, 'review');
   if (s.k == 'new') return startCards(D.nw, { from: 'plan', lang: L, keep: 1 });
-  if (s.k == 'sent') { const st = szStats(), xs = shuffle(szPick(D.b, [D.u]).slice()).sort((a, b) => (st[a.id]?.r || 0) - (st[b.id]?.r || 0)).slice(0, Z.sent); return szStart(xs, { ...szOpt(), lv: D.b, units: [D.u], types: ['fde', 'tde', 'gap', 'ord'], n: 4, cnt: 0 }) }
+  if (s.k == 'sent') return tyStart(tyQueue(szPick(D.b, [D.u]), Z.sent), { r: 3, lv: D.b.endsWith('1.2') ? 'a1.2' : 'a1.1', les: D.u, url: '#/' });
   if (s.k == 'hor') { const st = hrStats(), dn = h => h.q.every((q, i) => st[hrQid(h, i)]?.last === true), mx = (D.u - 1) % 12 < 4 ? 1 : (D.u - 1) % 12 < 8 ? 2 : 3, pool = HRL.filter(h => h.lv == s.lv && h.d <= mx), nd = pool.filter(h => !dn(h)); return hrStart((nd.length ? nd : pool), { lv: s.lv, d: [1, 2, 3], types: ['mc', 'fill'], cnt: Z.hor }) }
 }
 let PLRUN = null;   // qaysi qadam sahifasi ochiq (grammatika / video) — pastdagi yordamchi panel uchun
@@ -347,9 +346,9 @@ function learnLesson(b, u) {
   <nav class="ls-n" aria-label="${t('rmGo')}">${prev ? `<a href="${lnUrl(prev.b, prev.u)}">${ic('left')}<span><small>${t('rmStop', { n: prev.u })}</small><b lang="de">${STN[prev.u]}</b></span></a>` : LRN ? `<a href="#/learn/0">${ic('left')}<span><small>${t('rmDep')}</small><b>A · B · C</b></span></a>` : '<span></span>'}${nx ? `<a class="nx1" href="${lnUrl(nx.b, nx.u)}"><span><small>${t('rmStop', { n: nx.u })}</small><b lang="de">${STN[nx.u]}</b></span>${ic('right')}</a>` : ''}</nav>`;
   lnBindVideo(u); const from = { from: 'learn', u, url: lnUrl(b, u) };
   if ($('#lnCards')) $('#lnCards').onclick = () => startCards(ws, { ...from, lang: LANG });
-  if ($('#lnW')) $('#lnW').onclick = () => startQuiz({ book: b, units: new Set([u]), lang: LANG, dir: 'mix', mode: 'choice', n: 4, cnt: 12, emo: true, onlyM: false, ...from });
+  if ($('#lnW')) $('#lnW').onclick = () => startQuiz({ book: b, units: new Set([u]), lang: LANG, dir: 'mix', mode: 'choice', n: 4, cnt: 12, emo: true, ...from });
   if ($('#lnGt')) $('#lnGt').onclick = () => startGrammarTest(b, g);
-  if ($('#lnS')) $('#lnS').onclick = () => szStart(ss, { ...szOpt(), lv: b, units: [u], types: ['tde', 'fde', 'ord', 'gap'], cnt: 10 });
+  if ($('#lnS')) $('#lnS').onclick = () => tyStart(tyQueue(ss, 5), { r: 3, lv: b.endsWith('1.2') ? 'a1.2' : 'a1.1', les: u, url: lnUrl(b, u) });
   planBar();
 }
 // 0-bekat: alifbo, tovush birikmalari va «Eshiting va toping»
@@ -389,12 +388,12 @@ function srIndex() {
   const gr = BOOKS.map(b => b.id).flatMap(b => (window.GRAMMAR?.[b] || []).flatMap(l => l.points.map(p => ({ b, u: l.u, p, k: srNorm(['uz', 'ru', 'en'].map(x => p.t[x]).join(' ').replace(/<[^>]+>/g, '')) }))));
   return SRX = { words, secs, les, gr };
 }
-const secList = () => [['#/exam', 'exam', t('exT'), 'Prüfung', 'exT'], ['#/vocab', 'words', t('vocab'), 'Wortschatz', 'vocab'], ['#/grammar', 'gram', t('grammar'), 'Grammatik', 'grammar'], ['#/lesen', 'read', t('lesen'), 'Lesen', 'lesen'], ['#/saetze', 'sent', t('szT'), 'Sätze', 'szT'], ['#/hoeren', 'listen', t('hrT'), 'Hören', 'hrT'], ['#/artikel', 'art', t('tArt'), 'der die das', 'tArt'], ['#/live', 'arena', 'Arena', 'Live battle', 'liveT'], ['#/review', 'review', t('srsT'), 'Wiederholen', 'srsT'], ['#/learn', 'learn', t('navLearn'), 'Lernreise', 'navLearn'], ['#/mistakes', 'fix', t('tFix'), 'Fehler', 'mistCard'], ['#/results', 'chart', t('results'), 'Ergebnisse', 'results'], ['#/friends', 'users', t('fr'), 'Freunde', 'fr'], ['#/msg', 'mail', t('msgs'), 'Nachrichten', 'msgs'], ['#/app', 'phone', t('instT'), 'App', 'instT']];
+const secList = () => [['#/exam', 'exam', t('exT'), 'Prüfung', 'exT'], ['#/vocab', 'words', t('vocab'), 'Wortschatz', 'vocab'], ['#/grammar', 'gram', t('grammar'), 'Grammatik', 'grammar'], ['#/lesen', 'read', t('lesen'), 'Lesen', 'lesen'], ['#/saetze', 'sent', t('szT'), 'Sätze', 'szT'], ['#/hoeren', 'listen', t('hrT'), 'Hören', 'hrT'], ['#/artikel', 'art', t('tArt'), 'der die das', 'tArt'], ['#/live', 'arena', 'Arena', 'Live battle', 'liveT'], ['#/review', 'review', t('srsT'), 'Wiederholen', 'srsT'], ['#/learn', 'learn', t('navLearn'), 'Lernreise', 'navLearn'], ['#/results', 'chart', t('results'), 'Ergebnisse', 'results'], ['#/friends', 'users', t('fr'), 'Freunde', 'fr'], ['#/msg', 'mail', t('msgs'), 'Nachrichten', 'msgs'], ['#/app', 'phone', t('instT'), 'App', 'instT']];
 function srFind(q) {
   const X = srIndex(), n = srNorm(q); if (!n) return null; const nn = n.replace(/^(der|die|das) /, '') || n;
   const rank = x => x.k == nn ? 0 : x.k.startsWith(nn) ? 1 : (' ' + x.a).includes(' ' + nn) ? 2 : x.k.includes(nn) ? 3 : 4;
   const ws = X.words.filter(x => x.k.includes(nn) || (nn.length > 1 && x.a.includes(nn))).sort((a, b) => rank(a) - rank(b) || a.k.length - b.k.length).filter((x, i, A) => A.findIndex(y => headOf(y.w.de) == headOf(x.w.de)) == i).slice(0, 12);
-  return { ws, sec: X.secs.filter(x => x.k.includes(nn)).slice(0, 4), les: X.les.filter(x => x.k.includes(nn)).slice(0, 5), gr: nn.length > 1 ? X.gr.filter(x => x.k.includes(nn)).slice(0, 5) : [], se: nn.length > 2 ? SZL.filter(s => srNorm(s.de).includes(nn)).slice(0, 4) : [] };
+  return { ws, sec: X.secs.filter(x => x.k.includes(nn)).slice(0, 4), les: X.les.filter(x => x.k.includes(nn)).slice(0, 5), gr: nn.length > 1 ? X.gr.filter(x => x.k.includes(nn)).slice(0, 5) : [], se: nn.length > 2 ? [...SZL, ...SZ2L].filter(s => srNorm(s.de).includes(nn)).slice(0, 4) : [] };
 }
 function srOpen(q0 = '') {
   if ($('#srch')) return; const el = document.createElement('div'); el.id = 'srch'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', t('navFind'));

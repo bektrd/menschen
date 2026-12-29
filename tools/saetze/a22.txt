@@ -1,0 +1,313 @@
+# A2.2 gaplari. Qator: nemischa|o'zbekcha|ruscha|inglizcha. @son — «dars» raqami (id = s<son>-<tartib>). Yangi gapni faqat bo'lim oxiriga qo'shing.
+@37 Passiv
+Hier wird Deutsch gesprochen.|Bu yerda nemischa gaplashiladi.|Здесь говорят по-немецки.|German is spoken here.
+Das Auto wird gerade repariert.|Mashina hozir ta'mirlanyapti.|Машину сейчас ремонтируют.|The car is being repaired right now.
+Der Brief wird morgen abgeschickt.|Xat ertaga jo'natiladi.|Письмо отправят завтра.|The letter will be sent off tomorrow.
+In dieser Fabrik werden Möbel hergestellt.|Bu fabrikada mebel ishlab chiqariladi.|На этой фабрике производят мебель.|Furniture is made in this factory.
+Wo wird dieser Käse produziert?|Bu pishloq qayerda ishlab chiqariladi?|Где производят этот сыр?|Where is this cheese produced?
+Das Essen wird um zwölf Uhr geliefert.|Ovqat soat o'n ikkida yetkazib beriladi.|Еду доставят в двенадцать часов.|The food will be delivered at twelve o'clock.
+Die Wohnung wird nächste Woche renoviert.|Kvartira keyingi hafta ta'mirlanadi.|Квартиру отремонтируют на следующей неделе.|The flat will be renovated next week.
+Wann wurde das Haus gebaut?|Bu uy qachon qurilgan?|Когда был построен этот дом?|When was the house built?
+Die Pakete werden von der Post gebracht.|Posilkalarni pochta olib keladi.|Посылки доставляет почта.|The parcels are brought by the post.
+Zuerst werden die Zwiebeln geschnitten.|Avval piyoz to'g'raladi.|Сначала режут лук.|First the onions are cut.
+Dann wird das Fleisch gebraten.|Keyin go'sht qovuriladi.|Затем жарят мясо.|Then the meat is fried.
+Der Müll wird jeden Dienstag abgeholt.|Axlat har seshanba olib ketiladi.|Мусор вывозят каждый вторник.|The rubbish is collected every Tuesday.
+Hier darf nicht geraucht werden.|Bu yerda chekish mumkin emas.|Здесь курить нельзя.|Smoking is not allowed here.
+Das Museum wurde letztes Jahr eröffnet.|Muzey o'tgan yili ochilgan.|Музей был открыт в прошлом году.|The museum was opened last year.
+Die Aufgaben werden heute verteilt.|Vazifalar bugun taqsimlanadi.|Задания распределят сегодня.|The tasks will be handed out today.
+Wir werden vom Flughafen abgeholt.|Bizni aeroportdan kutib olishadi.|Нас встретят в аэропорту.|We're being picked up from the airport.
+Wie wird dieses Wort ausgesprochen?|Bu so'z qanday talaffuz qilinadi?|Как произносится это слово?|How is this word pronounced?
+Der Film wird auf Englisch gezeigt.|Film ingliz tilida ko'rsatiladi.|Фильм показывают на английском.|The film is shown in English.
+Die Rechnung muss bis Freitag bezahlt werden.|Hisob juma kunigacha to'lanishi kerak.|Счёт должен быть оплачен до пятницы.|The bill must be paid by Friday.
+Mein Fahrrad wurde gestern gestohlen.|Velosipedim kecha o'g'irlandi.|Мой велосипед вчера украли.|My bike was stolen yesterday.
+In Österreich wird viel Ski gefahren.|Avstriyada chang'ida ko'p uchishadi.|В Австрии много катаются на лыжах.|People ski a lot in Austria.
+Das Hotel wird von einer Familie geführt.|Mehmonxonani bir oila boshqaradi.|Гостиницей управляет одна семья.|The hotel is run by a family.
+Die Straße ist wegen Bauarbeiten gesperrt.|Qurilish ishlari tufayli ko'cha yopilgan.|Улица закрыта из-за строительных работ.|The road is closed because of building work.
+Alle Zimmer werden täglich geputzt.|Hamma xonalar har kuni tozalanadi.|Все номера убирают ежедневно.|All the rooms are cleaned daily.
+Werden Sie schon bedient?|Sizga xizmat ko'rsatishyaptimi?|Вас уже обслуживают?|Are you already being served?
+@38 Relativsätze
+Das ist der Mann, der mir geholfen hat.|Bu — menga yordam bergan erkak.|Это мужчина, который мне помог.|That's the man who helped me.
+Kennst du die Frau, die dort steht?|U yerda turgan ayolni taniysanmi?|Ты знаешь женщину, которая там стоит?|Do you know the woman who is standing there?
+Ich suche ein Buch, das nicht zu schwer ist.|Juda qiyin bo'lmagan kitob qidiryapman.|Я ищу книгу, которая не слишком сложная.|I'm looking for a book that isn't too difficult.
+Das ist der Film, den ich gestern gesehen habe.|Bu — men kecha ko'rgan film.|Это фильм, который я вчера смотрел.|That's the film that I saw yesterday.
+Wo ist die Tasche, die ich gekauft habe?|Men sotib olgan sumka qayerda?|Где сумка, которую я купил?|Where is the bag that I bought?
+Leute, die viel lachen, leben länger.|Ko'p kuladigan odamlar uzoqroq yashaydi.|Люди, которые много смеются, живут дольше.|People who laugh a lot live longer.
+Das Kleid, das du trägst, ist wunderschön.|Sen kiygan ko'ylak juda chiroyli.|Платье, которое на тебе, чудесное.|The dress that you're wearing is beautiful.
+Ich habe einen Freund, der in Zürich lebt.|Syurixda yashaydigan bir do'stim bor.|У меня есть друг, который живёт в Цюрихе.|I have a friend who lives in Zurich.
+Wie heißt das Hotel, in dem ihr wart?|Sizlar bo'lgan mehmonxonaning nomi nima?|Как называется гостиница, в которой вы (ребята) были?|What's the name of the hotel that you were in?
+Das ist die Kollegin, mit der ich arbeite.|Bu — men birga ishlaydigan hamkasb ayol.|Это коллега, с которой я работаю.|That's the colleague (female) I work with.
+Ein Bäcker ist jemand, der Brot backt.|Novvoy — bu non yopadigan odam.|Пекарь – это тот, кто печёт хлеб.|A baker is someone who bakes bread.
+Das Geschenk, das du mir gegeben hast, ist toll.|Menga bergan sovg'ang zo'r.|Подарок, который ты мне дал, отличный.|The present that you gave me is great.
+Gibt es hier jemanden, der Russisch spricht?|Bu yerda ruscha gapiradigan odam bormi?|Здесь есть кто-нибудь, кто говорит по-русски?|Is there anyone here who speaks Russian?
+Die Schuhe, die im Flur stehen, gehören mir.|Dahlizda turgan oyoq kiyimlar meniki.|Туфли, которые стоят в коридоре, мои.|The shoes that are in the hall belong to me.
+Ich möchte eine Arbeit, die mir Spaß macht.|Menga zavq beradigan ish xohlayman.|Я хочу работу, которая мне в радость.|I'd like a job that I enjoy.
+Der Zug, den wir nehmen wollten, war weg.|Biz chiqmoqchi bo'lgan poyezd ketib qolgan edi.|Поезд, на который мы хотели сесть, уже ушёл.|The train that we wanted to take was gone.
+Er erzählt Witze, die niemand versteht.|U hech kim tushunmaydigan latifalar aytadi.|Он рассказывает анекдоты, которых никто не понимает.|He tells jokes that nobody understands.
+Das sind die Nachbarn, denen der Hund gehört.|Bular — o'sha itning egasi bo'lgan qo'shnilar.|Это соседи, которым принадлежит собака.|Those are the neighbours the dog belongs to.
+Wer ist der Junge, der neben Lena sitzt?|Lenaning yonida o'tirgan bola kim?|Кто этот мальчик, который сидит рядом с Леной?|Who is the boy who is sitting next to Lena?
+Ich mag Städte, die am Meer liegen.|Dengiz bo'yida joylashgan shaharlarni yaxshi ko'raman.|Я люблю города, которые расположены у моря.|I like cities that are by the sea.
+Der Arzt, zu dem ich gehe, ist sehr nett.|Men boradigan shifokor juda yoqimli.|Врач, к которому я хожу, очень приятный.|The doctor I go to is very nice.
+Das Restaurant, das du empfohlen hast, war voll.|Sen tavsiya qilgan restoran to'la edi.|Ресторан, который ты посоветовал, был полон.|The restaurant that you recommended was full.
+Hier ist das Foto, das ich dir zeigen wollte.|Mana men senga ko'rsatmoqchi bo'lgan surat.|Вот фото, которое я хотел тебе показать.|Here's the photo that I wanted to show you.
+Ein Handy, das nichts kostet, gibt es nicht.|Hech narsa turmaydigan telefon bo'lmaydi.|Телефона, который ничего не стоит, не бывает.|There's no such thing as a phone that costs nothing.
+Alles, was du sagst, ist richtig.|Aytayotgan hamma gaping to'g'ri.|Всё, что ты говоришь, правильно.|Everything that you say is right.
+@39 Als ich klein war
+Als ich klein war, hatten wir eine Katze.|Kichkinaligimda mushugimiz bor edi.|Когда я был маленьким, у нас была кошка.|When I was little, we had a cat.
+Immer wenn es regnete, blieben wir zu Hause.|Har safar yomg'ir yoqqanda uyda qolardik.|Каждый раз, когда шёл дождь, мы оставались дома.|Whenever it rained, we stayed at home.
+Als ich nach Hause kam, schlief er schon.|Uyga kelganimda u allaqachon uxlayotgan edi.|Когда я пришёл домой, он уже спал.|When I came home, he was already asleep.
+Es war einmal ein alter König.|Bir bor ekan, bir yo'q ekan, keksa bir podshoh bo'lgan ekan.|Жил-был старый король.|Once upon a time there was an old king.
+Plötzlich klingelte das Telefon.|To'satdan telefon jiringladi.|Вдруг зазвонил телефон.|Suddenly the phone rang.
+Sie ging jeden Tag zu Fuß zur Schule.|U har kuni maktabga piyoda borardi.|Она каждый день ходила в школу пешком.|She went to school on foot every day.
+Wir wussten nichts von dem Problem.|Biz bu muammo haqida hech narsa bilmasdik.|Мы ничего не знали об этой проблеме.|We knew nothing about the problem.
+Er nahm seinen Mantel und ging.|U paltosini oldi-yu, ketdi.|Он взял своё пальто и ушёл.|He took his coat and left.
+Als Jugendliche las sie viele Krimis.|O'smirligida u ko'p detektiv o'qirdi.|Подростком она читала много детективов.|As a teenager she read lots of crime novels.
+Damals gab es noch kein Internet.|O'sha paytda hali internet yo'q edi.|Тогда ещё не было интернета.|There was no internet back then.
+Ich war acht, als meine Schwester geboren wurde.|Singlim tug'ilganda men sakkiz yoshda edim.|Мне было восемь, когда родилась моя сестра.|I was eight when my sister was born.
+Wenn ich Zeit habe, lese ich ein Buch.|Vaqtim bo'lsa, kitob o'qiyman.|Когда у меня есть время, я читаю книгу.|When I have time, I read a book.
+Der Junge lief schnell nach Hause.|Bola tezda uyiga yugurib ketdi.|Мальчик быстро побежал домой.|The boy ran home quickly.
+Meine Großeltern kamen jeden Sommer zu uns.|Buvim va bobom har yozda biznikiga kelishardi.|Бабушка и дедушка приезжали к нам каждое лето.|My grandparents came to us every summer.
+Er dachte lange über die Frage nach.|U savol ustida uzoq o'yladi.|Он долго думал над этим вопросом.|He thought about the question for a long time.
+Als wir ankamen, war der Laden schon zu.|Yetib borganimizda do'kon allaqachon yopiq edi.|Когда мы приехали, магазин уже был закрыт.|When we arrived, the shop was already closed.
+Sie sagte nichts und lächelte nur.|U hech narsa demadi, faqat jilmaydi.|Она ничего не сказала и только улыбнулась.|She said nothing and just smiled.
+Früher schrieb man noch Briefe.|Ilgari odamlar hali xat yozishardi.|Раньше люди ещё писали письма.|In the past people still wrote letters.
+Das Konzert fand im Stadtpark statt.|Konsert shahar bog'ida bo'lib o'tdi.|Концерт состоялся в городском парке.|The concert took place in the city park.
+Ich fand die Prüfung gar nicht schwer.|Imtihon menga umuman qiyin tuyulmadi.|Экзамен показался мне совсем не трудным.|I didn't find the exam hard at all.
+Als er das hörte, wurde er ganz blass.|Buni eshitganida uning rangi oqarib ketdi.|Когда он это услышал, он весь побледнел.|When he heard that, he went quite pale.
+Wir saßen den ganzen Abend auf dem Balkon.|Butun oqshom balkonda o'tirdik.|Мы весь вечер сидели на балконе.|We sat on the balcony all evening.
+Mein Opa erzählte oft von seiner Jugend.|Bobom ko'pincha yoshligi haqida gapirib berardi.|Мой дедушка часто рассказывал о своей молодости.|My grandpa often talked about his youth.
+In den Ferien fuhren wir immer aufs Land.|Ta'tilda doim qishloqqa borardik.|На каникулах мы всегда ездили в деревню.|In the holidays we always went to the countryside.
+Zum Glück ging alles gut aus.|Xayriyatki, hammasi yaxshi tugadi.|К счастью, всё закончилось хорошо.|Luckily everything turned out well.
+@40 Indirekte Fragen
+Weißt du, wann der Zug abfährt?|Poyezd qachon jo'nashini bilasanmi?|Ты знаешь, когда отходит поезд?|Do you know when the train leaves?
+Ich weiß nicht, ob er heute kommt.|U bugun keladimi-yo'qmi, bilmayman.|Я не знаю, придёт ли он сегодня.|I don't know if he's coming today.
+Können Sie mir sagen, wo die Kasse ist?|Kassa qayerdaligini ayta olasizmi?|Можете мне сказать, где касса?|Can you tell me where the cash desk is?
+Ich frage mich, warum sie nicht anruft.|U nega qo'ng'iroq qilmayapti ekan, deb o'ylayapman.|Я спрашиваю себя, почему она не звонит.|I wonder why she isn't calling.
+Hast du eine Ahnung, wie viel das kostet?|Bu qancha turishidan xabaring bormi?|Ты представляешь, сколько это стоит?|Do you have any idea how much that costs?
+Er möchte wissen, ob wir Hunger haben.|U qornimiz ochmi-yo'qmi, bilmoqchi.|Он хочет знать, голодны ли мы.|He'd like to know if we're hungry.
+Mich interessiert, wer das gesagt hat.|Buni kim aytgani menga qiziq.|Меня интересует, кто это сказал.|I'm interested in who said that.
+Erklär mir bitte, wie das funktioniert.|Iltimos, bu qanday ishlashini tushuntirib ber.|Объясни мне, пожалуйста, как это работает.|Please explain to me how this works.
+Weißt du schon, was du studieren willst?|Nimani o'qimoqchi ekaningni bilasanmi?|Ты уже знаешь, что хочешь изучать?|Do you already know what you want to study?
+Ich bin nicht sicher, ob das stimmt.|Bu to'g'rimi-yo'qmi, aniq bilmayman.|Я не уверен, верно ли это.|I'm not sure if that's right.
+Frag ihn doch, wo er wohnt!|Undan qayerda yashashini so'ra-chi!|Спроси же его, где он живёт!|Why don't you ask him where he lives!
+Niemand weiß, wohin sie gegangen ist.|U (ayol) qayerga ketganini hech kim bilmaydi.|Никто не знает, куда она ушла.|Nobody knows where she went.
+Kannst du dich erinnern, wie er heißt?|Uning ismi nimaligini eslay olasanmi?|Ты можешь вспомнить, как его зовут?|Can you remember what his name is?
+Dürfte ich fragen, wie alt Sie sind?|Necha yoshda ekaningizni so'rasam maylimi?|Можно спросить, сколько вам лет?|May I ask how old you are?
+Sag mir bitte, mit wem du gesprochen hast.|Iltimos, kim bilan gaplashganingni ayt.|Скажи мне, пожалуйста, с кем ты говорил.|Please tell me who you talked to.
+Wir müssen klären, wer die Kosten übernimmt.|Xarajatni kim ko'tarishini aniqlab olishimiz kerak.|Нам нужно выяснить, кто возьмёт на себя расходы.|We have to clarify who will cover the costs.
+Ich habe vergessen, wann der Termin ist.|Uchrashuv qachonligini unutibman.|Я забыл, когда назначена встреча.|I've forgotten when the appointment is.
+Wissen Sie, ob hier noch frei ist?|Bu yer hali bo'shmi, bilmaysizmi?|Вы не знаете, здесь ещё свободно?|Do you know if this seat is still free?
+Es ist egal, welche Farbe du nimmst.|Qaysi rangni olishingning farqi yo'q.|Неважно, какой цвет ты возьмёшь.|It doesn't matter which colour you take.
+Ich kann dir nicht sagen, wie lange es dauert.|Qancha davom etishini senga ayta olmayman.|Я не могу тебе сказать, сколько это продлится.|I can't tell you how long it will take.
+Überleg dir gut, ob du das willst.|Buni xohlaysanmi-yo'qmi, yaxshilab o'ylab ko'r.|Хорошо подумай, хочешь ли ты этого.|Think carefully about whether you want that.
+Sie hat gefragt, ob du morgen Zeit hast.|U ertaga vaqting bor-yo'qligini so'radi.|Она спросила, есть ли у тебя завтра время.|She asked if you have time tomorrow.
+Verstehst du, was er meint?|U nima demoqchi ekanini tushunyapsanmi?|Ты понимаешь, что он имеет в виду?|Do you understand what he means?
+Wir wissen noch nicht, wo wir feiern.|Qayerda bayram qilishimizni hali bilmaymiz.|Мы ещё не знаем, где будем праздновать.|We don't know yet where we're celebrating.
+Schau mal, ob die Tür zu ist!|Eshik yopiqmi, qarab qo'y-chi!|Посмотри, закрыта ли дверь!|Go and see if the door is shut!
+@41 Wünsche und Ratschläge
+Wenn ich reich wäre, würde ich viel reisen.|Boy bo'lganimda ko'p sayohat qilardim.|Если бы я был богатым, я бы много путешествовал.|If I were rich, I would travel a lot.
+Ich hätte gern mehr Freizeit.|Ko'proq bo'sh vaqtim bo'lishini xohlardim.|Я хотел бы иметь больше свободного времени.|I'd like to have more free time.
+Könntest du mir kurz helfen?|Menga bir zum yordam bera olarmiding?|Ты мог бы мне быстро помочь?|Could you help me for a moment?
+Es wäre schön, wenn du kommen könntest.|Kela olsang, juda yaxshi bo'lardi.|Было бы здорово, если бы ты смог прийти.|It would be nice if you could come.
+An seiner Stelle würde ich ablehnen.|Uning o'rnida men rad etardim.|На его месте я бы отказался.|In his place I would say no.
+Dürfte ich Sie etwas fragen?|Sizdan bir narsa so'rasam maylimi?|Можно вас кое о чём спросить?|May I ask you something?
+Wir sollten langsam nach Hause gehen.|Endi asta-sekin uyga ketsak bo'lardi.|Нам, пожалуй, пора домой.|We should be heading home soon.
+Ich würde lieber ans Meer fahren.|Dengizga borishni afzal ko'rardim.|Я бы лучше поехал на море.|I would rather go to the seaside.
+Was würdest du an meiner Stelle tun?|Mening o'rnimda nima qilarding?|Что бы ты сделал на моём месте?|What would you do in my place?
+Wenn ich mehr Zeit hätte, würde ich Klavier lernen.|Vaqtim ko'proq bo'lganda, pianino o'rganardim.|Если бы у меня было больше времени, я бы учился играть на пианино.|If I had more time, I would learn the piano.
+Das wäre eine gute Idee.|Bu yaxshi fikr bo'lardi.|Это была бы хорошая идея.|That would be a good idea.
+Könnten wir uns auch am Freitag treffen?|Juma kuni uchrashsak ham bo'ladimi?|Мы могли бы встретиться и в пятницу?|Could we also meet on Friday?
+Er wäre so gern ein berühmter Musiker.|U mashhur musiqachi bo'lishni juda xohlardi.|Он так хотел бы быть знаменитым музыкантом.|He would so love to be a famous musician.
+Du könntest ihr Blumen schenken.|Unga (ayolga) gul sovg'a qilsang bo'lardi.|Ты мог бы подарить ей цветы.|You could give her flowers.
+Ihr solltet früher ins Bett gehen.|Sizlar ertaroq yotishlaringiz kerak.|Вам (ребята) следовало бы раньше ложиться спать.|You should all go to bed earlier.
+Hätten Sie vielleicht einen Stift für mich?|Menga ruchkangiz topilarmikan?|У вас не найдётся для меня ручки?|Would you perhaps have a pen for me?
+Ohne deine Hilfe hätte ich Probleme.|Yordamingsiz muammolarim bo'lardi.|Без твоей помощи у меня были бы проблемы.|Without your help I would have problems.
+Wie wäre es mit einem Spaziergang?|Sayr qilib kelsak-chi?|Как насчёт прогулки?|How about a walk?
+Ich würde das Angebot annehmen.|Men bu taklifni qabul qilardim.|Я бы принял это предложение.|I would accept the offer.
+Wenn es billiger wäre, würde ich es kaufen.|Arzonroq bo'lganda, sotib olardim.|Если бы это было дешевле, я бы купил.|If it were cheaper, I would buy it.
+Sie würde gern im Ausland arbeiten.|U chet elda ishlashni xohlardi.|Она хотела бы работать за границей.|She would like to work abroad.
+Könnte ich bitte mit Frau Schmidt sprechen?|Iltimos, Shmidt xonim bilan gaplashsam bo'ladimi?|Могу я, пожалуйста, поговорить с госпожой Шмидт?|Could I speak to Ms Schmidt, please?
+Ich wäre jetzt lieber am Strand.|Hozir plyajda bo'lishni afzal ko'rardim.|Сейчас я бы лучше был на пляже.|I would rather be at the beach right now.
+Würdest du bitte das Licht anmachen?|Iltimos, chiroqni yoqib yuborasanmi?|Ты не мог бы включить свет?|Would you please turn on the light?
+Wir hätten gern die Rechnung.|Hisobni olib kelsangiz.|Принесите нам, пожалуйста, счёт.|We'd like the bill, please.
+@42 Infinitiv mit zu
+Hast du Lust, ins Kino zu gehen?|Kinoga borishga xohishing bormi?|У тебя есть желание пойти в кино?|Do you feel like going to the cinema?
+Ich habe keine Zeit, dich zu besuchen.|Seni ko'rgani borishga vaqtim yo'q.|У меня нет времени навестить тебя.|I don't have time to visit you.
+Es ist wichtig, genug zu trinken.|Yetarlicha suyuqlik ichish muhim.|Важно достаточно пить.|It's important to drink enough.
+Vergiss nicht, den Herd auszumachen!|Plitani o'chirishni unutma!|Не забудь выключить плиту!|Don't forget to turn off the stove!
+Wir haben vor, ein Haus zu kaufen.|Uy sotib olish niyatimiz bor.|Мы собираемся купить дом.|We're planning to buy a house.
+Er hat angefangen, Spanisch zu lernen.|U ispan tilini o'rganishni boshladi.|Он начал учить испанский.|He has started learning Spanish.
+Es macht Spaß, mit euch zu kochen.|Sizlar bilan ovqat pishirish maroqli.|С вами (ребята) весело готовить.|It's fun cooking with you.
+Ich versuche, pünktlich zu sein.|Men vaqtida kelishga harakat qilaman.|Я стараюсь быть пунктуальным.|I try to be punctual.
+Sie hat aufgehört zu rauchen.|U chekishni tashladi.|Она бросила курить.|She has stopped smoking.
+Es ist nicht leicht, eine Wohnung zu finden.|Kvartira topish oson emas.|Найти квартиру непросто.|It isn't easy to find a flat.
+Hier ist es verboten zu parken.|Bu yerda mashina qo'yish taqiqlangan.|Здесь запрещено парковаться.|It's forbidden to park here.
+Ich hoffe, dich bald wiederzusehen.|Seni tez orada yana ko'rishga umid qilaman.|Я надеюсь скоро снова тебя увидеть.|I hope to see you again soon.
+Hast du schon probiert, ihn anzurufen?|Unga (yigitga) qo'ng'iroq qilib ko'rdingmi?|Ты уже пробовал ему позвонить?|Have you tried calling him yet?
+Du brauchst nicht zu warten.|Kutishingga hojat yo'q.|Тебе не нужно ждать.|You don't need to wait.
+Er hat mir versprochen, leise zu sein.|U menga jim turishga va'da berdi.|Он обещал мне вести себя тихо.|He promised me that he would be quiet.
+Es ist gesund, viel Gemüse zu essen.|Ko'p sabzavot yeyish foydali.|Полезно есть много овощей.|It's healthy to eat a lot of vegetables.
+Wir freuen uns, Sie kennenzulernen.|Siz bilan tanishganimizdan xursandmiz.|Мы рады с вами познакомиться.|We're pleased to meet you.
+Sie findet es langweilig, allein zu essen.|U yolg'iz ovqatlanishni zerikarli deb biladi.|Она считает, что есть одной скучно.|She finds it boring to eat alone.
+Ich habe beschlossen, weniger zu arbeiten.|Men kamroq ishlashga qaror qildim.|Я решил меньше работать.|I've decided to work less.
+Es war schön, mit dir zu reden.|Sen bilan gaplashish yoqimli bo'ldi.|Было приятно поговорить с тобой.|It was nice talking to you.
+Hilfst du mir, die Koffer zu tragen?|Chamadonlarni ko'tarishga menga yordam berasanmi?|Поможешь мне нести чемоданы?|Will you help me carry the suitcases?
+Es ist Zeit, schlafen zu gehen.|Uxlagani yotish vaqti bo'ldi.|Пора идти спать.|It's time to go to sleep.
+Ich habe vergessen, Milch zu kaufen.|Sut sotib olishni unutibman.|Я забыл купить молоко.|I forgot to buy milk.
+Sie hat Angst, allein zu fliegen.|U yolg'iz uchishdan qo'rqadi.|Она боится летать одна.|She's afraid of flying alone.
+Er bittet mich, ihm zu helfen.|U mendan yordam berishimni so'rayapti.|Он просит меня помочь ему.|He's asking me to help him.
+@43 Worauf? Darauf!
+Worauf wartest du noch?|Yana nimani kutyapsan?|Чего ты ещё ждёшь?|What are you still waiting for?
+Ich habe lange darüber nachgedacht.|Bu haqda uzoq o'yladim.|Я долго об этом думал.|I've thought about it for a long time.
+Wofür interessierst du dich?|Nimalarga qiziqasan?|Чем ты интересуешься?|What are you interested in?
+Daran habe ich gar nicht gedacht.|Bu umuman xayolimga kelmabdi.|Об этом я совсем не подумал.|I didn't think of that at all.
+Wir haben uns über das Essen beschwert.|Biz ovqat ustidan shikoyat qildik.|Мы пожаловались на еду.|We complained about the food.
+Er nimmt an einem Sprachkurs teil.|U til kursida qatnashadi.|Он посещает языковой курс.|He's taking part in a language course.
+Mit wem hast du gerade telefoniert?|Hozirgina kim bilan telefonda gaplashding?|С кем ты только что говорил по телефону?|Who were you just talking to on the phone?
+Womit bist du gekommen, mit dem Bus?|Nimada kelding, avtobusdami?|На чём ты приехал, на автобусе?|How did you get here, by bus?
+Ich gewöhne mich langsam an das Klima.|Iqlimga asta-sekin o'rganyapman.|Я постепенно привыкаю к климату.|I'm slowly getting used to the climate.
+Das hängt vom Wetter ab.|Bu ob-havoga bog'liq.|Это зависит от погоды.|That depends on the weather.
+Sie träumt von einer Reise nach Japan.|U Yaponiyaga sayohatni orzu qiladi.|Она мечтает о поездке в Японию.|She dreams of a trip to Japan.
+Kann ich mich darauf verlassen?|Bunga ishonsam bo'ladimi?|Могу я на это рассчитывать?|Can I rely on that?
+Achte bitte auf die Fehler!|Iltimos, xatolarga e'tibor ber!|Обрати, пожалуйста, внимание на ошибки!|Please pay attention to the mistakes!
+Wir haben über die Zukunft gesprochen.|Biz kelajak haqida gaplashdik.|Мы говорили о будущем.|We talked about the future.
+Er hat sich um die Stelle beworben.|U shu ish o'rniga ariza topshirdi.|Он подал заявку на эту должность.|He applied for the job.
+Worum geht es in dem Film?|Film nima haqida?|О чём этот фильм?|What is the film about?
+Es geht um zwei Freunde aus Wien.|Unda venalik ikki do'st haqida gap boradi.|Речь идёт о двух друзьях из Вены.|It's about two friends from Vienna.
+Ich habe nichts dagegen.|Men bunga qarshi emasman.|Я не против.|I've got nothing against it.
+Sie bedankt sich bei allen Gästen.|U hamma mehmonlarga rahmat aytyapti.|Она благодарит всех гостей.|She thanks all the guests.
+Hast du dich an den Lärm gewöhnt?|Shovqinga o'rganib qoldingmi?|Ты привык к шуму?|Have you got used to the noise?
+Ich muss mich auf die Prüfung vorbereiten.|Imtihonga tayyorlanishim kerak.|Мне нужно готовиться к экзамену.|I have to prepare for the exam.
+Wir suchen nach einer besseren Lösung.|Biz yaxshiroq yechim qidiryapmiz.|Мы ищем лучшее решение.|We're looking for a better solution.
+Davon hat mir niemand etwas gesagt.|Bu haqda menga hech kim hech narsa demadi.|Об этом мне никто ничего не сказал.|Nobody told me anything about that.
+Er hat sich für den blauen Pullover entschieden.|U ko'k sviterni tanladi.|Он выбрал синий свитер.|He decided on the blue jumper.
+Wozu brauchst du so viele Schuhe?|Buncha oyoq kiyim senga nimaga kerak?|Зачем тебе столько обуви?|What do you need so many shoes for?
+@44 Bewerbung und Beruf
+Ich möchte mich als Koch bewerben.|Men oshpazlikka ishga kirish uchun ariza bermoqchiman.|Я хочу устроиться на работу поваром.|I'd like to apply for a job as a cook.
+Schicken Sie uns bitte Ihren Lebenslauf.|Iltimos, bizga rezyumengizni yuboring.|Пришлите нам, пожалуйста, ваше резюме.|Please send us your CV.
+Welche Berufserfahrung haben Sie?|Qanday ish tajribangiz bor?|Какой у вас опыт работы?|What work experience do you have?
+Ich habe drei Jahre in einer Bank gearbeitet.|Uch yil bankda ishlaganman.|Я три года работал в банке.|I worked in a bank for three years.
+Wann könnten Sie bei uns anfangen?|Bizda qachondan ish boshlay olasiz?|Когда вы могли бы начать у нас работать?|When could you start with us?
+Das Gehalt ist leider nicht sehr hoch.|Afsuski, maosh unchalik yuqori emas.|К сожалению, зарплата не очень высокая.|Unfortunately the salary isn't very high.
+Er ist für den Verkauf verantwortlich.|U savdo uchun javobgar.|Он отвечает за продажи.|He's responsible for sales.
+Sie hat eine feste Stelle gefunden.|U doimiy ish topdi.|Она нашла постоянную работу.|She has found a permanent job.
+Ich lasse mein Fahrrad reparieren.|Velosipedimni ustaga tuzattiraman.|Я отдаю свой велосипед в ремонт.|I'm having my bike repaired.
+Lass mich bitte ausreden!|Iltimos, gapimni tugatib olay!|Дай мне, пожалуйста, договорить!|Please let me finish speaking!
+Wo lässt du dir die Haare schneiden?|Sochingni qayerda oldirasan?|Где ты стрижёшь волосы?|Where do you get your hair cut?
+Unsere Firma hat hundert Mitarbeiter.|Firmamizda yuzta xodim bor.|В нашей фирме сто сотрудников.|Our company has a hundred employees.
+Er wurde letzten Monat befördert.|U o'tgan oy yuqoriroq lavozimga ko'tarildi.|В прошлом месяце его повысили.|He was promoted last month.
+Am Freitag darf ich früher gehen.|Juma kuni ertaroq ketishimga ruxsat bor.|В пятницу мне можно уйти раньше.|I'm allowed to leave earlier on Friday.
+Wir haben den Vertrag unterschrieben.|Biz shartnomani imzoladik.|Мы подписали договор.|We've signed the contract.
+Man muss gut mit Menschen umgehen können.|Odamlar bilan yaxshi muomala qila bilish kerak.|Нужно уметь хорошо обращаться с людьми.|You have to be good at dealing with people.
+Sie hat gekündigt, weil sie umzieht.|U boshqa joyga ko'chayotgani uchun ishdan bo'shadi.|Она уволилась, потому что переезжает.|She resigned because she's moving.
+Mein Kollege vertritt mich nächste Woche.|Keyingi hafta o'rnimda hamkasbim ishlaydi.|На следующей неделе меня заменяет коллега.|My colleague is standing in for me next week.
+Im Sommer mache ich ein Praktikum.|Yozda amaliyot o'tayman.|Летом я прохожу практику.|I'm doing an internship in the summer.
+Die Bewerbung muss bis Montag da sein.|Ariza dushanbagacha yetib borishi kerak.|Заявление должно прийти до понедельника.|The application has to be there by Monday.
+Haben Sie noch Fragen zur Stelle?|Ish o'rni bo'yicha yana savollaringiz bormi?|У вас есть ещё вопросы по вакансии?|Do you have any more questions about the job?
+Ich kann auch am Wochenende arbeiten.|Men dam olish kunlari ham ishlay olaman.|Я могу работать и на выходных.|I can work at the weekend too.
+Leider haben wir schon jemanden gefunden.|Afsuski, biz allaqachon odam topdik.|К сожалению, мы уже нашли человека.|Unfortunately we've already found someone.
+Nach der Ausbildung habe ich sofort Arbeit gefunden.|Kasb o'rganib bo'lgach, darrov ish topdim.|После обучения я сразу нашёл работу.|I found work straight after my training.
+Viel Erfolg beim Vorstellungsgespräch!|Ish suhbatida omad!|Удачи на собеседовании!|Good luck with the job interview!
+@45 Bis, seit, bevor, während
+Warte, bis ich fertig bin!|Men tayyor bo'lgunimcha kut!|Подожди, пока я буду готов!|Wait until I'm ready!
+Seit ich hier wohne, fahre ich Rad.|Bu yerda yashay boshlaganimdan beri velosiped haydayman.|С тех пор как я здесь живу, я езжу на велосипеде.|Since I've been living here, I've been cycling.
+Bevor ich schlafen gehe, lese ich noch.|Uxlashga yotishimdan oldin biroz kitob o'qiyman.|Перед тем как лечь спать, я ещё читаю.|Before I go to sleep, I read a little.
+Während du kochst, decke ich den Tisch.|Sen ovqat pishirguningcha, men dasturxon yozaman.|Пока ты готовишь, я накрываю на стол.|While you cook, I'll set the table.
+Wir bleiben hier, bis der Regen aufhört.|Yomg'ir tinguncha shu yerda qolamiz.|Мы останемся здесь, пока не кончится дождь.|We'll stay here until the rain stops.
+Ruf mich an, sobald du angekommen bist!|Yetib borishing bilan menga qo'ng'iroq qil!|Позвони мне, как только приедешь!|Call me as soon as you've arrived!
+Seit wann arbeitest du in Berlin?|Qachondan beri Berlinda ishlaysan?|С каких пор ты работаешь в Берлине?|Since when have you been working in Berlin?
+Nachdem wir gegessen hatten, gingen wir spazieren.|Ovqatlanib bo'lganimizdan keyin sayrga chiqdik.|После того как мы поели, мы пошли гулять.|After we had eaten, we went for a walk.
+Vor der Reise muss ich noch Geld wechseln.|Safardan oldin hali pul almashtirishim kerak.|Перед поездкой мне ещё нужно обменять деньги.|Before the trip I still have to change money.
+Seit zwei Wochen lerne ich jeden Tag.|Ikki haftadan beri har kuni o'qiyapman.|Уже две недели я учусь каждый день.|I've been studying every day for two weeks.
+Bevor du gehst, mach bitte das Fenster zu!|Ketishingdan oldin, iltimos, derazani yop!|Перед уходом закрой, пожалуйста, окно!|Before you go, please close the window!
+Während der Arbeit darf ich nicht telefonieren.|Ish vaqtida telefonda gaplashishim mumkin emas.|Во время работы мне нельзя говорить по телефону.|I'm not allowed to make phone calls during work.
+Ich warte seit einer Stunde auf dich.|Seni bir soatdan beri kutyapman.|Я жду тебя уже час.|I've been waiting for you for an hour.
+Bis du zurückkommst, ist das Essen fertig.|Sen qaytib kelguningcha ovqat tayyor bo'ladi.|К твоему возвращению еда будет готова.|By the time you come back, the food will be ready.
+Innerhalb von drei Tagen bekommen Sie eine Antwort.|Uch kun ichida javob olasiz.|В течение трёх дней вы получите ответ.|You'll get an answer within three days.
+Zuerst räume ich auf, danach gehe ich raus.|Avval uyni yig'ishtiraman, keyin tashqariga chiqaman.|Сначала я уберусь, потом пойду гулять.|First I'll tidy up, then I'll go out.
+Seitdem er Sport macht, geht es ihm besser.|Sport bilan shug'ullana boshlaganidan beri uning ahvoli yaxshiroq.|С тех пор как он занимается спортом, ему лучше.|Since he started doing sport, he's been feeling better.
+Beim Kochen höre ich immer Radio.|Ovqat pishirayotganda doim radio eshitaman.|Во время готовки я всегда слушаю радио.|I always listen to the radio while cooking.
+Während des Films habe ich geschlafen.|Film paytida uxlab qolibman.|Во время фильма я спал.|I slept during the film.
+Es dauert noch, bis der Bus kommt.|Avtobus kelguncha hali vaqt bor.|До прихода автобуса ещё есть время.|It'll be a while until the bus comes.
+Von jetzt an stehe ich früher auf.|Bundan buyon ertaroq turaman.|С этого момента я встаю раньше.|From now on I'm getting up earlier.
+Wir treffen uns kurz vor acht am Eingang.|Soat sakkizga ozroq qolganda kiraverishda uchrashamiz.|Мы встречаемся незадолго до восьми у входа.|We're meeting at the entrance just before eight.
+Solange du krank bist, bleibst du im Bett.|Kasal ekansan, o'rningdan turmaysan.|Пока ты болеешь, ты остаёшься в постели.|As long as you're ill, you're staying in bed.
+Gleich nach dem Aufstehen trinke ich Wasser.|O'rnimdan turishim bilan suv ichaman.|Сразу после подъёма я пью воду.|I drink water right after getting up.
+Das Geschäft hat ab nächster Woche geschlossen.|Do'kon keyingi haftadan yopiq bo'ladi.|Со следующей недели магазин закрыт.|The shop is closed from next week.
+@46 Geld und Ämter
+Ich möchte ein Konto eröffnen.|Men hisob raqami ochmoqchiman.|Я хочу открыть счёт.|I'd like to open an account.
+Kann ich in Raten zahlen?|Bo'lib-bo'lib to'lasam bo'ladimi?|Можно платить в рассрочку?|Can I pay in instalments?
+Der Automat hat meine Karte behalten.|Bankomat kartamni ushlab qoldi.|Банкомат не вернул мою карту.|The machine has kept my card.
+Wie viel Geld hast du noch dabei?|Yoningda yana qancha pul bor?|Сколько денег у тебя ещё с собой?|How much money do you still have with you?
+Ich habe mir hundert Euro geliehen.|Men yuz yevro qarz oldim.|Я занял сто евро.|I borrowed a hundred euros.
+Kannst du mir bis morgen zehn Euro leihen?|Ertagacha menga o'n yevro qarz bera olasanmi?|Можешь одолжить мне десять евро до завтра?|Can you lend me ten euros until tomorrow?
+Überweisen Sie den Betrag auf dieses Konto.|Summani shu hisobga o'tkazing.|Переведите сумму на этот счёт.|Transfer the amount to this account.
+Für die Anmeldung brauche ich Ihren Ausweis.|Ro'yxatdan o'tkazish uchun menga guvohnomangiz kerak.|Для регистрации мне нужно ваше удостоверение.|I need your ID for the registration.
+Ziehen Sie bitte eine Nummer!|Iltimos, navbat raqamini oling!|Возьмите, пожалуйста, талон с номером!|Please take a number!
+Das Amt hat nur vormittags geöffnet.|Idora faqat tushgacha ochiq.|Учреждение открыто только до обеда.|The office is only open in the morning.
+Wo bekomme ich dieses Formular?|Bu blankani qayerdan olsam bo'ladi?|Где я могу получить этот бланк?|Where can I get this form?
+Sie müssen hier noch das Datum eintragen.|Bu yerga yana sanani yozishingiz kerak.|Вам нужно ещё вписать сюда дату.|You still have to enter the date here.
+Die Hose war im Angebot.|Shim chegirmada edi.|Брюки были со скидкой.|The trousers were on offer.
+Kann ich das Hemd umtauschen?|Bu ko'ylakni almashtirsam bo'ladimi?|Можно мне обменять эту рубашку?|Can I exchange the shirt?
+Haben Sie den Kassenbon noch?|Chek hali sizdami?|У вас ещё есть чек?|Do you still have the receipt?
+Leider ist der Reißverschluss kaputt.|Afsuski, zamoki buzilgan.|К сожалению, молния сломана.|Unfortunately the zip is broken.
+Sie bekommen Ihr Geld zurück.|Pulingiz sizga qaytariladi.|Вам вернут ваши деньги.|You'll get your money back.
+Sparst du für ein neues Auto?|Yangi mashina uchun pul yig'yapsanmi?|Ты копишь на новую машину?|Are you saving up for a new car?
+Alles ist viel teurer geworden.|Hamma narsa ancha qimmatlashdi.|Всё стало намного дороже.|Everything has become much more expensive.
+Ich gebe zu viel Geld für Kleidung aus.|Men kiyimga juda ko'p pul sarflayman.|Я трачу слишком много денег на одежду.|I spend too much money on clothes.
+Hat das Gerät noch Garantie?|Bu qurilmaning kafolati hali bormi?|На этот прибор ещё есть гарантия?|Is the device still under warranty?
+Er hat im Lotto gewonnen.|U lotereyada yutdi.|Он выиграл в лотерею.|He won the lottery.
+Die Steuern sind in diesem Land hoch.|Bu mamlakatda soliqlar yuqori.|В этой стране высокие налоги.|Taxes are high in this country.
+Ich hätte das gern eine Nummer größer.|Buning bir o'lcham kattasini bersangiz.|Мне бы это на размер больше.|I'd like this one size bigger.
+Wir haben unser Ziel fast erreicht.|Biz maqsadimizga deyarli yetdik.|Мы почти достигли нашей цели.|We've almost reached our goal.
+@47 Umwelt und Verkehr
+Wir sollten mehr für die Umwelt tun.|Atrof-muhit uchun ko'proq ish qilishimiz kerak.|Нам следует больше делать для окружающей среды.|We should do more for the environment.
+Wirf die Flasche nicht in den Müll!|Shisha idishni axlatga tashlama!|Не выбрасывай бутылку в мусор!|Don't throw the bottle in the rubbish!
+In Deutschland trennt man den Müll.|Germaniyada axlat saralanadi.|В Германии мусор сортируют.|In Germany people sort their rubbish.
+Das Auto meines Bruders ist neu.|Akamning mashinasi yangi.|Машина моего брата новая.|My brother's car is new.
+Am Ende der Straße ist eine Tankstelle.|Ko'chaning oxirida yoqilg'i quyish shoxobchasi bor.|В конце улицы есть заправка.|There's a petrol station at the end of the street.
+Trotz des Regens gehen wir wandern.|Yomg'irga qaramay, piyoda sayohatga chiqamiz.|Несмотря на дождь, мы идём в поход.|In spite of the rain we're going hiking.
+Wegen des Staus habe ich den Flug verpasst.|Tirbandlik tufayli reysga kechikib qoldim.|Из-за пробки я опоздал на рейс.|I missed the flight because of the traffic jam.
+Fahrradfahren ist besser als Autofahren.|Velosiped haydash mashina haydashdan yaxshiroq.|Ездить на велосипеде лучше, чем на машине.|Cycling is better than driving.
+Man darf hier höchstens fünfzig fahren.|Bu yerda ko'pi bilan ellik kilometr tezlikda yurish mumkin.|Здесь можно ехать не быстрее пятидесяти.|You're allowed to drive at fifty at most here.
+Der Unfall ist an der Kreuzung passiert.|Avariya chorrahada yuz berdi.|Авария произошла на перекрёстке.|The accident happened at the crossroads.
+Zum Glück wurde niemand verletzt.|Xayriyatki, hech kim jarohatlanmadi.|К счастью, никто не пострадал.|Luckily nobody was injured.
+Ich fahre meistens mit dem Bus oder der Bahn.|Men ko'pincha avtobus yoki poyezdda yuraman.|Чаще всего я езжу на автобусе или на поезде.|I mostly go by bus or train.
+Das Leben auf dem Land ist ruhiger.|Qishloqda hayot tinchroq.|Жизнь в деревне спокойнее.|Life in the country is quieter.
+Die Luft in der Großstadt ist schlecht.|Katta shaharda havo yomon.|Воздух в большом городе плохой.|The air in the big city is bad.
+Viele Leute verschwenden zu viel Wasser.|Ko'p odamlar suvni haddan tashqari isrof qiladi.|Многие люди тратят зря слишком много воды.|Many people waste too much water.
+Mach das Licht aus, wenn du gehst!|Ketayotganingda chiroqni o'chir!|Выключай свет, когда уходишь!|Turn off the light when you leave!
+Im Dorf meiner Eltern gibt es keinen Bahnhof.|Ota-onamning qishlog'ida vokzal yo'q.|В деревне моих родителей нет вокзала.|There's no station in my parents' village.
+Wegen des Streiks fährt heute kein Zug.|Ish tashlash tufayli bugun poyezd yurmaydi.|Из-за забастовки сегодня поезда не ходят.|Because of the strike no trains are running today.
+Statt Fleisch kaufen wir mehr Gemüse.|Go'sht o'rniga ko'proq sabzavot sotib olamiz.|Вместо мяса мы покупаем больше овощей.|Instead of meat we buy more vegetables.
+Die Ampel ist rot, du musst warten.|Svetofor qizil, kutishing kerak.|На светофоре красный, тебе нужно подождать.|The light is red, you have to wait.
+Das Dach des Hauses ist kaputt.|Uyning tomi buzilgan.|Крыша дома сломана.|The roof of the house is broken.
+Immer mehr Menschen arbeiten zu Hause.|Uyda ishlaydigan odamlar tobora ko'paymoqda.|Всё больше людей работают дома.|More and more people work at home.
+Pflanzen brauchen Licht, Wasser und Zeit.|O'simliklarga yorug'lik, suv va vaqt kerak.|Растениям нужны свет, вода и время.|Plants need light, water and time.
+Der Preis des Tickets ist gestiegen.|Chiptaning narxi oshdi.|Цена билета выросла.|The price of the ticket has gone up.
+Nimm eine Stofftasche statt einer Plastiktüte!|Plastik paket o'rniga mato sumka ol!|Возьми тканевую сумку вместо пакета!|Take a cloth bag instead of a plastic bag!
+@48 Pläne und Meinungen
+Ich spare Geld, um ein Auto zu kaufen.|Mashina sotib olish uchun pul yig'yapman.|Я коплю деньги, чтобы купить машину.|I'm saving money to buy a car.
+Ich lerne viel, damit ich die Prüfung bestehe.|Imtihondan o'tishim uchun ko'p o'qiyapman.|Я много учусь, чтобы сдать экзамен.|I study a lot so that I pass the exam.
+Nächstes Jahr werde ich nach Köln ziehen.|Kelasi yili Kyolnga ko'chib o'taman.|В следующем году я перееду в Кёльн.|Next year I'll move to Cologne.
+Das wird schon klappen!|Hammasi joyida bo'ladi!|Всё получится!|It'll work out!
+Was hast du am Wochenende vor?|Dam olish kunlari nima rejang bor?|Какие у тебя планы на выходные?|What are your plans for the weekend?
+Meiner Meinung nach ist das falsch.|Mening fikrimcha, bu noto'g'ri.|По моему мнению, это неправильно.|In my opinion that's wrong.
+Ich bin ganz deiner Meinung.|Fikringga to'liq qo'shilaman.|Я полностью с тобой согласен.|I completely agree with you.
+Das kommt darauf an.|Bu vaziyatga bog'liq.|Это зависит от обстоятельств.|It depends.
+Er wird bestimmt bald gesund.|U tez orada albatta tuzalib ketadi.|Он наверняка скоро поправится.|He'll surely get well soon.
+Wir gehen in den Park, um zu joggen.|Yugurish uchun bog'ga boramiz.|Мы идём в парк, чтобы побегать.|We're going to the park to jog.
+Ich schreibe alles auf, damit ich nichts vergesse.|Hech narsani unutmasligim uchun hammasini yozib qo'yaman.|Я всё записываю, чтобы ничего не забыть.|I write everything down so that I don't forget anything.
+In zehn Jahren möchte ich eine eigene Firma haben.|O'n yildan keyin o'z firmam bo'lishini xohlayman.|Через десять лет я хочу иметь собственную фирму.|In ten years I'd like to have my own company.
+Einerseits ist es teuer, andererseits sehr gut.|Bir tomondan qimmat, boshqa tomondan juda yaxshi.|С одной стороны, это дорого, с другой – очень хорошо.|On the one hand it's expensive, on the other it's very good.
+Vielleicht werden wir uns nie wiedersehen.|Balki biz boshqa hech qachon ko'rishmasmiz.|Может быть, мы больше никогда не увидимся.|Maybe we'll never see each other again.
+Ich habe mich noch nicht entschieden.|Hali qaror qilmadim.|Я ещё не решил.|I haven't decided yet.
+Je mehr ich lerne, desto besser spreche ich.|Qancha ko'p o'rgansam, shuncha yaxshi gapiraman.|Чем больше я учусь, тем лучше говорю.|The more I learn, the better I speak.
+Hoffentlich bekomme ich das Visum.|Umid qilamanki, viza olaman.|Надеюсь, я получу визу.|I hope I get the visa.
+Sie lernt Deutsch, um in Österreich zu arbeiten.|U Avstriyada ishlash uchun nemis tilini o'rganyapti.|Она учит немецкий, чтобы работать в Австрии.|She's learning German in order to work in Austria.
+Wir werden das Problem gemeinsam lösen.|Bu muammoni birgalikda hal qilamiz.|Мы решим эту проблему вместе.|We'll solve the problem together.
+Entweder fahren wir heute oder morgen.|Yo bugun jo'naymiz, yo ertaga.|Мы поедем либо сегодня, либо завтра.|We're going either today or tomorrow.
+Eines Tages werde ich die Welt sehen.|Bir kun kelib dunyoni ko'raman.|Однажды я увижу мир.|One day I'll see the world.
+Ich habe mir ein neues Ziel gesetzt.|O'z oldimga yangi maqsad qo'ydim.|Я поставил себе новую цель.|I've set myself a new goal.
+Das lohnt sich wirklich.|Bu rostdan ham arziydi.|Это действительно того стоит.|It's really worth it.
+Ohne Fleiß kein Preis.|Mehnatsiz rohat yo'q (maqol).|Без труда нет награды (пословица).|No pain, no gain. (proverb)
+Du hast es geschafft, herzlichen Glückwunsch!|Uddalading, tabriklayman!|У тебя получилось, поздравляю!|You did it, congratulations!

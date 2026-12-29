@@ -12,10 +12,11 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 ## Fayllar
 | Fayl | Vazifasi |
 |---|---|
-| `index.html` | Faqat ulanishlar: meta/OG, iPhone splash, shrift preload, mavzuni darhol qo'yadigan skript, `style.css`. Skriptlar tartibi muhim: `ui, bg, config, vocab, grammar, grammar-m, saetze, exam, learn, hoeren, lesen, supabase-js (aniq versiya), kurs, app` |
+| `index.html` | Faqat ulanishlar: meta/OG, iPhone splash, shrift preload, mavzuni darhol qo'yadigan skript, `style.css`. Skriptlar tartibi muhim: `ui, bg, config, vocab, grammar, grammar-m, saetze, saetze2, exam, learn, hoeren, lesen, supabase-js (aniq versiya), kurs, mashq, app` |
 | `style.css` | **Butun CSS (Dizayn 3.0).** Boshida tokenlar (`:root`, `[data-theme=dark]`), keyin `/* ---- */` izohli bo'limlar. Ranglarni faqat tokenlar orqali bering |
 | `app.js` | Asosiy ilova: hash-router `route()`, tepa menyu va pastki tablar, bosh sahifa, testlar, natijalar, reyting, profil, do'stlar, xabarlar, Arena, imtihon, admin, Telegram |
 | `kurs.js` | Kunlik dars, boshlash savollari, yo'l xaritasi, dars sahifasi, qidiruv, ilova sahifasi, sahifa animatsiyalari. `app.js` dan **oldin** ulanadi: yuklanishda faqat `window.*` ga tegadi. Matnlari `window.T2` da |
+| `mashq.js` | Gaplar (yozish mashqi), Der·Die·Das, har bo'limning o'z «Xatolar ustida ishlash»i, imtihon xatolari (pastda «Yozish mashqlari va xatolar»). `kurs.js` dan keyin, `app.js` dan **oldin** ulanadi. Matnlari ham `window.T2` da |
 | `ui.js` | Avtomatik yasaladi (`tools/ui/build_ui.py`): `window.ICONS` — Lucide ikonkalari, `window.PHC` — rasmli kartochka ranglari |
 | `bg.js` | Kun/tun mavzusi va mavsumiy zarrachalar (qishda qor) canvasi `#fxFront`; `window.BG`. Sinash: `?season=spring\|summer\|autumn\|winter` |
 | `assets/` | `ph/` — fotosuratlar (`CREDITS.md`), `f/` — shriftlar, `splash/` — iPhone ochilish ekranlari, `shots/` va `app-shot.webp` — ilova skrinshotlari, `og.jpg`, `qr.svg`, `icon-*.png`, `logo*`. `hero.jpg/webp` — eski brend rasmi (hozir sahifada yo'q, o'chirmang) |
@@ -29,6 +30,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 | `account.sql` | Prefiks limitini olib tashlaydi, login o'zgartirish (`change_username`, `admin_rename`). `profiles.sql` dan keyin ishga tushiriladi |
 | `panel.sql` | Reyting turlari (`leaderboard(p_kind)`), `admin_set_role`, `admin_delete_user`. `account.sql` dan keyin |
 | `messages.sql` | Xabarlar jadvali va funksiyalari, `report_telegram` sozlamasi. `panel.sql` dan keyin |
+| `saetze.js`, `saetze2.js` | Gaplar: A1 (600 ta) va A2 (600 ta). `saetze2.js` **avtomatik yasaladi** (`python3 tools/saetze/build_a2.py`, matn `tools/saetze/a21.txt`, `a22.txt`). `saetze.js` formatini o'zgartirmang: kun so'zi misoli (sayt va bot) ham shundan olinadi |
 | `lesen.js` | `window.LESEN_BOOKS`, `window.LESEN` — o'qish matnlari va ularning lug'ati (uz/ru/en), kitoblar bo'yicha |
 | `activity.sql` | Saytdagi vaqt (`heartbeat`), kunlik/haftalik/oylik seriya (`activity_of`). `messages.sql` dan keyin |
 | `live.sql` | Jonli o'yin: xonalar, takliflar, ball, chat. `activity.sql` dan keyin |
@@ -42,7 +44,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 
 ## Qoidalar
 1. **`vocab.js`: yangi so'zlarni faqat OXIRIGA qo'shing, mavjud `id`larni hech qachon o'zgartirmang yoki qayta ishlatmang.** Natijalar so'zlarga `id` orqali bog'langan.
-2. **3 til (uz/ru/en):** UI matnlari `app.js` dagi `T` va `kurs.js` dagi `window.T2` obyektida, format `"uzbekcha|русский|english"`. Yangi matn qo'shsangiz, uchala tilda yozing. Dars mavzulari `TT` da.
+2. **3 til (uz/ru/en):** UI matnlari `app.js` dagi `T` va `kurs.js`, `mashq.js` dagi `window.T2` obyektida, format `"uzbekcha|русский|english"`. Yangi matn qo'shsangiz, uchala tilda yozing. Dars mavzulari `TT` da.
 3. **Hech qachon** `service_role`/`secret` kalitini saytga yoki repoga qo'ymang. Admin huquqlari bazadagi RLS va `is_admin()` funksiyasi bilan tekshiriladi.
 4. Baza sxemasini o'zgartirish kerak bo'lsa: SQL'ni alohida `.sql` faylga yozing va (Supabase ulangan bo'lsa) o'zingiz migratsiya qilib qo'llang; ulanish bo'lmasa Bekzodga SQL Editor'da ishga tushirishni ayting.
 5. Tashqi skriptlar faqat aniq versiya bilan (`@2.119.2` kabi), kamida 2 hafta oldin chiqqan versiya.
@@ -64,7 +66,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - **Parol tiklash**: email yo'q, shuning uchun "Parolni unutdingizmi?" admin Telegram'iga yo'naltiradi (`site_settings.support_telegram`). Admin `admin_set_password` bilan yangi parol qo'yadi (≥6 belgi); eski parolni hech kim ko'ra olmaydi.
 
 ## Holat va keyingi ishlar
-- Tayyor: Menschen A1.1 (357 so'z) va A1.2 (452), Momente A1 (1365), grammatika (Menschen 24 dars, Momente 24 dars), 600 gap, 120 audio, 25 imtihon varianti, 12 video dars, kunlik dars va yo'l xaritasi, Arena, bot, admin panel.
+- Tayyor: Menschen A1.1 (357 so'z) va A1.2 (452), Momente A1 (1365), grammatika (Menschen 24 dars, Momente 24 dars), 1200 gap (A1.1–A2.2), 120 audio, 25 imtihon varianti, 12 video dars, kunlik dars va yo'l xaritasi, Arena, bot, admin panel.
 - Tarjimalar Claude tomonidan yozilgan, to'liq tekshirilmagan.
 - Keyingi: Google Play (Android ilovasi tayyor, hisob kerak); A1.2 (13–24) uchun video darslar; premium nimani ochishini hal qilish; admin panelini 3 tilga o'tkazish.
 
@@ -74,7 +76,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Yangi darslik qo'shish: `BOOKS` dagi yozuvdan `soon` ni olib tashlang, so'zlarni `VOCAB` oxiriga yangi `id` bilan va `"b": "a1.2"` bilan qo'shing. `b` yo'q so'zlar birinchi darslikka tegishli.
 - Dars mavzulari (`TT`) faqat birinchi darslik uchun. Boshqa darsliklar uchun `BOOKS` yozuviga `topics: { uz: {13: '...'}, ru: {...}, en: {...} }` qo'shing (A1.2 da bor).
 - A1.2 (`"b": "a1.2"`, id 358–809): darslar raqami kitobdagidek 13–24. Bir xil ma'noli ikki so'z (masalan `Rezept` — taom va shifokor retsepti) `de` qatorida qavsdagi izoh bilan ajratilgan.
-- Yo'llar: `#/vocab` darsliklar ro'yxati, `#/vocab/<id>` test sozlamalari, `#/vocab/<id>/m` faqat xatolar, `#/words/<id>` so'zlar ro'yxati.
+- Yo'llar: `#/vocab` darsliklar ro'yxati, `#/vocab/<id>` test sozlamalari, `#/words/<id>` so'zlar ro'yxati.
 
 ## Akkaunt qoidalari (account.sql)
 - Prefiksni cheklovsiz o'zgartirish mumkin (kunlik limit olib tashlangan).
@@ -207,9 +209,9 @@ Bekzodning qoidasi: **"less guess, more think"** — javob taxmin bilan emas, bi
 ## Yangi bo'limlar (2026-12-14)
 | Bo'lim | Fayl / yo'l | Qisqacha |
 |---|---|---|
-| **Der·Die·Das** | `#/artikel`, `#/artikel/play` (app.js: `artikelHome`, `artPlay`) | Blits 60 s / 3 jon / oddiy 20. Natija `mode: 'artikel'`, javob id `a<so'z id>`. Artikl ranglari hamma joyda: `artHtml()` (`.a-der/.a-die/.a-das`) |
+| **Der·Die·Das** | `#/artikel`, `#/artikel/play` (`mashq.js`) | 2026-12-29 da qayta yozildi, pastda «Yozish mashqlari va xatolar». Artikl ranglari hamma joyda: `artHtml()` (`.a-der/.a-die/.a-das`) |
 | **Tarjimon** | `TR` | Tablar "Tarjimon \| Der·Die·Das". Nemischa bitta so'zda artikl, ko'plik, sinonimlar (`wordInfo`: avval `vocab.js`, keyin de.wiktionary.org) |
-| **Gaplar (Sätze)** | `saetze.js`, `#/saetze` | 600 gap (24 dars × 25). Turlar: tde/fde/ord/gap/wr. Qator: `de [bo'shliq] {izoh} ¦ 3 xato variant ¦ uz ¦ ru ¦ en`. id `s<u>-<n>` — faqat oxiriga qo'shing. Tekshiruv: `tools/saetze/build_s.py` |
+| **Gaplar (Sätze)** | `saetze.js`, `#/saetze` | 2026-12-29 da qayta yozildi, pastda «Yozish mashqlari va xatolar». `saetze.js`: 600 gap (24 dars × 25), qator: `de [bo'shliq] {izoh} ¦ 3 xato variant ¦ uz ¦ ru ¦ en`, id `s<u>-<n>` — faqat oxiriga qo'shing. Tekshiruv: `tools/saetze/build_s.py` |
 | **Hören** | `hoeren.js`, `audio/h/*.mp3`, `#/hoeren` | 120 audio (A1.1/A1.2 × ⭐/⭐⭐/⭐⭐⭐ × 20), mc + so'z to'ldirish. Ovoz: Piper (thorsten M, kerstin F). Har audio Whisper bilan tekshirilgan. Yaratish: `tools/hoeren/build_h.py` (matn `a11_*.txt`, `a12_*.txt`) |
 | **So'z audiosi** | `audio/w/<id>.mp3` (`tools/build_w.py`) | Har so'z 5 tagacha variantda (thorsten/kerstin) yasaladi va Whisper eng to'g'ri tanigani olinadi. 🔊 tugmalarida `data-wid` bo'lsa mp3, bo'lmasa qurilma ovozi (`sayWord`, `speak`). Yangi so'z qo'shsangiz `build_w.py` ni qayta ishga tushiring |
 | **Kunlik vazifalar** | `daily.sql` | **2026-12-24 da saytdan olib tashlangan** (Bekzodning qarori). SQL funksiyalari bazada qolgan, eski `mode: 'bonus'` qatorlar statistikaga kirmaydi |
@@ -235,6 +237,25 @@ Bekzodning qoidasi: **"less guess, more think"** — javob taxmin bilan emas, bi
 | Savol id | `g<u>-m<i>m`, `g<u>-f<i>m` (`startGrammarTest`) | Oxiridagi `m` — Momente: ball bazada id bo'yicha sanaladi, Menschen bilan aralashmasin. Savollar tartibini o'zgartirmang, faqat matnini tuzating |
 | Natija | `attempts.direction` `m1.1` / `m1.2`, `units` `Momente A1.1 · L5` | |
 | Misol ovozi | `audio/l/mg<u>-<k>-<j>.mp3`, `python3 tools/learn/build_audio.py 'mg*'` | Piper + Whisper. Misol o'zgarsa shu faylni qayta yasang. 🔊 grammatika va dars sahifasida: `gExs()` (Menschen: `g<u>-<k>-<j>`) |
+
+## Yozish mashqlari va xatolar (mashq.js, 2026-12-29)
+Bekzodning qarori: Gaplar'da kitob, dars va eski topshiriq turlari yo'q, faqat **2 qism**; Der·Die·Das'da kitoblar yo'q, faqat **daraja**; umumiy «Xatolarim» sahifasi yo'q (`#/mistakes` → `#/vocab`), **har bo'limning o'z xatolari** bor. Namuna: Instagram `newslang_de` videolari.
+| Nima | Qayerda | Qisqacha |
+|---|---|---|
+| **Gaplar** | `tyHome`, `tyStart(xs, {r, lang, lv, part, les, url, mist})`, `#/saetze`, `#/saetze/play` | «So'zlar» — butun lug'at takrorsiz (`tyVocab`, 1560 ta), «Gaplar» — A1.1, A1.2 (`saetze.js`), A2.1, A2.2 (`saetze2.js`), har birida 300 ta. Tarjima tili uz/ru/en alohida tanlanadi (`mz_ty`) |
+| 3 bosqich | `tyStep`, `tyInput`, `tyDone` | 1) xira matn ustidan yozish, 2) eshitib yozish, 3) tarjima. 3-bosqich keyingi gapdan **keyin** chiqadi (yodda qolgani tekshirilsin). Natijaga faqat 3-bosqichning birinchi urinishi yoziladi, xato bo'lgani oxirida yana bir marta chiqadi |
+| Nima xato emas | `tyMatch`, `tyFails`, `KBN` | Kichik harf, tinish belgisi, `ae/oe/ue/ss`, qo'shni tugma bosilib ketgani, birinchi so'zda boshqa to'g'ri so'z tartibi. Yordam (lampochka) olinsa — xato hisoblanadi. m/n qo'shni bo'lsa ham dem/den xatosi hisoblanadi |
+| Tarjimasi bir xil so'zlar | `tyAmb` | Birinchi harf ko'rsatib qo'yiladi (Frühling / Frühjahr — farqi ko'ringuncha) |
+| Navbat | `tyQueue`, `artQueue` | Avval ishlanmaganlar; ishlangan so'z yoki gap ro'yxat tugaguncha qayta chiqmaydi |
+| **Der·Die·Das** | `artAll`, `artStart`, `artPlay`, `artType` | 830 ot (A1.1 434, A1.2 396: ot birinchi uchragan daraja). Usullar: `type` (artiklni yozish, `AD_SEC` = 6 soniya, birinchi so'zda +2), `blitz`, `lives`, `calm`. Vaqt faqat maydon fokusda bo'lganda ketadi, 5 ta so'zga ketma-ket javob bo'lmasa to'xtab turadi. So'z soni 10/20/30/50 (`mz_art`) |
+| **Xatolar ustida ishlash** | `MIST`, `mistBox(bo'lim, kitob)`, tugma `data-mx` | Vocab, Grammatik, Lesen, Hören, Gaplar, Der·Die·Das, Imtihon. Qoida bitta: savolga **oxirgi** javob xato bo'lsa ro'yxatda, to'g'ri javob ro'yxatdan chiqaradi. `ATT`/`EXATT` dan hisoblanadi, bazada alohida jadval yo'q. Bo'limda birorta ham natija bo'lmasa kartochka chiqmaydi. Yangi bo'lim qo'shsangiz `MIST` ga ham yozing |
+| Imtihon xatolari | `exMist`, `#/exam/x` | Bittalab, javob darhol tekshiriladi. `mode 'exam'`, `direction 'x'` — variant natijasiga aralashmaydi |
+| Natija | `attempts` | Gaplar: `mode 'saetze'`, javob `{id, d:'s', k:'wr', q, a, g, ok, h?}`, id `s<dars>-<n>` (A2.1 = 25–36, A2.2 = 37–48) yoki `w<so'z id>`. Der·Die·Das: `mode 'artikel'`, `direction` — usul, id `a<so'z id>`. Sahifadan chiqib ketilsa ishlangan qismi o'zi saqlanadi (`mqLeave`) |
+| Ovoz | `audio/s/<id>.mp3`, `tools/saetze/build_audio.py` | 1200 fayl, Piper (erkak/ayol almashib) + Whisper tekshiruvi. Bittasini qayta yasash: `python3 tools/saetze/build_audio.py s25-3 's30-*'` |
+| A2 gap qo'shish | `tools/saetze/a21.txt`, `a22.txt` | `@<dars> mavzu`, keyin `de\|uz\|ru\|en`. **Faqat dars oxiriga qo'shing** (id tartib bo'yicha), keyin `build_a2.py` va `build_audio.py`. Gaplar va tarjimalarni Claude yozgan, o'qituvchi tekshirmagan |
+- **Telefon klaviaturasi**: iPhone klaviaturani faqat bosish paytidagi fokusda ochadi. Shuning uchun bitta shaffof maydon (`#tyI`, `#adI`) butun mashq davomida turadi, sahifa almashayotganda `kbHold()` → `kbFree()` ishlatiladi. Klaviatura ochiq turganda bosiladigan har tugmaga `data-kb` qo'ying, aks holda klaviatura yopilib, tugma bosilmay qoladi. Mashq tugaganda `kbOff()` (pastki menyu qaytsin).
+- Ovoz ham shunday: bitta `Audio` elementi (`TYA`) bosish paytida bir marta ochiladi, keyin iPhone ham o'zi eshittiradi.
+- `mode 'saetze'` dagi eski javob turlari (`tde/fde/ord/gap`) eski natijalarda bor, `SNT(id)` ularni ham topadi.
 
 ## Internet sekin yoki uzilganda (2026-12-26)
 GitHub Pages yangilanish paytida bir lahza 503 berishi, telefon interneti uzilishi mumkin. Himoya 4 joyda, biri o'zgarsa qolganini ham ko'ring:
@@ -264,7 +285,7 @@ GitHub Pages yangilanish paytida bir lahza 503 berishi, telefon interneti uzilis
 | **Artikl tekshiruvi** | app.js `artFb` | Yozma javob …→DE: so'z to'g'ri, artikl xato/yo'q bo'lsa — alohida izoh. Javob baribir xato hisoblanadi |
 | **Aqlli takrorlash** | app.js `srsState/srsDue/reviewPage/startReview`, `#/review` (pastki menyuda «Takrorlash») | Leitner: 6 quti, muddat 1/2/4/8/16/32 kun. Wortschatz testlaridan (`ATT`) hisoblanadi, bazada alohida jadval yo'q. To'g'ri — keyingi quti (muddatning yarmidan oldin qayta to'g'ri topilsa oshmaydi), xato — 1-quti. Natija `attempts`: `units: '🔁 Takrorlash · N'`, `mode: choice|type`, `direction: '<til>:<yo'nalish>'` |
 | **Kartochkalar** | app.js `startCards/cardsPage`, `#/cards` | So'zlar ro'yxatidan (🃏) yoki Takrorlashdan. O'ngga surish — bilaman, chapga — bilmayman, bosish — aylantirish, klaviatura ← → Probel. Oxirida bilmaganlarni qayta yoki test. Natija saqlanmaydi |
-| **Momente Gaplar** | `grammar.js` oxiri `MOMENTE_MAP` | Gaplar'da Momente darsi tanlansa, mos Menschen darsidagi gaplar chiqadi (`szPick(lv, units)`). Moslik mavzu bo'yicha, rasmiy emas. Momente grammatikasi alohida (`grammar-m.js`). Dars surati ham shu jadval bo'yicha tanlanadi (`lnPh(b, u)`) |
+| **Momente gaplari** | `grammar.js` oxiri `MOMENTE_MAP` | Kunlik dars, dars sahifasi va Arena'da Momente darsiga mos Menschen darsidagi gaplar olinadi (`szPick(lv, units)`). Moslik mavzu bo'yicha, rasmiy emas. Momente grammatikasi alohida (`grammar-m.js`). Dars surati ham shu jadval bo'yicha tanlanadi (`lnPh(b, u)`) |
 | **PWA** | `manifest.json`, `sw.js`, `assets/icon-*.png`, app.js `canInstall/doInstall/instCard` | SW: HTML — tarmoq, keyin kesh; `?v=` skriptlar va `@versiya` CDN — kesh; `audio/` — kesh (≤1500 fayl, Range so'rovlariga 206). Telegram ichida SW ro'yxatdan o'tmaydi va o'rnatish taklifi chiqmaydi. **SW o'zgarsa `VER` ni oshiring.** Playwright testlarida `service_workers='block'` qo'ying, aks holda mock ishlamaydi |
 | **Haftalik hisobot** | `weekly.sql` (`tg_weekly_targets`, `tg_users.last_weekly`), bot `weekly()` | Yakshanba 19:00 Toshkent (pg_cron `tg-weekly`, `0 14 * * 0`). Faqat ulangan va oxirgi 4 haftada mashq qilganlarga: testlar, aniqlik, ball (o'tgan hafta bilan), faol kunlar, seriya, haftalik o'rin. Tugmalar: Takrorlash, Mashq |
 
@@ -312,7 +333,7 @@ So'rovnomada eng ko'p shikoyat «nimadan boshlashni bilmadim» edi. Yechim: 3 sa
 | Nima | Qayerda | Qisqacha |
 |---|---|---|
 | Boshlash savollari | `#/start`: `startPage/obDraw/obTest` | Maqsad (uni/telc/move/self) → daraja (0 dan / A1.1 / A1.2 / 12 savollik tekshiruv) → kuniga 5, 10 yoki 15+ daqiqa. Saqlanadi: `profiles.plan` (`set_my_plan`) va `mz_plan_<login>`. Birorta test ishlamagan va rejasi yo'q odam bosh sahifadan shu yerga yo'naltiriladi (sessiyada 1 marta, «Keyinroq» bor) |
-| Kunlik dars | `planToday()`, `planGo(k)`, `dayCard()` | Qadamlar: `abc` alifbo, `rev` takrorlash (SRS), `vid` video, `new` yangi so'zlar (kartochka → test), `gram` grammatika testi, `sent` gaplar, `hor` tinglash. Hajmi `PSZ` (5/10/15 daqiqa). **Holat alohida saqlanmaydi**: bugungacha va bugungi `attempts` solishtiriladi, shuning uchun hamma qurilmada bir xil |
+| Kunlik dars | `planToday()`, `planGo(k)`, `dayCard()` | Qadamlar: `abc` alifbo, `rev` takrorlash (SRS), `vid` video, `new` yangi so'zlar (kartochka → test), `gram` grammatika testi, `sent` gaplarni yozish (`tyStart`, 3/4/6 ta gap), `hor` tinglash. Hajmi `PSZ` (5/10/15 daqiqa). **Holat alohida saqlanmaydi**: bugungacha va bugungi `attempts` solishtiriladi, shuning uchun hamma qurilmada bir xil |
 | Keyingi qadam | `planNextHtml()`, `planBar()` | Natija sahifasida katta tugma; grammatika va video sahifasida pastdagi panel (`#plBar`) |
 | Kun yakuni | `#/day`: `dayPage()` | Bugungi natija, ertangi reja, ulashish; hammasi tugasa konfetti |
 | Yo'l xaritasi | `#/learn` (Menschen), `#/learn/m` (Momente): `learnHome()` | 24 bekat: `STN` (Berlin … Neuschwanstein). Hech narsa qulflanmagan. Bekat o'tildi = so'zlarning 85%i to'g'ri topilgan + grammatika testi ≥ 80% (`stOf`) |
