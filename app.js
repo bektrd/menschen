@@ -538,7 +538,7 @@ const avC = n => AVC[[...String(n || '?')].reduce((h, c) => (h * 31 + c.charCode
 const avS = p => { const u = avatarUrl(p), n = p?.username || ME || '?'; return `<span class="av" style="--avc:${avC(n)}">${u ? `<img src="${u}" alt="" onerror="this.remove()">` : ''}${esc(n[0])}</span>` };
 let UNREAD = 0;
 // yuqori menyu (kompyuter) va pastki menyu (telefon) bir xil bo'limlarni ochadi
-const curTab = () => { const [, r = '', p] = location.hash.split('/'); if (r == 'u') return p && decodeURIComponent(p) == ME ? 'me' : 'friends'; if (r == 'cards') return CD?.o.from == 'review' ? 'review' : CD?.o.from == 'learn' ? 'learn' : ''; return { '': 'home', learn: 'learn', day: 'home', start: 'home', review: 'review', friends: 'friends', msg: 'friends', me: 'me', app: 'me', exam: 'exam' }[r] || '' };
+const curTab = () => { const [, r = '', p] = location.hash.split('/'); if (r == 'u') return p && decodeURIComponent(p) == ME ? 'me' : 'friends'; if (r == 'cards') return CD?.o.from == 'review' ? 'review' : CD?.o.from == 'learn' ? 'learn' : ''; return { '': 'home', learn: 'learn', day: 'home', start: 'home', review: 'review', friends: 'friends', msg: 'friends', me: 'me', app: 'me', exam: 'exam', mock: 'exam' }[r] || '' };
 function nav() {
   const cur = curTab(), cnt = n => n ? `<span class="dotb" aria-label="${n}">${n > 99 ? '99+' : n}</span>` : '', dk = window.BG && BG.theme == 'dark';
   const seg = c => `<span class="nv-seg ${c}" role="group" aria-label="${t('meLang')}">${LANGS.map(l => `<button type="button" class="${l == LANG ? 'on' : ''}" data-lang="${l}" aria-pressed="${l == LANG}">${l.toUpperCase()}</button>`).join('')}</span>`;
@@ -624,7 +624,7 @@ if (TG) {
   if (/tgWebApp/.test(location.hash) || GO) history.replaceState(null, '', location.pathname + '#/' + GO);
   // havola orqali Arena xonasiga: t.me/<bot>/<app>?startapp=123456
   const sp = (TG.initDataUnsafe && TG.initDataUnsafe.start_param) || '';
-  try { if (/^\d{6}$/.test(sp) && !sessionStorage.getItem('mz_sp')) { sessionStorage.setItem('mz_sp', sp); sessionStorage.setItem('mz_next', '#/live/' + sp) } } catch { }
+  try { if (/^(\d{6}|mk_[A-Za-z0-9]{8})$/.test(sp) && !sessionStorage.getItem('mz_sp')) { sessionStorage.setItem('mz_sp', sp); sessionStorage.setItem('mz_next', sp[2] == '_' ? '#/mock/k/' + sp.slice(3) : '#/live/' + sp) } } catch { }
   try { TG.BackButton.onClick(() => { const a = $('#crumb a'); a ? a.click() : history.back() }) } catch { }
   try { TG.onEvent('themeChanged', () => { if (!localStorage.getItem('mz_theme_set') && window.BG && TG.colorScheme != BG.theme) { BG.toggleTheme(); nav() } tgColors() }) } catch { }
   if (window.BG && !localStorage.getItem('mz_theme_set') && TG.colorScheme && TG.colorScheme != BG.theme) BG.toggleTheme();
@@ -813,7 +813,7 @@ function home() {
   if (!planGet() && !ATT.length && !EXATT.length && !sessionStorage.getItem('mz_oblater')) return location.replace('#/start');   // yangi foydalanuvchi: avval 3 ta savol
   const sm = summary(mine()), due = srsDue().length, gl = CHAIN(planGet()?.book || 'a').flatMap(b => gLessons(b).map(l => [b, l.u])), gp = gl.filter(([b, u]) => (gBestOf(mine(), b, u) ?? 0) >= 80).length;
   const lb = LB.filter(b => !b.soon).flatMap(b => LLS(b.id).map(l => [b.id, l.u])), lp = lb.filter(([b, u]) => (lBest(mine(), b, u) ?? 0) >= 80).length;
-  const ts = [pt('exam', t('tExam'), 'Prüfung', t('tExamS', { n: EX.v.length }), '#/exam'), pt('vocab', t('vocab'), 'Wortschatz', t('tVocabS', { n: fmtN(WORDS.length) }), '#/vocab', sm.mastered ? { pc: pcOf(sm.mastered, WORDS.length), foot: `${sm.mastered} ${t('tMastered')}` } : {}),
+  const ts = [pt('exam', t('tExam'), 'Prüfung', t('tExamS', { n: EX.v.length }), '#/exam'), pt('telc', t('mkT'), 'Modelltest', t('mkTile'), '#/mock'), pt('vocab', t('vocab'), 'Wortschatz', t('tVocabS', { n: fmtN(WORDS.length) }), '#/vocab', sm.mastered ? { pc: pcOf(sm.mastered, WORDS.length), foot: `${sm.mastered} ${t('tMastered')}` } : {}),
     pt('grammar', t('grammar'), 'Grammatik', t('tGramS', { n: BOOKS.reduce((n, b) => n + gLessons(b.id).length, 0) }), '#/grammar', gp ? { pc: pcOf(gp, gl.length), foot: `${gp} / ${gl.length}` } : {}), pt('lesen', t('lesen'), 'Lesen', t('tLesenS'), '#/lesen', lp ? { pc: pcOf(lp, lb.length), foot: `${lp} / ${lb.length}` } : {}),
     pt('saetze', t('szT'), 'Sätze', t('tSzS'), '#/saetze'), pt('hoeren', t('hrT'), 'Hören', t('tHrS', { n: HRL.length }), '#/hoeren'), pt('artikel', t('tArt'), 'Der · Die · Das', t('tArtS'), '#/artikel'),
     pt('arena', 'Arena', 'Live battle', t('tArenaS'), '#/live', { badge: `<span class="dot-on"></span><span id="lvOnN">${ONLINE_N != null ? t('liveOnlineN', { n: ONLINE_N }) : '…'}</span>` }),
@@ -1843,7 +1843,7 @@ async function admin() {
   const st0 = await withBusy(SB.from('site_settings').select('key,value').in('key', ['support_telegram', 'report_telegram'])), stv = Object.fromEntries((st0.data || []).map(x => [x.key, x.value]));
   const ur = await SB.rpc('unread_count'), un = ur.error ? 0 : +ur.data;
   const team = ADM.profiles.filter(p => lvlOf(p.role)).sort((a, b) => lvlOf(b.role) - lvlOf(a.role) || a.username.localeCompare(b.username));
-  app.innerHTML = `<h1>Admin panel ${roleTag(PROF?.role)}</h1><p class="row" style="gap:8px"><a class="btn" href="#/msg">🛟 Yordam so'rovlari${un ? ` <span class="nbadge">${un}</span>` : ''}</a>${ALV >= 2 ? '<a class="btn alt" href="#/admin/msgs">💬 Barcha xabarlar</a>' : ''}<a class="btn alt" href="#/admin/reports">🚩 Savollardagi xatolar <span class="nbadge" id="repCnt"${REPC ? '' : ' hidden'}>${REPC || ''}</span></a></p><div class="tiles">${tile(ADM.profiles.length, 'foydalanuvchi')}${tile(on, 'hozir onlayn')}${tile(all.tests, 'test')}${tile(dur(totalSec(ADM.attempts)), "umumiy vaqt")}${tile(all.acc + '%', "o'rtacha aniqlik")}${tile(ADM.profiles.filter(p => p.blocked).length, 'bloklangan')}</div>
+  app.innerHTML = `<h1>Admin panel ${roleTag(PROF?.role)}</h1><p class="row" style="gap:8px"><a class="btn" href="#/msg">🛟 Yordam so'rovlari${un ? ` <span class="nbadge">${un}</span>` : ''}</a>${ALV >= 2 ? '<a class="btn alt" href="#/admin/msgs">💬 Barcha xabarlar</a><a class="btn alt" href="#/mock/codes">🎓 Mock kodlari</a>' : ''}<a class="btn alt" href="#/admin/reports">🚩 Savollardagi xatolar <span class="nbadge" id="repCnt"${REPC ? '' : ' hidden'}>${REPC || ''}</span></a></p><div class="tiles">${tile(ADM.profiles.length, 'foydalanuvchi')}${tile(on, 'hozir onlayn')}${tile(all.tests, 'test')}${tile(dur(totalSec(ADM.attempts)), "umumiy vaqt")}${tile(all.acc + '%', "o'rtacha aniqlik")}${tile(ADM.profiles.filter(p => p.blocked).length, 'bloklangan')}</div>
   <div class="card"><h2>👥 Jamoa</h2><div class="team">${team.map(p => `<a href="#/admin/user/${p.id}">${onDot(p.last_active)}${esc(p.username)}${roleTag(p.role)}</a>`).join('')}</div>
   <details style="margin-top:10px"><summary class="mute" style="cursor:pointer">Darajalar va huquqlar</summary>${rightsTable()}</details></div>
   ${ALV >= 2 ? '<div class="card" id="grow"><p class="mute">📈 …</p></div>' : ''}
@@ -1875,7 +1875,7 @@ async function admin() {
 }
 // Darajalar va huquqlar (levels.sql bilan bir xil bo'lishi kerak)
 const RIGHTS = [["Foydalanuvchilar, profil va natijalarni ko'rish", 1], ["Yordam xabarlariga javob, «Xato bormi?» xabarlari", 1], ['Oddiy foydalanuvchini bloklash', 1],
-  ["Barcha suhbatlarni ko'rish, xabar o'chirish", 2], ["Parol tiklash, login o'zgartirish, natija va akkaunt o'chirish", 2], ['Prefiks, belgi, premium; sayt sozlamalari; O\'sish voronkasi', 2],
+  ["Barcha suhbatlarni ko'rish, xabar o'chirish", 2], ["Parol tiklash, login o'zgartirish, natija va akkaunt o'chirish", 2], ['Prefiks, belgi, premium; sayt sozlamalari; O\'sish voronkasi', 2], ['telc mock: kod yaratish, natijalarni ko\'rish', 2],
   ['Admin tayinlash va olish', 2], ['Maxsus admin tayinlash va olish', 3], ['Telegram: bot orqali xabar, eslatma', 3]];
 const rightsTable = () => `<div style="overflow-x:auto"><table><tr><th></th>${[1, 2, 3].map(l => `<th>${roleTag(Object.keys(ROLES)[l - 1])}</th>`).join('')}</tr>${RIGHTS.map(([n, l]) => `<tr><td>${n}</td>${[1, 2, 3].map(x => `<td style="text-align:center">${x >= l ? '✅' : '—'}</td>`).join('')}</tr>`).join('')}</table></div>`;
 function unitBars(att, book) {
@@ -2777,17 +2777,17 @@ document.addEventListener('click', e => { if (e.target.closest?.('#nybX')) { try
 function route() {
   const [, r, p, q, q2] = (location.hash || '#/').split('/');
   SRCLOSE?.(); SRCLOSE = null; $('#plBar')?.remove(); if (r != 'grammar' && r != 'learn') PLRUN = null;
-  document.body.classList.toggle('focus', r == 'quiz' || r == 'cards' || (r == 'exam' && (p == 'run' || p == 'x')) || (['artikel', 'saetze', 'hoeren'].includes(r) && p == 'play') || (r == 'live' && !!p));   // test paytida qor to'xtaydi, pastki menyu yashirinadi
-  document.body.classList.remove('igo'); document.body.classList.toggle('nofab', ['', 'start', 'day', 'app', 'login', 'register', 'reset'].includes(r || '')); app.classList.remove('pg'); void app.offsetWidth; app.classList.add('pg'); app.onclick = null; app.onchange = null; if (r != 'exam') clearInterval(EXTM); clearInterval(MSGT); if (HRA && r != 'hoeren') { HRA.pause(); HRA = null } mqLeave(r, p); document.body.classList.toggle('typing', ['artikel', 'saetze'].includes(r) && p == 'play'); closeModal(); if (r != 'start') OB = null; $('#main').className = ME && (['quiz', 'cards', 'result', 'msg', 'try'].includes(r) || p == 'play' || (r == 'exam' && p == 'x') || ((r == 'grammar' || r == 'lesen' || r == 'exam') && q)  || (r == 'exam' && p == 'run')) ? '' : 'wide'; nav(); window.scrollTo(0, 0);
+  document.body.classList.toggle('focus', r == 'quiz' || r == 'cards' || (r == 'exam' && (p == 'run' || p == 'x')) || (['artikel', 'saetze', 'hoeren'].includes(r) && p == 'play') || (r == 'live' && !!p) || (r == 'mock' && p == 'run'));   document.body.classList.toggle('mkrun', r == 'mock' && p == 'run' && !!ME);   // test paytida qor to'xtaydi, pastki menyu yashirinadi
+  document.body.classList.remove('igo'); document.body.classList.toggle('nofab', ['', 'start', 'day', 'app', 'login', 'register', 'reset'].includes(r || '') || (r == 'mock' && p != 'r')); app.classList.remove('pg'); void app.offsetWidth; app.classList.add('pg'); app.onclick = null; app.onchange = null; if (r != 'exam') clearInterval(EXTM); clearInterval(MSGT); if (HRA && r != 'hoeren') { HRA.pause(); HRA = null } mqLeave(r, p); mkLeave(r, p); document.body.classList.toggle('typing', ['artikel', 'saetze'].includes(r) && p == 'play'); closeModal(); if (r != 'start') OB = null; $('#main').className = ME && (['quiz', 'cards', 'result', 'msg', 'try'].includes(r) || p == 'play' || (r == 'exam' && p == 'x') || ((r == 'grammar' || r == 'lesen' || r == 'exam') && q)  || (r == 'exam' && p == 'run')) ? '' : 'wide'; nav(); window.scrollTo(0, 0);
   invListen(); if (r == 'reset') { tgBack(); return resetPage(p) } if (!ME && (r == 'try' || (r == 'quiz' && QZ?.o.guest) || (r == 'exam' && ((p == 'v' && q == '1') || p == 'run' || (p == 'r' && String(q).startsWith('g')))))) {
     crumb(r == 'try' ? (p ? '#/try' : '#/login') : r == 'quiz' ? '#/try' : '#/try'); tgBack(); if (r == 'exam') { EXATT = guestGet().ex.slice().reverse(); return examRoute(p, q) } return r == 'try' ? tryPage(p) : quiz() }
   if (!ME && r == 'learn') { crumb(p ? '#/learn' : '#/login'); tgBack(); return learnRoute(p) }
   if (!ME && r == 'app') { crumb('#/login'); tgBack(); return appPage(p) }
   if (!ME) { crumb(null); tgBack(); try { if (r && r != 'login' && r != 'register') sessionStorage.setItem('mz_next', location.hash) } catch { } return authView(r == 'register') }
-  setTimeout(() => { roomBar(); tgBack() }, 0);
+  setTimeout(() => { roomBar(); mkBar(); tgBack() }, 0);
   const par = { vocab: p ? '#/vocab' : '#/', words: '#/vocab/' + (p || S.book), grammar: q ? '#/grammar/' + p : p ? '#/grammar' : '#/',
     lesen: q ? '#/lesen/' + p : p ? '#/lesen' : '#/', live: p ? '#/live' : '#/',
-    exam: p ? (p == 'brief' && q ? '#/exam/brief' : '#/exam') : '#/', try: '#/', learn: p ? '#/learn' : '#/', app: '#/', day: '#/', start: '#/', review: '#/', cards: CD?.o.from == 'review' ? '#/review' : CD?.o.from == 'plan' ? '#/' : CD?.o.url || '#/words/' + S.book,
+    exam: p ? (p == 'brief' && q ? '#/exam/brief' : '#/exam') : '#/', mock: p && /^\d+$/.test(p) && q ? '#/mock/' + p : p && p != 'k' ? '#/mock' : '#/', try: '#/', learn: p ? '#/learn' : '#/', app: '#/', day: '#/', start: '#/', review: '#/', cards: CD?.o.from == 'review' ? '#/review' : CD?.o.from == 'plan' ? '#/' : CD?.o.url || '#/words/' + S.book,
     quiz: QZ?.o.plan ? '#/' : QZ?.o.url ? QZ.o.url : QZ?.o.kind == 'review' ? '#/review' : QZ?.o.kind == 'grammar' ? `#/grammar/${QZ.o.book}/${QZ.o.u}` : QZ?.o.kind == 'lesen' ? `#/lesen/${QZ.o.book}/${QZ.o.u}` : '#/vocab/' + S.book, result: '#/results', results: '#/', me: '#/', u: '#/', msg: p ? '#/msg' : '#/', friends: '#/', artikel: p ? '#/artikel' : '#/', saetze: p ? TY?.o.url || '#/saetze' : '#/', hoeren: p ? '#/hoeren' : '#/', admin: p == 'user' || p == 'msgs' ? '#/admin' : p == 'chat' ? '#/admin/msgs' : '#/' };
   crumb(par[r] || null, (r == 'learn' && !p) || (r == 'review') || r == 'friends' || (r == 'me' && !p) || r == 'start' || r == 'day' || (r == 'exam' && !p));
   const pickBook = id => { if (!BMAP[id] || BMAP[id].soon) return false; if (S.book != id) { S.book = id; S.units = new Set([unitsOf(id)[0]]) } return true };
@@ -2797,7 +2797,7 @@ function route() {
   else if (r == 'live') (p ? liveRoom(p) : liveHome());
   else if (r == 'artikel') (p == 'play' ? artPlay() : artikelHome());
   else if (r == 'saetze') (p == 'play' ? tyPage() : tyHome());
-  else if (r == 'learn') learnRoute(p); else if (r == 'start') startPage(); else if (r == 'day') dayPage(); else if (r == 'app') appPage(p); else if (r == 'review') reviewPage(); else if (r == 'cards') cardsPage(); else if (r == 'exam') examRoute(p, q); else if (r == 'try') tryPage(p);
+  else if (r == 'learn') learnRoute(p); else if (r == 'start') startPage(); else if (r == 'day') dayPage(); else if (r == 'app') appPage(p); else if (r == 'review') reviewPage(); else if (r == 'cards') cardsPage(); else if (r == 'exam') examRoute(p, q); else if (r == 'mock') mockRoute(p, q); else if (r == 'try') tryPage(p);
   else if (r == 'hoeren') (p == 'play' ? hrPlay() : hoerenHome());
   else if (r == 'grammar') { const ok = p && BMAP[p] && !BMAP[p].soon && gLessons(p).length; if (ok && q) grammarLesson(p, +q); else if (ok) grammarLessons(p); else grammarBooks() }
   else if (r == 'admin') (p == 'user' ? adminUser(q) : p == 'msgs' ? adminMsgs(q) : p == 'chat' ? adminChat(q, q2) : p == 'reports' ? adminReports(q == 'done') : admin());

@@ -1,5 +1,6 @@
 package com.dieperspektive.app;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -11,6 +12,7 @@ import android.content.SharedPreferences;
 import android.content.pm.ActivityInfo;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Insets;
@@ -34,6 +36,7 @@ import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.JsResult;
+import android.webkit.PermissionRequest;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.SslErrorHandler;
 import android.webkit.ValueCallback;
@@ -60,7 +63,7 @@ import java.util.regex.Pattern;
  */
 public class MainActivity extends Activity {
     static final String HOME = "https://bektrd.github.io/menschen/";
-    static final int PAGE = 0xFF0D131B, BAR = 0xFF18212D, FILE = 7;
+    static final int PAGE = 0xFF0D131B, BAR = 0xFF18212D, FILE = 7, MIC = 8;
     /** Sayt ishlashi uchun eng eski WebView (inset, ?.) va ranglari to'liq chiqadigani (color-mix). */
     static final int WV_MIN = 87, WV_GOOD = 111;
     private static final Pattern GO = Pattern.compile("[A-Za-z0-9_/.\\-]{1,80}");
@@ -72,6 +75,7 @@ public class MainActivity extends Activity {
     private WebView web;
     private WebChromeClient.CustomViewCallback fullCb;
     private ValueCallback<Uri[]> fileCb;
+    private PermissionRequest micReq;
     private TextToSpeech tts;
     private boolean ttsOk, failed;
     private int cTop = BAR, cBot = BAR;
@@ -209,6 +213,8 @@ public class MainActivity extends Activity {
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
+            @Override public void onPermissionRequest(PermissionRequest r) { ui.post(() -> askMic(r)); }
+            @Override public void onPermissionRequestCanceled(PermissionRequest r) { if (micReq == r) micReq = null; }
             @Override public boolean onJsConfirm(WebView v, String url, String msg, JsResult r) { return dialog(msg, r, true); }
             @Override public boolean onJsAlert(WebView v, String url, String msg, JsResult r) { return dialog(msg, r, false); }
             @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
@@ -226,6 +232,29 @@ public class MainActivity extends Activity {
 
     /** Faqat o'z saytimiz ilova ichida ochiladi (APK fayl — tashqarida). */
     private boolean mine(Uri u) { return (u + "/").startsWith(home) && !(u.getPath() + "").endsWith(".apk"); }
+
+    // ---------- mikrofon (telc mock: Sprechen) ----------
+    /** Faqat o'z saytimizga va faqat mikrofon: birinchi marta telefonning o'zi ruxsat so'raydi. */
+    private void askMic(PermissionRequest r) {
+        boolean mic = false;
+        for (String x : r.getResources()) if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(x)) mic = true;
+        Uri o = r.getOrigin(), h = Uri.parse(home);
+        if (!mic || o == null || !(h.getScheme() + "://" + h.getHost()).equals(o.getScheme() + "://" + o.getHost())) { r.deny(); return; }
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) { giveMic(r, true); return; }
+        if (micReq != null) giveMic(micReq, false);
+        micReq = r;
+        requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, MIC);
+    }
+    private static void giveMic(PermissionRequest r, boolean ok) {
+        try { if (ok) r.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE}); else r.deny(); } catch (IllegalStateException ignored) { }   // sahifa allaqachon yopilgan
+    }
+    @Override public void onRequestPermissionsResult(int code, String[] p, int[] g) {
+        super.onRequestPermissionsResult(code, p, g);
+        PermissionRequest r = micReq;
+        if (code != MIC || r == null) return;
+        micReq = null;
+        giveMic(r, g.length > 0 && g[0] == PackageManager.PERMISSION_GRANTED);
+    }
 
     /** Boshqa saytlar, Telegram va yuklamalar tashqi ilovada ochiladi. */
     private void open(String url) {

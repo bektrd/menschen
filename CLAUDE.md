@@ -12,11 +12,12 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 ## Fayllar
 | Fayl | Vazifasi |
 |---|---|
-| `index.html` | Faqat ulanishlar: meta/OG, iPhone splash, shrift preload, mavzuni darhol qo'yadigan skript, `style.css`. Skriptlar tartibi muhim: `ui, bg, config, vocab, grammar, grammar-m, saetze, saetze2, exam, learn, hoeren, lesen, supabase-js (aniq versiya), kurs, mashq, app` |
+| `index.html` | Faqat ulanishlar: meta/OG, iPhone splash, shrift preload, mavzuni darhol qo'yadigan skript, `style.css`. Skriptlar tartibi muhim: `ui, bg, config, vocab, grammar, grammar-m, saetze, saetze2, exam, learn, hoeren, lesen, supabase-js (aniq versiya), kurs, mashq, mock, app` |
 | `style.css` | **Butun CSS (Dizayn 3.0).** Boshida tokenlar (`:root`, `[data-theme=dark]`), keyin `/* ---- */` izohli bo'limlar. Ranglarni faqat tokenlar orqali bering |
 | `app.js` | Asosiy ilova: hash-router `route()`, tepa menyu va pastki tablar, bosh sahifa, testlar, natijalar, reyting, profil, do'stlar, xabarlar, Arena, imtihon, admin, Telegram |
 | `kurs.js` | Kunlik dars, boshlash savollari, yo'l xaritasi, dars sahifasi, qidiruv, ilova sahifasi, sahifa animatsiyalari. `app.js` dan **oldin** ulanadi: yuklanishda faqat `window.*` ga tegadi. Matnlari `window.T2` da |
 | `mashq.js` | Gaplar (yozish mashqi), Der·Die·Das, har bo'limning o'z «Xatolar ustida ishlash»i, imtihon xatolari (pastda «Yozish mashqlari va xatolar»). `kurs.js` dan keyin, `app.js` dan **oldin** ulanadi. Matnlari ham `window.T2` da |
+| `mock.js` | telc B1 mock: kod, qoidalar, variant, 4 qism, natija, kodlar paneli, Sprechen'dagi jonli suhbat (pastda «telc mock»). `mashq.js` dan keyin, `app.js` dan **oldin** ulanadi, matnlari `window.T2` da. **Test matni bu faylda yo'q va bo'lmasin** |
 | `ui.js` | Avtomatik yasaladi (`tools/ui/build_ui.py`): `window.ICONS` — Lucide ikonkalari, `window.PHC` — rasmli kartochka ranglari |
 | `bg.js` | Kun/tun mavzusi va mavsumiy zarrachalar (qishda qor) canvasi `#fxFront`; `window.BG`. Sinash: `?season=spring\|summer\|autumn\|winter` |
 | `assets/` | `ph/` — fotosuratlar (`CREDITS.md`), `f/` — shriftlar, `splash/` — iPhone ochilish ekranlari, `shots/` va `app-shot.webp` — ilova skrinshotlari, `og.jpg`, `qr.svg`, `icon-*.png`, `logo*`. `hero.jpg/webp` — eski brend rasmi (hozir sahifada yo'q, o'chirmang) |
@@ -39,7 +40,10 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 | `friends.sql` | Do'stlar: `friendships`, `friend_request/accept/remove`, `people(q)`, `friend_in_count`. `ball.sql` dan keyin |
 | `tgbot.sql` | Telegram: akkaunt ulash (`tg_link_start`, `my_tg`), parol tiklash (`pw_resets`, `tg_pw_*`), bildirishnoma navbati (`tg_outbox` + triggerlar), kunlik eslatma (pg_cron 15:00 UTC). `friends.sql` dan keyin |
 | `plan.sql` | `profiles.plan` va `set_my_plan(p)`, seriya qoidasi (`_activity`), `admin_plan_stats()`. `levels.sql` dan keyin |
+| `rol.sql` | Admin belgisi faqat adminlarga ko'rinadi: `_role_vis()` va uni ishlatadigan `get_profile`, `leaderboard`, `leaderboard2`, `people`, `my_threads`. `levels.sql` dan keyin |
+| `mock.sql` | telc mock: `mocks`, `mock_codes`, `mock_parts`, `mock_tries` va hamma `mock_*` funksiyalar. `rol.sql` dan keyin |
 | `supabase/functions/tg-bot` | Bot (`index.ts` + matnlar `texts.ts`; Supabase'da nomi **`quick-endpoint`**, webhook shu yerda): /start, /parol, /stop, /on, /help, admin tasdiqlash tugmalari, navbatni yuborish |
+| `supabase/functions/mock-ai` | telc mock: Schreiben va Sprechen'ni baholash, jonli suhbat uchun vaqtinchalik kalit |
 | `supabase/functions/tg-site` | Saytdan chaqiriladi: Mini App initData tekshirib akkauntni ulash (`link`), kod bilan parolni yangilash (`reset`) |
 
 ## Qoidalar
@@ -66,9 +70,9 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - **Parol tiklash**: email yo'q, shuning uchun "Parolni unutdingizmi?" admin Telegram'iga yo'naltiradi (`site_settings.support_telegram`). Admin `admin_set_password` bilan yangi parol qo'yadi (≥6 belgi); eski parolni hech kim ko'ra olmaydi.
 
 ## Holat va keyingi ishlar
-- Tayyor: Menschen A1.1 (357 so'z) va A1.2 (452), Momente A1 (1365), grammatika (Menschen 24 dars, Momente 24 dars), 1200 gap (A1.1–A2.2), 120 audio, 25 imtihon varianti, 12 video dars, kunlik dars va yo'l xaritasi, Arena, bot, admin panel.
+- Tayyor: telc B1 mock (1-variant, kod bilan); Menschen A1.1 (357 so'z) va A1.2 (452), Momente A1 (1365), grammatika (Menschen 24 dars, Momente 24 dars), 1200 gap (A1.1–A2.2), 120 audio, 25 imtihon varianti, 12 video dars, kunlik dars va yo'l xaritasi, Arena, bot, admin panel.
 - Tarjimalar Claude tomonidan yozilgan, to'liq tekshirilmagan.
-- Keyingi: Google Play (Android ilovasi tayyor, hisob kerak); A1.2 (13–24) uchun video darslar; premium nimani ochishini hal qilish; admin panelini 3 tilga o'tkazish.
+- Keyingi: mock 2–10-variantlar (Bekzod material beradi); Google Play (Android ilovasi tayyor, hisob kerak); A1.2 (13–24) uchun video darslar; premium nimani ochishini hal qilish; admin panelini 3 tilga o'tkazish.
 
 ## Darsliklar (Wortschatz bo'limlari)
 - **Yangi so'z qo'shish tartibi:** `vocab.js` oxiriga (id, u, b, de, uz, e, ru, en, `c` — mavzu, kerak bo'lsa `g` — sinonim guruhi) → `vocab_units` ga (Supabase va `.sql` fayl) → `python3 tools/build_w.py <id…>` (ovoz) → `node tools/optcheck.js app.js new` → `index.html` dagi so'z soni va versiya.
@@ -257,6 +261,28 @@ Bekzodning qarori: Gaplar'da kitob, dars va eski topshiriq turlari yo'q, faqat *
 - Ovoz ham shunday: bitta `Audio` elementi (`TYA`) bosish paytida bir marta ochiladi, keyin iPhone ham o'zi eshittiradi.
 - `mode 'saetze'` dagi eski javob turlari (`tde/fde/ord/gap`) eski natijalarda bor, `SNT(id)` ularni ham topadi.
 
+## telc mock (mock.js, mock.sql, mock-ai — 2026-12-30)
+Bekzodning qoidalari: kodni **faqat Bosh va Maxsus admin** yaratadi; 1 kod = 1 odam = **o'zi tanlagan 1 ta variant** (jami 10 ta bo'ladi, `site_settings.mock_total`); variantni istagancha qayta ishlaydi; Schreiben va Sprechen **1 marta** baholanadi; kod kiritilgach qoidalar oynasi **10 soniya** ushlab turadi; mockdan chiqsa ham vaqt ketadi, qaytib davom ettiradi.
+**Test matni, javoblar, audio va uning kaliti hech qachon repoga qo'yilmaydi** (repo ochiq, testni Bekzod sotib olgan): hammasi `mocks` jadvalida, RLS yopiq, faqat RPC orqali varianti ochiq odamga boradi. Javoblar kaliti bo'lim topshirilgandan keyingina keladi.
+| Nima | Qayerda | Qisqacha |
+|---|---|---|
+| Yo'llar | `mockRoute` | `#/mock` (kod / variantlar), `#/mock/k/<kod>` (kod tayyor yozilgan havola; Telegram'da `startapp=mk_<kod>`), `#/mock/<n>`, `#/mock/<n>/<qism>` (boshlashdan oldin), `#/mock/run` (ishlash), `#/mock/r/<id>` (natija), `#/mock/codes` (admin) |
+| Kod | `mock_code_new`, `mock_redeem`, `mock_pick`, `mock_codes_list`, `mock_code_revoke` | 8 belgi, O/0/I/1/L yo'q. Soatiga 10 ta xato urinish. Ochilmagan variant qolmagan bo'lsa kod sarflanmaydi |
+| Vaqt | `mock_parts.deadline` | Serverda: Lesen 90, Hören audio + 1, Schreiben 30, Sprechen 50 daqiqa (20 tayyorgarlik + 15 suhbat + zaxira). Bir vaqtda bitta bo'lim. Boshqa sahifada `#mkBar` eslatmasi (`mkBar`) |
+| Javoblar | `mkSet` → localStorage `mz_mk_<login>` → `mock_save` | Internet uzilsa qurilmada turadi, qaytganda yuboriladi. Vaqt tugasa server oxirgi saqlangani bilan yopadi (`_mock_sweep`) |
+| Ball | `_mock_score`, `mkPt` | 1–10: 5, 11–20: 2,5, 21–40: 1,5, 41–45: 5, 46–55: 2,5, 56–60: 5. Jami 300 (yozma 225, og'zaki 75), o'tish 135 va 45. Umumiy natija birinchi urinishlardan. Reyting balliga qo'shilmaydi |
+| Hören | `mkAudio`, `mkAuUi` | `audio/m/<tasodifiy>.bin` — AES-GCM bilan shifrlangan mp3, kaliti `mock_audio()` dan. To'xtatib bo'lmaydi: uzilsa imtihon vaqtiga mos joydan davom etadi. `content.hoeren.marks` — Teil boshlanish soniyalari |
+| Schreiben | `mock-ai` `a:'write'` | 3 mezon (A 5, B 3, C 1, D 0) × 3 = 45. Birinchi mezonni server 4 punktdan o'zi hisoblaydi. AI ishlamasa imkoniyat yo'qolmaydi, matn bo'sh bo'lsa qaytadan boshlash mumkin |
+| Sprechen | `spStart`, `spOpen`, `spFeed`, `spTick` | Sherik «Elena» — Gemini Live (`GEMINI_LIVE`, standart `gemini-3.8-live`). `mock-ai` `a:'live'` har Teil uchun bir martalik kalit beradi, brauzer Google bilan to'g'ridan-to'g'ri WebSocket'da gaplashadi. Elena gapirayotganda mikrofon o'rniga jimlik ketadi (aks-sado bo'lmasin). Ovoz MP3 bo'lib (`assets/lame.js`) IndexedDB `mz-mock` da turadi va oxirida `a:'speak'` bilan baholanadi: Teil 1 — 15, 2 va 3 — 30 ball |
+| AI limiti | — | Bepul kalitda kuniga taxminan 20 ta kuchli model so'rovi (`ai-check` bilan umumiy), band bo'lsa (503) navbatdagisi. Jonli suhbat alohida hisoblanadi |
+| AI sinovi | `select public._mock_ai_test('{"a":"write"\|"speak"\|"live"\|"token", …}')` | Natija `net._http_response` da. `live` — haqiqiy suhbatni o'zi sinaydi (`say`: nomzod gaplari) |
+| Yozuvni qaytarish | «Mock kodlari» → ↶ | Mikrofon yoki internet aybi bilan yo'qolgan Schreiben/Sprechen imkoniyatini qaytaradi (`mock_reset`) |
+**Yangi variant qo'shish** (Bekzod PDF + mp3 beradi):
+1. Repodan tashqaridagi papkada `content.json` va `key.json` tuzing (namuna: `select content, answers from mocks where id = 1`). PDF bilan so'zma-so'z solishtiring, terish xatolarini tuzating, javoblarni matn va audio bilan tekshiring. `key.script` — Hören matni va har savolning audiodagi soniyasi.
+2. `python3 tools/mock/pack.py <papka> <raqam> <audio.mp3> [soniya]` — tekshiradi, audioni shifrlab `audio/m/` ga qo'yadi, `seed/` ni tayyorlaydi.
+3. `seed/index.ts` va `seed.ts` ni vaqtincha `mock-ai` nomi bilan deploy qiling, `select public._mock_ai_test('{}')` — javob `201` bo'lsa, **darhol haqiqiy `mock-ai` ni qayta deploy qiling**. `md5(content::text)` ni lokal nusxa bilan solishtiring.
+4. Audio faylni push qiling. Variant ro'yxatda o'zi ochiladi (`active`).
+
 ## Internet sekin yoki uzilganda (2026-12-26)
 GitHub Pages yangilanish paytida bir lahza 503 berishi, telefon interneti uzilishi mumkin. Himoya 4 joyda, biri o'zgarsa qolganini ham ko'ring:
 | Holat | Qayerda | Nima bo'ladi |
@@ -320,11 +346,13 @@ Rollar: `user` · `admin` (🛡️ Admin, 1) · `super` (💎 Maxsus admin, 2) �
 | Foydalanuvchilar, profil, natijalarni ko'rish; yordam xabarlari; «Xato bormi?» | ✅ | ✅ | ✅ |
 | Oddiy foydalanuvchini bloklash (`admin_set_blocked`, faqat o'zidan past darajani) | ✅ | ✅ | ✅ |
 | Barcha suhbatlar, xabar o'chirish; parol, login, natija/akkaunt o'chirish; prefiks/belgi/premium; sayt sozlamalari; O'sish voronkasi | — | ✅ | ✅ |
+| telc mock: kod yaratish, kimning natijasi qanday, qayta topshirishga ruxsat | — | ✅ | ✅ |
 | Admin tayinlash/olish (`admin_set_role`) | — | ✅ | ✅ |
 | Maxsus admin tayinlash/olish | — | — | ✅ |
 | Telegram: bot orqali xabar (`tg_targets`, `tg_stats`, `tg_mark_blocked`), eslatma (`admin_nudge_inactive`); bot orqali parol tasdiqlash | — | — | ✅ (parol tasdiqlash: Maxsus ham) |
 - SQL: `_lvl(uid)`, `admin_level()`, `is_admin()` (= daraja ≥ 1), `_adm_over(uid)` (chaqiruvchi maqsaddan yuqorimi). Hech kim o'ziga teng yoki yuqori darajaga tegolmaydi.
 - Rolni faqat `admin_set_role` o'zgartiradi: `profiles_role_guard` triggeri to'g'ridan-to'g'ri jadval orqali rol o'zgarishini taqiqlaydi. `admin_update_profile` endi rolga tegmaydi.
+- **Admin belgisini oddiy foydalanuvchi ko'rmaydi** (2026-12-30, Bekzodning qarori): boshqa odamning roli bazadan `'user'` bo'lib keladi (`_role_vis`), adminlar bir-birini ko'radi. Rol qaytaradigan yangi funksiya yozsangiz, uni ham shundan o'tkazing.
 - Sayt: `ALV` (0–3), `lvlOf`, `roleTag` (rangli belgi), `RIGHTS` (admin paneldagi «Darajalar va huquqlar» jadvali) — **SQL bilan bir xil bo'lishi kerak**. Admin panelda «👥 Jamoa» kartochkasi.
 - Mock testlari: `/home/claude/work/mock5/sb.js` (`localStorage.mockRole = owner|super|admin`), `t_lv.py`.
 
@@ -350,6 +378,7 @@ So'rovnomada eng ko'p shikoyat «nimadan boshlashni bilmadim» edi. Yechim: 3 sa
 Yengil qobiq (≈0,2 MB, kutubxonasiz, bitta `MainActivity.java`): saytni WebView'da to'liq ekranda ochadi. Yangi mazmun saytdan keladi, shuning uchun sayt o'zgarsa ilovani qayta chiqarish **shart emas**.
 | Nima | Qayerda | Qisqacha |
 |---|---|---|
+| Mikrofon | `askMic()`, 1.1 (kod 2) dan | Faqat o'z saytimizga, faqat mikrofon. Eski ilovada (`NAT.version() < 2`) Sprechen o'rniga «ilovani yangilang» chiqadi |
 | Paket | `com.dieperspektive.app`, minSdk 24, targetSdk 36 | Nomini o'zgartirmang (Google Play'da ham shu bo'ladi). Versiya: `android/version` (`kod nom`) |
 | Sayt bilan bog'lanish | `window.DPApp` (Java `Bridge`), app.js `NAT`, `dpBack()` | `version()`, `ready()` — ochilish ekrani yo'qoladi, `bars(tepa, past, yorug')` — telefon panellari rangi, `speak(matn, til, tezlik)` / `hush()` — telefon ovozi (WebView'da `speechSynthesis` yo'q, kurs.js boshida o'rniga qo'yiladi), `copy`, `share` (`navigator.clipboard.writeText` va `navigator.share` ham shu yerda ularga ulanadi). «Orqaga»: `dpBack()` ochiq oynani yopadi yoki oldingi sahifaga o'tadi, 0 qaytsa ilova yopiladi |
 | Tashqi havolalar | `mine()` / `open()` | Faqat o'z saytimiz ichkarida, t.me va boshqalar tashqi ilovada. `dieperspektive://open?go=live/123456` → `#/live/123456` |
@@ -376,6 +405,7 @@ Yengil qobiq (≈0,2 MB, kutubxonasiz, bitta `MainActivity.java`): saytni WebVie
 - Animatsiyada faqat `transform` va `opacity`. `#app.pg` da `fill-mode: backwards` turishi shart: `both` qilinsa `transform` qolib ketadi va ichidagi `position: fixed` tugmalar ekrandan chiqib ketadi.
 - `position: fixed` element `contain: paint` yoki `transform` li ota ichida ishlamaydi — `body` ga qo'shing (`modal`, `#plBar`, `#umMenu` shunday).
 - Bosish maydoni ≥ 40–44px, shrift ≥ 12px, fokus halqasi `--ring`. Bir qatorli `//` izohni kod qatori o'rtasiga qo'ymang (bir marta `scrollTo` ni o'chirib qo'ygan).
+- Qisqa klass nomlaridan (`.tx`, `.tw`, `.rv`, `.ok`) umumiy qoida yozmang, ota klassi bilan cheklang: 29-dekabrda `.tx` va `.tw` yozish mashqidan chiqib, pastki menyu va jadvallarni buzgan edi; `.rv` esa animatsiya klassi (boshida ko'rinmaydi).
 - Kartochka aylanishi (`.cd-in.fl`): yashirin tomon `visibility: hidden` bilan ham o'chiriladi — faqat `backface-visibility` ga ishonmang.
 - iPhone (Safari) uchun WebKit'da sinash: Linux'da `apt install gir1.2-webkit2-4.1 python3-gi`, python3.12 + Gtk.OffscreenWindow (390×844). Chrome'da ko'rinmaydigan farqlar shu yerda chiqadi.
 - Skrinshotlar (`assets/shots`, `app-shot.webp`, `og.jpg`) dizayn o'zgarsa qayta olinadi.

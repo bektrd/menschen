@@ -118,6 +118,14 @@ if WS and API >= 30:
         if b: sh(f'adb shell input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}')
         time.sleep(6); cdp(); return [bool(b), ev("[location.href,document.querySelector('#app').innerText.length>50]")]
     step('server-503', server)
+    def mic():   # telc mock: mikrofon ruxsati (telefon oynasi chiqadi, ruxsat berilsa sayt ovoz oladi; ikkinchi safar so'ralmaydi)
+        start(B); time.sleep(6); cdp(); sh(f'adb shell pm revoke {P} android.permission.RECORD_AUDIO'); time.sleep(2); start(B); time.sleep(6); cdp()
+        ev("window.__m=0;navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true}}).then(s=>{window.__m=s.getAudioTracks()[0].readyState;s.getTracks().forEach(t=>t.stop())}).catch(e=>{window.__m='XATO '+e.name+' '+e.message});1", True); time.sleep(3); t = top(); shot('20-mikrofon')
+        x = re.findall(r'resource-id="[^"]*permission_allow_foreground_only_button"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', sh('adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb shell cat /sdcard/u.xml')) or re.findall(r'resource-id="[^"]*permission_allow_button"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', sh('adb shell cat /sdcard/u.xml')); b = [int(v) for v in x[0]] if x else None
+        if b: sh(f'adb shell input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}')
+        time.sleep(3); r1 = ev("window.__m"); ev("window.__m=0;navigator.mediaDevices.getUserMedia({audio:true,video:true}).then(s=>{window.__m='kamera ham berildi!'}).catch(e=>{window.__m='kamera: '+e.name});1", True); time.sleep(3); r2 = ev("window.__m")
+        ev("window.__m=0;(async()=>{try{const A=await spMic();await new Promise(r=>setTimeout(r,1500));window.__m=[A.ctx.sampleRate,A.ctx.state,A.stream.getAudioTracks()[0].readyState,spMicOk()];spMicOff()}catch(e){window.__m='XATO '+e.name+' '+e.message}})();1", True); time.sleep(4); return [t, bool(b), r1, r2, ev("window.__m"), top()]
+    step('mikrofon', mic)
 # internet yo'q holati va haqiqiy sayt (chiqarish yig'masi)
 def offline():
     sh('adb uninstall ' + P); i = sh(f'adb install -r -g {H}/out/release-test.apk', 200); sh('adb shell cmd connectivity airplane-mode enable; adb shell svc wifi disable; adb shell svc data disable'); time.sleep(3); start(); time.sleep(6); shot('14-internetsiz')
