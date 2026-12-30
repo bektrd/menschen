@@ -21,7 +21,7 @@ Object.assign(window.T2, {
   mkR4: "Schreiben va Sprechen 1 marta|Schreiben и Sprechen один раз|Schreiben and Sprechen once", mkR4s: "Ularni AI telc B1 mezonlari bilan bir marta baholaydi, javob 1–10 daqiqada chiqadi. Lesen va Hören'ni istagancha qayta ishlaysiz.|ИИ оценивает их один раз по критериям telc B1, ответ приходит через 1–10 минут. Lesen и Hören можно проходить сколько угодно.|AI marks them once using the telc B1 criteria, and the result takes 1–10 minutes. You can redo Lesen and Hören as often as you like.",
   mkRw: "{n} soniya o'qing|Читайте ещё {n} с|Keep reading: {n} s", mkRgo: "Tushundim, tanlayman|Понятно, выбираю вариант|Got it, choose a test",
   mkPickT: "Variantni tanlang|Выберите вариант|Choose your test", mkPickS: "Faqat bittasini tanlay olasiz.|Можно выбрать только один.|You can choose only one.", mkPickQ: "{v} ni tanlaysizmi? Keyin almashtirib bo'lmaydi.|Выбрать {v}? Потом поменять нельзя.|Choose {v}? You can't change it later.",
-  mkSoon: "Tez orada|Скоро|Coming soon", mkMine: "Mening variantlarim|Мои варианты|My tests", mkAll: "Variantlar|Варианты|Tests", mkClosed: "Yopiq|Закрыт|Closed",
+  mkSoon: "Tez orada|Скоро|Coming soon", mkMine: "Mening variantlarim|Мои варианты|My tests", mkAll: "Variantlar|Варианты|Tests", mkClosed: "Yopiq|Закрыт|Closed", mkHave: "Sizda ochiq|Уже открыт|Already yours",
   // variant
   mkMin: "{n} daqiqa|{n} мин|{n} min", mkPts: "{n} ball|{n} баллов|{n} points", mkOnce: "1 marta|1 раз|once", 
   mkGo: "Boshlash|Начать|Start", mkCont: "Davom ettirish|Продолжить|Continue", mkRes: "Natija|Результат|Result", mkRe: "Qayta ishlash|Пройти ещё раз|Do it again", mkCheck: "AI tekshirsin|Проверить с ИИ|Check with AI",
@@ -116,7 +116,7 @@ function mkCodeBind() {
     catch (x) { er.textContent = mkErr(x); b.disabled = false }
   };
 }
-const mkCardV = (n, o) => `<${o.href ? `a href="${o.href}"` : o.pick ? `button type="button" data-pv="${n}"` : 'div'} class="mk-v${o.on ? ' on' : ''}"><b>${MKV(n)}</b><small>${o.s}</small>${o.on ? ic(o.href ? 'right' : 'cr') : ic('lock')}</${o.href ? 'a' : o.pick ? 'button' : 'div'}>`;
+const mkCardV = (n, o) => `<${o.href ? `a href="${o.href}"` : o.pick ? `button type="button" data-pv="${n}"` : 'div'} class="mk-v${o.on ? ' on' : ''}"><b>${MKV(n)}</b><small>${o.s}</small>${ic(o.on ? o.href ? 'right' : 'cr' : o.ic || 'lock')}</${o.href ? 'a' : o.pick ? 'button' : 'div'}>`;
 const mkVs = f => { const T = MKH.total, on = new Map(MKH.mocks.map(m => [m.id, m])); return `<div class="mk-vs">${mkRange(1, Math.max(T, ...on.keys(), 1)).map(n => mkCardV(n, f(n, on.get(n)))).join('')}</div>` };
 const mkVSub = n => { const s = mkTotal(n); return s.done ? `${mkF(s.sum)} / ${s.max}` : 'telc Deutsch B1' };
 async function mkHome(pre = '') {
@@ -131,7 +131,7 @@ async function mkHome(pre = '') {
 function mkRules() {
   const L = [['ticket', 1], ['timer', 2], ['listen', 3], ['pen', 4]], end = Date.now() + MKH.pick.left * 1000;
   app.innerHTML = `${mkHead()}<section class="card mk-ru"><p class="mk-ok">${ic('ok')}${t('mkRok')}</p><h2>${t('mkRT')}</h2><ul>${L.map(([i, k]) => `<li><span>${ic(i)}</span><div><b>${t('mkR' + k)}</b><p>${t(`mkR${k}s`)}</p></div></li>`).join('')}</ul>
-  <button type="button" class="cta" id="mkRg" disabled><i id="mkRf"></i><span id="mkRt"></span></button></section><section id="mkPk" hidden><h2 class="sec-h">${t('mkPickT')}</h2><p class="mute mk-ps">${t('mkPickS')}</p>${mkVs((n, m) => m?.active ? { on: 1, pick: 1, s: 'telc Deutsch B1' } : { s: t('mkSoon') })}</section>`;
+  <button type="button" class="cta" id="mkRg" disabled><i id="mkRf"></i><span id="mkRt"></span></button></section><section id="mkPk" hidden><h2 class="sec-h">${t('mkPickT')}</h2><p class="mute mk-ps">${t('mkPickS')}</p>${mkVs((n, m) => m?.open ? { s: t('mkHave'), ic: 'check' } : m?.active ? { on: 1, pick: 1, s: 'telc Deutsch B1' } : { s: t('mkSoon') })}</section>`;
   const b = $('#mkRg'), tick = () => { const s = Math.ceil((end - Date.now()) / 1000); if (!b.isConnected) return clearInterval(MKT); if (s > 0) { $('#mkRt').textContent = t('mkRw', { n: s }); $('#mkRf').style.transform = `scaleX(${1 - (end - Date.now()) / 10000})`; return } clearInterval(MKT); $('#mkRf').style.transform = 'scaleX(1)'; b.disabled = false; b.classList.add('rdy'); $('#mkRt').innerHTML = t('mkRgo') + ic('right'); hap('ok') };
   MKT = setInterval(tick, 200); tick();
   b.onclick = () => { b.hidden = true; const p = $('#mkPk'); p.hidden = false; p.scrollIntoView({ behavior: 'smooth', block: 'start' }) };

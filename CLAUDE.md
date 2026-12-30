@@ -271,7 +271,7 @@ Bekzodning qoidalari: kodni **faqat Bosh va Maxsus admin** yaratadi; 1 kod = 1 o
 |---|---|---|
 | Yo'llar | `mockRoute` | `#/mock` (kod / variantlar), `#/mock/k/<kod>` (kod tayyor yozilgan havola; Telegram'da `startapp=mk_<kod>`), `#/mock/<n>`, `#/mock/<n>/<qism>` (boshlashdan oldin), `#/mock/run` (ishlash), `#/mock/r/<id>` (natija), `#/mock/codes` (admin) |
 | Kod so'rash | `mkCodeBox`, `#mkAm`, `#mkAt` | Kod sahifasida ikkita tugma: «Adminga xabar» (saytdagi yordam suhbati, matni tayyor) va «Telegram» (`site_settings.support_telegram`, login bilan) |
-| Kod | `mock_code_new`, `mock_redeem`, `mock_pick`, `mock_codes_list`, `mock_code_revoke` | 8 belgi, O/0/I/1/L yo'q. Soatiga 10 ta xato urinish. Ochilmagan variant qolmagan bo'lsa kod sarflanmaydi |
+| Kod | `mock_code_new`, `mock_redeem`, `mock_pick`, `mock_codes_list`, `mock_code_revoke` | 8 belgi, O/0/I/1/L yo'q. Soatiga 10 ta xato urinish. Ochilmagan variant qolmagan bo'lsa kod sarflanmaydi. Har yangi variantga yangi kod: tanlash sahifasida odamda bor variant «Sizda ochiq» deb turadi, bosilmaydi |
 | Vaqt | `mock_parts.deadline` | Serverda: Lesen 90, Hören audio + 1, Schreiben 30, Sprechen 50 daqiqa (20 tayyorgarlik + 15 suhbat + zaxira). Bir vaqtda bitta bo'lim. Boshqa sahifada `#mkBar` eslatmasi (`mkBar`) |
 | Javoblar | `mkSet` → localStorage `mz_mk_<login>` → `mock_save` | Internet uzilsa qurilmada turadi, qaytganda yuboriladi. Vaqt tugasa server oxirgi saqlangani bilan yopadi (`_mock_sweep`) |
 | Ball | `_mock_score`, `mkPt` | 1–10: 5, 11–20: 2,5, 21–40: 1,5, 41–45: 5, 46–55: 2,5, 56–60: 5. Jami 300 (yozma 225, og'zaki 75), o'tish 135 va 45. Umumiy natija birinchi urinishlardan. Reyting balliga qo'shilmaydi |
