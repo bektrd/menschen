@@ -394,7 +394,7 @@ const DB = {
       const { data, error } = await soon(SB.auth.getSession()); if (!data?.session && error && (error.name == 'AuthRetryableFetchError' || netBad({ error, status: error.status }))) throw NETX(); const u = data.session?.user; UID = u?.id || null;
       ME = u ? (u.user_metadata?.username || u.email.split('@')[0]) : null;
       if (ME) { const r = await must(SB.from('profiles').select('*').eq('id', UID).maybeSingle()); PROF = r.data || null;
-        if (PROF?.blocked) { await SB.auth.signOut(); ME = null; UID = null; PROF = null; BLOCKED = true; return }
+        if (PROF?.blocked) { await SB.auth.signOut({ scope: 'local' }); ME = null; UID = null; PROF = null; BLOCKED = true; return }
         if (PROF?.username) ME = PROF.username; ALV = lvlOf(PROF?.role); ADMIN = ALV >= 1; heartbeat() }
     } else ME = localStorage.getItem('mz_me');
     if (ME) { await DB.load(); mqFlush() }
@@ -416,7 +416,8 @@ const DB = {
     if (LS('mz_users', {})[u] !== await sha(p)) throw new Error(t('wrong'));
     localStorage.setItem('mz_me', u); ME = u;
   },
-  async signOut() { if (SB) await SB.auth.signOut(); localStorage.removeItem('mz_me'); ME = null; ADMIN = false; ALV = 0; ATT = []; EXATT = []; EXR = null; WRS = null; AIQ = null; PROF = null; UID = null; ADM = null },
+  // scope 'local': faqat shu qurilmadan chiqadi. Odatdagisi (global) hamma qurilmadagi kirishni o'ldirib, boshqa joyda ochiq turgan sahifani buzardi (2026-12-30)
+  async signOut() { if (SB) await SB.auth.signOut({ scope: 'local' }).catch(() => { }); localStorage.removeItem('mz_me'); ME = null; ADMIN = false; ALV = 0; ATT = []; EXATT = []; EXR = null; WRS = null; AIQ = null; PROF = null; UID = null; ADM = null },
   async load() {
     if (SB) { const r = await must(SB.from('attempts').select('*').eq('user_id', UID).order('created', { ascending: false }).limit(2000)); const all = r.data || []; EXATT = all.filter(a => a.mode == 'exam'); ATT = all.filter(a => a.mode != 'bonus' && a.mode != 'exam') }
     else ATT = LS('mz_att', []).filter(a => a.username === ME).reverse();
@@ -592,9 +593,10 @@ let LD = 0, LDT = null;
 let LDS = null;
 function busy(on, txt, now) {
   LD = Math.max(0, LD + (on ? 1 : -1)); clearTimeout(LDT); clearTimeout(LDS); const el = $('#loader'); if (!el) return;
-  if (LD) { if (on) { $('#ldTxt').textContent = txt || t('loading'); $('#ldSlow').hidden = true }
-    if (now) el.hidden = false; else LDT = setTimeout(() => el.hidden = false, 220); LDS = setTimeout(() => { $('#ldSlow').textContent = t('slowNet'); $('#ldSlow').hidden = false }, 7000) }
-  else el.hidden = true;
+  if (LD) { if (on) { const s = $('#ldTxt'); s.textContent = txt || t('loading'); s.className = txt ? '' : 'vh'; $('#ldSlow').hidden = true }   // «Yuklanmoqda…» faqat ekran o'quvchiga, ko'zga logoning o'zi yetadi
+    const show = () => { if (CV.busy()) return LDT = setTimeout(show, 150); el.classList.remove('out'); el.hidden = false };   // bo'lim pardasi ochiq bo'lsa, yuklanishni parda ko'rsatadi
+    if (now) show(); else LDT = setTimeout(show, 220); LDS = setTimeout(() => { $('#ldSlow').textContent = t('slowNet'); $('#ldSlow').hidden = false }, 7000) }
+  else if (!el.hidden) { el.classList.add('out'); LDT = setTimeout(() => { if ($('#ldRe')) return el.classList.remove('out'); el.hidden = true; el.classList.remove('boot', 'out') }, 240) }
 }
 const withBusy = async (p, txt) => { busy(1, txt); try { return await p } finally { busy(0) } };
 /* ---------- TELEGRAM MINI APP ---------- */
@@ -798,11 +800,11 @@ function kwCard() {
   <div class="kw-r"><button type="button" class="say" data-wid="${w.id}" data-sayw="${esc(w.de.split(/,| \/ /)[0])}" aria-label="${esc(w.de)}">${ic('vol')}</button>${ex ? `<p><span lang="de">${esc(ex.de)}</span><small>${esc(ex[LANG] || ex.uz)}</small></p>` : ''}</div></div>`;
 }
 // ---- bosh sahifa: hero (kunduzi va kechasi bir xil manzara), kunlik dars, qidiruv, o'rganish banneri, bo'limlar ----
-const heroPic = (m, c) => `<picture class="${c}"><source media="(max-width:859px)" srcset="assets/ph/hero-${m}-m.webp"><img src="assets/ph/hero-${m}-d.webp" alt="" decoding="async" fetchpriority="high"></picture>`;
+const heroPic = (m, c) => `<picture class="${c}"><source media="(max-width:599px)" srcset="assets/ph/hero-${m}-m.webp"><img src="assets/ph/hero-${m}-d.webp" alt="" decoding="async" fetchpriority="high"></picture>`;
 const heroStats = () => { const l = LS('mz_melb_' + ME, null), n = ATT.length + EXATT.length; return (l ? `<span><b>${fmtN(l.p)}</b> ${t('stBall')}</span>` : '') + `<span><b>${n}</b> ${t('stTest')}</span>` + (l && l.r ? `<span><b>${t('stRank', { n: l.r })}</b></span>` : '') };
 function heroHtml() {
   const dk = !window.BG || BG.theme == 'dark', nw = !ATT.length && !EXATT.length;
-  return `<section class="hro" id="hro" data-h="${dk ? 'n' : 'd'}"><div class="hro-ph" aria-hidden="true">${heroPic(dk ? 'night' : 'day', dk ? 'n' : 'd')}<i class="hro-sh"></i></div><div class="hro-tx"><p class="de" lang="de">${nw ? 'Herzlich willkommen,' : 'Willkommen zurück,'}</p><h1>${esc(ME)}</h1><p class="hro-st" id="hroSt">${heroStats()}</p></div></section>`;
+  return `<section class="hro" id="hro" data-h="${dk ? 'n' : 'd'}"><div class="hro-ph" aria-hidden="true">${heroPic(dk ? 'night' : 'day', dk ? 'n' : 'd')}<i class="hro-sh"></i></div><div class="hro-tx"><p class="de" lang="de">${nw ? 'Herzlich willkommen,' : 'Willkommen zurück,'}</p><h1 style="--n:${ME.length}">${esc(ME)}</h1><p class="hro-st" id="hroSt">${heroStats()}</p></div></section>`;
 }
 function heroTheme() {   // mavzu almashganda ikkinchi rasm yuklanadi va kun ↔ tun silliq almashadi
   const h = $('#hro'); if (!h) return; const c = BG.theme == 'dark' ? 'n' : 'd', box = h.firstElementChild, go = () => { h.dataset.h = c };
@@ -2292,13 +2294,15 @@ async function msgInbox() {
   <div class="card"><h2>💬 ${t('msgs')}</h2>${dms.length ? `<div class="thl">${dms.map(x => row(x, '#/msg/u/' + encodeURIComponent(x.other), x.other ? nameHtml({ username: x.other, prefix: x.prefix, prefix_color: x.prefix_color, role: x.role }) : '—')).join('')}</div>` : `<p class="mute">${t('msgNone')}</p>`}</div>`;
   $('#nf').onsubmit = e => { e.preventDefault(); const u = $('#nfU').value.trim().toLowerCase().replace(/^@/, ''); if (!/^[a-z0-9_.-]{3,20}$/.test(u)) return $('#nfE').textContent = t('badLogin'); if (u == ME) return $('#nfE').textContent = t('e_msg_self'); location.hash = '#/msg/u/' + encodeURIComponent(u) };
 }
+// xabardagi faqat o'z saytimiz havolasi bosiladigan bo'ladi (masalan, mock kodi), begona havolalar oddiy matn bo'lib qoladi
+const chTxt = b => { const me = esc(location.origin + location.pathname); return esc(b).split(/(https?:\/\/[^\s<]+)/).map((x, i) => i % 2 && x.startsWith(me) && /^#\/[\w\/.-]*$/.test(x.slice(me.length)) ? `<a href="${x.slice(me.length)}">${x.replace(/^https?:\/\//, '')}</a>` : x).join('') };
 async function msgThread(kind, other) {
   if (!SB) return app.innerHTML = `<div class="card">${t('localOnly')}</div>`;
   other = other ? decodeURIComponent(other) : null; const h0 = location.hash;
   const head = kind == 'support' ? `🛟 ${t('msgAdmin')}` : `<a href="#/u/${encodeURIComponent(other)}" style="color:var(--ink)">${esc(other)}</a>${kind == 'inbox' ? ' <span class="tag">yordam</span>' : ''}`;
   app.innerHTML = `<div class="card chat"><div class="ch-h">${avL(kind == 'support' ? 'A' : other)}<h2 style="margin:0">${head}</h2></div><div id="chL" class="ch-l"><p class="mute">…</p></div>
   <form id="chF" class="ch-f"><textarea id="chT" rows="1" maxlength="2000" placeholder="${t('msgPh')}"></textarea><button aria-label="${t('msgSend')}">➤</button></form>
-  <p id="chE" class="bad" style="margin:4px 0 0;font-size:.88rem;min-height:1em"></p><p class="mute" style="font-size:.8rem;margin:0">${innerWidth > 760 ? t('msgEnter') + ' · ' : ''}${t('msgPriv')}</p></div>`;
+  ${kind == 'inbox' && ALV >= 2 ? `<p class="ch-mk"><button type="button" class="alt sm" id="chMk">${ic('key')} Mock kodi yuborish</button></p>` : ''}<p id="chE" class="bad" style="margin:4px 0 0;font-size:.88rem;min-height:1em"></p><p class="mute" style="font-size:.8rem;margin:0">${innerWidth > 760 ? t('msgEnter') + ' · ' : ''}${t('msgPriv')}</p></div>`;
   const L = $('#chL'), ta = $('#chT'); let sig = '';
   if (kind == 'support' && MSGPRE) { ta.value = MSGPRE; MSGPRE = '' }
   const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 160) + 'px' }; ta.oninput = grow; grow();
@@ -2309,7 +2313,7 @@ async function msgThread(kind, other) {
     const nearEnd = L.scrollHeight - L.scrollTop - L.clientHeight < 80; let day = '';
     L.innerHTML = xs.length ? xs.map(x => { const d = fmtD(x.created_at), sep = d != day ? `<div class="ch-day"><span>${d}</span></div>` : ''; day = d;
       const who = x.mine ? '' : kind == 'support' ? t('msgAdmin') : esc(x.sender_name);
-      return `${sep}<div class="bb${x.mine ? ' me' : ''}"><div class="bt">${esc(x.body)}</div><small>${who ? who + ' · ' : ''}${p2(new Date(x.created_at).getHours())}:${p2(new Date(x.created_at).getMinutes())}${x.mine && kind != 'inbox' ? ` <span title="${x.read_at ? t('msgRead') : ''}">${x.read_at ? '✓✓' : '✓'}</span>` : ''}</small></div>` }).join('') : `<p class="mute ch-empty">${t('msgEmptyThread')}</p>`;
+      return `${sep}<div class="bb${x.mine ? ' me' : ''}"><div class="bt">${chTxt(x.body)}</div><small>${who ? who + ' · ' : ''}${p2(new Date(x.created_at).getHours())}:${p2(new Date(x.created_at).getMinutes())}${x.mine && kind != 'inbox' ? ` <span title="${x.read_at ? t('msgRead') : ''}">${x.read_at ? '✓✓' : '✓'}</span>` : ''}</small></div>` }).join('') : `<p class="mute ch-empty">${t('msgEmptyThread')}</p>`;
     if (first || nearEnd) L.scrollTop = L.scrollHeight; if (first) pollUnread();
   };
   const send = async () => {
@@ -2318,6 +2322,10 @@ async function msgThread(kind, other) {
     if (r.error) return $('#chE').textContent = errMsg(r.error); ta.value = ''; grow(); await load(); L.scrollTop = L.scrollHeight; ta.focus();
   };
   $('#chF').onsubmit = e => { e.preventDefault(); send() };
+  if ($('#chMk')) $('#chMk').onclick = async e => {   // yangi kod yaratiladi va shu suhbatga havolasi bilan yuboriladi
+    const b = e.currentTarget; if (!(await ask(`${other} uchun yangi mock kodi yaratib, shu suhbatga yuborilsinmi?`))) return; b.disabled = true; $('#chE').textContent = '';
+    const c = await withBusy(SB.rpc('mock_code_new', { p_note: other })), r = c.error ? c : await SB.rpc('send_message', { p_to: other, p_body: mkMsg(c.data.code), p_support: true }); b.disabled = false;
+    if (r.error) return $('#chE').textContent = errMsg(r.error) + (c.error ? '' : ` Kod yaratildi: ${mkFmtC(c.data.code)}`); await load(); L.scrollTop = L.scrollHeight; toast('Kod yuborildi', 'ok') };
   ta.onkeydown = e => { if (e.key == 'Enter' && !e.shiftKey && innerWidth > 760) { e.preventDefault(); send() } };
   await load(true); clearInterval(MSGT); MSGT = setInterval(() => { if (location.hash != h0) return clearInterval(MSGT); if (!document.hidden) load() }, 8000);
 }
@@ -2806,8 +2814,9 @@ function route() {
 // orqaga qaytilganda sahifa o'sha joyida ochiladi (masalan, bosh sahifadagi kartochkalar)
 const HST = []; let HNOW = location.hash; const HSY = {};
 window.addEventListener('hashchange', () => {
-  const to = location.hash, back = HST.length && HST[HST.length - 1] == to; HSY[HNOW] = scrollY; if (back) HST.pop(); else { HST.push(HNOW); if (HST.length > 30) HST.shift() } HNOW = to;
-  route(); if (back && HSY[to] > 200 && !document.body.classList.contains('focus')) requestAnimationFrame(() => { if (location.hash == to) window.scrollTo(0, HSY[to]) });
+  const to = location.hash, from = HNOW, back = HST.length && HST[HST.length - 1] == to; HSY[HNOW] = scrollY; if (back) HST.pop(); else { HST.push(HNOW); if (HST.length > 30) HST.shift() } HNOW = to;
+  route(); if (back && HSY[to] > 200 && !document.body.classList.contains('focus')) { const go = () => { if (location.hash == to) window.scrollTo(0, HSY[to]) }; go(); requestAnimationFrame(go) }
+  CV.back(from);
 });
 // window.__bad: biror fayl yuklanmadi, index.html sahifani o'zi qayta ochadi
 if (!window.__bad) TR.init(), busy(1), DB.init().then(() => { busy(0); try { const nx = ME && sessionStorage.getItem('mz_next'); if (nx) { sessionStorage.removeItem('mz_next'); history.replaceState(null, '', location.pathname + location.search + nx) } } catch { } route(); NAT?.ready(); pollUnread(); tgRegister() }).catch(e => { busy(0); NAT?.ready(); throw e }).catch(e => e.net && window.dpNet ? dpNet() : app.innerHTML = '<div class="card bad">Xato: ' + esc(e.message) + '</div>');

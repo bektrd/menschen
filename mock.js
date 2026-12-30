@@ -8,7 +8,7 @@ Object.assign(window.T2, {
   // kod
   mkCodeT: "Kodni kiriting|Введите код|Enter your code", mkCodeS: "Mock faqat maxsus kod bilan ochiladi. Kodni admindan olasiz, u bir marta va faqat bitta akkauntda ishlaydi.|Мок открывается только по коду. Его выдаёт администратор, код одноразовый и работает в одном аккаунте.|The mock opens only with a code from the admin. It works once, on one account.",
   mkCodeN: "Yangi variant uchun kod|Код для нового варианта|Code for another test", mkCodeNs: "Har bir yangi variantga alohida kod kerak.|Для каждого нового варианта нужен отдельный код.|Each new test needs its own code.",
-  mkOpen: "Ochish|Открыть|Open", mkAskC: "Kod yo'qmi? Adminga yozing|Нет кода? Напишите администратору|No code? Message the admin",
+  mkOpen: "Ochish|Открыть|Open", mkAskT: "Kod yo'qmi? Admindan so'rang|Нет кода? Попросите у администратора|No code? Ask the admin", mkAskM: "Adminga xabar|Написать админу|Message admin", mkAskP: "Salom! Menga telc B1 mock uchun kod kerak.|Здравствуйте! Мне нужен код для пробного telc B1.|Hi! I need a code for the telc B1 mock.", mkAskL: "Saytdagi loginim: {u}|Мой логин на сайте: {u}|My username on the site: {u}",
   mkE_bad: "Bunday kod yo'q. Harf va raqamlarni tekshiring.|Такого кода нет. Проверьте буквы и цифры.|No such code. Check the letters and digits.", mkE_used: "Bu kod ishlatilgan.|Этот код уже использован.|This code has already been used.",
   mkE_none: "Sizda ochilmagan variant qolmagan. Kod ishlatilmadi, uni saqlab turing.|Новых вариантов для вас пока нет. Код не потрачен, сохраните его.|There is no new test for you yet. The code wasn't used, so keep it.", mkE_rate: "Juda ko'p xato urinish bo'ldi. Bir soatdan keyin yana kiriting.|Слишком много неверных попыток. Попробуйте через час.|Too many wrong attempts. Try again in an hour.",
   mkE_short: "Kod 8 ta belgidan iborat.|В коде 8 символов.|The code has 8 characters.", mkE_net: "Server javob bermadi. Internetni tekshirib, yana urinib ko'ring.|Сервер не ответил. Проверьте интернет и попробуйте ещё раз.|The server didn't answer. Check your internet and try again.",
@@ -18,7 +18,7 @@ Object.assign(window.T2, {
   mkR1: "Faqat 1 ta variant|Только 1 вариант|One test only", mkR1s: "Istalgan variantni tanlaysiz. Tanlagandan keyin almashtirib bo'lmaydi, qolganlari yopiq turadi.|Вы выбираете любой вариант. После выбора поменять его нельзя, остальные остаются закрытыми.|Pick any test you like. You can't change it afterwards, and the others stay closed.",
   mkR2: "Vaqt to'xtamaydi|Время не останавливается|The clock never stops", mkR2s: "Sahifadan chiqib ketsangiz ham vaqt ketaveradi. Vaqt tugaguncha qaytib davom ettirasiz.|Время идёт, даже если вы вышли со страницы. Пока оно не вышло, можно вернуться и продолжить.|It keeps running even if you leave the page. You can come back and continue until it runs out.",
   mkR3: "Audio to'xtatilmaydi|Аудио не останавливается|The audio can't be paused", mkR3s: "Hören bo'limi xuddi imtihondagidek: audioni to'xtatib yoki orqaga qaytarib bo'lmaydi.|Hören проходит как на экзамене: запись нельзя остановить или перемотать.|Hören works like the real exam: no pausing and no rewinding.",
-  mkR4: "Schreiben va Sprechen 1 marta|Schreiben и Sprechen один раз|Schreiben and Sprechen once", mkR4s: "Ularni AI telc B1 mezonlari bilan bir marta baholaydi. Lesen va Hören'ni keyin ham istagancha qayta ishlaysiz.|ИИ оценивает их один раз по критериям telc B1. Lesen и Hören можно проходить повторно сколько угодно.|AI marks them once using the telc B1 criteria. You can redo Lesen and Hören as often as you like.",
+  mkR4: "Schreiben va Sprechen 1 marta|Schreiben и Sprechen один раз|Schreiben and Sprechen once", mkR4s: "Ularni AI telc B1 mezonlari bilan bir marta baholaydi, javob 1–10 daqiqada chiqadi. Lesen va Hören'ni istagancha qayta ishlaysiz.|ИИ оценивает их один раз по критериям telc B1, ответ приходит через 1–10 минут. Lesen и Hören можно проходить сколько угодно.|AI marks them once using the telc B1 criteria, and the result takes 1–10 minutes. You can redo Lesen and Hören as often as you like.",
   mkRw: "{n} soniya o'qing|Читайте ещё {n} с|Keep reading: {n} s", mkRgo: "Tushundim, tanlayman|Понятно, выбираю вариант|Got it, choose a test",
   mkPickT: "Variantni tanlang|Выберите вариант|Choose your test", mkPickS: "Faqat bittasini tanlay olasiz.|Можно выбрать только один.|You can choose only one.", mkPickQ: "{v} ni tanlaysizmi? Keyin almashtirib bo'lmaydi.|Выбрать {v}? Потом поменять нельзя.|Choose {v}? You can't change it later.",
   mkSoon: "Tez orada|Скоро|Coming soon", mkMine: "Mening variantlarim|Мои варианты|My tests", mkAll: "Variantlar|Варианты|Tests", mkClosed: "Yopiq|Закрыт|Closed",
@@ -48,7 +48,8 @@ Object.assign(window.T2, {
   // natija
   mkYou: "Siz: {x}|Вы: {x}|You: {x}", mkRight: "To'g'ri javob: {x}|Верный ответ: {x}|Correct answer: {x}", mkNoA: "Javob berilmagan|Нет ответа|No answer", mkTx: "Matn|Текст|Text", mkScr: "Audio matni|Текст аудио|Transcript", mkHear: "Shu joyini eshitish|Прослушать это место|Listen to this part", mkRev: "Javoblar tahlili|Разбор ответов|Review",
   mkNextP: "Keyingi bo'lim: {v}|Следующая часть: {v}|Next part: {v}", mkEmpty: "Matn yozilmagan. Imkoniyatingiz saqlanib qoldi, bo'limni qaytadan boshlashingiz mumkin.|Текст не написан. Попытка сохранилась, часть можно начать заново.|Nothing was written. Your attempt is still there, so you can start again.", mkEmptyS: "Suhbat bo'lmadi. Imkoniyatingiz saqlanib qoldi, bo'limni qaytadan boshlashingiz mumkin.|Разговора не было. Попытка сохранилась, часть можно начать заново.|There was no conversation. Your attempt is still there, so you can start again.",
-  mkAiW: "AI tekshiryapti. Odatda 1 daqiqa, band paytda 2 daqiqa oladi…|ИИ проверяет. Обычно это минута, при высокой нагрузке две…|AI is checking. This usually takes a minute, or two when it's busy…", mkAiE: "AI hozir javob bermadi. Imkoniyatingiz yo'qolmadi, birozdan keyin qayta bosing.|ИИ сейчас не ответил. Попытка не потрачена, нажмите ещё раз чуть позже.|AI didn't answer. You haven't lost your attempt; try again in a moment.",
+  mkAiW: "AI tekshiryapti. Javob 1–10 daqiqa ichida chiqadi.|ИИ проверяет. Ответ придёт через 1–10 минут.|AI is checking. The result takes 1–10 minutes.", mkAiW2: "Sahifani yopib qo'ysangiz ham bo'ladi, natija shu yerda turadi.|Страницу можно закрыть, результат появится здесь.|You can close this page. The result will be here.",
+  mkUpS: "Ovozingiz yuborilyapti, sahifani yopmang…|Отправляем запись, не закрывайте страницу…|Sending your recording, keep this page open…", mkAiT: "AI javobi topshirganingizdan keyin 1–10 daqiqa ichida chiqadi.|Ответ ИИ придёт через 1–10 минут после сдачи.|The AI result comes 1–10 minutes after you hand in.", mkAiRd: "Natija tayyor|Результат готов|Your result is ready", mkAiE: "AI hozir javob bermadi. Imkoniyatingiz yo'qolmadi, birozdan keyin qayta bosing.|ИИ сейчас не ответил. Попытка не потрачена, нажмите ещё раз чуть позже.|AI didn't answer. You haven't lost your attempt; try again in a moment.",
   mkCr1: "Topshiriq bajarilishi|Выполнение задания|Task completion", mkCr2: "Matn qurilishi|Построение текста|Text structure", mkCr3: "To'g'rilik|Правильность|Accuracy", mkLp: "To'rtta punkt|Четыре пункта|The four points", mkErr: "Xatolar|Ошибки|Mistakes", mkFix: "To'g'rilangan matn|Исправленный текст|Corrected text", mkTip: "Maslahatlar|Советы|Tips", mkOwn: "Sizning matningiz|Ваш текст|Your text",
   // Sprechen
   mkISpr: "Siz Elena ismli sherik bilan gaplashasiz, uning o'rnida AI gapiradi. Avval 20 daqiqa tayyorlanasiz, keyin uch qismda nemischa suhbatlashasiz.|Вы разговариваете с партнёршей по имени Елена, за неё говорит ИИ. Сначала 20 минут подготовки, затем разговор на немецком из трёх частей.|You talk to a partner called Elena, voiced by AI. First you prepare for 20 minutes, then you speak German in three parts.",
@@ -56,7 +57,9 @@ Object.assign(window.T2, {
   mkMicNo: "Mikrofonga ruxsat yo'q. Brauzer yoki telefon sozlamalarida ruxsat bering va qayta bosing.|Нет доступа к микрофону. Разрешите его в настройках браузера или телефона и нажмите ещё раз.|The microphone is blocked. Allow it in your browser or phone settings and try again.", mkMicOld: "Bu yerda mikrofon ochilmaydi. Ilovani yangilang yoki saytni brauzerda oching.|Здесь микрофон недоступен. Обновите приложение или откройте сайт в браузере.|The microphone isn't available here. Update the app or open the site in a browser.",
   mkSpNote: "Qaydlar|Заметки|Notes", mkSpNoteP: "Kalit so'zlarni yozib oling, suhbat paytida ko'rinib turadi|Запишите ключевые слова, они будут видны во время разговора|Write down key words, you will see them while you talk", mkSpGo: "Tayyorman, boshlaymiz|Я готов, начинаем|I'm ready, start", mkSpT: "{n}-qism|Часть {n}|Part {n}", mkSpStart: "Suhbatni boshlash|Начать разговор|Start talking", mkSpDone: "{n}-qism tugadi|Часть {n} окончена|Part {n} is over",
   mkSpEnd: "Qismni tugatish|Закончить часть|End this part", mkSpEndQ: "Bu qismni tugatasizmi? Unga qaytib bo'lmaydi.|Закончить эту часть? Вернуться к ней будет нельзя.|End this part? You can't come back to it.", mkSpConn: "Ulanyapti…|Соединяем…|Connecting…", mkSpA: "Elena gapiryapti|Говорит Елена|Elena is speaking", mkSpU: "Siz gapiring|Говорите|Your turn", mkSpH: "Eshityapti…|Слушает вас…|Listening…", mkSpR: "Aloqa uzildi, qayta ulanyapti…|Связь прервалась, подключаемся снова…|Connection lost, reconnecting…",
-  mkSpE: "Ulanib bo'lmadi. Internetni tekshirib, yana bosing.|Не удалось подключиться. Проверьте интернет и нажмите ещё раз.|Couldn't connect. Check your internet and try again.", mkSpPtt: "Atrof shovqinli: tugma bilan gapiraman|Вокруг шумно: буду говорить по кнопке|It's noisy here: I'll use a button to talk", mkSpTalk: "Gapirish|Говорить|Talk", mkSpStop: "Gapirib bo'ldim|Я закончил|I'm done", mkSpTalkS: "Tugmani bosib gapiring|Нажмите кнопку и говорите|Press the button and speak",
+  mkS_net: "Internet uzildi. Ulanib, yana bosing.|Пропал интернет. Подключитесь и нажмите ещё раз.|You're offline. Reconnect and try again.", mkS_auth: "Akkauntga kirish muddati tugagan. Qayta kiring, mock shu joyidan davom etadi.|Вход в аккаунт устарел. Войдите снова, мок продолжится с этого места.|Your sign-in has expired. Sign in again and the mock continues from here.", mkS_busy: "Elena hozir band. Bir daqiqadan keyin yana bosing.|Елена сейчас занята. Нажмите ещё раз через минуту.|Elena is busy right now. Try again in a minute.",
+  mkS_ws: "Ovozli serverga ulanib bo'lmadi. VPN yoqilgan bo'lsa o'chiring yoki boshqa internetga ulaning.|Не удалось подключиться к голосовому серверу. Отключите VPN или попробуйте другую сеть.|Couldn't reach the voice server. Turn off your VPN or try another network.", mkS_lives: "Ulanish urinishlari tugadi. Adminga yozing.|Попытки подключения закончились. Напишите администратору.|There are no connection attempts left. Message the admin.", mkS_time: "Vaqt tugadi.|Время вышло.|Time is up.",
+  mkSKeep: "Suhbat vaqtingiz kamaymaydi.|Время разговора не уменьшится.|You won't lose any speaking time.", mkSIn: "Qayta kirish|Войти снова|Sign in again", mkSC: "Ovozingiz eshitilyapti. Endi Elena bilan aloqa tekshirilyapti…|Вас слышно. Проверяем связь с Еленой…|We can hear you. Now checking the connection to Elena…", mkSOk: "Mikrofon va aloqa ishlayapti|Микрофон и связь работают|Your microphone and connection work", mkSAg: "Aloqani qayta tekshirish|Проверить связь ещё раз|Check the connection again", mkSpPtt: "Atrof shovqinli: tugma bilan gapiraman|Вокруг шумно: буду говорить по кнопке|It's noisy here: I'll use a button to talk", mkSpTalk: "Gapirish|Говорить|Talk", mkSpStop: "Gapirib bo'ldim|Я закончил|I'm done", mkSpTalkS: "Tugmani bosib gapiring|Нажмите кнопку и говорите|Press the button and speak",
   mkSpTime: "Tayyorgarlik vaqti tugadi, suhbatni boshlang.|Время подготовки вышло, начинайте разговор.|Preparation time is over. Start the conversation.", mkSpLog: "Suhbat matni|Текст разговора|Transcript", mkSpMe: "Siz|Вы|You", mkSpNoA: "Ovoz yozuvi topilmadi, shuning uchun talaffuz baholanmadi.|Запись голоса не найдена, поэтому произношение не оценено.|The recording wasn't found, so pronunciation wasn't marked.",
   mkCrA: "Ifoda|Выразительность|Expression", mkCrT1: "Topshiriq|Задание|Task", mkCrF: "To'g'rilik|Правильность|Accuracy", mkCrP: "Talaffuz|Произношение|Pronunciation",
   mkPvT: "Matningiz tekshirish uchun Google Gemini AI'ga yuboriladi.|Ваш текст отправляется на проверку в ИИ Google Gemini.|Your text is sent to Google Gemini AI for marking.", mkPvV: "Ovozingiz suhbat va baholash uchun Google Gemini AI'ga yuboriladi.|Ваш голос передаётся в ИИ Google Gemini для разговора и оценки.|Your voice is sent to Google Gemini AI for the conversation and the marking.",
@@ -97,13 +100,18 @@ const mkWait = () => { app.innerHTML = mkHead() + '<p class="mute">…</p>' };
 const mkCodeF = v => { const s = String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8); return s.length > 4 ? s.slice(0, 4) + '-' + s.slice(4) : s };
 const mkCodeBox = (pre, more) => `<form class="card mk-code${more ? ' sm' : ''}" id="mkC" novalidate><span class="mk-ci">${ic('key')}</span><div class="mk-ct"><h2>${t(more ? 'mkCodeN' : 'mkCodeT')}</h2><p>${t(more ? 'mkCodeNs' : 'mkCodeS')}</p></div>
   <div class="mk-cf"><input type="text" id="mkCi" value="${esc(mkCodeF(pre))}" placeholder="ABCD-2345" maxlength="9" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" aria-label="${t('mkCodeT')}" aria-describedby="mkCe"><button class="cta">${t('mkOpen')}${ic('right')}</button></div>
-  <p class="bad mk-ce" id="mkCe" role="alert"></p>${more ? '' : `<p class="mk-ca"><a href="#/msg/s">${ic('mail')}${t('mkAskC')}</a></p>`}</form>`;
+  <p class="bad mk-ce" id="mkCe" role="alert"></p><div class="mk-ask"><b>${t('mkAskT')}</b><p><button type="button" class="alt" id="mkAm">${ic('mail')}${t('mkAskM')}</button><a class="btn alt" id="mkAt" href="${mkTgA()}" target="_blank" rel="noopener">${ic('send')}Telegram</a></p></div></form>`;
+// kod so'rash: saytdagi adminga xabar yoki Telegram (manzili admin paneldagi sozlamadan). Matn tayyor yozilgan bo'ladi
+let MKTG = 'https://t.me/diePerspektive_admin';
+const mkTgA = () => MKTG + (MKTG.includes('?') ? '&' : '?') + 'text=' + encodeURIComponent(t('mkAskP') + ' ' + t('mkAskL', { u: ME }));
 function mkCodeBind() {
   const f = $('#mkC'), i = $('#mkCi'); if (!f) return;
+  $('#mkAm').onclick = () => { MSGPRE = t('mkAskP'); location.hash = '#/msg/s' };
+  SB.from('site_settings').select('value').eq('key', 'support_telegram').maybeSingle().then(r => { const v = r.data?.value; if (!/^https:\/\/t\.me\/\w+/.test(v || '')) return; MKTG = v; const a = $('#mkAt'); if (a) a.href = mkTgA() }, () => { });
   i.oninput = () => { const at = i.selectionStart == i.value.length, v = mkCodeF(i.value); if (v != i.value) { i.value = v; if (at) i.setSelectionRange(v.length, v.length) } $('#mkCe').textContent = '' };
   f.onsubmit = async e => {
     e.preventDefault(); const c = i.value.replace(/[^A-Z0-9]/gi, ''), er = $('#mkCe'); if (c.length != 8) { er.textContent = t('mkE_short'); return i.focus() }
-    const b = f.querySelector('button'); b.disabled = true;
+    const b = f.querySelector('.cta'); b.disabled = true;
     try { const r = await withBusy(mkR('mock_redeem', { p_code: c })); if (r.err) { er.textContent = t('mkE_' + r.err); hap('bad'); b.disabled = false; return i.select() } hap('ok'); if (location.hash != '#/mock') history.replaceState(null, '', '#/mock'), HNOW = '#/mock'; mkHome() }
     catch (x) { er.textContent = mkErr(x); b.disabled = false }
   };
@@ -144,7 +152,7 @@ async function mkVariant(n) {
   if (location.hash != h) return; const m = MKH.mocks.find(x => x.id == n); if (!m?.open) { toast(t('mkE_denied')); return location.replace('#/mock') }
   const T = mkTotal(n), run = MKH.parts.find(p => p.left != null);
   const card = p => { const I = MKI[p], xs = mkParts(n, p).filter(x => x.status != 'empty'), r = xs.find(x => x.left != null), last = [...xs].reverse().find(x => x.left == null), f = T.f[p], href = `#/mock/${n}/${p}`;
-    const st = last && last.status == 'saved' || last?.status == 'error' ? `<span class="chip2">${t('mkCheck')}</span>` : last?.status == 'pending' ? `<span class="chip2">${ic('hour')}AI</span>` : '';
+    const st = last && last.status == 'saved' || last?.status == 'error' ? `<span class="chip2">${t('mkCheck')}</span>` : last?.status == 'pending' ? `<span class="chip2">${ic('hour')}AI · ${t('dlMin', { n: '1–10' })}</span>` : '';
     return `<article class="mk-p${r ? ' run' : f ? ' dn' : ''}"><header><span class="mk-pi">${ic(I.ic)}</span><div><h3 lang="de">${I.de}</h3><p>${t('mkMin', { n: I.min })} · ${t('mkPts', { n: I.max })}${I.once ? ' · ' + t('mkOnce') : ''}</p></div></header>
       ${f ? `<div class="mk-ps2"><b>${mkF(f.score)}</b><span>/ ${I.max}</span><div class="bar"><i style="width:${Math.round(100 * f.score / I.max)}%"></i></div></div>` : `<div class="mk-ps2 no">${st}</div>`}
       <footer>${r ? `<a class="btn" href="#/mock/run">${t('mkCont')}</a>` : last ? `<a class="btn${last.score == null ? '' : ' alt'}" href="#/mock/r/${last.id}">${t(last.score == null ? 'mkCheck' : 'mkRes')}</a>${I.once ? '' : `<a class="btn alt" href="${href}">${t('mkRe')}</a>`}` : `<a class="btn" href="${href}">${t('mkGo')}</a>`}</footer></article>` };
@@ -166,7 +174,7 @@ async function mkIntro(n, p) {
   const rows = (MKS[p] || []).map(([, , ttl, a, b]) => `<li><span lang="de">${ttl}</span><small>${t('mkIt', { n: b - a + 1 })}</small><b>${t('mkPts', { n: mkF((b - a + 1) * mkPt(a)) })}</b></li>`).join('');
   app.innerHTML = `<section class="card mk-in"><p class="mk-k">${MKV(n)} · telc Deutsch B1</p><h1 lang="de">${I.de}</h1><p class="mk-mt"><span>${ic('clock')}${t('mkMin', { n: I.min })}</span><span>${ic('target')}${t('mkPts', { n: I.max })}</span>${I.once ? `<span>${ic('info')}${t('mkOnce')}</span>` : ''}</p><p>${t(I.sub)}</p>${rows ? `<ul class="mk-tl">${rows}</ul>` : ''}
   ${p == 'hoeren' ? `<div class="mk-al" id="mkAl"><p id="mkAs" class="mute">${t('mkAuL', { n: 0 })}</p><div class="bar"><i id="mkAb" style="width:0"></i></div><p class="row" style="gap:10px;margin:12px 0 0"><button type="button" class="alt" id="mkTs">${ic('vol')} ${t('mkAuT')}</button><span class="mute" id="mkTn"></span></p></div>` : ''}
-  ${p == 'schreiben' ? `<p class="mute mk-pv">${t('mkPvT')}</p>` : ''}<p class="bad" id="mkIe" role="alert"></p><p class="mk-gb"><button type="button" class="cta" id="mkSt"${p == 'hoeren' ? ' disabled' : ''}>${t('mkGo')}${ic('right')}</button></p></section>`;
+  ${p == 'schreiben' ? `<p class="mk-wt">${ic('hour')}${t('mkAiT')}</p><p class="mute mk-pv">${t('mkPvT')}</p>` : ''}<p class="bad" id="mkIe" role="alert"></p><p class="mk-gb"><button type="button" class="cta" id="mkSt"${p == 'hoeren' ? ' disabled' : ''}>${t('mkGo')}${ic('right')}</button></p></section>`;
   $('#mkSt').onclick = () => mkStart(n, p);
   if (p == 'hoeren') {
     $('#mkTs').onclick = () => { TYA = TYA || new Audio(); TYA.src = 'audio/h/' + (HRL[0]?.id || 'h1-1-01') + '.mp3'; TYA.play().catch(() => { }); $('#mkTn').textContent = t('mkAuTs') };
@@ -352,6 +360,8 @@ async function mkResult(id) {
   ${secs ? `<ul class="mk-tl bars">${secs.map(([s, p, m, g, all]) => `<li><span lang="de">${s[2]}</span><div class="bar"><i class="${p / m >= .6 ? 'g' : ''}" style="width:${100 * p / m}%"></i></div><small>${g}/${all}</small><b>${mkF(p)} / ${mkF(m)}</b></li>`).join('')}</ul>` : ''}</section>${secs ? foot : ''}
   ${r.part == 'schreiben' ? `<div id="mkAi">${mkWrRes(r)}</div>` : r.part == 'sprechen' ? `<div id="mkAi">${mkSpRes(r)}</div>` : `<h2 class="sec-h">${t('mkRev')}</h2>${S.map(s => `<section class="card mk-rv">${mkTask(r.part, s, r.content, A, K, r.script)}</section>`).join('')}`}${foot}`;
   if (r.part == 'hoeren') app.onclick = e => { const b = e.target.closest('[data-hear]'); if (b) mkHear(r.mock, +b.dataset.hear, +b.dataset.to, b) };
+  if (r.part == 'sprechen' && r.status == 'done' && own) spClear(r.id);
+  if (I.once && MKH?.lvl >= 2 && r.status != 'pending') { $('.mk-rs').insertAdjacentHTML('beforeend', `<p class="mk-rst"><button type="button" class="linkish" id="mkRs">${ic('undo')} Qayta topshirishga ruxsat</button></p>`); $('#mkRs').onclick = async () => { if (!(await ask("Bu urinish o'chiriladi va bo'limni yana bir marta topshirsa bo'ladi. Davom etamizmi?"))) return; try { await withBusy(mkR('mock_reset', { p_id: r.id })); MKH = null; toast('Bajarildi', 'ok'); location.hash = own ? '#/mock/' + r.mock : '#/mock/codes' } catch (e) { toast(mkErr(e)) } } }
   if (I.once && own) { const c = $('#mkGoAi'); if (c) c.onclick = () => mkAiRun(r); if (r.status == 'pending') mkAiPoll(r); else if (auto && r.status == 'saved') mkAiRun(r) }
 }
 const mkWaitR = () => { app.innerHTML = '<div class="card"><p class="mute" style="margin:0">…</p></div>' };
@@ -360,7 +370,7 @@ async function mkHear(n, a, z, b) {
   try { b.disabled = true; await mkAudio(n); b.disabled = false } catch { b.disabled = false; return toast(t('mkAuE')) } const el = MKA.el; MKA.stop = 1; clearInterval(mkHear.t);
   if (!el.paused && mkHear.b == b) return el.pause(); mkHear.b = b; el.currentTime = a; el.play().catch(() => { }); mkHear.t = setInterval(() => { if (el.currentTime >= z || el.paused || !b.isConnected) { el.pause(); clearInterval(mkHear.t) } }, 300);
 }
-const mkAiBtn = r => r.status == 'pending' ? `<p class="mk-ai">${ic('hour')}${t('mkAiW')}</p>` : `<p class="mk-ai${r.status == 'error' ? ' bad' : ''}">${r.status == 'error' ? t('mkAiE') : ''}</p><p style="margin:0"><button type="button" class="cta sm" id="mkGoAi">${ic('spark')}${t('mkCheck')}</button></p>`;
+const mkAiBtn = r => r.status == 'pending' ? `<div class="mk-ai">${ic(r.up ? 'send' : 'hour')}<div><b>${t(r.up ? 'mkUpS' : 'mkAiW')}</b>${r.up ? '' : `<small>${t('mkAiW2')}</small>`}</div></div>` : `<p class="mk-ai${r.status == 'error' ? ' bad' : ''}">${r.status == 'error' ? t(r.e == 'net' || r.e == 'auth' ? 'mkS_' + r.e : 'mkAiE') : ''}</p><p style="margin:0">${r.e == 'auth' ? `<button type="button" class="cta sm" id="mkGoIn">${ic('user')}${t('mkSIn')}</button>` : `<button type="button" class="cta sm" id="mkGoAi">${ic('spark')}${t('mkCheck')}</button>`}</p>`;
 const mkGr = g => `<b class="mk-gr g${g}">${g}</b>`, mkCrT = { A: 'mkCr1', K: 'mkCr2', F: 'mkCr3' }, mkCrD = { A: 'Aufgabenbewältigung', K: 'Kommunikative Gestaltung', F: 'Formale Richtigkeit' };
 function mkWrRes(r) {
   const own = `<section class="card"><h2>${t('mkOwn')}</h2><div class="wr-body" lang="de">${esc(r.answers?.text || '')}</div><p class="mute" style="margin:0">${t('mkW', { n: exWords(r.answers?.text) })}</p></section>`, d = r.detail;
@@ -371,13 +381,26 @@ function mkWrRes(r) {
 }
 const mkErrT = d => d.errors?.length ? `<section class="card"><h2>${t('mkErr')} (${d.errors.length})</h2><ul class="mk-er">${d.errors.map(e => `<li><p lang="de"><s>${esc(e.wrong)}</s> ${ic('right')} <b>${esc(e.right)}</b></p><small>${esc(e.why)}</small></li>`).join('')}</ul></section>` : '';
 const mkTips = d => `${d.tips?.length ? `<section class="card"><h2>${t('mkTip')}</h2><ul class="mk-ti">${d.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}<p class="mute" style="font-size:.88rem">${t('mkAiN')}</p>`;
-async function mkAiRun(r) {
-  const h = location.hash, box = $('#mkAi'); if (!box) return; r.status = 'pending'; box.innerHTML = r.part == 'schreiben' ? mkWrRes(r) : mkSpRes(r); let d = null;
-  // server ko'pi bilan 150 soniya ishlaydi; javob undan ham kechiksa (internet uzilgan bo'lsa), natija bazadan so'raladi
-  try { const body = r.part == 'schreiben' ? { a: 'write', id: r.id, lang: LANG } : await mkSpBody(r); d = await Promise.race([SB.functions.invoke('mock-ai', { body }).then(x => x.data), new Promise(ok => setTimeout(ok, 200000, { error: 'busy' }))]) } catch { }
-  if (location.hash != h) return; if (d?.error == 'busy') return mkAiPoll(r); r.status = d?.detail ? 'done' : 'error'; if (d?.detail) { r.score = d.score; r.detail = d.detail; hap('ok'); MKH = null; if (r.part == 'sprechen') spClear(r.id); $('#mkSc').innerHTML = mkScore(r, Math.round(100 * r.score / r.max)) } $('#mkAi').innerHTML = r.part == 'schreiben' ? mkWrRes(r) : mkSpRes(r); const c = $('#mkGoAi'); if (c) c.onclick = () => mkAiRun(r);
+// mock-ai funksiyasi: xato bo'lsa sababi bilan qaytadi. Kirish eskirgan bo'lsa yangilanib, bir marta qayta so'raladi
+async function mkFn(body) {
+  for (let k = 0; ; k++) {
+    let r; try { r = await SB.functions.invoke('mock-ai', { body }) } catch { r = {} } if (r.data) return r.data;
+    let e = 'net'; try { e = (await r.error.context.json()).error || 'net' } catch { }
+    if (e == 'auth' && !k && (await SB.auth.refreshSession().catch(() => ({}))).data?.session) continue; return { error: e };
+  }
 }
-function mkAiPoll(r) { const h = location.hash; clearInterval(MKT); MKT = setInterval(async () => { if (location.hash != h) return clearInterval(MKT); const x = await mkR('mock_open', { p_id: r.id }).catch(() => null); if (x && x.status != 'pending' && location.hash == h) { clearInterval(MKT); mkResult(r.id) } }, 5000) }
+/* Baho serverda, fonda chiqadi: yuborilgach sahifani yopsa ham bo'ladi. Kuchli model band bo'lsa baza o'zi qayta urinadi (mock2.sql) */
+async function mkAiRun(r) {
+  const h = location.hash, box = $('#mkAi'), sp = r.part == 'sprechen'; if (!box) return; let d;
+  const draw = () => { box.innerHTML = sp ? mkSpRes(r) : mkWrRes(r); const c = $('#mkGoAi'), n = $('#mkGoIn'); if (c) c.onclick = () => mkAiRun(r); if (n) n.onclick = () => spIn(h) }; r.status = 'pending'; r.up = sp; draw();
+  try { d = await Promise.race([mkFn(sp ? await mkSpBody(r) : { a: 'write', v: 2, id: r.id, lang: LANG }), new Promise(ok => setTimeout(ok, 150000, { error: 'busy' }))]) } catch { d = { error: 'net' } }
+  r.up = 0; if (location.hash != h) return; if (d.status == 'pending' || d.error == 'busy') { draw(); return mkAiPoll(r) } if (d.detail) return mkAiDone(r.id); r.status = 'error'; r.e = d.error; draw();
+}
+function mkAiPoll(r) {
+  const h = location.hash, t0 = Date.now(); clearTimeout(mkAiPoll.t);
+  const f = async () => { if (location.hash != h) return; const x = document.hidden ? null : await mkR('mock_open', { p_id: r.id }).catch(() => null); if (location.hash != h) return; if (x && x.status != 'pending') return mkAiDone(r.id, x.status); mkAiPoll.t = setTimeout(f, Date.now() - t0 < 120000 ? 4000 : 8000) }; mkAiPoll.t = setTimeout(f, 4000);
+}
+const mkAiDone = (id, st = 'done') => { MKH = null; if (st == 'done') { hap('ok'); toast(t('mkAiRd'), 'ok') } mkResult(id) };
 
 /* ---------- Bosh va Maxsus admin: kodlar (faqat o'zbekcha, admin panel kabi) ---------- */
 let MKCF = 'all', MKCN = null;
@@ -406,6 +429,8 @@ async function mkCodes(off = 0) {
    Elena gapirayotganda mikrofon o'rniga jimlik yuboriladi: karnaydagi ovoz qaytib, suhbatni buzmasin. Matn (log) har gapdan keyin serverga saqlanadi. */
 const SPW = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token=';
 let SPA = null, SPL = null;   // SPA — ovoz (mikrofon, karnay), SPL — jonli ulanish
+const spWhy = c => c?.code == 1011 || /quota|exhaust|unavailable|overload/i.test(c?.reason || '') ? 'quota' : 'ws', spMsg = e => t('mkS_' + ({ ai_fail: 'busy', quota: 'busy', claim: 'busy', not_found: 'busy' }[e] || e)), spErr = e => { if (MK) SB.rpc('mock_sp_err', { p_id: MK.id, p_msg: e + (SPL?.why ? ' ' + SPL.why : '') }).then(() => { }, () => { }) };
+const spIn = (to = '#/mock/run') => { try { sessionStorage.setItem('mz_next', to) } catch { } withBusy(DB.signOut()).then(() => { location.hash = '#/login' }) };
 const spMicOk = () => !!(navigator.mediaDevices?.getUserMedia && (window.AudioContext || window.webkitAudioContext) && window.WebSocket) && !(NAT && NAT.version() < 2);   // Android ilovasida mikrofon 1.1 (kod 2) dan boshlab bor
 async function spMic() {   // bosish paytida chaqiriladi
   if (SPA && SPA.stream.getAudioTracks().some(t => t.readyState == 'live')) { await SPA.ctx.resume(); return SPA } spMicOff();
@@ -440,24 +465,40 @@ function mkSpIntro(n) {
   app.innerHTML = `<section class="card mk-in"><p class="mk-k">${MKV(n)} · telc Deutsch B1</p><h1 lang="de">Sprechen</h1><p class="mk-mt"><span>${ic('clock')}${t('mkMin', { n: I.min })}</span><span>${ic('target')}${t('mkPts', { n: I.max })}</span><span>${ic('info')}${t('mkOnce')}</span></p><p>${t('mkISpr')}</p>
   <ul class="mk-tl"><li><span>${t('mkSpP')}</span><small>${t('mkMin', { n: 20 })}</small><b></b></li>${C.map(([d, m, p], i) => `<li><span lang="de">Teil ${i + 1}: ${d}</span><small>${t('mkMin', { n: m })}</small><b>${t('mkPts', { n: p })}</b></li>`).join('')}</ul>
   <div class="mk-al"><p>${ic('listen')} ${t('mkSpQ')}</p>${spMicOk() ? `<div class="mk-mic"><button type="button" class="alt" id="mkMi">${ic('mic')} ${t('mkMic')}</button><span class="bar"><i id="mkMl" style="width:0"></i></span></div><p id="mkMs" class="mute" style="margin:10px 0 0" role="status">${t('mkMicF')}</p>` : `<p class="bad" style="margin:0">${t('mkMicOld')}${NAT ? ` <a href="#/app">${t('instT')}</a>` : ''}</p>`}</div>
-  <p class="mute mk-pv">${t('mkPvV')}</p><p class="bad" id="mkIe" role="alert"></p><p class="mk-gb"><button type="button" class="cta" id="mkSt" disabled>${t('mkGo')}${ic('right')}</button></p></section>`;
+  <p class="mk-wt">${ic('hour')}${t('mkAiT')}</p><p class="mute mk-pv">${t('mkPvV')}</p><p class="bad" id="mkIe" role="alert"></p><p class="mk-gb"><button type="button" class="cta" id="mkSt" disabled>${t('mkGo')}${ic('right')}</button></p></section>`;
   $('#mkSt').onclick = () => mkStart(n, 'sprechen');
   if ($('#mkMi')) $('#mkMi').onclick = async () => {
     const s = $('#mkMs'); s.className = 'mute'; s.textContent = '…'; let A; try { A = await spMic() } catch (e) { s.className = 'bad'; s.textContent = t('mkMicNo'); return }
     if (location.hash != h) return spMicOff(); s.textContent = t('mkMicS'); let ok = 0; clearInterval(MKT);
-    MKT = setInterval(() => { const b = $('#mkMl'); if (!b || !SPA) return clearInterval(MKT); b.style.width = spBarW() + '%'; if (SPA.lvl > .02) ok++; if (ok > 8 && $('#mkSt').disabled) { $('#mkSt').disabled = false; s.className = 'ok'; s.innerHTML = `${ic('ok')} ${t('mkMicOk')}`; hap('ok') } }, 60);
+    MKT = setInterval(() => { const b = $('#mkMl'); if (!b || !SPA) return clearInterval(MKT); b.style.width = spBarW() + '%'; if (SPA.lvl > .02) ok++; if (ok == 9) { ok = 10; link() } }, 60);
+  };
+  // ovoz bor: endi jonli serverga yo'l sinaladi, vaqt faqat hammasi ishlasa boshlanadi
+  const link = async () => {
+    const s = $('#mkMs'); if (!s) return; s.className = 'mute'; s.innerHTML = `${ic('hour')} ${t('mkSC')}`; const e = await spProbe(n); if (location.hash != h || !$('#mkMs')) return;
+    if (!e) { $('#mkSt').disabled = false; s.className = 'ok'; s.innerHTML = `${ic('ok')} ${t('mkSOk')}`; return hap('ok') }
+    s.className = 'bad'; s.innerHTML = `${spMsg(e)} <button type="button" class="alt sm" id="mkLk">${e == 'auth' ? t('mkSIn') : t('mkSAg')}</button>`; $('#mkLk').onclick = e == 'auth' ? () => { try { sessionStorage.setItem('mz_next', h) } catch { } withBusy(DB.signOut()).then(() => { location.hash = '#/login' }) } : link;
   };
 }
-/* holat: ans.step — '0' tayyorgarlik, '1'..'3' shu Teil ketyapti, '1e','2e' shu Teil tugadi (keyingisi hali boshlanmagan); ans.at — qadam boshlangan vaqt */
+async function spProbe(n) {   // '' — hammasi joyida, aks holda sabab
+  let e = ''; for (let k = 0; k < 2; k++) {
+    const d = await mkFn({ a: 'probe', mock: n }); e = d.error || ''; if (e == 'auth') return e;
+    if (d.token) e = await new Promise(ok => { const ws = new WebSocket(SPW + encodeURIComponent(d.token)), fin = x => { clearTimeout(tm); ok(x); try { ws.close() } catch { } }, tm = setTimeout(() => fin('ws'), 10000); ws.binaryType = 'arraybuffer'; ws.onopen = () => ws.send(JSON.stringify({ setup: { model: d.model } }));
+      ws.onmessage = m => { try { if (JSON.parse(typeof m.data == 'string' ? m.data : new TextDecoder().decode(m.data)).setupComplete) fin('') } catch { } }; ws.onclose = c => fin(spWhy(c)) });
+    if (!e) return ''; await new Promise(r => setTimeout(r, 1500));
+  } return e;
+}
+/* holat: ans.step — '0' tayyorgarlik, '1'..'3' shu Teil ketyapti, '1e','2e' shu Teil tugadi (keyingisi hali boshlanmagan); ans.at — qadam boshlangan vaqt; 'f95' — aloqa uzilgan, shu Teil'ning 95 soniyasi o'tgan holda to'xtab turibdi */
 const spStep = () => String(MK.ans.step || '0'), spTeil = () => +spStep()[0], spSec = k => MK.c.parts[k - 1].sec;
-const spLeft = () => { const s = spStep(), k = spTeil(); return s == '0' ? (MK.c.prep || 1200) - (Date.now() - MK.t0) / 1000 : s[1] ? null : spSec(k) - (Date.now() - (+MK.ans.at || Date.now())) / 1000 };
+const spLeft = () => { const s = spStep(), k = spTeil(); return s == '0' ? (MK.c.prep || 1200) - (Date.now() - MK.t0) / 1000 : s[1] ? null : spSec(k) - spGone() };
+const spGone = () => { const a = String(MK.ans.at || ''); return a[0] == 'f' ? +a.slice(1) || 0 : (Date.now() - (+a || Date.now())) / 1000 };   // shu Teil'da o'tgan soniya
+const spHold = () => { if (!spStep()[1] && spTeil()) { mkSet({ at: 'f' + Math.round(spGone()) }); mkSave() } }, spCont = () => { mkSet({ at: String(Math.round(Date.now() - spGone() * 1000)) }) };
 const spGo = step => { mkSet({ step, at: String(Date.now()) }); mkSave() };
 function mkSpRun() {
   const M = MK, s = spStep(), k = spTeil(); if (!M.ans.log) M.ans.log = []; if (s == '3e') return mkFinish(false); if (!s[1] && k && spLeft() < 8) { spGo(k + 'e'); return mkSpRun() }
   const nx = s == '0' ? 1 : s[1] ? k + 1 : k, P = M.c.parts, live = SPL && SPL.teil == k && !s[1];
   const sheet = (i, open) => { const p = P[i - 1]; return `<article class="mk-paper mk-sh2"><p class="mk-k" lang="de">Teil ${i} · ${Math.round(p.sec / 60)} Minuten</p><h3 lang="de">${esc(p.ttl)}</h3><p lang="de">${esc(p.ins)}</p>${p.topics ? `<ul lang="de">${p.topics.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${p.card ? `<div class="mk-letter" lang="de"><p><b>${esc(p.topic)}</b></p><p>„${esc(p.card.text)}“</p><p class="mute">${esc(p.card.who)}</p></div>` : ''}${p.sit ? `<div class="mk-letter" lang="de"><p>${esc(p.sit)}</p><ul>${p.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}</article>` };
   const note = `<div class="card mk-wc"><h3 style="margin-top:0">${t('mkSpNote')}</h3><textarea id="mkNt" rows="6" lang="de" spellcheck="false" autocapitalize="sentences" maxlength="3000" placeholder="${t('mkSpNoteP')}">${esc(M.ans.note || '')}</textarea>${umBar(true, true)}</div>`;
-  const start = `<section class="card mk-sg"><span class="mk-av">E</span><div><h2>${s == '0' ? t('mkSpT', { n: 1 }) : s[1] ? t('mkSpDone', { n: k }) : t('mkSpT', { n: k })}</h2><p lang="de">Teil ${nx}: ${esc(P[nx - 1].ttl)}</p></div><label class="mk-pt"><input type="checkbox" id="mkPt"${M.ptt ? ' checked' : ''}><span>${t('mkSpPtt')}</span></label><p class="bad" id="mkSe" role="alert"></p><button type="button" class="cta" id="mkSb">${ic('mic')}${t(s == '0' ? 'mkSpGo' : 'mkSpStart')}</button></section>`;
+  const start = `<section class="card mk-sg"><span class="mk-av">E</span><div><h2>${s == '0' ? t('mkSpT', { n: 1 }) : s[1] ? t('mkSpDone', { n: k }) : t('mkSpT', { n: k })}</h2><p lang="de">Teil ${nx}: ${esc(P[nx - 1].ttl)}</p></div><label class="mk-pt"><input type="checkbox" id="mkPt"${M.ptt ? ' checked' : ''}><span>${t('mkSpPtt')}</span></label><div class="bad" id="mkSe" role="alert"></div><button type="button" class="cta" id="mkSb">${ic('mic')}${t(s == '0' ? 'mkSpGo' : 'mkSpStart')}</button></section>`;
   app.innerHTML = `${mkTopBar()}<nav class="mk-tabs mk-stp"><span class="mk-tb${s == '0' ? ' on' : ' full'}">${t('mkSpP')}</span>${[1, 2, 3].map(i => `<span class="mk-tb${i == k && !s[1] ? ' on' : i < k || i == k && s[1] ? ' full' : ''}">Teil ${i}${i < k || i == k && s[1] ? `<small>${ic('check')}</small>` : ''}</span>`).join('')}</nav></div>
   <div class="mk-body">${s == '0' ? `<div class="mk-pr">${[1, 2, 3].map(i => sheet(i)).join('')}${note}</div>${start}` : `<div class="mk-2 r mk-tk2"><div>${live ? `<section class="card mk-lv" id="mkLv"><span class="mk-av big" id="mkAv">E</span><b>Elena</b><p id="mkLs" role="status">${t('mkSpConn')}</p><span class="bar mk-ml"><i id="mkMl"></i></span>${SPL.ptt ? `<button type="button" class="cta mk-pb" id="mkPb">${ic('mic')}<span>${t('mkSpTalk')}</span></button>` : ''}<button type="button" class="linkish" id="mkEn">${t('mkSpEnd')}</button></section>` : start}</div><div>${sheet(live || !s[1] ? k : nx)}${(M.ans.note || '').trim() ? `<div class="card mk-nv"><b>${t('mkSpNote')}</b><p lang="de">${esc(M.ans.note)}</p></div>` : ''}</div></div>`}</div>`;
   if ($('#mkNt')) $('#mkNt').oninput = e => mkSet({ note: e.target.value });
@@ -481,9 +522,9 @@ async function spStart(k) {
   try { await spMic() } catch { if (b) b.disabled = false; if (er) er.textContent = t('mkMicNo'); return }
   await spLame(); if (MK != M) return spMicOff(); const cont = spStep() == String(k), old = cont ? await spGet(M.id + ':' + k) : null;
   SPL = { teil: k, ptt: !!M.ptt, ready: false, nudge: 0, said: Date.now(), u: '', a: '', pend: [], pn: 0, tries: 0, re: false, enc: window.lamejs ? new lamejs.Mp3Encoder(1, 16000, 32) : null, mp3: old ? [new Uint8Array(old)] : [], mt: Date.now() };
-  SPA.on = spFeed; const ok = await spOpen(); if (MK != M || !SPL) return;
-  if (!ok) { spStop(); if (b) b.disabled = false; if (er) er.textContent = t('mkSpE'); return }
-  if (!cont) spGo(String(k)); mkSpRun(); scrollTo(0, 0);
+  if (b) b.innerHTML = ic('hour') + t('mkSpConn'); SPA.on = spFeed; let e = await spOpen(); if (e && !['auth', 'time', 'lives'].includes(e) && SPL && MK == M) { spErr(e); await new Promise(r => setTimeout(r, 1500)); if (SPL && MK == M) e = await spOpen() } if (MK != M || !SPL) return;
+  if (e) { spErr(e); spStop(); if (e == 'time') return mkOver(); if (b) { b.disabled = false; b.innerHTML = ic('mic') + t(cont || k > 1 ? 'mkSpStart' : 'mkSpGo') } if (er) { er.innerHTML = `<p>${spMsg(e)}${e == 'lives' ? '' : ' ' + t('mkSKeep')}</p>${e == 'auth' ? `<button type="button" class="alt sm" id="mkIn">${t('mkSIn')}</button>` : ''}`; if ($('#mkIn')) $('#mkIn').onclick = spIn } return }
+  if (cont) spCont(); else spGo(String(k)); mkSpRun(); scrollTo(0, 0);
 }
 function spFeed(pcm) {   // har ~45 ms da 16 kHz bo'lak
   const L = SPL; if (!L) return; const mute = spPlaying() || !L.ready, loud = SPA.lvl > .018;
@@ -495,19 +536,20 @@ function spFeed(pcm) {   // har ~45 ms da 16 kHz bo'lak
 const spKeep = async () => { const L = SPL, M = MK; if (!L || !M || !L.mp3.length) return; const b = await new Blob(L.mp3).arrayBuffer(); return spPut(M.id + ':' + L.teil, b) };
 async function spOpen() {
   const M = MK, L = SPL, log = (M.ans.log || []).filter(x => x.t == L.teil), hist = log.slice(-14).map(x => (x.w == 'u' ? 'Partner: ' : 'Elena: ') + x.x).join('\n').slice(-3500); let d = null;
-  try { d = (await SB.functions.invoke('mock-ai', { body: { a: 'live', id: M.id, teil: L.teil, ptt: L.ptt, hist } })).data } catch { } if (!d?.token || SPL != L) return false;
-  return new Promise(ok => {
-    let done = false; const fin = v => { if (!done) { done = true; clearTimeout(tm); ok(v) } }, tm = setTimeout(() => { fin(false); try { ws.close() } catch { } }, 12000), ws = new WebSocket(SPW + encodeURIComponent(d.token)); ws.binaryType = 'arraybuffer'; L.ws = ws;
+  d = await mkFn({ a: 'live', id: M.id, teil: L.teil, ptt: L.ptt, hist }); if (d.left && MK == M) { M.end = Math.max(M.end, Date.now() + d.left * 1000); mkPut() } if (SPL != L) return 'off'; if (!d.token) return d.error || 'ai_fail'; L.why = '';
+  return new Promise(ok => {   // '' — ulandi, aks holda sabab
+    let done = false; const fin = v => { if (!done) { done = true; clearTimeout(tm); ok(v) } }, tm = setTimeout(() => { L.why = 'timeout'; fin('ws'); try { ws.close() } catch { } }, 12000), ws = new WebSocket(SPW + encodeURIComponent(d.token)); ws.binaryType = 'arraybuffer'; L.ws = ws;
     ws.onopen = () => ws.send(JSON.stringify({ setup: { model: d.model } }));
     ws.onmessage = e => { if (SPL != L || L.ws != ws) return; let m; try { m = JSON.parse(typeof e.data == 'string' ? e.data : new TextDecoder().decode(e.data)) } catch { return }
-      if (m.setupComplete) { L.ready = true; L.re = false; L.said = Date.now(); L.wait = true; spSend({ realtimeInput: { text: hist ? '[Hinweis der Prüfungsleitung: Die Verbindung steht wieder. Bitte mach weiter.]' : '[Hinweis der Prüfungsleitung: Die Prüfung beginnt jetzt. Bitte fang an.]' } }); return fin(true) }
+      if (m.setupComplete) { L.ready = true; L.re = false; L.said = Date.now(); L.wait = true; spSend({ realtimeInput: { text: hist ? '[Hinweis der Prüfungsleitung: Die Verbindung steht wieder. Bitte mach weiter.]' : '[Hinweis der Prüfungsleitung: Die Prüfung beginnt jetzt. Bitte fang an.]' } }); return fin('') }
       const c = m.serverContent; if (!c) return; (c.modelTurn?.parts || []).forEach(p => { if (p.inlineData?.data) { L.wait = false; spPlay(p.inlineData.data); L.said = Date.now() + 400 } });
       if (c.inputTranscription?.text) { L.u += c.inputTranscription.text; L.nudge = 0 } if (c.outputTranscription?.text) L.a += c.outputTranscription.text; if (c.interrupted) spHush(); if (c.turnComplete) { L.wait = false; spLog() } };
-    ws.onclose = ws.onerror = () => { fin(false); if (SPL == L && L.ws == ws && L.ready) { L.ready = false; L.re = true; spRe() } };
+    ws.onclose = c => { if (!done) L.why = `${c.code} ${c.reason || ''}`.slice(0, 60); fin(spWhy(c)); if (SPL == L && L.ws == ws && L.ready) { L.ready = false; L.re = true; spRe() } };
   });
 }
 async function spRe() {   // aloqa uzildi: 3 martagacha qayta ulanish, suhbat shu joyidan davom etadi
-  const L = SPL; spLog(); while (SPL == L && L.tries < 3) { L.tries++; await new Promise(r => setTimeout(r, 900 * L.tries)); if (SPL != L) return; if (await spOpen()) return } if (SPL == L) { spStop(); toast(t('mkSpE'), 'bad', 6000); mkSpRun() }
+  const L = SPL; let e = 'ws'; spLog(); spHold(); while (SPL == L && L.tries < 4) { L.tries++; await new Promise(r => setTimeout(r, 900 * L.tries)); if (SPL != L) return; e = await spOpen(); if (!e) { if (SPL == L) spCont(); return } if (['auth', 'time', 'lives'].includes(e)) break }
+  if (SPL == L) { spErr(e); spStop(); mkSpRun(); const x = $('#mkSe'); if (x) { x.innerHTML = `<p>${spMsg(e)}${e == 'lives' ? '' : ' ' + t('mkSKeep')}</p>` } }
 }
 function spLog() { const L = SPL, M = MK; if (!L || !M) return; const u = L.u.trim(), a = L.a.trim(); L.u = L.a = ''; if (!u && !a) return; const x = [...(M.ans.log || [])]; if (u) x.push({ t: L.teil, w: 'u', x: u }); if (a) x.push({ t: L.teil, w: 'a', x: a }); mkSet({ log: x }) }
 function spPtt() { const L = SPL; if (!L?.ready || spPlaying()) return; L.talk = !L.talk; hap('tap'); if (L.talk) { L.pend = []; L.pn = 0; spSend({ realtimeInput: { activityStart: {} } }) } else { L.wait = true; spSend({ realtimeInput: { activityEnd: {} } }) } const b = $('#mkPb'); if (b) { b.classList.toggle('on', L.talk); b.querySelector('span').textContent = t(L.talk ? 'mkSpStop' : 'mkSpTalk') } }
@@ -522,4 +564,4 @@ function mkSpRes(r) {
   return `<section class="card"><p class="mk-sy">${esc(d.summary)}</p>${d.pron ? `<p class="mk-pn">${ic('vol')}<span>${esc(d.pron)}</span></p>` : ''}${d.noaudio ? `<p class="mute">${t('mkSpNoA')}</p>` : ''}</section>
   ${d.parts.map(p => `<section class="card mk-spp"><header class="mk-hd"><h2 lang="de">Teil ${p.t}: ${esc(r.content.parts[p.t - 1].ttl)}</h2><b>${mkF(p.p)} / ${p.max}</b></header><ul class="mk-cq">${Object.entries(p.c).map(([k, c]) => `<li>${mkGr(c.g)}<div><b lang="de">${mkSpD[k][0]}</b><small>${t(mkSpD[k][1])}</small></div><span>${mkF(c.p)}</span></li>`).join('')}</ul><p>${esc(p.why)}</p></section>`).join('')}${mkErrT(d)}${own}${mkTips(d)}`;
 }
-async function mkSpBody(r) { const f = new FormData(); f.append('a', 'speak'); f.append('id', r.id); f.append('lang', LANG); for (const k of [1, 2, 3]) { const b = await spGet(r.id + ':' + k); if (b?.byteLength > 2000) f.append('t' + k, new File([b], `t${k}.mp3`, { type: 'audio/mp3' })) } return f }
+async function mkSpBody(r) { const f = new FormData(); f.append('a', 'speak'); f.append('v', '2'); f.append('id', r.id); f.append('lang', LANG); for (const k of [1, 2, 3]) { const b = await spGet(r.id + ':' + k); if (b?.byteLength > 2000) f.append('t' + k, new File([b], `t${k}.mp3`, { type: 'audio/mp3' })) } return f }

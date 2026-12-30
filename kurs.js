@@ -28,8 +28,8 @@ window.T2 = {
   dlK: "Bugungi dars|Урок на сегодня|Today's lesson", dlMin: "{n} daqiqa|{n} минут|{n} min", dlSub: "{c} bekati · {m} qadamdan {n} tasi tayyor|Станция {c} · готово шагов: {n} из {m}|{c} stop · {n} of {m} steps done",
   dlSub0: "{c} bekati · {m} ta qisqa qadam|Станция {c} · {m} коротких шага|{c} stop · {m} short steps", dlGo: "Darsni boshlash|Начать урок|Start the lesson", dlNext: "Davom ettirish|Продолжить|Continue",
   dlDoneK: "Bajarildi|Выполнено|Done", dlDoneT: "Bugungi dars tugadi, barakalla!|Урок на сегодня готов!|Today's lesson is done!", dlDoneS: "Ertaga yangi dars tayyor bo'ladi. Xohlasangiz, yana mashq qiling.|Завтра будет новый урок. Хотите, позанимайтесь ещё.|A new lesson is ready tomorrow. Want a bit more?",
-  dlSee: "Bugungi natija|Итоги дня|Today's result", dlNoK: "Boshlash|Начало|Start here", dlNoT: "Nimadan boshlashni biz aytamiz|Мы подскажем, с чего начать|We'll show you where to start",
-  dlNoS: "3 ta savolga javob bering, sizga har kunlik dars tuzamiz.|Ответьте на 3 вопроса, и мы составим ежедневный урок.|Answer 3 questions and get a daily lesson made for you.", dlNoGo: "Rejamni tuzish|Составить план|Make my plan", dlSec: "20 soniya|20 секунд|20 seconds",
+  dlSee: "Bugungi natija|Итоги дня|Today's result", dlNoK: "Boshlash|Начало|Start here", dlNoT: "Nimadan boshlashni aytamiz|Подскажем, с чего начать|We'll show you where to start",
+  dlNoS: "3 ta savoldan keyin darsingiz tayyor.|3 вопроса, и ежедневный урок готов.|3 questions, then your lesson is ready.", dlNoGo: "Rejamni tuzish|Составить план|Make my plan", dlSec: "20 soniya|20 секунд|20 seconds",
   pAbc: "Alifbo|Алфавит|Alphabet", pRev: "Takrorlash|Повторение|Review", pVid: "Video dars|Видеоурок|Video", pNew: "Yangi so'zlar|Новые слова|New words", pGram: "Grammatika|Грамматика|Grammar", pSent: "Gaplar|Предложения|Sentences", pHor: "Tinglash|Аудирование|Listening",
   pNW: "{n} ta so'z|{n} слов|{n} words", pNQ: "{n} ta gap|{n} предл.|{n} sentences", pNA: "{n} ta audio|{n} аудио|{n} audios", pNL: "30 harf|30 букв|30 letters", pNV: "3 daqiqa|3 минуты|3 minutes",
   pStep: "{n}-qadam|Шаг {n}|Step {n}", pNextT: "Keyingi qadam|Следующий шаг|Next step", pBarG: "Qoidani o'qing, keyin testni ishlang|Прочитайте правило, затем тест|Read the rule, then take the test", pBarGo: "Testni boshlash|Начать тест|Start the test",
@@ -201,7 +201,7 @@ function planBar() {
 }
 
 /* ---------- bosh sahifa: bugungi dars + seriya ---------- */
-const stepsHtml = D => `<ol class="td-l">${D.steps.map(s => `<li class="${s.ok ? 'ok' : s == D.next ? 'now' : ''}"><button type="button" data-go="${s.k}"><i>${ic(s.ok ? 'check' : s.ic)}</i><b>${s.t}</b><small>${esc(s.s)}</small></button></li>`).join('')}</ol>`;
+const stepsHtml = D => `<ol class="td-l">${D.steps.map(s => `<li class="${s.ok ? 'ok' : s == D.next ? 'now' : ''}${s.s.length > 13 ? ' lg' : ''}"><button type="button" data-go="${s.k}"><i>${ic(s.ok ? 'check' : s.ic)}</i><b>${s.t}</b><small>${esc(s.s)}</small></button></li>`).join('')}</ol>`;
 function dayCard() {
   const D = planToday(); let h;
   if (!D) h = `<p class="td-k">${ic('route')}${t('dlNoK')} <span>· ${t('dlSec')}</span></p><h2>${t('dlNoT')}</h2><p class="td-s">${t('dlNoS')}</p><p class="td-b"><a class="cta pulse" href="#/start">${t('dlNoGo')}${ic('right')}</a></p>`;
@@ -490,13 +490,62 @@ if (matchMedia('(hover:hover) and (prefers-reduced-motion: no-preference)').matc
     if (h && ev.clientY < 700) h.firstElementChild.style.transform = `translate3d(${((.5 - ev.clientX / innerWidth) * 14).toFixed(1)}px,${((.5 - ev.clientY / innerHeight) * 8).toFixed(1)}px,0) scale(1.03)` }) }, { passive: true });
 }
 
-/* ---------- kartochkadan bo'limga silliq o'tish (View Transitions): kartochka rasmi bo'lim banneriga aylanadi ---------- */
-document.addEventListener('click', e => {
-  const a = e.target.closest?.('a.pt[href^="#/"]'); if (!a || !document.startViewTransition || e.ctrlKey || e.metaKey || e.shiftKey || e.button || e.target.closest('button,.x')) return;
-  const h = e.target.closest('a').getAttribute('href'), im = a.querySelector('.pt-ph'); if (!im || h == location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  e.preventDefault(); const H = document.documentElement; H.classList.add('vt'); im.style.viewTransitionName = 'ph';
-  const tr = document.startViewTransition(() => new Promise(ok => {
-    const fin = () => { im.style.viewTransitionName = ''; const b = document.querySelector('#app>.bn .bn-ph'); if (b) b.style.viewTransitionName = 'ph'; ok() };
-    addEventListener('hashchange', () => setTimeout(fin, 20), { once: true }); setTimeout(ok, 700); location.hash = h }));
-  tr.finished.finally(() => { H.classList.remove('vt'); const b = document.querySelector('#app>.bn .bn-ph'); if (b) b.style.viewTransitionName = '' });
-});
+/* ---------- bo'limga kirish va chiqish ----------
+   Kirish: bosilgan kartochka butun ekranga ochiladi, ustida bo'limning nemischa nomi chiqadi, sahifa shu parda ostida tayyorlanadi.
+   Chiqish: o'sha parda darhol yopiladi, keyin kartochka kichrayib o'z joyiga qaytadi. app.js: hashchange → CV.back(), busy() → CV.busy() */
+const CV = (() => {
+  const H = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)'), PH = matchMedia('(max-width:859px)'), GO = 'cubic-bezier(.4,.1,.45,1)';
+  let el = null, tk = 0, clk = 0, uav = false;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const drop = () => { el?.remove(); el = null; H.classList.remove('cv') };
+  // [nemischa so'z, bo'lim nomi]
+  const names = (a, h) => { if (a.classList.contains('ny')) return ['Prüfung', t('tExam')]; const w = a.querySelector('.de,.rm-k'), n = a.querySelector('.pt-t') || a.querySelector('h2')?.firstChild; return [w?.textContent || '', n?.textContent || ''].map(x => x.trim()) };
+  function make([w, n]) {
+    drop(); el = document.createElement('div'); el.className = 'cv-o'; el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = `<i class="cv-d"></i><i class="cv-f"></i><div class="cv-w">${w ? `<b lang="de">${esc(w)}</b>` : ''}<span>${esc(n)}</span><i class="cv-p"></i></div>`;
+    document.body.appendChild(el); H.classList.add('cv'); return el;
+  }
+  // kartochka suratining ranglari: juda kichik nusxa cho'zilsa, yumshoq rangli fon bo'ladi
+  function tint(a) {
+    const c = document.createElement('canvas'), x = c.getContext('2d'), im = a.querySelector('.pt-ph img'), bc = getComputedStyle(a).getPropertyValue('--bc').trim() || '#24435e', [w, h] = PH.matches ? [6, 11] : [12, 7]; c.width = w; c.height = h;
+    x.fillStyle = bc; x.fillRect(0, 0, w, h);
+    try { if (im?.complete && im.naturalWidth) { x.imageSmoothingQuality = 'high'; x.globalAlpha = .9; x.drawImage(im, 0, 0, w, h); x.globalAlpha = 1; const g = PH.matches ? x.createLinearGradient(0, 0, 0, h) : x.createLinearGradient(0, 0, w, 0); g.addColorStop(0, bc); g.addColorStop(.3, bc); g.addColorStop(1, 'rgba(0,0,0,.12)'); x.fillStyle = g; x.fillRect(0, 0, w, h) } } catch { }
+    return c;
+  }
+  const fade = (o, ms) => { if (el == o) el = null; o.style.pointerEvents = 'none'; H.classList.remove('cv'); o.querySelector('.cv-w').animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms * .6, fill: 'forwards' }); o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, easing: 'ease-out', fill: 'forwards' }); setTimeout(() => o.remove(), ms + 10) };
+  async function open(a, h) {
+    const k = ++tk, r = a.getBoundingClientRect(), W = innerWidth, Y = innerHeight, T = 340, top = !location.hash || location.hash == '#/', o = make(names(a, h)), rad = parseFloat(getComputedStyle(a).borderTopLeftRadius) || 20;
+    const dx = r.left + r.width / 2 - W / 2, dy = r.top + r.height / 2 - Y / 2, big = a.querySelector('.pt-ph img')?.getAttribute('src'), an = (e, f, x = {}) => e.animate(f, { duration: T, easing: GO, fill: 'both', ...x });
+    if (big && !/-l\.webp/.test(big)) new Image().src = big.replace('.webp', '-l.webp');   // bo'lim tepasidagi katta surat oldindan yuklanadi
+    const g = document.createElement('i'); g.className = 'cv-g'; g.appendChild(tint(a)); o.querySelector('.cv-d').after(g);
+    const b = document.createElement('div'), c = a.cloneNode(true); b.className = a.parentNode.className.replace(/\b(rv|in|now)\b/g, '') + ' cv-t'; c.classList.remove('rv', 'in', 'now'); if (a.matches(':hover')) c.classList.add('hv'); c.removeAttribute('id'); c.style.cssText += `;position:absolute;margin:0;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;transform:none;animation:none;box-shadow:none;background:none`;
+    c.querySelectorAll('img').forEach(i => { i.loading = 'eager'; i.decoding = 'sync' }); b.appendChild(c); g.after(b);
+    an(o.querySelector('.cv-d'), [{ opacity: 0 }, { opacity: .5 }]);
+    an(g, [{ transform: `translate(${r.left}px,${r.top}px) scale(${r.width / W},${r.height / Y})` }, { transform: 'none' }]);
+    an(g, [{ borderRadius: `${rad * W / r.width}px / ${rad * Y / r.height}px` }, { borderRadius: '10px / 10px' }]);
+    an(b, [{ transform: 'none' }, { transform: `translate(${-dx}px,${-dy}px)` }]); an(b, [{ opacity: 1 }, { opacity: 1, offset: .35 }, { opacity: 0, offset: .66 }, { opacity: 0 }], { easing: 'linear' });
+    an(o.querySelector('.cv-f'), [{ opacity: 0 }, { opacity: 0, offset: .45 }, { opacity: 1 }], { easing: 'linear' });
+    const w = o.querySelector('.cv-w'); an(w, [{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }]); an(w, [{ opacity: 0 }, { opacity: 0, offset: .56 }, { opacity: 1 }], { easing: 'linear' });
+    await wait(T + 20); if (k != tk) return; g.remove(); b.remove(); location.hash = h; await wait(top ? 460 : 260);
+    // sahifa yuklanib bo'lguncha parda turadi (8 soniyagacha), cho'zilsa ostida chiziq yuradi
+    const t0 = Date.now(), im = () => document.querySelector('#app .bn-ph img'); while (k == tk && !$('#ldRe') && ((LD && Date.now() - t0 < 8e3) || (im() && !im().complete && Date.now() - t0 < 500))) { if (Date.now() - t0 > 350) o.classList.add('slow'); await wait(50) }
+    if (k == tk) $('#ldRe') ? drop() : fade(o, 200);
+  }
+  // yangi sahifa chizib bo'lingan. Undagi qaysi kartochka eski sahifani (from) ochsa, o'sha kartochkaga qaytamiz
+  async function back(from) {
+    if (el || RM.matches || uav || !Element.prototype.animate || (IOS && Date.now() - clk > 1500)) return;   // iPhone'da barmoq bilan surib qaytilsa, Safari o'zi ko'rsatadi
+    let a = null, n = 0; document.querySelectorAll('#app a.pt[href^="#/"]').forEach(x => { const h = x.getAttribute('href'); if (h.length > n && h != location.hash && (from == h || from.startsWith(h + '/'))) { a = x; n = h.length } }); if (!a) return;
+    app.classList.remove('pg'); const k = ++tk, top = !location.hash || location.hash == '#/', o = make(names(a)), W = innerWidth, Y = innerHeight, f = o.querySelector('.cv-f'), w = o.querySelector('.cv-w'); f.style.opacity = w.style.opacity = 1;
+    document.querySelectorAll('.rv').forEach(x => x.classList.add('in', 'now'));
+    await wait(top ? 330 : 170); if (k != tk) return; w.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 90, fill: 'forwards' }); await wait(80); if (k != tk) return;
+    const r = a.getBoundingClientRect(); fade(o, 190); if (!a.isConnected || r.bottom < 40 || r.top > Y - 40) return;
+    const s = Math.max(1.15, Math.min(W / r.width, Y / r.height) * .86); a.style.zIndex = 9;
+    a.animate([{ transform: `translate(${W / 2 - r.left - r.width / 2}px,${Y / 2 - r.top - r.height / 2}px) scale(${s})` }, { transform: 'none' }], { duration: 330, easing: 'cubic-bezier(.25,.7,.2,1)' }); setTimeout(() => a.style.zIndex = '', 340);
+  }
+  addEventListener('click', () => clk = Date.now(), true); addEventListener('popstate', e => uav = !!e.hasUAVisualTransition);
+  document.addEventListener('click', e => {
+    const l = e.target.closest?.('a[href^="#/"]'), a = l?.closest('.pt'); if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.button || e.target.closest('button,.x') || RM.matches || !l.animate || !a.querySelector('.pt-ph')) return;
+    const h = l.getAttribute('href'); if (h == location.hash) return; e.preventDefault(); if (!el) open(a, h);
+  });
+  return { back, busy: () => H.classList.contains('cv') };
+})();

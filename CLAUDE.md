@@ -12,7 +12,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 ## Fayllar
 | Fayl | Vazifasi |
 |---|---|
-| `index.html` | Faqat ulanishlar: meta/OG, iPhone splash, shrift preload, mavzuni darhol qo'yadigan skript, `style.css`. Skriptlar tartibi muhim: `ui, bg, config, vocab, grammar, grammar-m, saetze, saetze2, exam, learn, hoeren, lesen, supabase-js (aniq versiya), kurs, mashq, mock, app` |
+| `index.html` | Faqat ulanishlar: meta/OG, iPhone splash, shrift preload, mavzuni darhol qo'yadigan skript, yuklanish oynasi (`#loader`, uslubi ham shu yerda), `style.css` (`body` boshida: logo CSS kelmasdan oldin chiqadi). Skriptlar tartibi muhim: `ui, bg, config, vocab, grammar, grammar-m, saetze, saetze2, exam, learn, hoeren, lesen, supabase-js (aniq versiya), kurs, mashq, mock, app` |
 | `style.css` | **Butun CSS (Dizayn 3.0).** Boshida tokenlar (`:root`, `[data-theme=dark]`), keyin `/* ---- */` izohli bo'limlar. Ranglarni faqat tokenlar orqali bering |
 | `app.js` | Asosiy ilova: hash-router `route()`, tepa menyu va pastki tablar, bosh sahifa, testlar, natijalar, reyting, profil, do'stlar, xabarlar, Arena, imtihon, admin, Telegram |
 | `kurs.js` | Kunlik dars, boshlash savollari, yo'l xaritasi, dars sahifasi, qidiruv, ilova sahifasi, sahifa animatsiyalari. `app.js` dan **oldin** ulanadi: yuklanishda faqat `window.*` ga tegadi. Matnlari `window.T2` da |
@@ -42,6 +42,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 | `plan.sql` | `profiles.plan` va `set_my_plan(p)`, seriya qoidasi (`_activity`), `admin_plan_stats()`. `levels.sql` dan keyin |
 | `rol.sql` | Admin belgisi faqat adminlarga ko'rinadi: `_role_vis()` va uni ishlatadigan `get_profile`, `leaderboard`, `leaderboard2`, `people`, `my_threads`. `levels.sql` dan keyin |
 | `mock.sql` | telc mock: `mocks`, `mock_codes`, `mock_parts`, `mock_tries` va hamma `mock_*` funksiyalar. `rol.sql` dan keyin |
+| `mock2.sql` | telc mock: AI navbati (`ai_n`, `ai_next`, `mock_rec`, cron `mock-ai-retry`), `mock_live_ok(p_id, p_teil)`, `mock_probe`, `mock_sp_err`. `mock.sql` dan keyin |
 | `supabase/functions/tg-bot` | Bot (`index.ts` + matnlar `texts.ts`; Supabase'da nomi **`quick-endpoint`**, webhook shu yerda): /start, /parol, /stop, /on, /help, admin tasdiqlash tugmalari, navbatni yuborish |
 | `supabase/functions/mock-ai` | telc mock: Schreiben va Sprechen'ni baholash, jonli suhbat uchun vaqtinchalik kalit |
 | `supabase/functions/tg-site` | Saytdan chaqiriladi: Mini App initData tekshirib akkauntni ulash (`link`), kod bilan parolni yangilash (`reset`) |
@@ -85,6 +86,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 ## Akkaunt qoidalari (account.sql)
 - Prefiksni cheklovsiz o'zgartirish mumkin (kunlik limit olib tashlangan).
 - Login: user 24 soatda 1 marta (`change_username`), admin cheklovsiz (`admin_rename`). Login o'zgarganda `auth.users.email` ham `<login>@menschen.app` ga o'zgaradi.
+- **Chiqish faqat shu qurilmada**: `SB.auth.signOut({ scope: 'local' })`. `scope` yozilmasa Supabase hamma qurilmadagi kirishni o'chiradi: 30-dekabrda telefonda chiqilgani uchun kompyuterdagi mock suhbati ulanmay qolgan edi.
 - Parol: admin `admin_set_password` bilan vaqtinchalik parol qo'yadi, user profilida joriy parolni kiritib o'zinikiga almashtiradi (`auth.updateUser`).
 - Ro'yxatdan o'tishda faqat 6+ belgili parol va 2 marta kiritish talab qilinadi. Login: 3–20 ta lotin harf, raqam, `_ . -`; ro'yxatdan o'tish va login o'zgartirishda nuqta boshida, oxirida yoki ketma-ket bo'lmaydi (`LOGIN_OK`). Kirishda eski qoida qoladi.
 - Ro'yxatdan o'tish: Supabase sessiya bersa qayta kirmaydi; kirish o'xshamasa "Akkaunt ochildi" deb kirish sahifasiga o'tadi (`REGDONE`). Server xatolari `authErr()` orqali uz/ru/en matnga aylanadi (limit, internet, kuchsiz parol, server). Tekshiruv boti: `../tools/reg-bot.mjs`.
@@ -107,7 +109,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 ## Interfeys
 - Har sahifada "← Orqaga" (`#crumb`, `route()` ichidagi `par` xaritasi), pastki tablarning bosh sahifalarida ko'rinmaydi (`crumb(href, root)`). Orqaga qaytganda sahifa oldingi joyidan ochiladi (`HST`, `HSY`). Testdan chiqishda tasdiq so'raladi.
 - Foydalanuvchi menyusi: nav'dagi ism → Profilim, Xabarlar, Do'stlar, Natijalarim, Kunlik reja (`#/start`), Parolni o'zgartirish (`#/me/pw`), Admin, Fon animatsiyasi, Ilovani o'rnatish (`#/app`), Xatolik haqida xabar, Chiqish. Telefonda til va kun/tun ham shu yerda; shu havolalar Profil sahifasida ham bor (`meLinks()`). Menyu `#umMenu` `body` ichida (nav ichida emas), `position:fixed` va JS bilan tugma ostiga, ekran chegarasidan chiqmaydigan qilib joylashadi.
-- Yuklanish oynasi: `#loader` (sahifa ochilganda ko'rinadi), `busy(on, matn, darhol)` / `withBusy(promise, matn)`. Kirish va ro'yxatdan o'tishda darhol "Kirilmoqda…" / "Akkaunt ochilmoqda…" chiqadi; 7 soniyadan oshsa "Internet sekinroq…" qo'shiladi.
+- Yuklanish oynasi (`#loader`, 2026-12-30): «Moment…» o'rnida logo va ostida `diePerspektive` harflari navbat bilan yorishadi. Uslubi `index.html` ichida: `style.css` kelmasdan oldin ham ko'rinadi. `.boot` — sayt endi ochilyapti (fon to'liq yopiq). `busy(on, matn, darhol)` / `withBusy(promise, matn)`: matn berilsa ("Kirilmoqda…") logo ostida chiqadi, berilmasa "Yuklanmoqda…" faqat ekran o'quvchiga (`.vh`); 7 soniyadan oshsa "Internet sekinroq…" qo'shiladi. Bo'lim pardasi (`CV`) ochiq bo'lsa, loader chiqmaydi.
 - Tarjimon (`TR`): o'ng pastki burchakdagi to'q sariq tugma (`#trFab`), panel `#trPanel`. Sahifa almashmaydi, shuning uchun test/o'qish jarayoni saqlanadi. Telefonda "orqaga" panelni yopadi (`history.pushState`). Input bosilganda tugma yashirinadi. Avval `vocab.js` dan qidiradi, keyin onlayn: `translate.googleapis.com` (gtx), u ishlamasa `api.mymemory.translated.net`, ikkalasi ham bo'lmasa Google Translate havolasi.
 - Xatolik haqida xabar: har sahifa pastida (`#foot`) va menyuda. Telegram havolasi `site_settings.report_telegram` (bo'sh bo'lsa `support_telegram`), `?text=` bilan sahifa manzili, login va qurilma tayyor yoziladi. Skrinshotni foydalanuvchi o'zi biriktiradi.
 - Oyna (modal): `modal(html)` / `closeModal()`.
@@ -120,6 +122,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Admin nazorati: `admin_conversations()`, `admin_conversation(p_a, p_b)` (o'qilgan deb belgilamaydi), `admin_delete_message(p_id)`.
 - Yo'llar: `#/msg` ro'yxat, `#/msg/s` adminga yozish, `#/msg/u/<login>` shaxsiy suhbat, `#/msg/a/<login>` admin javobi, `#/admin/msgs[/<login>]` barcha suhbatlar, `#/admin/chat/<a>/<b>` suhbatni ko'rish.
 - Foydalanuvchilarga xabarlarni admin ko'ra olishi ochiq yozilgan (`msgPriv`). Buni olib tashlamang.
+- Xabardagi havola faqat o'z saytimizniki bo'lsa bosiladi (`chTxt`), begona havola oddiy matn bo'lib qoladi. Yordam suhbatida Maxsus va Bosh adminga «Mock kodi yuborish» tugmasi: yangi kod yaratib, shu odamga havolasi bilan yuboradi (`#chMk`).
 - Suhbat ochiq turganda 8 soniyada, o'qilmaganlar soni 45 soniyada yangilanadi.
 
 ## Seriya va vaqt (activity.sql)
@@ -267,17 +270,20 @@ Bekzodning qoidalari: kodni **faqat Bosh va Maxsus admin** yaratadi; 1 kod = 1 o
 | Nima | Qayerda | Qisqacha |
 |---|---|---|
 | Yo'llar | `mockRoute` | `#/mock` (kod / variantlar), `#/mock/k/<kod>` (kod tayyor yozilgan havola; Telegram'da `startapp=mk_<kod>`), `#/mock/<n>`, `#/mock/<n>/<qism>` (boshlashdan oldin), `#/mock/run` (ishlash), `#/mock/r/<id>` (natija), `#/mock/codes` (admin) |
+| Kod so'rash | `mkCodeBox`, `#mkAm`, `#mkAt` | Kod sahifasida ikkita tugma: «Adminga xabar» (saytdagi yordam suhbati, matni tayyor) va «Telegram» (`site_settings.support_telegram`, login bilan) |
 | Kod | `mock_code_new`, `mock_redeem`, `mock_pick`, `mock_codes_list`, `mock_code_revoke` | 8 belgi, O/0/I/1/L yo'q. Soatiga 10 ta xato urinish. Ochilmagan variant qolmagan bo'lsa kod sarflanmaydi |
 | Vaqt | `mock_parts.deadline` | Serverda: Lesen 90, Hören audio + 1, Schreiben 30, Sprechen 50 daqiqa (20 tayyorgarlik + 15 suhbat + zaxira). Bir vaqtda bitta bo'lim. Boshqa sahifada `#mkBar` eslatmasi (`mkBar`) |
 | Javoblar | `mkSet` → localStorage `mz_mk_<login>` → `mock_save` | Internet uzilsa qurilmada turadi, qaytganda yuboriladi. Vaqt tugasa server oxirgi saqlangani bilan yopadi (`_mock_sweep`) |
 | Ball | `_mock_score`, `mkPt` | 1–10: 5, 11–20: 2,5, 21–40: 1,5, 41–45: 5, 46–55: 2,5, 56–60: 5. Jami 300 (yozma 225, og'zaki 75), o'tish 135 va 45. Umumiy natija birinchi urinishlardan. Reyting balliga qo'shilmaydi |
 | Hören | `mkAudio`, `mkAuUi` | `audio/m/<tasodifiy>.bin` — AES-GCM bilan shifrlangan mp3, kaliti `mock_audio()` dan. To'xtatib bo'lmaydi: uzilsa imtihon vaqtiga mos joydan davom etadi. `content.hoeren.marks` — Teil boshlanish soniyalari |
+| Baholash navbati | `mock2.sql`, `mock-ai` (`v:2`), `mkAiRun`, `mkAiPoll` | Schreiben va Sprechen **fonda** baholanadi: funksiya ishni darhol qabul qiladi (`status: 'pending'`), sahifani yopsa ham bo'ladi. Kuchli model band bo'lsa baza har daqiqada qayta uradi (5 urinish, 9 daqiqagacha), `lite` faqat 2-urinishdan. Foydalanuvchiga «1–10 daqiqa» deb yozilgan (`mkAiT`, `mkAiW`). 14 daqiqadan keyin xato, imkoniyat yo'qolmaydi |
 | Schreiben | `mock-ai` `a:'write'` | 3 mezon (A 5, B 3, C 1, D 0) × 3 = 45. Birinchi mezonni server 4 punktdan o'zi hisoblaydi. AI ishlamasa imkoniyat yo'qolmaydi, matn bo'sh bo'lsa qaytadan boshlash mumkin |
 | Sprechen | `spStart`, `spOpen`, `spFeed`, `spTick` | Sherik «Elena» — Gemini Live (`GEMINI_LIVE`, standart `gemini-3.8-live`). `mock-ai` `a:'live'` har Teil uchun bir martalik kalit beradi, brauzer Google bilan to'g'ridan-to'g'ri WebSocket'da gaplashadi. Elena gapirayotganda mikrofon o'rniga jimlik ketadi (aks-sado bo'lmasin). Ovoz MP3 bo'lib (`assets/lame.js`) IndexedDB `mz-mock` da turadi va oxirida `a:'speak'` bilan baholanadi: Teil 1 — 15, 2 va 3 — 30 ball |
+| Aloqa | `spProbe`, `mkFn`, `spWhy`, `spMsg`, `spErr` | «Boshlash» faqat mikrofon **va** ovozli server sinalgandan keyin ochiladi. Xato sababi aniq yoziladi: `net`, `auth` («Qayta kirish» tugmasi, keyin shu joydan davom), `busy`, `ws` (VPN yoki tarmoq to'sgan), `lives` (30 ta ulanish), `time`; bazada `mock_parts.err` ga ham tushadi. Suhbat uzilsa Teil vaqti to'xtaydi (`ans.at = 'f<soniya>'`), qayta ulanganda server umumiy vaqtni ham uzaytiradi (`mock_live_ok`, boshlangandan 2 soatgacha) |
 | Vaqt chegarasi | `gemini(sys, parts, schema, t0, hedge, spareAt)`, `drain`, `mkAiRun` | Supabase funksiyani 150 soniyada uzadi: yuklanish + AI birga 130 soniyaga sig'adi. Kuchli modellar (`3.8`, `3.6`) yonma-yon so'raladi va birinchi javob olinadi, `lite` faqat zaxira (100 soniyadan keyin yoki ikkalasi o'chsa). Funksiya javob berishdan oldin yuborilgan faylni oxirigacha o'qishi shart, aks holda 300 KB dan katta yuborayotgan brauzer osilib qoladi |
 | AI limiti | — | Bepul kalitda kuniga taxminan 20 ta kuchli model so'rovi (`ai-check` bilan umumiy), band bo'lsa (503) navbatdagisi. Jonli suhbat alohida hisoblanadi |
 | AI sinovi | `select public._mock_ai_test('{"a":"write"\|"speak"\|"live"\|"token", …}')` | Natija `net._http_response` da. `live` — haqiqiy suhbatni o'zi sinaydi (`say`: nomzod gaplari) |
-| Yozuvni qaytarish | «Mock kodlari» → ↶ | Mikrofon yoki internet aybi bilan yo'qolgan Schreiben/Sprechen imkoniyatini qaytaradi (`mock_reset`) |
+| Yozuvni qaytarish | «Mock kodlari» → ↶ yoki natija sahifasidagi «Qayta topshirishga ruxsat» | Mikrofon yoki internet aybi bilan yo'qolgan Schreiben/Sprechen imkoniyatini qaytaradi (`mock_reset`) |
 **Yangi variant qo'shish** (Bekzod PDF + mp3 beradi):
 1. Repodan tashqaridagi papkada `content.json` va `key.json` tuzing (namuna: `select content, answers from mocks where id = 1`). PDF bilan so'zma-so'z solishtiring, terish xatolarini tuzating, javoblarni matn va audio bilan tekshiring. `key.script` — Hören matni va har savolning audiodagi soniyasi.
 2. `python3 tools/mock/pack.py <papka> <raqam> <audio.mp3> [soniya]` — tekshiradi, audioni shifrlab `audio/m/` ga qo'yadi, `seed/` ni tayyorlaydi.
@@ -400,7 +406,9 @@ Yengil qobiq (≈0,2 MB, kutubxonasiz, bitta `MainActivity.java`): saytni WebVie
 | Menyu | `nav()`, `tabbar()`, `curTab()` | ≥860px: tepada 4 bo'lim, qidiruv, til, mavzu, do'stlar, profil. <860px: tepada logo, qidiruv, profil; pastda 5 tab `#tabs` (Bosh sahifa, O'rganish, Takrorlash, Do'stlar, Profil). Klaviatura ochilsa (`body.kb`) va fokus rejimida (`body.focus`: test, imtihon, kartochka, Arena) yashirinadi |
 | Natija | `result()` `.rsh` | Surat ustida foiz halqasi, ball sanog'i, ≥80% da `confetti()`, keyin «Keyingi qadam» |
 | Test | `quiz()` | To'g'ri — `fx-ok`, xato — `fx-bad`; ketma-ket ≥3 — `#qzS`. Klaviatura: 1–9 variant, Enter — keyingi |
-| Animatsiya | `reveal()` (`.rv`), View Transitions (kartochka surati → bo'lim banneri), hero parallaks, kartochka egilishi, uchar yulduz | `prefers-reduced-motion` da hammasi o'chadi |
+| Bo'limga kirish | kurs.js `CV`, `.cv-*` | 2026-12-30, namuna — Bekzod yuborgan MIRAI videosi. Fotosuratli kartochka (`.pt`) bosilsa butun ekranga ochiladi, ustida nemischa nom (`.de`) va bo'lim nomi chiqadi, sahifa shu parda ostida chiziladi va yuklanadi (sekin bo'lsa ostida chiziq). Chiqishda parda darhol yopiladi va kartochka kichrayib joyiga qaytadi (`CV.back(from)`, `hashchange` da). Yangi kartochka `.pt` + `.pt-ph` bilan yasalsa o'zi ishlaydi. Pastki menyu va oddiy havolalarda parda yo'q; iPhone'da barmoq bilan surib qaytilganda ham chiqmaydi |
+| Telefonda qasr | `style.css` «telefonda bosh sahifa» | ≤599px: qasr to'liq ko'rinadi, kunlik dars uning ostidan boshlanadi. Balandlik suratga bog'langan (`hero-*-m.webp`, 1200×1346): surat almashsa `69vw` / `57.4vw` sonlarini ham o'zgartiring. 600px dan kompyuterdagi ko'rinish |
+| Animatsiya | `reveal()` (`.rv`), kompyuterda kartochka ustiga borilsa surati xiralashadi, hero parallaks, kartochka egilishi, uchar yulduz | `prefers-reduced-motion` da hammasi o'chadi |
 | Klasslar | `style.css` | `.hro` hero, `.td` bugungi dars, `.pt` kartochka, `.btg` to'r, `.bn` banner, `.rm` yo'l xaritasi, `.ls` dars, `.nx` keyingi qadam, `.dy` kun yakuni, `.ob` boshlash savollari, `#srch` qidiruv, `.ap` ilova, `.go-bar` yopishqoq boshlash paneli, `.cta` / `.ghost` tugmalar |
 - Oq matnli fon uchun doim `--acc-fill`, `--ok-fill`, `--bad-fill` (kontrast ≥ 4.5); `--acc` faqat matn va chiziq uchun. Surat ustidagi matn ostida gradient bo'lsin.
 - Animatsiyada faqat `transform` va `opacity`. `#app.pg` da `fill-mode: backwards` turishi shart: `both` qilinsa `transform` qolib ketadi va ichidagi `position: fixed` tugmalar ekrandan chiqib ketadi.

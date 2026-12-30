@@ -1,8 +1,11 @@
-// diePerspektive — telc mock: Schreiben va Sprechen'ni AI bilan baholash, Sprechen uchun jonli suhbat kaliti. Supabase'da nomi "mock-ai", Verify JWT o'chirilgan
-// (foydalanuvchi tokeni shu yerda /auth/v1/user bilan tekshiriladi, xuddi ai-check dagidek).
-//   {a:'write', id, lang}        — yozma ishni baholash (45 ball): mock_ai_claim → Gemini → mock_ai_finish
+// diePerspektive — telc mock: Schreiben va Sprechen'ni AI bilan baholash, Sprechen uchun jonli suhbat kaliti. Supabase'da nomi "mock-ai", Verify JWT o'chirilgan:
+// foydalanuvchini bazaning o'zi tekshiradi (hamma mock_* funksiya uning tokeni bilan chaqiriladi). /auth/v1/user ishlatilmaydi: u boshqa qurilmada chiqilgan bo'lsa,
+// sayt ishlab turgan odamni ham rad etadi (2026-12-30 dagi «ulanib bo'lmadi» xatosi shundan edi).
+//   {a:'write', id, lang}        — yozma ishni baholash (45 ball). Darhol {status:'pending'} qaytadi, baho fonda chiqadi: mock_ai_claim → Gemini → mock_ai_finish
+//   FormData a=speak, id, lang, t1, t2, t3 (ovoz yozuvlari) — og'zaki qismni baholash (75 ball), xuddi shunday fonda
+//   {a:'probe', mock}            — boshlashdan oldin aloqani sinash uchun qisqa kalit
 //   {a:'live', id, teil, ptt}    — Gemini Live uchun bir martalik vaqtinchalik kalit (brauzer Google bilan to'g'ridan-to'g'ri ulanadi, asosiy kalit chiqmaydi)
-//   FormData a=speak, id, lang, t1, t2, t3 (ovoz yozuvlari) — og'zaki qismni baholash (75 ball)
+//   {a:'retry', id} (ichki)      — baza har daqiqada navbatdagini qayta yuboradi (mock2.sql: _mock_ai_retry)
 // Test matni bu faylda yo'q: topshiriq bazadan keladi. Maxfiy sozlamalar: GEMINI_API_KEY; ixtiyoriy: GEMINI_MODEL, GEMINI_LIVE, MOCK_VOICE.
 
 const SB_URL = Deno.env.get('SUPABASE_URL') ?? '';
@@ -31,28 +34,29 @@ type Part = { text: string } | { inlineData: { mimeType: string; data: string } 
 type Ans = { ok: true; o: any; model: string } | { ok: false; err: string };
 // Kuchli modellar bepul kalitda ba'zan band bo'ladi (503 yoki uzoq kutish). Baho bir marta qo'yilgani uchun kuchlisi afzal:
 //   1-model darhol so'raladi; u xato bersa yoki `hedge` ms ichida javob bermasa, 2-model ham yonma-yon so'raladi, birinchi javob olinadi;
-//   "lite" zaxirada (`spareAt` ms dan keyin): kuchlilar SOFT gacha javob bermasa, uning bahosi olinadi.
+//   "lite" zaxirada (`spareAt` ms dan keyin): kuchlilar SOFT gacha javob bermasa, uning bahosi olinadi;
+//   patient (1-urinish) — kuchlilar shunchaki band bo'lsa "lite" ishlatilmaydi: navbat bir necha daqiqadan keyin yana urinadi.
 // t0 — so'rov kelgan payt: ovoz yuklanishi ham shu vaqtga kiradi (Supabase 150 soniyada uzadi).
-function gemini(sys: string, parts: Part[], schema: unknown, t0 = Date.now(), hedge = 15000, spareAt = 40000): Promise<Ans> {
+function gemini(sys: string, parts: Part[], schema: unknown, t0 = Date.now(), hedge = 15000, spareAt = 40000, patient = false): Promise<Ans> {
   const SOFT = t0 + 100000, END = t0 + 130000, big = MODELS.filter((m) => !m.includes('lite')), lite = MODELS.filter((m) => m.includes('lite'));
   const head = `{"system_instruction":${JSON.stringify({ parts: [{ text: sys }] })},"contents":${JSON.stringify([{ role: 'user', parts }])},"generationConfig":`;
   const conf = (think: string) => JSON.stringify({ temperature: 0.2, responseMimeType: 'application/json', responseSchema: schema, maxOutputTokens: 16000, ...(think ? { thinkingConfig: { thinkingLevel: think } } : {}) }) + '}';
   const all = new AbortController(); let over = false, spare: Ans | null = null, last = 'no_model', bad = 0, busy = big.length, run = big.length + lite.length;
   return new Promise((done) => {
     const fin = (x: Ans) => { if (over) return; over = true; clearTimeout(t1); clearTimeout(t2); all.abort(); done(x) };
-    const check = () => { if (spare && (!busy || Date.now() >= SOFT)) fin(spare); else if (!run) fin({ ok: false, err: last }) };
+    const check = () => { if (spare && (!busy || (!patient && Date.now() >= SOFT))) fin(spare); else if (!run) fin({ ok: false, err: last }) };
     const t1 = setTimeout(check, Math.max(0, SOFT - Date.now())), t2 = setTimeout(() => fin(spare ?? { ok: false, err: last }), Math.max(0, END - Date.now()));
     const nap = (ms: number, or = () => false) => new Promise<void>((ok) => { const t = Date.now() + ms, f = () => { if (over || Date.now() >= t || or()) ok(); else setTimeout(f, 200) }; f() });
     const lane = async (m: string, small: boolean) => {
       let think = small ? 'medium' : '';   // kuchlilarda odatdagisi o'zi "medium", lite'da "minimal"
-      for (let k = 0; !over && END - Date.now() > 10000 && k < 6; k++) {
+      for (let k = 0; !over && END - Date.now() > 10000 && k < 20; k++) {
         try {
           const r = await fetch(`${GAPI}/models/${m}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': GKEY }, body: head + conf(think),
             signal: AbortSignal.any([all.signal, AbortSignal.timeout(Math.min(small ? 50000 : 80000, END - Date.now() - 2000))]) });
           const j: any = await r.json().catch(() => ({}));
           if (!r.ok) {
             last = `${m}:${r.status}:${j?.error?.status ?? ''}`; console.error('gemini', last, JSON.stringify(j).slice(0, 300)); if (!small) bad++;
-            if (r.status === 400 && think) { think = ''; continue } if (r.status !== 503 && r.status !== 500) break; await nap(2500 * (k + 1)); continue;
+            if (r.status === 400 && think) { think = ''; continue } if (r.status !== 503 && r.status !== 500) break; await nap(Math.min(9000, 2500 * (k + 1))); continue;
           }
           const s = (j?.candidates?.[0]?.content?.parts ?? []).filter((p: any) => !p.thought && typeof p.text === 'string').map((p: any) => p.text).join('').replace(/^\s*```(?:json)?/i, '').replace(/```\s*$/, '').trim();
           const x: Ans = { ok: true, o: JSON.parse(s.slice(s.indexOf('{'), s.lastIndexOf('}') + 1)), model: m }; console.log('gemini', m, `${Date.now() - t0} ms`);
@@ -62,7 +66,7 @@ function gemini(sys: string, parts: Part[], schema: unknown, t0 = Date.now(), he
       if (over) return; run--; if (!small) busy--; check();
     };
     big.forEach(async (m, i) => { if (i) await nap(hedge * i, () => bad >= i); if (!over) lane(m, false) });
-    lite.forEach(async (m) => { if (big.length) await nap(spareAt, () => !busy); if (!over) lane(m, true) });
+    lite.forEach(async (m) => { if (big.length) await nap(patient ? END - Date.now() : spareAt, () => !busy); if (!over) lane(m, true) });
     if (!run) check();
   });
 }
@@ -210,15 +214,28 @@ function speakClean(o: any, log: any[], has: boolean[]) {
     const c: any = {}; let sum = 0; for (const m of ['A', 'T', 'F']) { const g = mute ? 'D' : grade(q[m]); c[m] = { g, p: SP.m[g] * k }; sum += c[m].p }
     if (has[t - 1] || mute) { const g = mute ? 'D' : grade(q.P); c.P = { g, p: SP.p[g] * k }; sum += c.P.p } else sum = Math.round(sum * 15 / 12 * 2) / 2;   // ovoz yozuvi bo'lmasa, talaffuz baholanmaydi va qolgan mezonlar to'liq ballga keltiriladi
     score += sum; return { t, c, p: sum, max: 15 * k, w, why: str(q.why, 700) } });
-  return { score, detail: { parts, summary: str(o?.summary, 900), pron: str(o?.pron, 500), noaudio: !has.every(Boolean), tips: (Array.isArray(o?.tips) ? o.tips : []).slice(0, 4).map((t: unknown) => str(t, 300)),
+  return { score, detail: { parts, summary: str(o?.summary, 900), pron: str(o?.pron, 500), noaudio: parts.some((p, i) => !has[i] && p.w >= 6), tips: (Array.isArray(o?.tips) ? o.tips : []).slice(0, 4).map((t: unknown) => str(t, 300)),
     errors: (Array.isArray(o?.errors) ? o.errors : []).slice(0, 12).map((e: any) => ({ wrong: str(e?.wrong, 200), right: str(e?.right, 200), why: str(e?.why, 400) })).filter((e: any) => e.wrong && e.right && e.wrong.trim() !== e.right.trim()) } };
 }
 const b64 = (u: Uint8Array) => { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(s) };
-async function speakRun(task: any, log: any[], lang: string, au: (Uint8Array | null)[], mime = 'audio/mp3', t0 = Date.now()) {
+async function speakRun(task: any, log: any[], lang: string, au: (string | null)[], mime = 'audio/mp3', t0 = Date.now(), patient = false) {
   const has = au.map((x) => !!x && x.length > 2000), { sys, parts } = speakPrompt(task, log, lang, has), send: Part[] = [];
-  parts.forEach((x, i) => { send.push({ text: x }); if (has[i]) send.push({ inlineData: { mimeType: mime, data: b64(au[i]!) } }) });
-  const g: any = await gemini(sys, send, S_SCHEMA, t0, 30000, 50000); return g.ok ? { ok: true, model: g.model, ...speakClean(g.o, log, has) } : { ok: false, err: g.err };
+  parts.forEach((x, i) => { send.push({ text: x }); if (has[i]) send.push({ inlineData: { mimeType: mime, data: au[i]! } }) });
+  const g: any = await gemini(sys, send, S_SCHEMA, t0, 30000, 50000, patient); return g.ok ? { ok: true, model: g.model, ...speakClean(g.o, log, has) } : { ok: false, err: g.err };
 }
+
+// baholash fonda: brauzer kutib turmaydi. O'xshamasa mock_ai_finish(false) navbatga qaytaradi va baza qayta chaqiradi
+type Job = { part: string; task: any; answers: any; lang: string; n: number; rec: Record<string, string> };
+async function job(id: number, c: Job, t0: number) {
+  const lang = lng(c.lang), patient = c.n < 2; let r: any;
+  try {
+    if (c.part === 'schreiben') { const text = str(c.answers?.text, 5000), { sys, user } = writePrompt(c.task, text, lang), g = await gemini(sys, [{ text: user }], W_SCHEMA, t0, 15000, 40000, patient); r = g.ok ? { ok: true, model: g.model, ...writeClean(g.o, c.task, text) } : g }
+    else r = await speakRun(c.task, Array.isArray(c.answers?.log) ? c.answers.log : [], lang, [1, 2, 3].map((t) => c.rec?.[t] || null), 'audio/mp3', t0, patient);
+  } catch (e) { r = { ok: false, err: String(e).slice(0, 200) } }
+  const f = await rpc('mock_ai_finish', r.ok ? { p_id: id, p_ok: true, p_score: r.score, p_detail: { ...r.detail, lang, model: r.model }, p_err: null } : { p_id: id, p_ok: false, p_score: null, p_detail: null, p_err: r.err });
+  console.log('job', id, c.part, `urinish ${c.n}`, r.ok ? `${r.model} ${r.score}` : r.err, `${Date.now() - t0} ms`); if (!f.ok) console.error('finish', f.status, JSON.stringify(f.j).slice(0, 200));
+}
+const bg = (p: Promise<unknown>) => { const E = (globalThis as any).EdgeRuntime; if (E?.waitUntil) { E.waitUntil(p); return null } return p };
 
 // javob berishdan oldin yuborilgan narsani oxirigacha o'qish: aks holda katta fayl yuborayotgan brauzer javobni ko'rmay osilib qoladi
 async function drain(req: Request) { try { const rd = req.body?.getReader(); let n = 0; while (rd) { const { done, value } = await rd.read(); if (done) break; n += value.length; if (n > 2e7) { await rd.cancel(); break } } } catch { /* uzilgan */ } }
@@ -236,44 +253,44 @@ Deno.serve(async (req) => {
     if (t?.a === 'write') { const text = str(t.text, 5000), { sys, user } = writePrompt(t.task, text, lng(t.lang)), g: any = await gemini(sys, [{ text: user }], W_SCHEMA); return out(g.ok ? { ok: true, model: g.model, ...writeClean(g.o, t.task, text) } : { ok: false, err: g.err }) }
     if (t?.a === 'token') return out(await liveToken(liveSetup(Number(t.teil) || 1, t.task, t.extra, '', false), 120));
     if (t?.a === 'live') try { return out({ ok: true, log: await liveTest(t) }) } catch (e) { return out({ ok: false, err: String(e).slice(0, 500) }) }
-    if (t?.a === 'speak') { const au = await Promise.all(((t.urls ?? []) as string[]).map(async (u) => u ? new Uint8Array(await (await fetch(u)).arrayBuffer()) : null)); return out(await speakRun(t.task, t.log ?? [], lng(t.lang), [0, 1, 2].map((i) => au[i] ?? null), t.mime)) }
+    if (t?.a === 'speak') { const au = await Promise.all(((t.urls ?? []) as string[]).map(async (u) => u ? b64(new Uint8Array(await (await fetch(u)).arrayBuffer())) : null)); return out(await speakRun(t.task, t.log ?? [], lng(t.lang), [0, 1, 2].map((i) => au[i] ?? null), t.mime)) }
+    if (t?.a === 'retry') { const j = (await rpc('mock_ai_job', { p_id: Number(t.id) })).j; if (!j?.part) return out({ ok: false, err: 'no_job' }); await bg(job(Number(t.id), j, T0)); return out({ ok: true }) }
     return out({ error: 'a' }, 400);
   }
   const auth = req.headers.get('authorization') ?? '';
-  const ur = await fetch(`${SB_URL}/auth/v1/user`, { headers: { apikey: SB_KEY, authorization: auth } });
-  if (!ur.ok) { await drain(req); return out({ error: 'auth' }, 401) }
+  // tez saralash: foydalanuvchi tokeni emas yoki muddati o'tgan. Imzoni pastdagi birinchi baza chaqiruvi tekshiradi
+  const cl: any = (() => { try { return JSON.parse(atob(auth.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))) } catch { return null } })();
+  if (cl?.role !== 'authenticated' || !(cl.exp * 1000 > Date.now())) { await drain(req); return out({ error: 'auth' }, 401) }
   const form = (req.headers.get('content-type') ?? '').includes('multipart/form-data') ? await req.formData().catch(() => null) : null;
   const b: any = form ? Object.fromEntries([...form.entries()].filter(([, v]) => typeof v === 'string')) : await req.json().catch(() => ({}));
-  const id = Number(b?.id), lang = lng(b?.lang);
+  const id = Number(b?.id), lang = lng(b?.lang), no = (c: any, ks: string[]) => { if (c.status === 401 || c.status === 403) return out({ error: 'auth' }, 401); const m = String(c.j?.message ?? c.j ?? ''); return out({ error: ks.find((k) => m.includes(k)) ?? 'claim' }) };
+
+  if (b.a === 'probe') {   // hali vaqt boshlanmagan: kalit va Google'ga yo'l ishlayaptimi
+    const c = await rpc('mock_probe', { p_mock: Number(b.mock) || 0 }, auth); if (!c.ok || c.j !== true) return no(c, []);
+    const k: any = await liveToken({ model: `models/${LIVE}`, generationConfig: { responseModalities: ['AUDIO'] }, systemInstruction: { parts: [{ text: 'Antworte nur mit „Okay“.' }] } }, 60);
+    return out(k.ok ? { token: k.token, model: `models/${LIVE}` } : { error: k.err?.startsWith('429') ? 'quota' : 'ai_fail' });
+  }
   if (!Number.isInteger(id) || id <= 0) return out({ error: 'bad_id' }, 400);
 
-  if (b.a === 'write') {
-    const c = await rpc('mock_ai_claim', { p_id: id, p_part: 'schreiben' }, auth);
-    if (!c.ok) { const m = String(c.j?.message ?? c.j ?? ''); return out({ error: ['busy', 'running', 'not_found', 'auth'].find((k) => m.includes(k)) ?? 'claim' }) }
-    if (c.j?.status !== 'claimed') return out({ score: c.j?.score, detail: c.j?.detail, status: c.j?.status });
-    const text = str(c.j.answers?.text, 5000), { sys, user } = writePrompt(c.j.task, text, lang), g: any = await gemini(sys, [{ text: user }], W_SCHEMA, T0);
-    if (!g.ok) { await rpc('mock_ai_finish', { p_id: id, p_ok: false, p_score: null, p_detail: null, p_err: g.err }); return out({ error: 'ai_fail' }) }
-    const r = writeClean(g.o, c.j.task, text), detail = { ...r.detail, lang, model: g.model };
-    const f = await rpc('mock_ai_finish', { p_id: id, p_ok: true, p_score: r.score, p_detail: detail, p_err: null });
-    if (!f.ok) console.error('finish', f.status, JSON.stringify(f.j).slice(0, 200));
-    return out({ score: r.score, detail });
-  }
   if (b.a === 'live') {
-    const teil = [1, 2, 3].includes(Number(b.teil)) ? Number(b.teil) : 1, c = await rpc('mock_live_ok', { p_id: id }, auth);
-    if (!c.ok) { const m = String(c.j?.message ?? c.j ?? ''); return out({ error: ['time', 'lives', 'not_found', 'auth'].find((k) => m.includes(k)) ?? 'claim' }) }
+    const teil = [1, 2, 3].includes(Number(b.teil)) ? Number(b.teil) : 1, c = await rpc('mock_live_ok', { p_id: id, p_teil: teil }, auth);
+    if (!c.ok) return no(c, ['time', 'lives', 'not_found', 'auth']);
     const sec = Number(c.j?.task?.parts?.[teil - 1]?.sec) || 360, k: any = await liveToken(liveSetup(teil, c.j?.task, c.j?.extra, str(b.hist, 4000), b.ptt === true), sec + 150);
-    return out(k.ok ? { token: k.token, model: `models/${LIVE}` } : { error: 'ai_fail' });
+    return out(k.ok ? { token: k.token, model: `models/${LIVE}`, left: Number(c.j?.left) || null } : { error: k.err?.startsWith('429') ? 'quota' : 'ai_fail', left: Number(c.j?.left) || null });
   }
-  if (b.a === 'speak') {
-    const au: (Uint8Array | null)[] = []; for (const k of ['t1', 't2', 't3']) { const f = form?.get(k); au.push(f instanceof File && f.size > 2000 && f.size < 5e6 ? new Uint8Array(await f.arrayBuffer()) : null) }
-    const c = await rpc('mock_ai_claim', { p_id: id, p_part: 'sprechen' }, auth);
-    if (!c.ok) { const m = String(c.j?.message ?? c.j ?? ''); return out({ error: ['busy', 'running', 'not_found', 'auth'].find((k) => m.includes(k)) ?? 'claim' }) }
+  if (b.a === 'write' || b.a === 'speak') {
+    const part = b.a === 'write' ? 'schreiben' : 'sprechen'; let rec: Record<string, string> = {};
+    if (form) for (const k of [1, 2, 3]) { const f = form.get('t' + k); if (f instanceof File && f.size > 2000 && f.size < 5e6) rec[k] = b64(new Uint8Array(await f.arrayBuffer())) }
+    const c = await rpc('mock_ai_claim', { p_id: id, p_part: part, p_lang: lang }, auth);
+    if (!c.ok) return no(c, ['busy', 'running', 'not_found', 'auth']);
     if (c.j?.status !== 'claimed') return out({ score: c.j?.score, detail: c.j?.detail, status: c.j?.status });
-    const r: any = await speakRun(c.j.task, Array.isArray(c.j.answers?.log) ? c.j.answers.log : [], lang, au, 'audio/mp3', T0);
-    if (!r.ok) { await rpc('mock_ai_finish', { p_id: id, p_ok: false, p_score: null, p_detail: null, p_err: r.err }); return out({ error: 'ai_fail' }) }
-    const detail = { ...r.detail, lang, model: r.model }, f = await rpc('mock_ai_finish', { p_id: id, p_ok: true, p_score: r.score, p_detail: detail, p_err: null });
-    if (!f.ok) console.error('finish', f.status, JSON.stringify(f.j).slice(0, 200));
-    return out({ score: r.score, detail });
+    if (part === 'sprechen') {
+      if (Object.keys(rec).length) { const p = await rpc('mock_ai_put', { p_id: id, p_rec: Object.entries(rec).map(([t, d]) => ({ t: Number(t), d })) }); if (!p.ok) console.error('put', p.status, JSON.stringify(p.j).slice(0, 200)) }
+      else rec = (await rpc('mock_ai_job', { p_id: id })).j?.rec ?? {};   // boshqa qurilmadan bosilgan bo'lsa: avval yuborilgan yozuv
+    }
+    const w = job(id, { part, task: c.j.task, answers: c.j.answers, lang, n: 1, rec }, T0);
+    if (String(b.v) !== '2') { await w; const q = (await rpc('mock_open', { p_id: id }, auth)).j; return out({ score: q?.score, detail: q?.detail, status: q?.status }) }   // sahifaning eski nusxasi javobni kutib turadi
+    await bg(w); return out({ status: 'pending' });
   }
   return out({ error: 'a' }, 400);
 });

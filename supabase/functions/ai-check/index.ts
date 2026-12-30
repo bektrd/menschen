@@ -1,5 +1,5 @@
 // diePerspektive — yozma ishni (Schreiben / Brief) AI bilan tekshirish. Supabase'da nomi "ai-check", Verify JWT o'chirilgan
-// (foydalanuvchi tokeni shu yerda /auth/v1/user bilan tekshiriladi, xuddi tg-site dagidek).
+// (foydalanuvchini baza tekshiradi: writing_claim uning tokeni bilan chaqiriladi. /auth/v1/user ishlatilmaydi, u boshqa qurilmada chiqilgan bo'lsa ham rad etardi).
 // Oqim: sayt writing_save → shu funksiya {id, lang} → writing_claim (foydalanuvchi tokeni bilan: limit 5/24 soat, sayt limiti)
 //        → Gemini → writing_finish (service_role). AI xato bersa yozuv "error" bo'ladi va limitdan sanalmaydi.
 // Maxfiy sozlamalar (Edge Functions → Secrets): GEMINI_API_KEY. Ixtiyoriy: GEMINI_MODEL (vergul bilan bir nechta model).
@@ -103,8 +103,8 @@ Deno.serve(async (req) => {
     return out(g.ok ? { ok: true, model: g.model, words, result: clean(g.o, words) } : { ok: false, err: g.err });
   }
   const auth = req.headers.get('authorization') ?? '';
-  const ur = await fetch(`${SB_URL}/auth/v1/user`, { headers: { apikey: SB_KEY, authorization: auth } });
-  if (!ur.ok) return out({ error: 'auth' }, 401);
+  const cl = (() => { try { return JSON.parse(atob(auth.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))) } catch { return null } })();
+  if (cl?.role !== 'authenticated' || !(cl.exp * 1000 > Date.now())) return out({ error: 'auth' }, 401);
   const b = await req.json().catch(() => ({}));
   const id = Number(b?.id), lang = ['uz', 'ru', 'en'].includes(b?.lang) ? b.lang : 'uz';
   if (!Number.isInteger(id) || id <= 0) return out({ error: 'bad_id' }, 400);
@@ -112,6 +112,7 @@ Deno.serve(async (req) => {
 
   const c = await rpc('writing_claim', { p_id: id }, auth);
   if (!c.ok) {
+    if (c.status === 401 || c.status === 403) return out({ error: 'auth' }, 401);
     const m = String(c.j?.message ?? c.j ?? '');
     const code = ['ai_limit', 'ai_cap', 'busy', 'not_found', 'auth'].find((k) => m.includes(k)) ?? 'claim';
     return out({ error: code });
