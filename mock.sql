@@ -144,7 +144,8 @@ begin
   select * into w from mock_codes where used_by = me and mock_id is null and revoked_at is null order by used_at limit 1;
   return jsonb_build_object('lvl', lv,
     'total', greatest(coalesce((select nullif(value, '')::int from site_settings where key = 'mock_total'), 10), (select count(*) from mocks where active)::int),
-    'mocks', (select coalesce(jsonb_agg(jsonb_build_object('id', m.id, 'level', m.level, 'active', m.active, 'open', public._mock_ok(me, m.id)) order by m.id), '[]') from mocks m where m.active or lv >= 2),
+    'mocks', (select coalesce(jsonb_agg(jsonb_build_object('id', m.id, 'level', m.level, 'active', m.active, 'open', public._mock_ok(me, m.id),
+      'hmin', ceil((m.audio->>'dur')::numeric / 60 + 1)) order by m.id), '[]') from mocks m where m.active or lv >= 2),
     'pick', case when w.id is not null then jsonb_build_object('left', greatest(0, ceil(10 - extract(epoch from now() - w.used_at)))) end,
     'parts', (select coalesce(jsonb_agg(public._mock_row(p) order by p.id), '[]') from mock_parts p where p.user_id = me));
 end $$;

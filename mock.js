@@ -145,6 +145,7 @@ function mkTotal(n) {   // birinchi urinishlar bo'yicha
   MKP.forEach(p => { if (!f[p]) return; r.done++; r.max += MKI[p].max; r.sum += +f[p].score; r[p == 'sprechen' ? 'or' : 'wr'] += +f[p].score }); r.f = f; r.wd = !!(f.lesen && f.hoeren && f.schreiben); r.all = r.done == 4; return r;
 }
 const mkGrade = s => s >= 270 ? 'mkG1' : s >= 240 ? 'mkG2' : s >= 210 ? 'mkG3' : 'mkG4';
+const mkMins = (n, p) => p == 'hoeren' && +MKH?.mocks.find(x => x.id == n)?.hmin || MKI[p].min;   // audio har variantda boshqa uzunlikda
 const mkRunCard = () => { const r = (MKH?.parts || []).find(p => p.left != null && Date.now() < MKH.at + p.left * 1000); return r ? `<a class="card mk-rc" href="#/mock/run"><span class="mk-ci">${ic('timer')}</span><div class="mk-ct"><b>${t('mkBar', { v: `${MKV(r.mock)}, ${MKI[r.part].de}` })}</b><p>${t('mkLeave')}</p></div><span class="cta sm">${t('mkCont')}</span></a>` : '' };
 async function mkVariant(n) {
   const h = location.hash; if (!MKH) mkWait();
@@ -153,7 +154,7 @@ async function mkVariant(n) {
   const T = mkTotal(n), run = MKH.parts.find(p => p.left != null);
   const card = p => { const I = MKI[p], xs = mkParts(n, p).filter(x => x.status != 'empty'), r = xs.find(x => x.left != null), last = [...xs].reverse().find(x => x.left == null), f = T.f[p], href = `#/mock/${n}/${p}`;
     const st = last && last.status == 'saved' || last?.status == 'error' ? `<span class="chip2">${t('mkCheck')}</span>` : last?.status == 'pending' ? `<span class="chip2">${ic('hour')}AI · ${t('dlMin', { n: '1–10' })}</span>` : '';
-    return `<article class="mk-p${r ? ' run' : f ? ' dn' : ''}"><header><span class="mk-pi">${ic(I.ic)}</span><div><h3 lang="de">${I.de}</h3><p>${t('mkMin', { n: I.min })} · ${t('mkPts', { n: I.max })}${I.once ? ' · ' + t('mkOnce') : ''}</p></div></header>
+    return `<article class="mk-p${r ? ' run' : f ? ' dn' : ''}"><header><span class="mk-pi">${ic(I.ic)}</span><div><h3 lang="de">${I.de}</h3><p>${t('mkMin', { n: mkMins(n, p) })} · ${t('mkPts', { n: I.max })}${I.once ? ' · ' + t('mkOnce') : ''}</p></div></header>
       ${f ? `<div class="mk-ps2"><b>${mkF(f.score)}</b><span>/ ${I.max}</span><div class="bar"><i style="width:${Math.round(100 * f.score / I.max)}%"></i></div></div>` : `<div class="mk-ps2 no">${st}</div>`}
       <footer>${r ? `<a class="btn" href="#/mock/run">${t('mkCont')}</a>` : last ? `<a class="btn${last.score == null ? '' : ' alt'}" href="#/mock/r/${last.id}">${t(last.score == null ? 'mkCheck' : 'mkRes')}</a>${I.once ? '' : `<a class="btn alt" href="${href}">${t('mkRe')}</a>`}` : `<a class="btn" href="${href}">${t('mkGo')}</a>`}</footer></article>` };
   const verdict = T.all ? (T.wr >= 135 && T.or >= 45 ? `<p class="mk-vd ok">${ic('ok')}<b>${t('mkPass')}</b> ${t(mkGrade(T.sum))}</p>` : `<p class="mk-vd bad">${ic('alert')}<b>${t('mkFail')}</b></p>`) : T.wd ? `<p class="mk-vd ${T.wr >= 135 ? 'ok' : 'bad'}">${ic(T.wr >= 135 ? 'ok' : 'alert')}<b>${t(T.wr >= 135 ? 'mkPassW' : 'mkFailW')}</b></p>` : '';
@@ -172,7 +173,7 @@ async function mkIntro(n, p) {
   const xs = mkParts(n, p), run = xs.find(x => x.left != null); if (run) return location.replace('#/mock/run'); if (I.once && xs.some(x => x.status != 'empty')) return location.replace('#/mock/r/' + xs.find(x => x.status != 'empty').id);
   if (p == 'sprechen') return mkSpIntro(n);
   const rows = (MKS[p] || []).map(([, , ttl, a, b]) => `<li><span lang="de">${ttl}</span><small>${t('mkIt', { n: b - a + 1 })}</small><b>${t('mkPts', { n: mkF((b - a + 1) * mkPt(a)) })}</b></li>`).join('');
-  app.innerHTML = `<section class="card mk-in"><p class="mk-k">${MKV(n)} · telc Deutsch B1</p><h1 lang="de">${I.de}</h1><p class="mk-mt"><span>${ic('clock')}${t('mkMin', { n: I.min })}</span><span>${ic('target')}${t('mkPts', { n: I.max })}</span>${I.once ? `<span>${ic('info')}${t('mkOnce')}</span>` : ''}</p><p>${t(I.sub)}</p>${rows ? `<ul class="mk-tl">${rows}</ul>` : ''}
+  app.innerHTML = `<section class="card mk-in"><p class="mk-k">${MKV(n)} · telc Deutsch B1</p><h1 lang="de">${I.de}</h1><p class="mk-mt"><span>${ic('clock')}${t('mkMin', { n: mkMins(n, p) })}</span><span>${ic('target')}${t('mkPts', { n: I.max })}</span>${I.once ? `<span>${ic('info')}${t('mkOnce')}</span>` : ''}</p><p>${t(I.sub)}</p>${rows ? `<ul class="mk-tl">${rows}</ul>` : ''}
   ${p == 'hoeren' ? `<div class="mk-al" id="mkAl"><p id="mkAs" class="mute">${t('mkAuL', { n: 0 })}</p><div class="bar"><i id="mkAb" style="width:0"></i></div><p class="row" style="gap:10px;margin:12px 0 0"><button type="button" class="alt" id="mkTs">${ic('vol')} ${t('mkAuT')}</button><span class="mute" id="mkTn"></span></p></div>` : ''}
   ${p == 'schreiben' ? `<p class="mk-wt">${ic('hour')}${t('mkAiT')}</p><p class="mute mk-pv">${t('mkPvT')}</p>` : ''}<p class="bad" id="mkIe" role="alert"></p><p class="mk-gb"><button type="button" class="cta" id="mkSt"${p == 'hoeren' ? ' disabled' : ''}>${t('mkGo')}${ic('right')}</button></p></section>`;
   $('#mkSt').onclick = () => mkStart(n, p);
@@ -269,7 +270,7 @@ addEventListener('online', () => MK?.dirty && mkSave());
 
 /* ---------- topshiriqlar: ishlash (K = null) va natija (K — javoblar) bir xil chiziladi ---------- */
 const mkNo = (n, A, K) => `<b class="mk-no${K ? A[n] == K[n] ? ' ok' : ' bad' : A[n] ? ' set' : ''}">${n}</b>`;
-const mkIns = s => `<p class="mk-ins" lang="de">${esc(s)}</p>`, mkPar = s => s.split('\n\n').map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
+const mkIns = s => `<p class="mk-ins" lang="de">${esc(s).replace(/(\w)–(\w)/g, '$1\u2060–\u2060$2')}</p>`, mkPar = s => s.split('\n\n').map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
 // e'lon satrlari: "#..." — katta sarlavha, "*..." — qalin satr, *...* — qator ichida qalin
 const mkAd = ([k, L], cls = '') => `<div class="mk-ad${cls}" lang="de"><b class="mk-ak">${k}</b>${L.map(s => s[0] == '#' ? `<strong>${esc(s.slice(1))}</strong>` : s[0] == '*' && s.split('*').length % 2 == 0 ? `<p><b>${esc(s.slice(1))}</b></p>` : `<p>${esc(s).replace(/\*([^*]+)\*/g, '<b>$1</b>')}</p>`).join('')}</div>`;
 const mkUse = (A, a, b, k) => mkRange(a, b).filter(n => A[n] == k);
@@ -294,7 +295,7 @@ function mkTask(part, [k, , ttl, a, b], C, A, K, scr) {
     const dup = k == 's2' && v && mkUse(A, a, b, v).length > 1; return `<span class="mk-gp${v ? ' set' : ''}${dup ? ' dup' : ''}"><sup>${n}</sup><select data-g="${n}" aria-label="${n}"><option value="">…</option>${o(n).map(([y, x]) => { const us = k == 's2' && y != v && mkUse(A, a, b, y).length; return `<option value="${y}"${v == y ? ' selected' : ''}>${k == 's1' ? y + ') ' : ''}${esc(x)}${us ? ' ✓' : ''}</option>` }).join('')}</select></span>` };
   return h + (k == 's2' ? `<div class="mk-bank" lang="de">${c.bank.map(([y, x]) => `<span class="${(K ? Object.keys(K).some(n => +n >= a && +n <= b && K[n] == y) : mkUse(A, a, b, y).length) ? 'us' : ''}"><b>${y}</b>${esc(x)}</span>`).join('')}</div>` : '') + `<div class="mk-paper mk-let" lang="de">${mkPar(esc(c.text)).replace(/\{(\d+)\}/g, (_, n) => gap(+n))}</div>`;
 }
-const mkTo = (scr, n) => { const xs = Object.values(scr).map(x => x[0]).sort((a, b) => a - b), i = xs.indexOf(scr[n][0]); return Math.min(xs[i + 1] || 1e9, scr[n][0] + 75) };
+const mkTo = (scr, n) => { if (scr[n][2]) return scr[n][2]; const xs = Object.values(scr).map(x => x[0]).sort((a, b) => a - b), i = xs.indexOf(scr[n][0]); return Math.min(xs[i + 1] || 1e9, scr[n][0] + 75) };
 
 // telefon: pastdan chiqadigan tanlov oynasi (sarlavhalar yoki e'lonlar to'liq matni bilan)
 function mkSheet(n) {
