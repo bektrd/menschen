@@ -1,0 +1,376 @@
+@13|Konjunktion als (Vergangenheit)
+#<i>als</i>: o'tmishda bir marta bo'lgan payt|<i>als</i>: когда (один раз в прошлом)|<i>als</i>: when (once in the past)
+uz:O'tmishdagi <b>bitta payt</b> yoki <b>bitta davr</b> haqida gapirsak, <b>als</b> ishlatamiz: <i><b>Als</b> ich 18 <b>war</b>, habe ich Deutsch gelernt.</i> (18 yoshimda…)<br>• fe'l ergash gap oxirida: <i>als ich ein Kind <b>war</b></i><br>• als-gap oldin kelsa, verguldan keyin darrov fe'l: <i>Als ich klein war, <b>habe</b> ich …</i><br>Odatda <b>war, hatte</b> yoki Perfekt bilan keladi.
+ru:Если речь об <b>одном моменте</b> или <b>одном периоде</b> в прошлом, используем <b>als</b>: <i><b>Als</b> ich 18 <b>war</b>, habe ich Deutsch gelernt.</i> (Когда мне было 18…)<br>• глагол в конце придаточного: <i>als ich ein Kind <b>war</b></i><br>• если als-предложение первое, после запятой сразу глагол: <i>Als ich klein war, <b>habe</b> ich …</i><br>Обычно встречается с <b>war, hatte</b> или Perfekt.
+en:For <b>one moment</b> or <b>one period</b> in the past, use <b>als</b>: <i><b>Als</b> ich 18 <b>war</b>, habe ich Deutsch gelernt.</i> (When I was 18 …)<br>• the verb is at the end of the clause: <i>als ich ein Kind <b>war</b></i><br>• if the als-clause comes first, the verb follows right after the comma: <i>Als ich klein war, <b>habe</b> ich …</i><br>You will usually see it with <b>war, hatte</b> or the Perfekt.
+T:Als …;Verb,;Verb;…
+R:Als ich zehn;<b>war</b>,;<b>sind</b>;wir umgezogen.
+R:Als ich den Kurs begonnen;<b>habe</b>,;<b>konnte</b>;ich kein Wort Deutsch.
+E:Als ich in Berlin war, habe ich viel Deutsch gesprochen.|Berlinda bo'lganimda ko'p nemischa gapirdim.|Когда я был в Берлине, я много говорил по-немецки.|When I was in Berlin, I spoke a lot of German.
+E:Ich habe Gitarre gelernt, als ich in der Schule war.|Maktabda o'qiganimda gitara chalishni o'rganganman.|Я научился играть на гитаре, когда учился в школе.|I learned to play the guitar when I was at school.
+#<i>als</i>, <i>wenn</i> yoki <i>wann</i>?|<i>als</i>, <i>wenn</i> или <i>wann</i>?|<i>als</i>, <i>wenn</i> or <i>wann</i>?
+uz:O'zbekchada hammasi «…ganda», nemischada esa uch xil:<br>• <b>als</b> — o'tmishda <b>bir marta</b>: <i>Als ich nach Hause kam, war niemand da.</i><br>• <b>wenn</b> — <b>har safar</b> yoki kelajakda/agar: <i>(Immer) wenn ich Musik höre, lerne ich besser.</i><br>• <b>wann</b> — faqat <b>savol</b>: <i>Wann beginnt der Kurs?</i>
+ru:По-русски всё это «когда», а в немецком три слова:<br>• <b>als</b>: <b>один раз</b> в прошлом: <i>Als ich nach Hause kam, war niemand da.</i><br>• <b>wenn</b>: <b>каждый раз</b> или о будущем / если: <i>(Immer) wenn ich Musik höre, lerne ich besser.</i><br>• <b>wann</b>: только <b>вопрос</b>: <i>Wann beginnt der Kurs?</i>
+en:English has one word, “when”; German has three:<br>• <b>als</b>: <b>once</b> in the past: <i>Als ich nach Hause kam, war niemand da.</i><br>• <b>wenn</b>: <b>every time</b>, or in the future / if: <i>(Immer) wenn ich Musik höre, lerne ich besser.</i><br>• <b>wann</b>: only in <b>questions</b>: <i>Wann beginnt der Kurs?</i>
+T:;Qachon ishlatiladi?;Misol
+R:<b>als</b>;o'tmish, 1 marta;<b>Als</b> ich 6 war, …
+R:<b>wenn</b>;har safar / kelajak;<b>Wenn</b> ich lerne, …
+R:<b>wann</b>;savol;<b>Wann</b> lernst du?
+E:Als ich Kind war, hatte ich einen Hund.|Bolaligimda itim bor edi.|Когда я был ребёнком, у меня была собака.|When I was a child, I had a dog.
+E:Immer wenn ich einen Fehler mache, schreibe ich ihn auf.|Har safar xato qilsam, uni yozib qo'yaman.|Каждый раз, когда делаю ошибку, я её записываю.|Whenever I make a mistake, I write it down.
+uz!:<b>als</b> ning boshqa ma'nolari ham bor: <i>größer <b>als</b></i> (…dan kattaroq), <i>Ich arbeite <b>als</b> Lehrer</i> (o'qituvchi bo'lib).
+ru!:У <b>als</b> есть и другие значения: <i>größer <b>als</b></i> (больше чем), <i>Ich arbeite <b>als</b> Lehrer</i> (учителем).
+en!:<b>als</b> has other meanings too: <i>größer <b>als</b></i> (bigger than), <i>Ich arbeite <b>als</b> Lehrer</i> (as a teacher).
+M:___ ich 20 war, habe ich in Köln gelebt.::Als / Wenn / Wann / Ob
+M:Immer ___ ich Deutsch höre, lerne ich neue Wörter.::wenn / als / wann / weil
+M:___ beginnt der Deutschkurs?::Wann / Als / Wenn / Dass
+M:Als ich in Wien ___, habe ich viel gesehen.::war / bin / warst / gewesen
+M:Als Paul Marie kennengelernt hat, ___ er sich sofort verliebt.::hat / ist / er hat / haben
+M:Ich war sehr nervös, als ich meinen ersten Satz auf Deutsch ___.::gesagt habe / habe gesagt / sage / sagen
+M:___ ich klein war, konnte ich nicht schwimmen.::Als / Wann / Wenn / Denn
+M:___ du morgen kommst, bring bitte das Buch mit.::Wenn / Als / Wann / Dass
+M:Als wir nach Hause gekommen ___, war es schon dunkel.::sind / haben / waren wir / ist
+M:Als meine Schwester das Stipendium bekommen hat, ___ die ganze Familie gefeiert.::hat / ist / sie hat / haben
+M:Er ist Lehrer geworden, ___ er 25 war.::als / wenn / wann / seit
+M:Man soll so viel wie ___ üben.::möglich / kann / mehr / viel
+M:Ich lerne ___ besten mit Musik.::am / im / zum / den
+M:Ich finde es wichtig, ___ man viel spricht.::dass / als / wann / das
+M:Meine Mutter hat als Lehrerin ___.::gearbeitet / gearbeiten / arbeitet / geworden
+M:Französisch klingt melodischer ___ Deutsch.::als / wie / wenn / dass
+M:Als ich den Test gemacht habe, ___ ich viele Fehler.::hatte / ich hatte / hatten / hattest
+M:Kannst du dir neue Wörter gut ___?::merken / erinnern / vergessen / wissen
+M:Ich war im Kurs, ___ du mich gestern angerufen hast.::als / wenn / wann / ob
+M:Welcher Satz ist richtig? ___::Als ich jung war, habe ich viel gelesen. / Als ich jung war, ich habe viel gelesen. / Als ich war jung, habe ich viel gelesen. / Wenn ich jung war einmal, ich habe viel gelesen.
+F:___ ich sechs Jahre alt war, bin ich in die Schule gekommen.::Als
+F:Immer ___ wir uns treffen, sprechen wir Deutsch.::wenn
+F:___ hast du Deutsch gelernt? – Vor zwei Jahren.::Wann
+F:Als ich Kind ___, hatte ich eine Katze. (sein)::war
+F:Als wir in Hamburg waren, ___ es jeden Tag geregnet. (Perfekt)::hat
+F:Ich habe meinen Mann kennengelernt, als ich in Bonn studiert ___. (Perfekt)::habe
+F:Als er den Brief gelesen hat, ___ er gelacht. (Perfekt)::hat
+F:Als ich nach Hause gekommen ___, war das Essen fertig. (Perfekt)::bin
+F:Ich rufe dich an, ___ ich Zeit habe.::wenn
+F:Als sie das Lied gehört hat, ___ sie traurig. (sein, Präteritum)::war
+F:Deutsch ist leichter ___ Chinesisch. (Vergleich)::als
+F:Ich arbeite im Sommer ___ Kellner.::als
+F:Paul hat sich in Marie ___. (sich verlieben, Perfekt)::verliebt
+F:Ich muss jeden Satz dreimal ___. (noch einmal sagen)::wiederholen
+F:Kannst du den Text ins Usbekische ___?::übersetzen
+F:Als ich den Film gesehen habe, ___ ich alles verstanden. (Perfekt)::habe
+F:Ich finde es wichtig, ___ ich jeden Tag ein bisschen lerne.::dass
+F:Am ___ ist für mich das Sprechen. (wichtig, Superlativ)::wichtigsten
+F:Wir ___ 15, als wir uns kennengelernt haben. (sein, Präteritum)::waren
+F:___ ich das erste Mal geflogen bin, hatte ich große Angst.::Als
+@14|Passiv Präsens: wird gemacht
+#Nima qilinadi? <i>werden + Partizip II</i>|Что делается? <i>werden + Partizip II</i>|What is being done? <i>werden + past participle</i>
+uz:Ishni <b>kim</b> qilgani muhim bo'lmasa, <b>Passiv</b> ishlatamiz. O'zbekchadagi <b>-iladi, -inadi</b> shakli bilan bir xil: <i>Das Paket <b>wird gepackt</b>.</i> = Posilka o'raladi.<br>• bitta narsa: <b>wird</b> + Partizip II<br>• ko'p narsa: <b>werden</b> + Partizip II<br>Partizip II gap <b>oxirida</b>: <i>Die Geschenke <b>werden</b> in den Karton <b>gelegt</b>.</i>
+ru:Если неважно, <b>кто</b> это делает, используем <b>Passiv</b>. По-русски это «делается, упаковывается, упаковывают»: <i>Das Paket <b>wird gepackt</b>.</i> = Посылку упаковывают.<br>• один предмет: <b>wird</b> + Partizip II<br>• несколько: <b>werden</b> + Partizip II<br>Partizip II стоит <b>в конце</b>: <i>Die Geschenke <b>werden</b> in den Karton <b>gelegt</b>.</i>
+en:When it doesn't matter <b>who</b> does something, use the <b>passive</b>: <i>Das Paket <b>wird gepackt</b>.</i> = The parcel is (being) packed.<br>• one thing: <b>wird</b> + past participle<br>• several things: <b>werden</b> + past participle<br>The participle goes to the <b>end</b>: <i>Die Geschenke <b>werden</b> in den Karton <b>gelegt</b>.</i>
+T:;werden;…;Partizip II
+R:Der Karton;<b>wird</b>;mit Papier;<b>beklebt</b>.
+R:Die Pakete;<b>werden</b>;im Dezember;<b>verschickt</b>.
+E:Hier wird Deutsch gesprochen.|Bu yerda nemischa gapiriladi.|Здесь говорят по-немецки.|German is spoken here.
+E:Die Briefe werden jeden Morgen gebracht.|Xatlar har kuni ertalab olib kelinadi.|Письма приносят каждое утро.|The letters are brought every morning.
+#Aktiv → Passiv|Актив → пассив|Active → passive
+uz:Aktivdagi <b>Akkusativ</b> (nimani?) Passivda <b>ega</b> (nima?) bo'ladi:<br>• Aktiv: <i>Oma packt <b>den Karton</b>.</i><br>• Passiv: <i><b>Der Karton</b> wird gepackt.</i><br>Savol: <i>Was <b>wird</b> hier <b>gemacht</b>? Wann <b>werden</b> die Päckchen <b>abgeholt</b>?</i><br>Ketma-ketlikni aytish uchun: <b>zuerst – dann – danach – zuletzt</b>.
+ru:<b>Akkusativ</b> из активного предложения (что?) становится <b>подлежащим</b>:<br>• Aktiv: <i>Oma packt <b>den Karton</b>.</i><br>• Passiv: <i><b>Der Karton</b> wird gepackt.</i><br>Вопрос: <i>Was <b>wird</b> hier <b>gemacht</b>? Wann <b>werden</b> die Päckchen <b>abgeholt</b>?</i><br>Для порядка действий: <b>zuerst – dann – danach – zuletzt</b>.
+en:The <b>accusative</b> object of the active sentence becomes the <b>subject</b>:<br>• active: <i>Oma packt <b>den Karton</b>.</i><br>• passive: <i><b>Der Karton</b> wird gepackt.</i><br>Questions: <i>Was <b>wird</b> hier <b>gemacht</b>? Wann <b>werden</b> die Päckchen <b>abgeholt</b>?</i><br>To show the order of steps: <b>zuerst – dann – danach – zuletzt</b>.
+T:Aktiv;Passiv
+R:Man <b>öffnet</b> den Brief.;Der Brief <b>wird geöffnet</b>.
+R:Man <b>klebt</b> die Briefmarken <b>auf</b>.;Die Briefmarken <b>werden aufgeklebt</b>.
+E:Zuerst wird das Formular ausgefüllt, dann wird es unterschrieben.|Avval anketa to'ldiriladi, keyin imzolanadi.|Сначала заполняют бланк, потом его подписывают.|First the form is filled in, then it is signed.
+E:Wann werden die Pakete abgeholt?|Posilkalar qachon olib ketiladi?|Когда забирают посылки?|When are the parcels collected?
+uz!:<b>werden</b> ning ikki vazifasi: <i>Er <b>wird</b> Arzt</i> (bo'ladi) va <i>Der Brief <b>wird geschrieben</b></i> (yoziladi, Passiv).
+ru!:У <b>werden</b> две роли: <i>Er <b>wird</b> Arzt</i> (станет) и <i>Der Brief <b>wird geschrieben</b></i> (пишется, Passiv).
+en!:<b>werden</b> has two jobs: <i>Er <b>wird</b> Arzt</i> (he's becoming) and <i>Der Brief <b>wird geschrieben</b></i> (is written, passive).
+M:Das Päckchen ___ gepackt.::wird / werden / ist / hat
+M:Die Pakete ___ am Montag verschickt.::werden / wird / sind / haben
+M:Der Brief wird mit der Hand ___.::geschrieben / schreiben / geschreibt / schreibt
+M:Hier ___ kein Alkohol verkauft.::wird / werden / ist / hat
+M:Die Adresse wird auf den Karton ___.::geschrieben / schreiben / schrieb / geschreiben
+M:Wann ___ der Briefkasten geleert?::wird / werden / hat / ist
+M:Die Geschenke werden in den Karton ___.::gelegt / legen / gelegen / geliegt
+M:Das Etikett wird ___.::aufgeklebt / geaufklebt / aufkleben / aufklebt
+M:In diesem Land ___ Deutsch und Französisch gesprochen.::werden / wird / sind / haben
+M:Die Pakete ___ vom Postboten gebracht.::werden / wird / haben / sind
+M:Der Kuchen wird bei 180 Grad ___.::gebacken / gebackt / backen / backt
+M:Zuerst ___ das Gemüse gewaschen.::wird / werden / ist / hat
+M:Die Kinder ___ um 16 Uhr abgeholt.::werden / wird / haben / sind gewesen
+M:Was ___ hier gemacht?::wird / werden / hat / ist
+M:Schritt 4: Das Päckchen wird zur Post ___.::gebracht / gebringt / bringen / brachte
+M:Das Formular muss hier ___.::unterschrieben werden / unterschreiben / werden unterschrieben / unterschrieben haben
+M:Oma packt den Karton. → ___ Karton wird gepackt.::Der / Den / Dem / Das
+M:Man liest die Zeitung. → Die Zeitung wird ___.::gelesen / gelest / lesen / liest
+M:Schön, dass du ___ mich gedacht hast!::an / über / auf / für
+M:Ich freue mich sehr ___ das Konzert nächste Woche.::auf / über / an / für
+F:Der Brief ___ heute geschrieben. (Passiv)::wird
+F:Die Briefe ___ heute geschrieben. (Passiv)::werden
+F:Das Auto wird in der Werkstatt ___. (reparieren)::repariert
+F:Die Fenster werden einmal im Monat ___. (putzen)::geputzt
+F:Das Paket wird morgen ___. (abholen)::abgeholt
+F:Die Briefmarke wird oben rechts ___. (aufkleben)::aufgeklebt
+F:In der Schweiz ___ vier Sprachen gesprochen. (Passiv)::werden
+F:Hier wird ein neues Haus ___. (bauen)::gebaut
+F:Die Gäste werden mit Tee ___. (begrüßen)::begrüßt
+F:Der Karton wird mit Papier ___. (bekleben)::beklebt
+F:Die Hausaufgaben werden zu Hause ___. (machen)::gemacht
+F:Plow wird mit Reis und Fleisch ___. (kochen)::gekocht
+F:Wann ___ das Museum geöffnet? (Passiv)::wird
+F:Die Pakete werden nach Asien ___. (schicken)::geschickt
+F:Der Vertrag wird heute ___. (unterschreiben)::unterschrieben
+F:Man verkauft hier Briefmarken. → Hier ___ Briefmarken verkauft.::werden
+F:Man öffnet die Tür um acht. → Die Tür ___ um acht geöffnet.::wird
+F:Man isst hier viel Brot. → Hier wird viel Brot ___.::gegessen
+F:Vielen Dank ___ das schöne Geschenk!::für
+F:Zum Schluss wird der Karton ___. (verschließen)::verschlossen
+@15|Verben mit Dativ und Akkusativ · Stellung der Objekte
+#Kimga nimani? <i>schenken, geben, zeigen</i>|Кому что? <i>schenken, geben, zeigen</i>|What to whom? <i>schenken, geben, zeigen</i>
+uz:Bu fe'llar ikkita to'ldiruvchi oladi: <b>kimga?</b> (odam, <b>Dativ</b>) va <b>nimani?</b> (narsa, <b>Akkusativ</b>):<br><i>Ich schenke <b>meinem Bruder</b> <b>eine DVD</b>.</i><br>Tartib o'zbekchadagidek: avval <b>odam</b>, keyin <b>narsa</b>.<br>Shunday fe'llar: <b>schenken, geben, kaufen, bringen, schicken, zeigen, erzählen, empfehlen, leihen, holen</b>.
+ru:У этих глаголов два дополнения: <b>кому?</b> (человек, <b>Dativ</b>) и <b>что?</b> (вещь, <b>Akkusativ</b>):<br><i>Ich schenke <b>meinem Bruder</b> <b>eine DVD</b>.</i><br>Порядок: сначала <b>человек</b>, потом <b>вещь</b>.<br>Такие глаголы: <b>schenken, geben, kaufen, bringen, schicken, zeigen, erzählen, empfehlen, leihen, holen</b>.
+en:These verbs take two objects: <b>to whom?</b> (person, <b>dative</b>) and <b>what?</b> (thing, <b>accusative</b>):<br><i>Ich schenke <b>meinem Bruder</b> <b>eine DVD</b>.</i><br>Order: first the <b>person</b>, then the <b>thing</b>.<br>Verbs like this: <b>schenken, geben, kaufen, bringen, schicken, zeigen, erzählen, empfehlen, leihen, holen</b>.
+T:;Wem? (Dativ);Was? (Akkusativ)
+R:Ich kaufe;<b>meiner</b> Freundin;<b>einen</b> Krimi.
+R:Er zeigt;<b>den</b> Kindern;<b>das</b> Foto.
+R:Gibst du;<b>mir</b>;<b>die</b> Fernbedienung?
+E:Kannst du mir eine gute Serie empfehlen?|Menga yaxshi serial tavsiya qila olasanmi?|Можешь посоветовать мне хороший сериал?|Can you recommend me a good series?
+E:Wir haben unseren Eltern einen Fernseher geschenkt.|Ota-onamizga televizor sovg'a qildik.|Мы подарили родителям телевизор.|We gave our parents a television.
+#Ikkalasi ham olmosh bo'lsa: <i>Ich gebe es dir</i>|Если оба: местоимения: <i>Ich gebe es dir</i>|Two pronouns: <i>Ich gebe es dir</i>
+uz:Narsa <b>ihn / sie / es</b> bilan aytilsa, tartib <b>almashadi</b>: avval <b>narsa</b>, keyin <b>odam</b>:<br>• <i>Ich gebe <b>dir das Buch</b>.</i> (Senga kitobni beraman.)<br>• <i>Ich gebe <b>es dir</b>.</i> (Uni senga beraman.)<br>Qoida: <b>Akkusativ-olmosh doim oldinda</b>: <i>Er schenkt <b>sie</b> seinem Bruder. Er schenkt <b>sie</b> ihm.</i>
+ru:Если вещь названа местоимением <b>ihn / sie / es</b>, порядок <b>меняется</b>: сначала <b>вещь</b>, потом <b>человек</b>:<br>• <i>Ich gebe <b>dir das Buch</b>.</i> (Даю тебе книгу.)<br>• <i>Ich gebe <b>es dir</b>.</i> (Даю её тебе.)<br>Правило: <b>местоимение в Akkusativ всегда впереди</b>: <i>Er schenkt <b>sie</b> seinem Bruder. Er schenkt <b>sie</b> ihm.</i>
+en:If the thing is a pronoun <b>ihn / sie / es</b>, the order is <b>reversed</b>: first the <b>thing</b>, then the <b>person</b>:<br>• <i>Ich gebe <b>dir das Buch</b>.</i> (I give you the book.)<br>• <i>Ich gebe <b>es dir</b>.</i> (I give it to you.)<br>Rule: an <b>accusative pronoun always comes first</b>: <i>Er schenkt <b>sie</b> seinem Bruder. Er schenkt <b>sie</b> ihm.</i>
+T:;1;2
+R:Ich zeige;<b>dir</b>;den Film.
+R:Ich zeige;<b>ihn</b>;dir.
+R:Ich zeige;<b>ihn</b>;meinem Freund.
+E:Das Buch ist toll. Ich leihe es dir gern.|Kitob zo'r. Senga jon deb berib turaman.|Книга отличная. Я с радостью тебе её одолжу.|The book is great. I'll gladly lend it to you.
+E:Wo ist die Zeitung? – Ich bringe sie Ihnen gleich.|Gazeta qani? – Hozir Sizga olib kelaman.|Где газета? – Сейчас я вам её принесу.|Where's the newspaper? – I'll bring it to you right away.
+uz!:Kichik yordam: qisqa so'z (olmosh) fe'lga yaqinroq turadi, uzun so'z uzoqroq.
+ru!:Подсказка: короткое слово (местоимение) стоит ближе к глаголу, длинное дальше.
+en!:A small tip: the short word (the pronoun) stands closer to the verb, the long one further away.
+M:Ich schenke ___ Bruder eine DVD.::meinem / meinen / mein / meiner
+M:Er kauft ___ Freundin Blumen.::seiner / seine / seinen / seinem
+M:Kannst du ___ bitte die Fernbedienung geben?::mir / mich / ich / mein
+M:Wir zeigen den Gästen ___ Stadt.::die / der / den / dem
+M:Sie schreibt ___ Eltern eine E-Mail.::ihren / ihre / ihrem / ihrer
+M:Ich empfehle dir ___ Krimi.::diesen / dieser / diesem / dieses
+M:Das ist ein tolles Buch. Ich schenke ___.::es dir / dir es / dich es / es dich
+M:Wo ist der Schlüssel? – Ich gebe ___.::ihn dir / dir ihn / ihm dich / dich ihm
+M:Die DVD? Ich habe ___ gebracht.::sie ihm / ihm sie / ihr ihn / ihn sie
+M:Der Kellner bringt ___ Gast die Suppe.::dem / den / der / das
+M:Erzählst du ___ Kindern eine Geschichte?::den / die / dem / der
+M:Hast du deiner Oma ___ Foto gezeigt?::das / dem / der / den
+M:Ich leihe ___ mein Fahrrad, Tom.::dir / dich / du / dein
+M:Herr Ober, bringen Sie ___ bitte die Rechnung!::uns / wir / unser / sich
+M:Wem gehört das Handy? – Ich gebe ___ dem Lehrer.::es / ihn / sie / ihm
+M:Max schickt ___ Freundin jeden Tag eine SMS.::seiner / seine / seinem / seinen
+M:Die Blumen? Ich kaufe ___ meiner Mutter.::sie / ihr / es / ihnen
+M:___ schenkst du das Buch? – Meinem Vater.::Wem / Wen / Wer / Was
+M:___ schenkst du deinem Vater? – Ein Buch.::Was / Wem / Wer / Wen
+M:Welcher Satz ist richtig? ___::Ich gebe ihn meiner Schwester. / Ich gebe meiner Schwester ihn. / Ich gebe ihr ihn. / Ich ihn gebe meiner Schwester.
+F:Ich schenke ___ Mutter ein Buch. (mein)::meiner
+F:Wir kaufen ___ Kind einen Comic. (unser)::unserem
+F:Er zeigt ___ Freunden seine Fotos. (sein)::seinen
+F:Gib ___ bitte das Salz! (ich)::mir
+F:Ich kann ___ diesen Film empfehlen, Frau Kurz. (Sie)::Ihnen
+F:Holst du ___ bitte ein Glas Wasser? (wir)::uns
+F:Die Serie ist super. Ich empfehle ___ dir. (die Serie)::sie
+F:Der Krimi ist spannend. Ich leihe ___ dir. (der Krimi)::ihn
+F:Das Foto ist schön. Zeigst du ___ mir? (das Foto)::es
+F:Ich gebe es ___. (du)::dir
+F:Er schenkt sie ___. (sein Bruder → Pronomen)::ihm
+F:Wir schicken es ___. (Oma → Pronomen)::ihr
+F:Der Sender gibt ___ Zuschauern viel Abwechslung. (die, Plural)::den
+F:Sie erzählt ___ Mann alles. (ihr)::ihrem
+F:___ gibst du den Brief? – Dem Chef.::Wem
+F:Ich bringe euch ___ Zeitung. (die)::die
+F:Kannst du mir ___ Stift leihen? (ein)::einen
+F:Hast du ___ Freundin geantwortet? (dein)::deiner
+F:Wir haben ihnen ___ Hund gezeigt. (unser)::unseren
+F:Ich sehe ___ lieber einen Film an. (ich, Dativ)::mir
+@16|Indirekte Fragen: ob, wann, wo · gegenüber, an … vorbei, durch
+#Muloyim savol: <i>Darf ich fragen, ob …?</i>|Вежливый вопрос: <i>Darf ich fragen, ob …?</i>|Polite questions: <i>Darf ich fragen, ob …?</i>
+uz:Muloyimroq so'rash uchun savolni boshqa gap ichiga yashiramiz. Fe'l <b>oxiriga</b> ketadi:<br>• Ha/yo'q savoli → <b>ob</b>: <i>Haben Sie ein Zimmer? → Ich möchte wissen, <b>ob</b> Sie ein Zimmer <b>haben</b>.</i><br>• W-savol → o'sha savol so'zi: <i>Wann gibt es Frühstück? → Können Sie mir sagen, <b>wann</b> es Frühstück <b>gibt</b>?</i><br>Boshlanishi: <i>Darf ich fragen, … / Können Sie mir sagen, … / Ich weiß nicht, …</i>
+ru:Чтобы спросить вежливее, прячем вопрос внутрь другого предложения. Глагол уходит <b>в конец</b>:<br>• вопрос «да/нет» → <b>ob</b> (ли): <i>Haben Sie ein Zimmer? → Ich möchte wissen, <b>ob</b> Sie ein Zimmer <b>haben</b>.</i><br>• вопрос с W-словом → то же слово: <i>Wann gibt es Frühstück? → Können Sie mir sagen, <b>wann</b> es Frühstück <b>gibt</b>?</i><br>Начало: <i>Darf ich fragen, … / Können Sie mir sagen, … / Ich weiß nicht, …</i>
+en:To ask more politely, put the question inside another sentence. The verb goes to the <b>end</b>:<br>• yes/no question → <b>ob</b> (whether): <i>Haben Sie ein Zimmer? → Ich möchte wissen, <b>ob</b> Sie ein Zimmer <b>haben</b>.</i><br>• W-question → the same question word: <i>Wann gibt es Frühstück? → Können Sie mir sagen, <b>wann</b> es Frühstück <b>gibt</b>?</i><br>Start with: <i>Darf ich fragen, … / Können Sie mir sagen, … / Ich weiß nicht, …</i>
+T:Direkt;Indirekt
+R:<b>Ist</b> das Zimmer frei?;Wissen Sie, <b>ob</b> das Zimmer frei <b>ist</b>?
+R:<b>Wo ist</b> die Sauna?;Können Sie mir sagen, <b>wo</b> die Sauna <b>ist</b>?
+R:<b>Wie lange bleiben</b> Sie?;Darf ich fragen, <b>wie lange</b> Sie <b>bleiben</b>?
+E:Ich möchte wissen, ob das Hotel einen Parkplatz hat.|Mehmonxonada avtoturargoh bormi, shuni bilmoqchiman.|Я хочу узнать, есть ли у отеля парковка.|I'd like to know whether the hotel has a car park.
+E:Können Sie mir sagen, wann das Restaurant öffnet?|Restoran qachon ochilishini ayta olasizmi?|Вы можете сказать, когда открывается ресторан?|Can you tell me when the restaurant opens?
+#Yo'l ko'rsatish: <i>gegenüber, an … vorbei, durch</i>|Как пройти: <i>gegenüber, an … vorbei, durch</i>|Giving directions: <i>gegenüber, an … vorbei, durch</i>
+uz:• <b>gegenüber (von)</b> + <b>Dativ</b> = ro'parasida: <i>Die Bar ist gegenüber <b>vom</b> Schwimmbad.</i><br>• <b>an … vorbei</b> + <b>Dativ</b> = yonidan o'tib: <i>Gehen Sie <b>an der</b> Rezeption <b>vorbei</b>.</i> (vorbei gap oxirida)<br>• <b>durch</b> + <b>Akkusativ</b> = ichidan, orqali: <i>Gehen Sie <b>durch die</b> Glastür.</i><br>Qisqartma: von dem = <b>vom</b>, an dem = <b>am</b>.
+ru:• <b>gegenüber (von)</b> + <b>Dativ</b> = напротив: <i>Die Bar ist gegenüber <b>vom</b> Schwimmbad.</i><br>• <b>an … vorbei</b> + <b>Dativ</b> = мимо: <i>Gehen Sie <b>an der</b> Rezeption <b>vorbei</b>.</i> (vorbei в конце)<br>• <b>durch</b> + <b>Akkusativ</b> = через, сквозь: <i>Gehen Sie <b>durch die</b> Glastür.</i><br>Сокращения: von dem = <b>vom</b>, an dem = <b>am</b>.
+en:• <b>gegenüber (von)</b> + <b>dative</b> = opposite: <i>Die Bar ist gegenüber <b>vom</b> Schwimmbad.</i><br>• <b>an … vorbei</b> + <b>dative</b> = past: <i>Gehen Sie <b>an der</b> Rezeption <b>vorbei</b>.</i> (vorbei goes to the end)<br>• <b>durch</b> + <b>accusative</b> = through: <i>Gehen Sie <b>durch die</b> Glastür.</i><br>Short forms: von dem = <b>vom</b>, an dem = <b>am</b>.
+T:;gegenüber von / an … vorbei (Dativ);durch (Akkusativ)
+R:der Raum;<b>vom</b> Raum / <b>am</b> Raum vorbei;durch <b>den</b> Raum
+R:das Café;<b>vom</b> Café / <b>am</b> Café vorbei;durch <b>das</b> Café
+R:die Halle;von <b>der</b> Halle / an <b>der</b> Halle vorbei;durch <b>die</b> Halle
+E:Gehen Sie am Kiosk vorbei und dann die Treppe hoch.|Kiosk yonidan o'ting, keyin zinadan chiqing.|Пройдите мимо киоска, затем вверх по лестнице.|Go past the kiosk and then up the stairs.
+E:Der Fitnessraum liegt gegenüber von der Sauna.|Trenajyor zali saunaning ro'parasida.|Тренажёрный зал находится напротив сауны.|The fitness room is opposite the sauna.
+M:Ich möchte wissen, ___ Sie noch ein Zimmer frei haben.::ob / dass / wenn / wann
+M:Können Sie mir sagen, wann das Frühstück ___?::beginnt / beginnen / es beginnt / begonnen
+M:Darf ich fragen, wie lange Sie bleiben ___?::möchten / möchte / mögen Sie / möchtet
+M:Ich weiß nicht, ___ die Sauna heute geöffnet ist.::ob / dass / wo / wer
+M:Weißt du, ___ der Schlüssel ist? – Ja, an der Rezeption.::wo / ob / wann / dass
+M:Wissen Sie, ob es hier einen Parkplatz ___?::gibt / es gibt / geben / ist
+M:Können Sie mir sagen, wie viel das Doppelzimmer ___?::kostet / kosten / es kostet / gekostet
+M:Die Bar ist gegenüber ___ Schwimmbad.::vom / von / zum / am der
+M:Gehen Sie ___ Frühstücksraum vorbei.::am / an / im / vom
+M:Gehen Sie durch ___ Glastür.::die / der / den / dem
+M:Wir gehen durch ___ Garten zum Hotel.::den / dem / der / das
+M:Fahren Sie an ___ Kirche vorbei.::der / die / dem / den
+M:Das Restaurant liegt gegenüber von ___ Rezeption.::der / die / dem / den
+M:Tut mir leid, wir haben kein Zimmer mehr. Wir sind ___.::ausgebucht / gebucht / geöffnet / besetzen
+M:Ein Zimmer mit Frühstück und Abendessen, also mit ___.::Halbpension / Vollpension / Frühstücksraum / Rezeption
+M:Ich frage den Mann, ob er mir helfen ___.::kann / können / kannst / könnt
+M:Können Sie mir erklären, ___ der Fernseher funktioniert?::wie / ob wie / dass / was
+M:Gehen Sie die Treppe ___ unten.::nach / zu / in / an
+M:Er möchte wissen, ob ich gut geschlafen ___.::habe / hat / bin / haben
+M:Welcher Satz ist richtig? ___::Wissen Sie, wo die Bar ist? / Wissen Sie, wo ist die Bar? / Wissen Sie, die Bar wo ist? / Wissen Sie, wo die Bar?
+F:Ich möchte wissen, ___ das Zimmer ruhig ist. (ja/nein?)::ob
+F:Können Sie mir sagen, ___ der Zug abfährt? – Um neun Uhr.::wann
+F:Weißt du, ___ das ist? – Das ist mein Chef.::wer
+F:Darf ich fragen, ob Sie Haustiere ___? (haben)::haben
+F:Ich weiß nicht, wo mein Pass ___. (sein)::ist
+F:Wissen Sie, ob das Restaurant sonntags geöffnet ___? (haben)::hat
+F:Können Sie mir sagen, wie ich zum Bahnhof ___? (kommen)::komme
+F:Der Kiosk ist gegenüber ___ Hotel. (von + dem)::vom
+F:Gehen Sie ___ Konferenzraum vorbei. (an + dem)::am
+F:Gehen Sie an der Bar ___.::vorbei
+F:Gehen Sie durch ___ Halle. (die)::die
+F:Der Weg geht durch ___ Park. (der)::den
+F:Wir sind an ___ Tankstelle vorbeigefahren. (die)::der
+F:Die Sauna ist gegenüber von ___ Fitnessraum. (der)::dem
+F:Ich brauche ein ___, ich bin allein. (Zimmer für eine Person)::Einzelzimmer
+F:Haben Sie noch ein Zimmer ___? – Nein, leider nicht.::frei
+F:Ich frage, ob wir später bezahlen ___. (können)::können
+F:Sag mir bitte, ___ du kommst: heute oder morgen.::wann
+F:Er fragt, wie lange die Fahrt ___. (dauern)::dauert
+F:Wohnt sie hier? → Ich weiß nicht, ob sie hier ___.::wohnt
+@17|Lokale Präpositionen: ans Meer / am Meer
+#Ta'tilda qayerga? Qayerda?|Куда поехать и где отдыхать?|Where to go and where to be on holiday
+uz:Joy turiga qarab predlog tanlanadi. <b>Wohin?</b> + Akkusativ, <b>Wo?</b> + Dativ:<br>• <b>an</b> — suv bo'yi: <i>ans Meer – am Meer, an die Küste – an der Küste</i><br>• <b>auf</b> — orol, qishloq joy: <i>auf die Insel – auf der Insel, aufs Land – auf dem Land</i><br>• <b>in</b> — tog', o'rmon, sahro: <i>in die Berge – in den Bergen, in den Wald – im Wald</i>
+ru:Предлог зависит от места. <b>Wohin?</b> + Akkusativ, <b>Wo?</b> + Dativ:<br>• <b>an</b>: у воды: <i>ans Meer – am Meer, an die Küste – an der Küste</i><br>• <b>auf</b>: остров, деревня: <i>auf die Insel – auf der Insel, aufs Land – auf dem Land</i><br>• <b>in</b>: горы, лес, пустыня: <i>in die Berge – in den Bergen, in den Wald – im Wald</i>
+en:The preposition depends on the kind of place. <b>Wohin?</b> + accusative, <b>Wo?</b> + dative:<br>• <b>an</b>: by the water: <i>ans Meer – am Meer, an die Küste – an der Küste</i><br>• <b>auf</b>: island, countryside: <i>auf die Insel – auf der Insel, aufs Land – auf dem Land</i><br>• <b>in</b>: mountains, forest, desert: <i>in die Berge – in den Bergen, in den Wald – im Wald</i>
+T:;Wohin? (Akkusativ);Wo? (Dativ)
+R:das Meer;<b>ans</b> Meer;<b>am</b> Meer
+R:die Insel;<b>auf die</b> Insel;<b>auf der</b> Insel
+R:die Berge;<b>in die</b> Berge;<b>in den</b> Bergen
+R:der Wald;<b>in den</b> Wald;<b>im</b> Wald
+E:Im Sommer fahren wir ans Meer.|Yozda dengizga boramiz.|Летом мы едем на море.|In summer we go to the seaside.
+E:Letztes Jahr waren wir in den Bergen.|O'tgan yili tog'da edik.|В прошлом году мы были в горах.|Last year we were in the mountains.
+E:Meine Großeltern leben auf dem Land.|Bobom va buvim qishloqda yashaydi.|Мои бабушка и дедушка живут в деревне.|My grandparents live in the country.
+#Shahar va davlat: <i>nach – in</i>|Города и страны: <i>nach – in</i>|Cities and countries: <i>nach – in</i>
+uz:Artiklsiz shahar va davlatlar:<br>• Wohin? → <b>nach</b>: <i>nach Berlin, nach Usbekistan</i><br>• Wo? → <b>in</b>: <i>in Berlin, in Usbekistan</i><br>Artikli bor davlatlar boshqacha: <i><b>in die</b> Schweiz – <b>in der</b> Schweiz, <b>in die</b> Türkei – <b>in der</b> Türkei, <b>in die</b> USA – <b>in den</b> USA</i>.
+ru:Города и страны без артикля:<br>• Wohin? → <b>nach</b>: <i>nach Berlin, nach Usbekistan</i><br>• Wo? → <b>in</b>: <i>in Berlin, in Usbekistan</i><br>Страны с артиклем по-другому: <i><b>in die</b> Schweiz – <b>in der</b> Schweiz, <b>in die</b> Türkei – <b>in der</b> Türkei, <b>in die</b> USA – <b>in den</b> USA</i>.
+en:Cities and countries without an article:<br>• Wohin? → <b>nach</b>: <i>nach Berlin, nach Usbekistan</i><br>• Wo? → <b>in</b>: <i>in Berlin, in Usbekistan</i><br>Countries with an article are different: <i><b>in die</b> Schweiz – <b>in der</b> Schweiz, <b>in die</b> Türkei – <b>in der</b> Türkei, <b>in die</b> USA – <b>in den</b> USA</i>.
+E:Wir fliegen nach Rumänien.|Biz Ruminiyaga uchamiz.|Мы летим в Румынию.|We're flying to Romania.
+E:Sie arbeitet seit Jahren in der Schweiz.|U necha yildan beri Shveytsariyada ishlaydi.|Она уже много лет работает в Швейцарии.|She has been working in Switzerland for years.
+uz!:<b>nach Hause</b> = uyga, <b>zu Hause</b> = uyda. Bu ikkisini shunday yodlang.
+ru!:<b>nach Hause</b> = домой, <b>zu Hause</b> = дома. Просто запомните.
+en!:<b>nach Hause</b> = (to) home, <b>zu Hause</b> = at home. Just learn these two.
+M:Wir fahren im Juli ___ Meer.::ans / am / im / nach
+M:Wir haben zwei Wochen ___ Meer gewohnt.::am / ans / im / auf dem
+M:Im Winter fahren viele Leute in ___ Berge.::die / den / der / dem
+M:In ___ Bergen liegt schon Schnee.::den / die / der / dem
+M:Wir waren letztes Jahr auf ___ Insel.::einer / eine / einen / einem
+M:Ich möchte einmal auf ___ Insel fahren.::eine / einer / einen / einem
+M:Er fliegt morgen ___ Spanien.::nach / in / zu / an
+M:Sie wohnt ___ Spanien.::in / nach / zu / auf
+M:Wir fahren in ___ Schweiz.::die / der / den / dem
+M:In ___ Schweiz ist alles teuer.::der / die / den / dem
+M:Meine Tante lebt ___ dem Land.::auf / in / an / zu
+M:Die Kinder spielen ___ Wald.::im / in den / ins / am
+M:Am Wochenende gehen wir in ___ Wald.::den / dem / der / das
+M:Das Hotel liegt direkt an ___ Küste.::der / die / dem / den
+M:Wir wandern gern ___ Gebirge.::im / ins / am / in die
+M:Ich war noch nie in ___ Wüste.::der / die / den / dem
+M:Nach der Arbeit gehe ich ___ Hause.::nach / zu / in / an
+M:Am Abend bin ich meistens ___ Hause.::zu / nach / in / bei
+M:Er studiert in ___ USA.::den / die / der / dem
+M:Hast du ___ gesehen? – Nein, niemanden.::jemanden / niemand / etwas / nichts
+F:Kommst du mit ___ Meer? (an + das)::ans
+F:Das Wetter ___ Meer ist schön. (an + dem)::am
+F:Wir machen Urlaub in ___ Bergen. (die, Plural)::den
+F:Nächste Woche fliegen wir ___ Italien.::nach
+F:Ich habe zwei Jahre ___ Italien gelebt.::in
+F:Wir fahren mit der Fähre auf ___ Insel. (die)::die
+F:Auf ___ Insel gibt es keine Autos. (die)::der
+F:Meine Cousine ist in ___ Türkei gefahren. (die)::die
+F:In ___ Türkei haben wir gut gegessen. (die)::der
+F:Am Sonntag fahren wir ___ Land. (auf + das)::aufs
+F:Das Dorf liegt ___ Süden. (in + dem)::im
+F:Wir waren drei Tage in ___ Wüste. (die)::der
+F:Wollen wir an ___ Bodensee fahren? (der)::den
+F:Das Hotel liegt am ___. (Dort sind Sand und Wasser.)::Strand|Meer|See
+F:Komm, wir gehen ___ Hause!::nach
+F:Ich bleibe heute zu ___.::Hause
+F:Im Auto ist kein Benzin mehr. Wir müssen ___.::tanken
+F:___ hat angerufen, aber ich weiß nicht, wer. (eine Person)::Jemand
+F:Da war ___. Das Haus war leer. (keine Person)::niemand
+F:In ___ Wald ist es ruhig. (dieser)::diesem
+@18|Verben mit Präpositionen · worauf? – darauf
+#Fe'l + predlog: juft qilib yodlang|Глагол + предлог: учите парой|Verb + preposition: learn them as a pair
+uz:Ko'p fe'llar o'z predlogi bilan keladi. Predlogni taxmin qilib bo'lmaydi, shuning uchun <b>birga yodlang</b>:<br>• <b>+ Akkusativ</b>: <i>sich freuen <b>auf</b> / <b>über</b>, sich interessieren <b>für</b>, sich ärgern <b>über</b>, warten <b>auf</b>, denken <b>an</b></i><br>• <b>+ Dativ</b>: <i>zufrieden sein <b>mit</b>, sprechen <b>mit</b>, träumen <b>von</b></i><br><b>sich freuen auf</b> = kelajakdagi narsani kutish, <b>sich freuen über</b> = bo'lgan narsadan xursand bo'lish.
+ru:Многие глаголы ходят со своим предлогом. Угадать его нельзя, поэтому <b>учите вместе</b>:<br>• <b>+ Akkusativ</b>: <i>sich freuen <b>auf</b> / <b>über</b>, sich interessieren <b>für</b>, sich ärgern <b>über</b>, warten <b>auf</b>, denken <b>an</b></i><br>• <b>+ Dativ</b>: <i>zufrieden sein <b>mit</b>, sprechen <b>mit</b>, träumen <b>von</b></i><br><b>sich freuen auf</b> = ждать с радостью (будущее), <b>sich freuen über</b> = радоваться тому, что уже есть.
+en:Many verbs come with a fixed preposition. You can't guess it, so <b>learn them together</b>:<br>• <b>+ accusative</b>: <i>sich freuen <b>auf</b> / <b>über</b>, sich interessieren <b>für</b>, sich ärgern <b>über</b>, warten <b>auf</b>, denken <b>an</b></i><br>• <b>+ dative</b>: <i>zufrieden sein <b>mit</b>, sprechen <b>mit</b>, träumen <b>von</b></i><br><b>sich freuen auf</b> = look forward to, <b>sich freuen über</b> = be pleased about something you have.
+T:Verb;Präposition;Beispiel
+R:sich freuen;<b>auf</b> + Akk.;Ich freue mich <b>auf den</b> Sommer.
+R:sich interessieren;<b>für</b> + Akk.;Sie interessiert sich <b>für</b> Musik.
+R:sich ärgern;<b>über</b> + Akk.;Er ärgert sich <b>über das</b> Wetter.
+R:zufrieden sein;<b>mit</b> + Dat.;Wir sind zufrieden <b>mit dem</b> Hotel.
+R:träumen;<b>von</b> + Dat.;Ich träume <b>von einem</b> Haus am Meer.
+E:Hast du Lust auf ein Eis?|Muzqaymoq yeging kelyaptimi?|Хочешь мороженое?|Do you feel like an ice cream?
+E:Ich interessiere mich nicht für Fußball.|Futbolga qiziqmayman.|Я не интересуюсь футболом.|I'm not interested in football.
+#Narsa haqida savol: <i>Worauf? – Darauf!</i>|Вопрос о вещи: <i>Worauf? – Darauf!</i>|Asking about things: <i>Worauf? – Darauf!</i>
+uz:<b>Narsa</b> haqida so'rasak, predlog <b>wo-</b> bilan birlashadi, javobda <b>da-</b> bilan:<br>• <i><b>Worauf</b> freust du dich? – Auf den Urlaub. <b>Darauf</b> freue ich mich auch!</i><br>• <b>für → wofür / dafür</b>, <b>mit → womit / damit</b>, <b>von → wovon / davon</b><br>Predlog unlidan boshlansa, o'rtaga <b>r</b> tushadi: wo-<b>r</b>-auf, da-<b>r</b>-über.<br><b>Odam</b> haqida bo'lsa: predlog + <b>wen / wem</b>: <i><b>Auf wen</b> wartest du? – Auf <b>ihn</b>.</i>
+ru:О <b>вещи</b> спрашиваем так: предлог сливается с <b>wo-</b>, а в ответе с <b>da-</b>:<br>• <i><b>Worauf</b> freust du dich? – Auf den Urlaub. <b>Darauf</b> freue ich mich auch!</i><br>• <b>für → wofür / dafür</b>, <b>mit → womit / damit</b>, <b>von → wovon / davon</b><br>Если предлог начинается с гласной, между ними вставляется <b>r</b>: wo-<b>r</b>-auf, da-<b>r</b>-über.<br>О <b>человеке</b>: предлог + <b>wen / wem</b>: <i><b>Auf wen</b> wartest du? – Auf <b>ihn</b>.</i>
+en:When asking about a <b>thing</b>, the preposition joins with <b>wo-</b>, in the answer with <b>da-</b>:<br>• <i><b>Worauf</b> freust du dich? – Auf den Urlaub. <b>Darauf</b> freue ich mich auch!</i><br>• <b>für → wofür / dafür</b>, <b>mit → womit / damit</b>, <b>von → wovon / davon</b><br>If the preposition starts with a vowel, add <b>r</b>: wo-<b>r</b>-auf, da-<b>r</b>-über.<br>For a <b>person</b>: preposition + <b>wen / wem</b>: <i><b>Auf wen</b> wartest du? – Auf <b>ihn</b>.</i>
+T:;Sache: Frage;Sache: Antwort;Person
+R:auf;<b>worauf?</b>;<b>darauf</b>;auf wen? – auf ihn
+R:über;<b>worüber?</b>;<b>darüber</b>;über wen? – über sie
+R:für;<b>wofür?</b>;<b>dafür</b>;für wen? – für mich
+R:mit;<b>womit?</b>;<b>damit</b>;mit wem? – mit ihr
+E:Worüber ärgerst du dich so? – Über den Regen.|Nimadan bunchalik jahling chiqyapti? – Yomg'irdan.|Из-за чего ты так злишься? – Из-за дождя.|What are you so annoyed about? – The rain.
+E:Mit wem sprichst du? – Mit meiner Chefin.|Kim bilan gaplashyapsan? – Boshlig'im bilan.|С кем ты разговариваешь? – С начальницей.|Who are you talking to? – My boss.
+M:Ich freue mich ___ den Sommer. Er kommt bald!::auf / über / für / mit
+M:Danke! Ich freue mich sehr ___ das Geschenk.::über / auf / für / an
+M:Interessierst du dich ___ Politik?::für / an / über / mit
+M:Er ärgert sich ___ den Schnee.::über / für / von / mit
+M:Ich bin nicht zufrieden ___ dem Wetter.::mit / von / über / für
+M:Sie träumt ___ einer Reise nach Japan.::von / auf / mit / für
+M:Wir warten ___ den Bus.::auf / für / an / über
+M:Hast du Lust ___ Kino?::auf / für / an / mit
+M:___ freust du dich? – Auf die Ferien.::Worauf / Auf wen / Womit / Wofür
+M:___ interessierst du dich? – Für Musik.::Wofür / Für wen / Worauf / Wovon
+M:___ wartest du? – Auf meinen Bruder.::Auf wen / Worauf / Auf wem / Worüber
+M:Ich freue mich auf ___ Winter.::den / dem / der / das
+M:Bist du zufrieden mit ___ Hotel?::dem / das / den / der
+M:Der Urlaub beginnt bald. ___ freue ich mich sehr.::Darauf / Darüber / Dafür / Auf ihn
+M:Es regnet schon wieder. ___ ärgere ich mich.::Darüber / Darauf / Damit / Dafür
+M:___ sprichst du? – Mit dem Nachbarn.::Mit wem / Womit / Mit wen / Worüber
+M:Ich spreche nicht gern ___ das Wetter.::über / auf / mit / für
+M:Denkst du oft ___ deine Familie?::an / auf / über / für
+M:Kennst du Jana? Ich interessiere mich für ___.::sie / ihr / dafür / darauf
+M:Im Norden ist es ___ als im Süden.::stürmischer / stürmisch / am stürmischsten / mehr stürmisch
+F:Wir freuen uns ___ das Wochenende. (Es kommt noch.)::auf
+F:Ich ärgere mich ___ meinen Fehler.::über
+F:Mein Sohn interessiert sich ___ Autos.::für
+F:Bist du ___ deiner Arbeit zufrieden?::mit
+F:Ich habe heute Nacht ___ dir geträumt.::von
+F:Haben Sie Lust ___ einen Kaffee?::auf
+F:___ träumst du? – Von einem Haus am See.::Wovon
+F:___ bist du nicht zufrieden? – Mit dem Zimmer.::Womit
+F:___ ärgert ihr euch? – Über den Lärm.::Worüber
+F:___ wartet ihr? – Auf den Zug.::Worauf
+F:Auf ___ wartest du? – Auf Maria.::wen
+F:Mit ___ gehst du ins Kino? – Mit Tim.::wem
+F:Schnee? ___ freue ich mich! (sich freuen auf)::Darauf
+F:Politik? ___ interessiere ich mich nicht. (sich interessieren für)::Dafür
+F:Ich freue mich auf ___ Urlaub. (unser, der)::unseren
+F:Er ist zufrieden mit ___ neuen Job. (sein, der)::seinem
+F:Interessieren Sie ___ für Kunst?::sich
+F:Wir sprechen morgen ___ dem Chef.::mit
+F:Denk bitte ___ die Regenjacke!::an
+F:Heute ist es kalt, aber gestern war es noch ___. (kalt, Komparativ)::kälter

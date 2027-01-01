@@ -1,7 +1,7 @@
 # «0 dan o'rganish» audiolari: audio/l/<id>.mp3
 # Har bo'lak uchun bir necha Piper varianti (thorsten / kerstin, turli tezlik) yasaladi va Whisper eng to'g'ri tanigani olinadi
 # (tools/build_w.py usuli). Dialogda (" – ") 2-qism boshqa ovozda.
-# id: p<u>-<n> ibora · g<u>-<k>-<j> grammatika misoli (Menschen, dars 1–24) · mg<u>-<k>-<j> Momente grammatikasi misoli · a<k> harf nomi · ae<k> harf misoli · s<k> tovush misoli · q<k> «Eshiting va toping»
+# id: p<u>-<n> ibora · g<u>-<k>-<j> grammatika misoli (Menschen, dars 1–24) · mg<u>-<k>-<j> Momente, bg<u>-<k>-<j> Menschen A2 grammatikasi misoli · a<k> harf nomi · ae<k> harf misoli · s<k> tovush misoli · q<k> «Eshiting va toping»
 import json, subprocess, os, sys, io, wave, re, difflib
 import numpy as np
 from piper import PiperVoice
@@ -9,8 +9,8 @@ from piper.config import SynthesisConfig
 from faster_whisper import WhisperModel
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'audio', 'l'); os.makedirs(OUT, exist_ok=True)
-data = json.loads(subprocess.run(['node', '-e', """global.window=global; require('./learn.js'); require('./grammar.js'); require('./grammar-m.js');
- const G=[['a1.1','g'],['a1.2','g'],['m1.1','mg'],['m1.2','mg']].flatMap(([b,x])=>window.GRAMMAR[b].map(l=>({u:x+l.u, ex:l.points.map(p=>(p.ex||[]).map(e=>e[0]))})));
+data = json.loads(subprocess.run(['node', '-e', """global.window=global; require('./learn.js'); require('./grammar.js'); require('./grammar-m.js'); require('./grammar-a2.js');
+ const G=[['a1.1','g'],['a1.2','g'],['m1.1','mg'],['m1.2','mg'],['a2.1','bg'],['a2.2','bg']].flatMap(([b,x])=>window.GRAMMAR[b].map(l=>({u:x+l.u, ex:l.points.map(p=>(p.ex||[]).map(e=>e[0]))})));
  console.log(JSON.stringify({L:window.LEARN, G}))"""], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
 L, G = data['L'], data['G']
 items = []

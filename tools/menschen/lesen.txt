@@ -1,0 +1,559 @@
+# Menschen A2 uchun o'qish matnlari (mustaqil yozilgan, kitobdan ko'chirilmagan).
+# @dars|sarlavha · matn (xatboshilar bo'sh qator bilan) · = qo'shimcha so'zlar: de|uz|ru|en · + to'g'ri gap · - noto'g'ri gap
+@1|Onkel Bahrom und das Einrad
+In unserer Familie gibt es viele Geschichten, aber am liebsten erzählen wir die Geschichte von Onkel Bahrom. Er ist der jüngste Bruder von meiner Mutter und war früher ein bisschen verrückt.
+
+Als Jugendlicher wollte er unbedingt Einrad fahren. Unser Opa war Bäcker und hat gesagt: „Lern lieber backen!“ Aber Bahrom ist jeden Morgen auf die Straße gegangen und hat geübt. Zuerst ist er immer vom Einrad gefallen. Danach hat es langsam geklappt. Dann ist es passiert: Er hat unserem Opa geholfen und frische Brezeln mit dem Einrad zu den Kunden gebracht. Ein Hund ist über die Straße gelaufen, und zwanzig Brezeln haben auf dem Boden gelegen!
+
+Opa und Bahrom haben laut gestritten. Aber die Kunden haben gelacht und wollten nur noch „Einrad-Brezeln“ kaufen. Zum Schluss war die Bäckerei sehr bekannt. Heute hat Opa das Geschäft an seinen Schwiegersohn übergeben. Onkel Bahrom fährt immer noch Einrad, und seine Nichten und Neffen sind seine größten Fans.
+=jung, jünger|yosh, yoshroq|молодой, моложе|young, younger
+=unbedingt|albatta, nima qilib bo'lmasin|обязательно|at all costs
+=üben|mashq qilmoq|упражняться|to practise
+=der Kunde, -n|mijoz|клиент|customer
+=laufen|yugurmoq, yurmoq|бежать, ходить|to run, to walk
+=die Bäckerei, -en|novvoyxona|пекарня|bakery
+=bekannt|taniqli|известный|well-known
+=backen|pishirmoq|печь|to bake
++Onkel Bahrom ist der Bruder von der Mutter.
+-Der Opa war Arzt von Beruf.
++Am Anfang ist Bahrom oft vom Einrad gefallen.
+-Die Kunden waren böse und sind nicht mehr gekommen.
++Heute arbeitet der Schwiegersohn in der Bäckerei.
+@2|Unsere erste Wohnung
+Letzten Monat sind Nodira und ich umgezogen. Der Umzug war anstrengend, denn wir haben viele Kartons und wohnen jetzt im vierten Stock ohne Aufzug.
+
+Nun ist alles da, aber wir diskutieren jeden Tag: Wohin stellen wir die Möbelstücke? Nodira möchte das Sofa unter das Fenster stellen. Ich finde, dann wird es zu kalt. Mein Schreibtisch soll in die Ecke, aber dort steht schon die Kommode von ihrer Oma. Die Kommode ist schwer, hässlich und dunkel. Ich wollte sie im Keller verstecken. „Auf keinen Fall!“, hat Nodira gesagt.
+
+Gestern ist ihre Schwester gekommen. Sie ist Architektin und hat uns gute Tipps gegeben. Jetzt hängt ein großer Spiegel an der Wand, und der Raum ist viel heller. Vor dem Sofa liegt ein bunter Teppich vom Flohmarkt. Auf der Kommode stehen Pflanzen und eine Lampe, und plötzlich sieht sie richtig schön aus.
+
+Einrichten ist eben Geschmackssache. Aber eins ist sicher: Nächstes Jahr ziehen wir nicht um!
+=um.ziehen|ko'chib o'tmoq|переезжать|to move house
+=der Karton, -s|karton quti|картонная коробка|cardboard box
+=der Aufzug, ¨-e|lift|лифт|lift
+=anstrengend|charchatadigan|утомительный|exhausting
+=hässlich|xunuk|некрасивый|ugly
+=plötzlich|to'satdan|вдруг|suddenly
+=der Teppich, -e|gilam|ковёр|carpet
+=die Lampe, -n|chiroq|лампа|lamp
+=aus.sehen|ko'rinmoq|выглядеть|to look
+-Das Haus hat einen Aufzug.
++Die Kommode war früher bei Nodiras Oma.
+-Nodiras Schwester hat einen Spiegel verkauft.
++Der Teppich ist vom Flohmarkt.
+-Sie wollen bald wieder umziehen.
+@3|Urlaub ohne Handy
+„Hier finden Sie keinen Stress!“ So steht es auf der Internetseite vom Hof Sonnental. Der kleine Bauernhof liegt in einem Dorf zwischen grünen Hügeln und dunklen Wäldern. Das Besondere: Die Gäste geben am ersten Tag ihr Handy ab.
+
+Familie Brandt hat diese Geschäftsidee vor fünf Jahren gehabt. „Viele Menschen suchen Ruhe“, sagt Frau Brandt. „Bei uns hört man nur die Vögel, die Frösche am See und manchmal die Katze.“ Am Morgen kann man am Ufer Yoga machen, am Nachmittag gibt es Wanderungen mit Beratung: Welche Pflanzen kann man essen? Anfänger sind willkommen, eine besondere Ausrüstung braucht man nicht.
+
+Nicht allen gefällt das Angebot. „Der erste Tag war schrecklich“, erzählt Jonas, 24. „Ich wollte dauernd Nachrichten lesen. Aber am dritten Tag habe ich die Landschaft gesehen und gedacht: Wow! Jetzt würde ich am liebsten bleiben.“
+
+Die Übernachtung mit Frühstück kostet 65 Euro. Man sollte früh buchen, denn die Idee liegt im Trend.
+=der Bauernhof, ¨-e|dehqon xo'jaligi, ferma|крестьянский двор, ферма|farm
+=der Hof, ¨-e|hovli, xo'jalik|двор, хозяйство|farm, yard
+=willkommen|xush kelibsiz|добро пожаловать|welcome
+=die Übernachtung, -en|tunash|ночёвка|overnight stay
+=die Wanderung, -en|piyoda sayohat|пеший поход|hike
+=schrecklich|dahshatli|ужасный|terrible
+=dauernd|doim, to'xtovsiz|постоянно|constantly
+=das Besondere|alohida jihati|особенность|the special thing
+=die Nachricht, -en|xabar|сообщение|message
++Auf dem Hof Sonnental bekommt man sein Handy am ersten Tag nicht.
+-Der Hof liegt direkt am Meer.
+-Für die Wanderungen braucht man Erfahrung.
++Jonas hat der Urlaub am Ende gefallen.
++Das Frühstück ist im Preis dabei.
+@4|Otabek kauft ein
+Otabek wohnt seit zwei Wochen mit drei Studenten zusammen. Heute ist er mit dem Einkaufen dran. Seine Mitbewohner haben ihm einen Einkaufszettel geschrieben: Brot, Käse, Milch, Thunfisch, Paprika, Senf. Das klingt einfach, oder?
+
+Im Supermarkt hat Otabek ein Problem. Es gibt zwanzig Sorten Käse: milden Käse, harten Käse, Frischkäse! An der Theke fragt eine Verkäuferin: „Was darf es sein?“ „Ich hätte gern einen … guten Käse“, sagt Otabek. „Möchten Sie lieber einen weichen oder einen harten?“ Otabek nimmt zweihundert Gramm von beiden. Dann steht er vor der Milch. Fettarme Milch oder normale? Er kauft von jeder Sorte einen Liter. Bei den Paprika ist es genauso: eine rote, eine gelbe und eine grüne. Außerdem ist er hungrig, deshalb liegen am Ende auch Bonbons, Bananen und eine große Packung Eis im Wagen.
+
+An der Kasse zahlt er 64 Euro. „Hast du für ein Hotel eingekauft?“, fragt sein Mitbewohner Ben. „Nein“, sagt Otabek, „aber das nächste Mal schreibt ihr bitte einen genauen Zettel!“
+=der Mitbewohner, -|xonadosh|сосед по квартире|flatmate
+=dran sein|navbati bo'lmoq|быть чья-то очередь|to be sb's turn
+=die Sorte, -n|nav, tur|сорт, вид|kind, sort
+=die Theke, -n|peshtaxta|прилавок|counter
+=klingen|eshitilmoq|звучать|to sound
+=die Kasse, -n|kassa|касса|checkout
+=genau|aniq|точный|exact
+=normal|oddiy|обычный|normal
++Otabek wohnt mit drei Personen zusammen.
+-Auf dem Zettel steht genau, welchen Käse er kaufen soll.
++Er kauft Milch mit viel und mit wenig Fett.
+-Er hat vor dem Einkaufen gut gegessen.
+-Ben findet, dass Otabek zu wenig gekauft hat.
+@5|Ein Brief aus Samarkand
+Samarkand, 14. Mai
+
+Liebe Katrin,
+
+viele Grüße aus Samarkand! Wir sind seit drei Tagen hier, und die Stadt ist einfach großartig. Gestern haben wir eine Führung gemacht. Unsere Reiseführerin heißt Malika, sie spricht perfekt Deutsch und kennt zu jedem alten Gebäude eine Geschichte.
+
+Der Höhepunkt war natürlich der berühmte Registan. Drei riesige Schulen stehen um einen großen Platz, und die blauen Fliesen leuchten in der Sonne. Am Abend gibt es dort bunte Lichter. Mir hat das sehr gut gefallen, aber Peter hat sich geärgert: Er hat die neue Kamera im Hotel vergessen! Zum Glück hat Malika ein paar schöne Fotos für uns gemacht. Zum Dank haben wir sie zum Essen eingeladen.
+
+Heute besichtigen wir den alten Basar. Der junge Mann an der Rezeption hat gesagt: „Probieren Sie unbedingt das warme Brot!“ Morgen fahren wir weiter nach Buchara. Ich bin dafür, dass wir länger bleiben, aber Peter muss am Montag arbeiten.
+
+Bis bald!
+Deine Jutta
+=riesig|ulkan|огромный|huge
+=die Fliese, -n|koshin|изразец, плитка|tile
+=leuchten|yarqiramoq|светиться, сиять|to shine
+=das Gebäude, -|bino|здание|building
+=zum Glück|baxtga|к счастью|luckily
+=zum Dank|minnatdorchilik sifatida|в благодарность|as a thank-you
+=ein.laden|taklif qilmoq|приглашать|to invite
+=probieren|tatib ko'rmoq|пробовать|to try
+=besichtigen|borib ko'rmoq|осматривать|to visit
+=der Platz, ¨-e|maydon|площадь|square
+-Jutta und Peter sind ohne Führung durch die Stadt gegangen.
++Peters Kamera war im Hotel.
++Malika hat Fotos gemacht.
+-Der Mann an der Rezeption empfiehlt ein Museum.
+-Peter hat noch lange Urlaub.
+@6|Drei Tage Musik
+Seit 2012 findet in unserer Stadt jeden Sommer das Festival „Klang am Fluss“ statt. Dieses Jahr dauert es vom 4. bis zum 6. Juli. Über vierzig Künstler stehen auf drei Bühnen, und neben Konzerten gibt es auch eine Ausstellung, Theaterstücke und einen Workshop für Kinder.
+
+Ich gehe seit sechs Jahren hin, und für mich ist es die schönste Veranstaltung im Jahr. Besonders spannend finde ich die jungen Bands. Letztes Jahr habe ich dort eine Gruppe aus Georgien gehört. Ein Jahr später waren sie Stars!
+
+Dieses Mal wollte ich nicht allein fahren. „Möchtest du vielleicht mitkommen?“, habe ich meine Kollegin Dilnoza gefragt. Sie hat zuerst abgelehnt: „Sehr nett, aber ich mag keine lauten Konzerte.“ „Und wie wäre es mit der Ausstellung?“ Da hat sie gelacht und gesagt: „Okay, das passt.“ Wir haben uns geeinigt: am Nachmittag Kunst, am Abend Musik.
+
+Der Eintritt kostet 25 Euro pro Tag, Studenten bekommen eine Ermäßigung. Ab morgen kann man die Karten im Internet kaufen.
+=die Gruppe, -n|guruh|группа|group
+=laut|baland ovozli|громкий|loud
+=lachen|kulmoq|смеяться|to laugh
+=der Workshop, -s|amaliy mashg'ulot|мастер-класс|workshop
+=passen|mos kelmoq|подходить|to suit
+=die Karte, -n|chipta|билет|ticket
+=pro Tag|kuniga|в день|per day
+=besonders|ayniqsa|особенно|especially
++Das Festival dauert drei Tage.
+-Auf dem Festival gibt es nur Musik.
+-Dilnoza wollte sofort mitkommen.
++Studenten zahlen weniger.
+-Die Karten kann man schon seit einem Monat kaufen.
+@7|Der innere Schweinehund
+Liebes Forum-Team,
+
+ich brauche euren Rat. Ich bin 29, arbeite im Büro und sitze jeden Tag neun Stunden. In zwei Jahren habe ich acht Kilo zugenommen. Ich möchte abnehmen und regelmäßig trainieren, aber ich schaffe es einfach nicht! Morgens bin ich zu müde, abends habe ich keine Lust. Welche Sportart würdet ihr mir empfehlen? Rustam
+
+Hallo Rustam, das kenne ich! An deiner Stelle würde ich in einen Verein gehen. Wenn andere auf dich warten, bleibst du nicht auf dem Sofa. Du könntest zum Beispiel Tischtennis oder Badminton spielen. Das macht Spaß und ist nicht teuer. Lena
+
+Hi Rustam! Du solltest klein anfangen. Zwischen 12 und 13 Uhr hast du Mittagspause, oder? Dann könntest du zwanzig Minuten spazieren gehen. Ich jogge dienstags und freitags, mehr nicht. Und nachts schlafe ich viel besser! Timo
+
+Lieber Rustam, Sport allein reicht nicht. Du solltest auch auf deine Ernährung achten: abends weniger Kohlenhydrate, mehr Gemüse. Und ganz wichtig: Ausruhen nicht vergessen! Dr. Weiß
+=zu.nehmen|semirmoq|поправляться|to put on weight
+=schaffen|uddalamoq|справляться, успевать|to manage
+=der Rat (Sg.)|maslahat|совет|advice
+=reichen|yetmoq|хватать|to be enough
+=achten auf|e'tibor bermoq|обращать внимание|to pay attention to
+=die Mittagspause, -n|tushlik tanaffusi|обеденный перерыв|lunch break
+=spazieren gehen|sayr qilmoq|гулять|to go for a walk
+=der innere Schweinehund|ichidagi dangasa|внутренний лентяй|one's weaker self
+-Rustam treibt dreimal pro Woche Sport.
++Lena findet: In einem Verein ist es leichter.
++Timo macht zweimal pro Woche Sport.
+-Dr. Weiß meint, dass nur Sport wichtig ist.
+-Rustam arbeitet auf einer Baustelle.
+@8|Eine Nacht in der Notaufnahme
+Es ist zwei Uhr nachts. In der Notaufnahme vom Stadtkrankenhaus arbeitet heute die junge Ärztin Dr. Karimova.
+
+Zuerst kommt ein Krankenwagen mit einem älteren Mann. Er hat starke Schmerzen in der Brust und große Angst, weil sein Bruder einen Herzinfarkt hatte. Dr. Karimova untersucht ihn sofort. Zum Glück ist es nur der Magen. „Ich habe gestern Abend drei Portionen Plow gegessen“, gibt der Mann zu.
+
+Danach wartet eine Studentin. Sie ist mit dem Fahrrad gefahren und hingefallen, weil die Straße nass war. Ihr Knie blutet, deshalb bekommt sie einen Verband. „Hoffentlich kann ich am Samstag tanzen gehen!“, sagt sie. „Besser nicht“, antwortet die Ärztin.
+
+Um vier Uhr kommt ein Vater mit seinem kleinen Sohn. Der Junge hat eine Münze gegessen. Der Vater macht sich große Sorgen, aber das Kind lacht nur. Eine Operation ist nicht nötig.
+
+Warum arbeitet Dr. Karimova gern hier? „Weil kein Tag wie der andere ist“, sagt sie. „Und weil die Menschen mir vertrauen.“
+=die Brust, ¨-e|ko'krak|грудь|chest
+=die Portion, -en|porsiya|порция|portion
+=zu.geben|tan olmoq|признавать|to admit
+=nass|ho'l|мокрый|wet
+=die Münze, -n|tanga|монета|coin
+=nötig|zarur|нужный|necessary
+=zum Glück|baxtga|к счастью|luckily
+=antworten|javob bermoq|отвечать|to answer
+=das Krankenhaus, ¨-er|kasalxona|больница|hospital
+-Der ältere Mann hat einen Herzinfarkt.
++Die Studentin ist mit dem Fahrrad gefallen.
+-Sie darf am Samstag tanzen gehen.
++Der kleine Junge hat Geld gegessen.
++Die Ärztin mag ihre Arbeit.
+@9|Früher und heute in der Fabrik
+Herr Yıldız geht nächste Woche in Rente. Vierzig Jahre hat er in einem Betrieb für Küchengeräte gearbeitet, zuerst am Fließband, später im Lager.
+
+„1987 war alles anders“, erzählt er. „In der Halle war es laut und heiß. Wir haben alles mit der Hand gemacht. Abends hatte ich immer Rückenschmerzen.“ Heute machen Maschinen die schwere Arbeit. Die Produktion ist in den letzten zwei Jahrzehnten stark gestiegen: von 300 auf 900 Geräte pro Tag. Mehr als die Hälfte geht in den Export.
+
+Aber nicht alles ist besser. „Früher waren wir 400 Arbeiter und haben zusammen gelacht. Jetzt sind wir nur noch 120, und jeder sieht auf seinen Bildschirm.“ Die Konkurrenz ist groß, deshalb muss die Firma sparen.
+
+Trotzdem hat Herr Yıldız gern dort gearbeitet: feste Arbeitszeiten, nette Kollegen, guter Lohn und dreißig Urlaubstage. Auf der Internetseite von seiner Firma steht jetzt eine neue Anzeige: „Suchen freundlichen Mitarbeiter für unser Lager. Bieten flexible Arbeitszeit und Festanstellung.“
+=die Fabrik, -en|fabrika, zavod|фабрика, завод|factory
+=das Gerät, -e|qurilma, jihoz|прибор, устройство|device
+=die Rückenschmerzen (Pl.)|bel og'rig'i|боли в спине|backache
+=der Bildschirm, -e|ekran|экран|screen
+=trotzdem|shunga qaramay|всё равно, несмотря на это|nevertheless
+=die Anzeige, -n|e'lon|объявление|advert
+=schwer|og'ir|тяжёлый|heavy
+=anders|boshqacha|по-другому|different
+=die Hälfte, -n|yarmi|половина|half
++Herr Yıldız arbeitet bald nicht mehr.
+-Heute arbeiten mehr Menschen in der Fabrik als früher.
++Die Firma verkauft viele Geräte ins Ausland.
+-Herr Yıldız findet, dass heute alles besser ist.
++Die Firma sucht eine Person für das Lager.
+@10|Das erste Date
+Farhod ist nervös. Er hat Julia ins beste Lokal der Stadt eingeladen und einen Tisch am Fenster reserviert. Hoffentlich geht alles gut!
+
+Zuerst findet der Kellner die Reservierung nicht. „Es tut mir leid, dass Sie warten müssen“, sagt er. Dann sitzen die beiden neben der Küchentür. Julia lächelt: „Schön, dass wir hier sind.“ Farhod bestellt ein Steak mit Pommes frites, Julia nimmt die Suppe und einen Salat.
+
+Nach zehn Minuten kommt das Essen. Leider fehlt das Besteck. „Könnten Sie uns bitte einen Löffel und ein Messer bringen?“ Die Suppe ist kalt und versalzen, und auf dem Salat ist kein Öl, sondern nur Essig. Farhod möchte reklamieren, aber Julia fängt an zu lachen. Sie lacht so laut, dass alle Gäste zu ihnen sehen. Da muss auch Farhod lachen.
+
+„Die Rechnung, bitte! Zusammen!“, ruft er. Danach kaufen sie am Bahnhof zwei Hamburger und gehen am Fluss spazieren. „Ich finde, dass das mein schönstes Date war“, sagt Julia. Heute sind die zwei seit acht Jahren verheiratet.
+=nervös|asabiy, hayajonlangan|нервный|nervous
+=lächeln|jilmaymoq|улыбаться|to smile
+=fehlen|yetishmaslik, yo'q bo'lmoq|отсутствовать|to be missing
+=lachen|kulmoq|смеяться|to laugh
+=verheiratet|uylangan, turmushga chiqqan|женат, замужем|married
+=die Reservierung, -en|band qilish (joy)|бронь|reservation
+=das Date, -s|uchrashuv (sevishganlar)|свидание|date
+=rufen|chaqirmoq|звать, крикнуть|to call out
+=die Rechnung, -en|hisob|счёт|bill
+=die Suppe, -n|sho'rva|суп|soup
+-Farhod und Julia sitzen am Fenster.
++Das Essen schmeckt Julia nicht.
+-Julia ist sehr böse und geht nach Hause.
++Farhod bezahlt für beide.
++Farhod und Julia haben später geheiratet.
+@11|Aus alten Jeans werden Taschen
+Vor sieben Jahren hat sich Madina Rahimova immer wieder über den Müll geärgert. „Jeden Tag werfen wir gute Kleider weg! Das finde ich schrecklich.“ Deshalb hat sie ihr eigenes Unternehmen gegründet. Aus alten Jeans macht sie Handtaschen, Rucksäcke und Geldbörsen.
+
+Am Anfang war es schwierig. „Ich erinnere mich noch gut an meine erste Tasche“, erzählt die Unternehmerin. „Sie ist nach zwei Tagen kaputtgegangen, und die Kundin hat sich beschwert. Ich habe mich entschuldigt und ihr eine neue genäht.“ Heute hat Madina zwölf Mitarbeiterinnen, und die Produkte verkauft sie auf Messen und im Internet. Das Betriebsklima ist gut: „Wir unterhalten uns viel und lachen zusammen.“
+
+Letzte Woche hat die Firma ihr Jubiläum gefeiert. Auch der Bürgermeister war da und hat gratuliert: „Sie zeigen, dass Umweltschutz und Erfolg zusammenpassen. Wir wünschen Ihnen alles Gute!“ Madina hat sich sehr gefreut. Am meisten hat sie sich aber über ein kleines Geschenk gefreut: Die Kundin von damals ist gekommen, mit ihrer alten Tasche.
+=eigen-|o'zining (shaxsiy)|собственный|own
+=schwierig|qiyin|трудный|difficult
+=kaputt.gehen|buzilib qolmoq|сломаться, порваться|to break
+=nähen|tikmoq|шить|to sew
+=der Erfolg, -e|muvaffaqiyat|успех|success
+=feiern|nishonlamoq|праздновать|to celebrate
+=zusammen.passen|bir-biriga mos kelmoq|сочетаться|to go together
+=sich beschweren|shikoyat qilmoq|жаловаться|to complain
+=gratulieren|tabriklamoq|поздравлять|to congratulate
+=das Produkt, -e|mahsulot|продукт, товар|product
++Madina macht Taschen aus alten Hosen.
+-Die erste Kundin war sofort zufrieden.
++In der Firma arbeiten zwölf Frauen für Madina.
+-Der Bürgermeister konnte nicht kommen.
++Madina hat sich über den Besuch von der alten Kundin gefreut.
+@12|Was essen die Studenten?
+Wie gesund leben Studenten? Das wollte eine Universitätszeitschrift wissen und hat eine Umfrage gemacht. 500 junge Leute haben geantwortet. Einige Ergebnisse überraschen.
+
+Fast die Hälfte isst jeden Tag Obst. Gemüse essen aber nur 30 Prozent genug. „Wenn ich lernen muss, koche ich nie“, sagt Sardor, 21. „Dann gibt es Brot mit Wurst.“ Fisch steht kaum auf dem Tisch: durchschnittlich nur einmal im Monat. Fleisch dagegen essen viele fast täglich, Männer doppelt so viel wie Frauen.
+
+Und was trinken die Studenten? Am liebsten Kaffee, rund drei Tassen pro Tag! In der Prüfungszeit sind es noch mehr. Mineralwasser ist auf Platz zwei, danach kommt Tee. Alkohol trinken weniger als früher.
+
+Interessant ist auch: Wenn Studenten zusammen wohnen, essen sie besser. „Unter der Woche koche ich nicht gern allein“, erzählt Kamola, 23. „Aber wenn meine Mitbewohnerinnen da sind, kochen wir zusammen, und es gibt Salat, Suppe oder Plow.“
+
+Unser Tipp: Wenn Sie wenig Zeit haben, kochen Sie am Sonntag für drei Tage!
+=die Tasse, -n|chashka, piyola|чашка|cup
+=dagegen|aksincha, esa|напротив, же|on the other hand
+=täglich|har kuni|ежедневно|daily
+=gesund|sog'lom|здоровый|healthy
+=einige|ba'zi, bir nechta|некоторые|some
+=die Prüfungszeit, -en|imtihon davri|время экзаменов|exam period
+=der Platz, ¨-e (auf Platz zwei)|o'rin (ikkinchi o'rinda)|место (на втором месте)|place (in second place)
+=weniger|kamroq|меньше|less
+=antworten|javob bermoq|отвечать|to answer
+=das Fleisch (Sg.)|go'sht|мясо|meat
+-Die meisten Studenten essen genug Gemüse.
++Männer essen mehr Fleisch als Frauen.
+-Am meisten trinken Studenten Mineralwasser.
++Kamola kocht lieber mit anderen zusammen.
+-Die Studenten essen oft Fisch.
+@13|Wie ich Deutsch gelernt habe
+Als ich siebzehn war, konnte ich nur drei deutsche Wörter: „Hallo“, „Danke“ und „Bratwurst“. Dann ist Anna in unsere Stadt gekommen. Sie war Austauschschülerin aus Leipzig, und ich habe mich sofort verliebt. Leider hat sie meine Sprache nicht verstanden und ich ihre nicht.
+
+Also habe ich angefangen zu lernen. Zuerst habe ich Vokabeln auf Karteikarten geschrieben und sie im ganzen Zimmer aufgehängt. Als ich in der Küche war, habe ich „der Kühlschrank“ wiederholt. Im Bus habe ich deutsche Lieder gehört und leise mitgesungen. Ich habe viele Fehler gemacht! Einmal habe ich zu Annas Mutter gesagt: „Ich bin heiß“ statt „Mir ist heiß“. Alle haben gelacht.
+
+Als Anna nach einem Jahr wieder nach Hause gefahren ist, war ich traurig. Aber die Sprache ist geblieben. Später habe ich ein Stipendium bekommen und ein Semester in Leipzig studiert.
+
+Anna ist heute eine gute Freundin. Und mein wichtigster Lerntipp? Habt keine Angst vor Fehlern, und sprecht so viel wie möglich!
+=der Austauschschüler, -|almashinuv dasturi o'quvchisi|школьник по обмену|exchange pupil
+=an.fangen|boshlamoq|начинать|to begin
+=auf.hängen|osib qo'ymoq|развешивать|to hang up
+=der Kühlschrank, ¨-e|muzlatgich|холодильник|fridge
+=statt|o'rniga|вместо|instead of
+=der Fehler, -|xato|ошибка|mistake
+=die Angst, ¨-e|qo'rquv|страх|fear
+=verstehen|tushunmoq|понимать|to understand
+=traurig|xafa|грустный|sad
+=das Lied, -er|qo'shiq|песня|song
+-Der Erzähler hat schon als Kind gut Deutsch gesprochen.
++Er hat mit Karten und Liedern gelernt.
+-Annas Mutter hat seinen Satz richtig gefunden.
++Er hat in Leipzig studiert.
+-Er ist heute mit Anna verheiratet.
+@14|Was passiert mit einem Paket?
+Sie geben am Schalter ein Paket ab. Am nächsten Tag ist es schon beim Empfänger. Aber was passiert dazwischen? Wir haben ein Paketzentrum besucht.
+
+Jeden Abend um 18 Uhr werden die Pakete aus den Filialen abgeholt und mit Lastwagen in das Zentrum gebracht. Dort werden sie auf ein langes Band gelegt. Eine Maschine liest die Adresse, und das Paket wird automatisch sortiert. Das geht sehr schnell: 20 000 Pakete werden pro Stunde verschickt!
+
+„Manchmal kann die Maschine die Adresse nicht lesen“, sagt Mitarbeiter Ralf Berger. „Dann werden die Pakete von Hand sortiert.“ Besonders viel Arbeit gibt es vor Weihnachten. Dann schicken viele Menschen Päckchen mit Schokolade, Mützen, Schals oder Stofftieren.
+
+In der Nacht werden die Pakete in andere Städte gefahren. Am Morgen werden sie in kleine Autos gepackt, und der Postbote klingelt an Ihrer Tür. Sie müssen nur noch unterschreiben.
+
+Ein Tipp von Herrn Berger: „Kleben Sie die Adresse gut auf und verschließen Sie den Karton richtig. Dann kommt Ihr Geschenk sicher an.“
+=ab.geben|topshirmoq|сдавать|to hand in
+=dazwischen|orasida|между этим|in between
+=der Lastwagen, -|yuk mashinasi|грузовик|lorry
+=sortieren|saralamoq|сортировать|to sort
+=automatisch|avtomatik|автоматически|automatic(ally)
+=klingeln|qo'ng'iroq chalmoq (eshik)|звонить (в дверь)|to ring
+=der Postbote, -n|pochtachi|почтальон|postman
+=an.kommen|yetib kelmoq|прибывать|to arrive
+=ab.holen|olib ketmoq|забирать|to pick up
+=die Filiale, -n|filial, shoxobcha|филиал|branch
++Die Pakete werden am Abend aus den Filialen abgeholt.
+-Alle Pakete werden von Menschen sortiert.
++Vor Weihnachten gibt es besonders viele Päckchen.
+-Die Pakete werden am Nachmittag in andere Städte gefahren.
++Man soll die Adresse gut aufkleben.
+@15|Ein Fernseher für Oma
+Meine Oma ist 78 und hatte einen sehr alten Fernseher. Er war klein, schwer und hat nur drei Sender gezeigt. Zum Geburtstag wollten wir ihr etwas Besonderes schenken. „Wir kaufen ihr einen neuen Fernseher“, hat mein Vater gesagt. Meine Schwester hat ihr dazu noch ein Tablet geschenkt.
+
+Am Anfang war Oma nicht begeistert. „So viele Knöpfe auf der Fernbedienung!“ Ich habe ihr alles erklärt und es ihr dreimal gezeigt. Dann habe ich ihr die Mediathek geöffnet. „Hier findest du alle Folgen von deiner Lieblingsserie. Du kannst sie sehen, wann du willst.“ Omas Augen sind immer größer geworden.
+
+Zwei Wochen später hat mein Telefon geklingelt. Es war 23 Uhr. „Kannst du mir einen guten Krimi empfehlen?“, hat Oma gefragt. „Die Serie aus Schweden habe ich schon fertig gesehen.“ Jetzt chattet sie jeden Tag mit ihren Freundinnen und schickt ihnen Links zu Filmen. Sonntags treffen sie sich bei Oma, essen Erdnüsse und sehen sich zusammen eine Folge an.
+
+Nur ein Problem haben wir jetzt: Am Abend dürfen wir sie nicht mehr anrufen. Oma hat keine Zeit!
+=begeistert|hayajonlangan, xursand|в восторге|enthusiastic
+=der Knopf, ¨-e|tugma|кнопка|button
+=erklären|tushuntirmoq|объяснять|to explain
+=zeigen|ko'rsatmoq|показывать|to show
+=klingeln|jiringlamoq|звонить|to ring
+=empfehlen|tavsiya qilmoq|рекомендовать|to recommend
+=schenken|sovg'a qilmoq|дарить|to give (a present)
+=das Tablet, -s|planshet|планшет|tablet
+=fertig|tugagan, tayyor|готовый, законченный|finished
+=der Geburtstag, -e|tug'ilgan kun|день рождения|birthday
+=das Telefon, -e|telefon|телефон|phone
+=schicken|yubormoq|посылать|to send
+-Oma hat sich den Fernseher selbst gekauft.
++Zuerst findet Oma die Fernbedienung zu kompliziert.
++Oma sieht gern Krimis.
+-Am Sonntag sieht Oma immer allein fern.
+-Oma freut sich, wenn man sie abends anruft.
+@16|Zimmer 312
+„Guten Abend, mein Name ist Aziz Nazarov. Ich habe ein Einzelzimmer mit Halbpension gebucht.“ Die Frau an der Rezeption sieht lange in den Computer. „Es tut mir leid, Herr Nazarov. Ich finde Ihren Namen nicht. Darf ich fragen, wann Sie gebucht haben?“ „Vor drei Wochen, im Internet.“ „Und wissen Sie noch, ob Sie eine E-Mail bekommen haben?“
+
+Aziz sucht in seinem Handy. Da ist sie! Aber was steht da? „Hotel Seeblick, Lindau“. Er ist im Hotel Seeblick in Bregenz! „Oh nein!“, ruft er. „Können Sie mir sagen, ob heute noch ein Zug nach Lindau fährt?“ „Leider nicht mehr. Aber warten Sie … Wir haben noch ein Doppelzimmer frei. Ich gebe es Ihnen zum gleichen Preis.“
+
+Aziz ist sehr froh. „Können Sie mir noch sagen, wo ich etwas essen kann?“ „Natürlich. Gehen Sie am Konferenzraum vorbei und dann durch die Glastür. Das Restaurant ist gegenüber von der Sauna. Hier ist Ihr Zimmerschlüssel. Ich wünsche Ihnen einen angenehmen Aufenthalt!“
+
+Am nächsten Morgen sieht Aziz aus dem Fenster: der See, die Berge, die Sonne. Er bleibt drei Nächte. In Bregenz.
+=der Computer, -|kompyuter|компьютер|computer
+=froh|xursand|рад|glad
+=der Preis, -e|narx|цена|price
+=natürlich|albatta|конечно|of course
+=der Zug, ¨-e|poyezd|поезд|train
+=die Nacht, ¨-e|kecha, tun|ночь|night
+=gleich-|bir xil|одинаковый, тот же|same
+=warten|kutmoq|ждать|to wait
+=buchen|band qilmoq|бронировать|to book
++Aziz wollte ein Zimmer für eine Person.
+-Er hat im Hotel in Bregenz gebucht.
+-Er fährt am Abend mit dem Zug nach Lindau.
++Das Doppelzimmer kostet nicht mehr als das Einzelzimmer.
++Das Hotel gefällt ihm.
+@17|Mit dem Motorrad ans Schwarze Meer
+Tag 1: Heute geht es los! Mein Freund Said und ich fahren mit zwei alten Motorrädern von Wien ans Schwarze Meer. Die Abfahrt war um sieben Uhr. Um neun hatten wir die erste Reifenpanne. So ein Pech! Zum Glück war eine Tankstelle mit Werkstatt in der Nähe.
+
+Tag 4: Wir sind jetzt in Ungarn. Auf der Autobahn ist es langweilig, deshalb fahren wir lieber über das Land. Wir sehen Pferde auf den Feldern und kleine Bauernhäuser. Gestern haben wir mit einer Fähre die Donau überquert.
+
+Tag 8: Im Gebirge hat es drei Tage geregnet. Unsere Kleider sind nass, und mein Motor macht komische Geräusche. In einem Dorf hat uns jemand zum Essen eingeladen: eine alte Frau. Wir haben kein Wort verstanden, aber niemand kocht so gut wie sie!
+
+Tag 13: Nicht zu glauben, wir sind am Meer! Wir sitzen am Strand, und vor uns liegt das Wasser. Neben uns sitzt ein Pärchen und spricht Usbekisch. Sie kommen aus Buchara, aus der gleichen Straße wie Said. So ein Zufall!
+=los.gehen|boshlanmoq, yo'lga chiqmoq|начинаться, отправляться|to start, to set off
+=die Nähe (Sg.)|yaqin joy|близость|vicinity
+=langweilig|zerikarli|скучный|boring
+=nass|ho'l|мокрый|wet
+=komisch|g'alati|странный|strange
+=das Motorrad, ¨-er|mototsikl|мотоцикл|motorbike
+=ein.laden|taklif qilmoq|приглашать|to invite
+=das Geräusch, -e|shovqin, tovush|шум, звук|noise
+=der Strand, ¨-e|plyaj|пляж|beach
+=gleich-|bir xil|тот же|same
+-Die zwei Freunde fahren mit dem Auto.
++Sie hatten schon am ersten Tag ein Problem.
+-Sie fahren am liebsten auf der Autobahn.
++Eine alte Frau hat für sie gekocht.
++Am Strand treffen sie Leute aus Buchara.
+@18|Sommertyp oder Wintertyp?
+Wir haben zwei Leser gefragt: Worauf freuen Sie sich mehr, auf den Sommer oder auf den Winter?
+
+Sevara, 27, aus Termiz: „Ich bin ein Wintertyp, obwohl ich aus einer sehr heißen Stadt komme. Oder vielleicht deshalb? Im Juli haben wir oft 45 Grad. Über diese Hitze ärgere ich mich jedes Jahr. Man kann nicht schlafen und nicht arbeiten. Ich träume von Schnee, trockener Kälte und einem heißen Tee. Für Wintersport interessiere ich mich auch. Im Januar habe ich mit dem Skifahren angefangen. Darauf freue ich mich schon wieder!“
+
+Martin, 41, aus Hamburg: „Winter? Nein, danke! In Hamburg ist der Winter nicht eisig und schön, sondern nur grau und feucht. Der Wind kommt aus dem Westen und bringt Regen. Wovon ich träume? Von Sonne! Im Sommer bin ich mit allem zufrieden: mit der Arbeit, mit den Nachbarn, sogar mit meinem Chef. Meine Frau sagt, dass ich im Juni ein anderer Mensch bin.“
+
+Und Sie? Worüber ärgern Sie sich beim Wetter? Schreiben Sie uns!
+=obwohl|garchi, -sa ham|хотя|although
+=der Grad, -e|daraja|градус|degree
+=das Skifahren (Sg.)|chang'i uchish|катание на лыжах|skiing
+=sogar|hatto|даже|even
+=grau|kulrang|серый|grey
+=der Leser, -|o'quvchi, kitobxon|читатель|reader
+=an.fangen|boshlamoq|начинать|to begin
+=zufrieden|mamnun|довольный|satisfied
+=der Wind, -e|shamol|ветер|wind
+-Sevara mag den Sommer am liebsten.
++In Termiz ist es im Juli sehr heiß.
++Sevara macht seit Januar Wintersport.
+-In Hamburg gibt es im Winter immer viel Schnee.
++Martin ist im Sommer glücklicher.
+@19|Mein erster Poetry Slam
+„Kommst du heute Abend mit?“, hat meine Freundin Gulnoza gefragt. Ich kam gerade vom Sport und wollte nur aufs Sofa. „Wohin denn?“ „Ins Café Mond. Dort findet ein Poetry Slam statt.“ „Gedichte? Na ja, das hört sich nicht so toll an.“ „Glaub mir, das lohnt sich! Und der Eintritt ist kostenlos.“
+
+Um acht waren wir im Café. Alle Plätze waren besetzt, das Publikum war jung und laut. Ein Mann ist auf die Bühne gekommen und hat über seine Katze gesprochen. Es war kein normales Gedicht, es war wie Musik! Danach hat eine Frau einen traurigen Text über ihre Großmutter vorgetragen. Plötzlich war es ganz still.
+
+Nach jedem Text hat die Jury Punkte gegeben, aber am lautesten hat das Publikum entschieden. Gewonnen hat ein Student aus der Türkei. Er war erst seit einem Jahr in Deutschland und hat über seine Fehler in der deutschen Sprache erzählt. Wir haben Tränen gelacht.
+
+Um Mitternacht sind wir aus dem Café gekommen. „Und?“, hat Gulnoza gefragt. „Du hast recht gehabt“, habe ich gesagt. „Wann ist der nächste?“
+=besetzt|band|занятый|taken, occupied
+=still|jim-jit|тихий|silent
+=entscheiden|qaror qilmoq|решать|to decide
+=gewinnen|yutmoq, g'olib bo'lmoq|выигрывать|to win
+=die Träne, -n|ko'z yoshi|слеза|tear
+=die Mitternacht (Sg.)|yarim tun|полночь|midnight
+=statt.finden|bo'lib o'tmoq|состояться|to take place
+=plötzlich|to'satdan|вдруг|suddenly
+=die Bühne, -n|sahna|сцена|stage
+=der Punkt, -e|ball, ochko|балл, очко|point
+-Die Erzählerin wollte sofort mitgehen.
++Man muss für den Abend nichts bezahlen.
++Eine Frau hat über ihre Oma gesprochen.
+-Gewonnen hat der Mann mit der Katze.
++Die Erzählerin möchte noch einmal hingehen.
+@20|Das Buch unter der Bettdecke
+Haben Sie als Kind gern gelesen? Wir haben drei Personen nach ihrer Kindheit gefragt.
+
+Zafar, 35: „Ich durfte nur bis neun Uhr lesen. Aber ich konnte nicht aufhören! Ich hatte eine Taschenlampe und habe heimlich unter der Bettdecke gelesen, am liebsten Krimis. Meine Mutter wusste das natürlich. Aber sie hat nie etwas gesagt.“
+
+Helga, 70: „Wir hatten zu Hause nur vier Bücher. Ich wollte immer neue Geschichten hören. Deshalb musste mein Großvater mir jeden Abend ein Märchen erzählen. Er konnte nicht gut vorlesen, aber er hatte viel Fantasie. In seinen Märchen sind Prinzessinnen mit dem Traktor gefahren!“
+
+Emil, 19: „Ehrlich gesagt, ich mochte keine Bücher. In der Schule musste ich Romane lesen, und das fand ich furchtbar. Dann hat mir eine Freundin ein Hörbuch gegeben. Ich wollte nur kurz hören und konnte die ganze Nacht nicht schlafen, so spannend war es! Heute höre ich jeden Tag im Bus.“
+
+Egal, ob Comic, Roman oder Hörbuch: Die Hauptsache ist, dass die Geschichte gut ist.
+=auf.hören|to'xtamoq|прекращать|to stop
+=natürlich|albatta|конечно|of course
+=die Fantasie (Sg.)|xayol, fantaziya|фантазия|imagination
+=die Prinzessin, -nen|malika|принцесса|princess
+=ehrlich gesagt|ochig'ini aytganda|честно говоря|to be honest
+=furchtbar|dahshatli|ужасный|awful
+=die Hauptsache, -n|asosiysi|главное|the main thing
+=spannend|qiziqarli|увлекательный|exciting
+=der Krimi, -s|detektiv|детектив|crime novel
+=die Geschichte, -n|hikoya|история|story
++Zafar hat abends im Bett gelesen.
+-Seine Mutter hat das nicht gewusst.
+-Helga hatte als Kind viele Bücher.
++Helgas Großvater hat ihr Märchen erzählt.
++Emil hört heute gern Bücher.
+@21|Der Mann mit der roten Mütze
+„Polizei, guten Tag!“ „Guten Tag, mein Name ist Kim. Jemand hat mein Auto aufgebrochen!“
+
+Eine halbe Stunde später sitzt Frau Kim bei dem Polizisten Herrn Wolff. „Was hat der Täter gestohlen?“ „Meine Handtasche. Darin waren mein Ausweis, der Führerschein, zwei Kreditkarten und ungefähr 80 Euro Bargeld.“ „Haben Sie die Karten schon sperren lassen?“ „Ja, sofort.“ „Gut. Gibt es Zeugen?“ „Ja, meine Nachbarin. Sie hat einen Mann mit einer roten Mütze gesehen.“
+
+Herr Wolff zeigt ihr einige Fotos. „Erkennen Sie diesen Mann?“ „Welchen meinen Sie? Den mit dem Bart?“ „Nein, den hier, mit dem schmalen Gesicht.“ „Nein, den kenne ich nicht.“
+
+Da klingelt das Telefon. Es ist die Nachbarin. „Frau Kim, kommen Sie nach Hause! Der Mann mit der roten Mütze steht vor Ihrer Tür. Er hat Ihre Tasche in der Hand!“
+
+Der Mann war aber nicht der Täter. Er hat die Tasche im Park gefunden und die Adresse auf dem Ausweis gelesen. Nur das Bargeld war weg. Frau Kim hat sich herzlich bedankt. Und jetzt lässt sie ihr Auto reparieren.
+=erkennen|tanimoq|узнавать|to recognise
+=der Bart, ¨-e|soqol|борода|beard
+=finden|topmoq|находить|to find
+=das Gesicht, -er|yuz|лицо|face
+=die Mütze, -n|qalpoq, shapka|шапка|woolly hat
+=klingeln|jiringlamoq|звонить|to ring
+=der Nachbar, -n / die Nachbarin, -nen|qo'shni|сосед(ка)|neighbour
+=sich bedanken|minnatdorlik bildirmoq|благодарить|to thank
+=weg sein|yo'qolgan bo'lmoq|пропасть|to be gone
+=der Führerschein, -e|haydovchilik guvohnomasi|водительские права|driving licence
++Frau Kim hat ihre Kreditkarten sperren lassen.
+-Sie hat den Mann selbst gesehen.
+-Auf den Fotos findet sie den Täter.
++Der Mann mit der Mütze hat die Tasche gefunden.
+-Alles ist noch in der Tasche.
+@22|Ein Jahr ohne eigenes Auto
+Seit wir in Berlin wohnen, haben wir kein Auto mehr. Früher in unserem Dorf war das unmöglich: Bis der Bus kam, war man schon zu Fuß da!
+
+Meine Frau Lola war zuerst dagegen. „Und wie bringen wir die Einkäufe nach Hause?“ Aber ich hatte eine Idee: Carsharing. Die Anmeldung war ganz einfach. Zuerst musste ich die App herunterladen und ein Formular ausfüllen. Dann habe ich einen Benutzernamen und ein Passwort eingegeben und meinen Führerschein fotografiert. Zwei Tage später kam eine E-Mail: Alles ist bestätigt!
+
+Seitdem nehmen wir ungefähr zweimal im Monat ein Auto, höchstens für drei Stunden. Man öffnet es mit dem Handy, fährt los und stellt es später in der Stadt ab. Zur Arbeit fahre ich mit dem Fahrrad, und Lola nimmt die U-Bahn.
+
+Seit wir kein eigenes Auto haben, sparen wir fast 300 Euro im Monat: keine Steuer, keine Versicherung, keine Werkstatt. Es ist auch umweltfreundlich. Nur eins vermisse ich: Ich habe im Auto immer laut gesungen. Im Bus geht das leider nicht.
+=eigen-|o'zining|собственный|own
+=unmöglich|imkonsiz|невозможный|impossible
+=die App, -s|ilova|приложение|app
+=das Formular, -e|anketa, shakl|бланк, форма|form
+=fotografieren|suratga olmoq|фотографировать|to photograph
+=ab.stellen|qo'yib ketmoq (mashinani)|ставить, парковать|to park
+=sparen|tejamoq|экономить|to save
+=die Versicherung, -en|sug'urta|страховка|insurance
+=vermissen|sog'inmoq|скучать (по)|to miss
+=der Einkauf, ¨-e|xarid|покупка|shopping
+-Die Familie wohnt jetzt in einem Dorf.
+-Lola hatte die Idee mit dem Carsharing.
++Man kann das Auto mit dem Handy öffnen.
++Ohne eigenes Auto sparen sie Geld.
+-Der Mann singt jetzt laut im Bus.
+@23|Der Beruf, der zu mir passt
+Mit achtzehn hatte ich mein Abitur, gute Noten und keine Ahnung. Mein Vater, der Anwalt ist, wollte, dass ich Jura studiere. Also habe ich an der Universität angefangen. Aber die Bücher, die ich lesen musste, waren so langweilig! Nach drei Semestern habe ich aufgehört. Zu Hause war die Stimmung schlecht.
+
+Dann habe ich ein Praktikum bei einem Schreiner gemacht. Herr Lang, der seit vierzig Jahren in seiner Werkstatt arbeitet, hat mir am ersten Tag ein Stück Holz gegeben. „Riech mal!“, hat er gesagt. Und ich wusste: Das ist die Arbeit, die ich machen möchte.
+
+Die Ausbildung hat drei Jahre gedauert. Ich bin früh aufgestanden, und abends haben mir die Hände wehgetan. Trotzdem war ich glücklich. Letztes Jahr habe ich die Prüfung geschafft, mündlich und schriftlich.
+
+Der erste Tisch, den ich allein gebaut habe, steht heute bei meinen Eltern im Esszimmer. Mein Vater zeigt ihn allen Gästen und sagt: „Den hat mein Sohn gemacht!“ Ich bin zufrieden. Mein Einkommen ist nicht hoch, aber ich freue mich jeden Morgen auf die Arbeit.
+=keine Ahnung haben|hech narsa bilmaslik|не иметь понятия|to have no idea
+=der Anwalt, ¨-e|advokat|адвокат|lawyer
+=langweilig|zerikarli|скучный|boring
+=die Stimmung, -en|kayfiyat, muhit|настроение|mood
+=das Praktikum, Praktika|amaliyot|практика, стажировка|internship
+=das Holz (Sg.)|yog'och|дерево (материал)|wood
+=riechen|hidlamoq|нюхать, пахнуть|to smell
+=trotzdem|shunga qaramay|всё равно|nevertheless
+=bauen|qurmoq, yasamoq|строить, делать|to build
+=die Prüfung, -en|imtihon|экзамен|exam
+=die Werkstatt, ¨-en|ustaxona|мастерская|workshop
+-Der Erzähler hatte schlechte Noten in der Schule.
++Er hat zuerst Jura studiert.
++Das Praktikum hat ihm gefallen.
+-Die Ausbildung hat zwei Jahre gedauert.
++Der Vater ist heute stolz auf seinen Sohn.
+@24|Sechs Monate in Tansania
+Die Krankenschwester Nilufar Yusupova arbeitete ein halbes Jahr in einem kleinen Krankenhaus in Tansania. Wir sprachen mit ihr.
+
+Wie kam es zu der Reise? – Ich sah eine Anzeige im Internet und dachte: Jetzt oder nie! Die Vorbereitung dauerte vier Monate. Ich musste ein Visum beantragen, meinen Pass verlängern und bekam fünf Impfungen.
+
+Wie sah dein Alltag aus? – Ich stand um fünf Uhr auf. Es gab nur zwei Ärzte und viel Arbeit. Mittags aßen alle zusammen Reis und Bohnen. Abends saßen wir draußen und sangen.
+
+Was war schwierig? – Am Anfang hatte ich Heimweh. Ich vermisste meine Familie und, ehrlich gesagt, das Brot aus Buchara. Oft gab es keinen Strom. Und die Sprache! Aber die Kollegen halfen mir.
+
+Dein schönstes Erlebnis? – In einer Nacht kamen Zwillinge zur Welt. Die Mutter gab einem Mädchen meinen Namen. Da weinte ich vor Glück.
+
+Würdest du es empfehlen? – Ja, jedem! Man lernt viel über andere Menschen und noch mehr über sich selbst. Im Herbst fliege ich wieder hin.
+=die Krankenschwester, -n|hamshira|медсестра|nurse
+=die Anzeige, -n|e'lon|объявление|advert
+=denken, dachte|o'ylamoq, o'yladi|думать, думал|to think, thought
+=der Strom (Sg.)|elektr toki|электричество|electricity
+=ehrlich gesagt|ochig'ini aytganda|честно говоря|to be honest
+=zur Welt kommen|dunyoga kelmoq|появиться на свет|to be born
+=weinen|yig'lamoq|плакать|to cry
+=das Glück (Sg.)|baxt|счастье|happiness
+=das Mädchen, -|qiz bola|девочка|girl
+=das Erlebnis, -se|unutilmas voqea|событие, впечатление|experience
+=der Alltag (Sg.)|kundalik hayot|будни|everyday life
++Nilufar fand das Projekt im Internet.
+-Sie brauchte für die Reise kein Visum.
+-In dem Krankenhaus arbeiteten viele Ärzte.
++Ein Mädchen heißt jetzt Nilufar.
++Sie möchte noch einmal nach Tansania.

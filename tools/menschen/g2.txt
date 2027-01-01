@@ -1,0 +1,383 @@
+@7|Konjunktiv II: könnte, sollte · zwischen · montags, abends
+#Maslahat va taklif: <i>könnte, sollte</i>|Совет и предложение: <i>könnte, sollte</i>|Advice and suggestions: <i>könnte, sollte</i>
+uz:Muloyim maslahat uchun <b>können</b> va <b>sollen</b> ning maxsus shakli ishlatiladi:<br>• <b>könnte</b> — taklif (qilsa bo'ladi): <i>Wir <b>könnten</b> joggen gehen.</i><br>• <b>sollte</b> — maslahat (qilsang yaxshi bo'lardi): <i>Du <b>solltest</b> mehr schlafen.</i><br>Ikkinchi fe'l gap oxirida, <b>Infinitiv</b> da turadi.<br><b>ich</b> va <b>er/sie</b> shakllari bir xil: <i>ich könnte, er könnte</i>.
+ru:Для вежливого совета используют особую форму <b>können</b> и <b>sollen</b>:<br>• <b>könnte</b>: предложение (мог бы): <i>Wir <b>könnten</b> joggen gehen.</i><br>• <b>sollte</b>: совет (следовало бы): <i>Du <b>solltest</b> mehr schlafen.</i><br>Второй глагол стоит в конце, в <b>Infinitiv</b>.<br>Формы <b>ich</b> и <b>er/sie</b> одинаковые: <i>ich könnte, er könnte</i>.
+en:For polite advice German uses a special form of <b>können</b> and <b>sollen</b>:<br>• <b>könnte</b>: a suggestion (could): <i>Wir <b>könnten</b> joggen gehen.</i><br>• <b>sollte</b>: advice (should): <i>Du <b>solltest</b> mehr schlafen.</i><br>The second verb goes to the end, in the <b>infinitive</b>.<br>The forms for <b>ich</b> and <b>er/sie</b> are the same: <i>ich könnte, er könnte</i>.
+T:;können;sollen
+R:ich / er / sie;könn<b>te</b>;soll<b>te</b>
+R:du;könn<b>test</b>;soll<b>test</b>
+R:wir / sie / Sie;könn<b>ten</b>;soll<b>ten</b>
+R:ihr;könn<b>tet</b>;soll<b>tet</b>
+E:Du solltest abends weniger essen.|Kechqurun kamroq yesang yaxshi bo'lardi.|Тебе стоит меньше есть по вечерам.|You should eat less in the evening.
+E:Wir könnten am Samstag schwimmen gehen.|Shanba kuni suzishga borsak bo'ladi.|Мы могли бы в субботу пойти поплавать.|We could go swimming on Saturday.
+E:An deiner Stelle würde ich einen Arzt fragen.|Sening o'rningda men shifokordan so'ragan bo'lardim.|На твоём месте я бы спросил врача.|If I were you, I'd ask a doctor.
+uz!:<b>soll</b> va <b>sollte</b> farqi: <i>Ich <b>soll</b> Sport machen</i> = boshqa odam (shifokor) aytgan. <i>Du <b>solltest</b> Sport machen</i> = mening maslahatim.
+ru!:Разница <b>soll</b> и <b>sollte</b>: <i>Ich <b>soll</b> Sport machen</i> = так сказал другой человек (врач). <i>Du <b>solltest</b> Sport machen</i> = мой совет.
+en!:<b>soll</b> or <b>sollte</b>? <i>Ich <b>soll</b> Sport machen</i> = someone else (the doctor) told me to. <i>Du <b>solltest</b> Sport machen</i> = my advice.
+#Har dushanba, kechqurunlari: <i>montags, abends</i>|По понедельникам, по вечерам: <i>montags, abends</i>|On Mondays, in the evenings: <i>montags, abends</i>
+uz:Hafta kuni yoki kun qismiga <b>-s</b> qo'shib, kichik harf bilan yozsangiz, «har safar» ma'nosi chiqadi:<br>• <i>am Montag</i> = shu dushanba, <i>montag<b>s</b></i> = har dushanba<br>• <i>am Abend</i> = bugun kechqurun, <i>abend<b>s</b></i> = har kuni kechqurun<br>Artikl ham, predlog ham kerak emas: <i>Montags lerne ich Deutsch.</i>
+ru:Если к дню недели или части дня добавить <b>-s</b> и написать с маленькой буквы, получится «каждый раз»:<br>• <i>am Montag</i> = в этот понедельник, <i>montag<b>s</b></i> = по понедельникам<br>• <i>am Abend</i> = вечером, <i>abend<b>s</b></i> = по вечерам<br>Ни артикль, ни предлог не нужны: <i>Montags lerne ich Deutsch.</i>
+en:Add <b>-s</b> to a weekday or part of the day and write it with a small letter: it means “every time”:<br>• <i>am Montag</i> = this Monday, <i>montag<b>s</b></i> = on Mondays<br>• <i>am Abend</i> = in the evening, <i>abend<b>s</b></i> = every evening<br>No article, no preposition: <i>Montags lerne ich Deutsch.</i>
+T:Bir marta;Har safar
+R:am Freitag;freitag<b>s</b>
+R:am Morgen;morgen<b>s</b>
+R:in der Nacht;nacht<b>s</b>
+E:Morgens trinke ich nur Kaffee.|Ertalablari faqat kofe ichaman.|По утрам я пью только кофе.|In the mornings I only drink coffee.
+E:Dienstags und donnerstags gehe ich ins Training.|Har seshanba va payshanba mashg'ulotga boraman.|По вторникам и четвергам я хожу на тренировку.|On Tuesdays and Thursdays I go to training.
+#Orasida: <i>zwischen … und …</i>|Между: <i>zwischen … und …</i>|Between: <i>zwischen … und …</i>
+uz:Ikki vaqt orasini <b>zwischen … und …</b> (+ Dativ) bilan aytamiz: <i>Ich komme <b>zwischen</b> 18 <b>und</b> 19 Uhr.</i> Kunlar bilan: <i>zwischen <b>dem</b> 1. und <b>dem</b> 5. Mai</i>.
+ru:Промежуток между двумя моментами: <b>zwischen … und …</b> (+ Dativ): <i>Ich komme <b>zwischen</b> 18 <b>und</b> 19 Uhr.</i> С датами: <i>zwischen <b>dem</b> 1. und <b>dem</b> 5. Mai</i>.
+en:The time between two points: <b>zwischen … und …</b> (+ dative): <i>Ich komme <b>zwischen</b> 18 <b>und</b> 19 Uhr.</i> With dates: <i>zwischen <b>dem</b> 1. und <b>dem</b> 5. Mai</i>.
+E:Zwischen acht und neun Uhr bin ich im Fitnessstudio.|Soat sakkiz va to'qqiz orasida fitnes zalda bo'laman.|Между восемью и девятью я в фитнес-клубе.|Between eight and nine I'm at the gym.
+E:Zwischen den Übungen sollten Sie eine Pause machen.|Mashqlar orasida tanaffus qilganingiz ma'qul.|Между упражнениями вам следует делать паузу.|You should take a break between the exercises.
+M:Du bist so müde. Du ___ früher ins Bett gehen.::solltest / sollen / solltet / sollte
+M:Wir ___ am Wochenende wandern. Hast du Lust?::könnten / konnten / könntet / könnte
+M:Herr Peters ___ mehr Gemüse essen.::sollte / sollten / solltest / solltet
+M:Ihr ___ zusammen trainieren.::könntet / könnten / könntest / könnte
+M:Was ___ ich machen? Hast du einen Tipp?::sollte / solltest / sollten / solltet
+M:An deiner Stelle ___ ich einen Trainer fragen.::würde / werde / sollte / wäre
+M:Du könntest einen Tanzkurs ___.::machen / gemacht / machst / zu machen
+M:___ habe ich immer Training, jede Woche.::Montags / Am Montags / Montag / Der Montag
+M:Ich jogge ___, denn morgens habe ich keine Zeit.::abends / Abend / am abends / der Abend
+M:Ich komme ___ 7 und 8 Uhr.::zwischen / von / seit / bis
+M:Der Arzt hat gesagt, ich ___ mehr Wasser trinken.::soll / sollen / sollst / sollt
+M:___ du mir eine Sportart empfehlen?::Könntest / Könnte / Könntet / Könnten
+M:Sie ___ nicht so viel arbeiten, Frau Krause.::sollten / sollte / solltest / solltet
+M:Wie wäre es ___ Schwimmen?::mit / zu / für / an
+M:Nachts ___ ich normalerweise gut.::schlafe / ich schlafe / schlafen / schläft
+M:Zwischen ___ Terminen trinke ich einen Kaffee.::den / die / dem / der
+M:Meine Schwester ___ dir helfen, sie ist Trainerin.::könnte / könntest / könnten / könntet
+M:Das Training ___ Spaß machen!::sollte / solltest / sollten / solltet
+M:Mach doch Yoga! Das ___ gut zu dir.::passt / empfiehlt / gefällt / macht
+M:Ich möchte fünf Kilo ___.::abnehmen / abgenommen / nehmen ab / abzunehmen
+F:Du ___ mehr Obst essen. (sollen, Ratschlag)::solltest
+F:Wir ___ dienstags ins Schwimmbad gehen. (können, Vorschlag)::könnten
+F:Er ___ zum Arzt gehen. (sollen, Ratschlag)::sollte
+F:Ihr ___ morgen mit uns Tischtennis spielen. (können, Vorschlag)::könntet
+F:Ich ___ dir mein Fahrrad leihen. (können, Vorschlag)::könnte
+F:Sie ___ sich ausruhen, Herr Maier. (sollen, Ratschlag)::sollten
+F:Ihr ___ nicht so spät essen. (sollen, Ratschlag)::solltet
+F:___ du mir helfen? (können, höflich)::Könntest
+F:jeden Freitag = ___::freitags
+F:jeden Morgen = ___::morgens
+F:jede Nacht = ___::nachts
+F:jeden Samstag = ___::samstags
+F:Ich bin ___ 15 und 16 Uhr zu Hause.::zwischen
+F:An deiner ___ würde ich weniger Kaffee trinken.::Stelle
+F:An seiner Stelle ___ ich mehr Sport machen. (Konjunktiv II)::würde
+F:Die Kinder ___ draußen spielen. (können, Vorschlag)::könnten
+F:Wie ___ es mit Judo? (sein, Konjunktiv II)::wäre
+F:Hast du einen ___ für mich? Ich möchte fitter werden. (= Ratschlag)::Tipp|Rat|Ratschlag
+F:Welche Sportart würdest du mir ___? (empfehlen)::empfehlen
+F:Zwischen ___ 1. und dem 10. August sind wir im Urlaub. (der)::dem
+@8|Konjunktionen weil und deshalb
+#Sabab: <i>weil</i> (chunki)|Причина: <i>weil</i> (потому что)|Reason: <i>weil</i> (because)
+uz:<b>weil</b> sababni aytadi va <b>Nebensatz</b> (ergash gap) ochadi. Bunda fe'l <b>eng oxiriga</b> ketadi: <i>Ich bleibe zu Hause, <b>weil</b> ich krank <b>bin</b>.</i> Xuddi o'zbekchadagidek, fe'l oxirida!<br>• ajraladigan fe'l birlashadi: <i>…, weil ich früh <b>aufstehe</b>.</i><br>• ikkita fe'l bo'lsa, moslashgani oxirgi: <i>…, weil ich arbeiten <b>muss</b>. …, weil ich gefallen <b>bin</b>.</i><br><b>weil</b> oldidan doim vergul.
+ru:<b>weil</b> называет причину и открывает <b>придаточное предложение</b>. Глагол уходит в <b>самый конец</b>: <i>Ich bleibe zu Hause, <b>weil</b> ich krank <b>bin</b>.</i><br>• отделяемый глагол пишется вместе: <i>…, weil ich früh <b>aufstehe</b>.</i><br>• если глаголов два, последним стоит спрягаемый: <i>…, weil ich arbeiten <b>muss</b>. …, weil ich gefallen <b>bin</b>.</i><br>Перед <b>weil</b> всегда запятая.
+en:<b>weil</b> gives the reason and starts a <b>subordinate clause</b>. The verb goes to the <b>very end</b>: <i>Ich bleibe zu Hause, <b>weil</b> ich krank <b>bin</b>.</i><br>• separable verbs join up: <i>…, weil ich früh <b>aufstehe</b>.</i><br>• with two verbs, the conjugated one comes last: <i>…, weil ich arbeiten <b>muss</b>. …, weil ich gefallen <b>bin</b>.</i><br>There is always a comma before <b>weil</b>.
+T:Hauptsatz;weil;…;Verb
+R:Ich gehe zum Arzt,;weil;ich Fieber;<b>habe</b>.
+R:Er kommt nicht,;weil;er arbeiten;<b>muss</b>.
+R:Sie ist müde,;weil;sie schlecht geschlafen;<b>hat</b>.
+E:Ich kann nicht kommen, weil ich Kopfschmerzen habe.|Kela olmayman, chunki boshim og'riyapti.|Я не могу прийти, потому что у меня болит голова.|I can't come because I have a headache.
+E:Warum warst du im Krankenhaus? – Weil ich einen Unfall hatte.|Nega kasalxonada eding? – Chunki avariyaga uchragandim.|Почему ты был в больнице? – Потому что попал в аварию.|Why were you in hospital? – Because I had an accident.
+#Natija: <i>deshalb</i> (shuning uchun)|Следствие: <i>deshalb</i> (поэтому)|Result: <i>deshalb</i> (that's why)
+uz:<b>deshalb</b> natijani aytadi. Bu oddiy gap (Hauptsatz): deshalb 1-o'rinda, fe'l <b>darrov 2-o'rinda</b>, keyin ega: <i>Ich bin krank. <b>Deshalb bleibe</b> ich zu Hause.</i><br>Solishtiring:<br>• sabab + weil: <i>Ich bleibe zu Hause, <b>weil</b> ich krank <b>bin</b>.</i><br>• natija + deshalb: <i>Ich bin krank. <b>Deshalb</b> <b>bleibe</b> ich zu Hause.</i>
+ru:<b>deshalb</b> называет следствие. Это главное предложение: deshalb на 1-м месте, глагол <b>сразу на 2-м</b>, затем подлежащее: <i>Ich bin krank. <b>Deshalb bleibe</b> ich zu Hause.</i><br>Сравните:<br>• причина + weil: <i>Ich bleibe zu Hause, <b>weil</b> ich krank <b>bin</b>.</i><br>• следствие + deshalb: <i>Ich bin krank. <b>Deshalb</b> <b>bleibe</b> ich zu Hause.</i>
+en:<b>deshalb</b> introduces the result. It is a main clause: deshalb comes first, the verb <b>right after it</b>, then the subject: <i>Ich bin krank. <b>Deshalb bleibe</b> ich zu Hause.</i><br>Compare:<br>• reason + weil: <i>Ich bleibe zu Hause, <b>weil</b> ich krank <b>bin</b>.</i><br>• result + deshalb: <i>Ich bin krank. <b>Deshalb</b> <b>bleibe</b> ich zu Hause.</i>
+T:Sabab;Natija
+R:Ich habe Zahnschmerzen.;<b>Deshalb gehe</b> ich zum Zahnarzt.
+R:Mein Bein tut weh.;<b>Deshalb kann</b> ich nicht laufen.
+E:Das Kind blutet, deshalb rufen wir den Arzt.|Bola qonayapti, shuning uchun shifokor chaqiramiz.|У ребёнка идёт кровь, поэтому мы вызываем врача.|The child is bleeding, that's why we're calling the doctor.
+E:Ich habe Angst vor Operationen. Deshalb bin ich nervös.|Operatsiyadan qo'rqaman. Shuning uchun asabiyman.|Я боюсь операций. Поэтому нервничаю.|I'm afraid of operations. That's why I'm nervous.
+uz!:<b>denn</b> ham «chunki», lekin undan keyin so'z tartibi o'zgarmaydi: <i>…, denn ich <b>bin</b> krank.</i>
+ru!:<b>denn</b> тоже «потому что», но порядок слов после него обычный: <i>…, denn ich <b>bin</b> krank.</i>
+en!:<b>denn</b> also means “because”, but the word order stays normal: <i>…, denn ich <b>bin</b> krank.</i>
+M:Ich bleibe im Bett, ___ ich Grippe habe.::weil / deshalb / denn / dass
+M:Ich habe Grippe. ___ bleibe ich im Bett.::Deshalb / Weil / Denn / Dass
+M:Er geht zum Zahnarzt, weil er Zahnschmerzen ___.::hat / haben / ist / habe
+M:Ich bin müde, weil ich schlecht ___.::geschlafen habe / habe geschlafen / schlafe habe / geschlafen bin
+M:Sie kommt nicht, weil sie heute ___.::arbeiten muss / muss arbeiten / arbeitet muss / müssen arbeiten
+M:Mein Knie tut weh, deshalb ___ nicht Fußball spielen.::kann ich / ich kann / können ich / ich können
+M:Wir rufen den Krankenwagen, ___ Oma hingefallen ist.::weil / deshalb / denn / aber
+M:Er hat Fieber, ___ er war gestern lange im Regen.::denn / weil / deshalb / dass
+M:Ich esse nichts, weil mein Magen ___.::wehtut / tut weh / weh tun / tut
+M:Warum bist du so traurig? – ___ mein Hund krank ist.::Weil / Deshalb / Denn / Dann
+M:Der Verband ist zu eng. Deshalb ___ die Hand weh.::tut / tun / es tut / hat
+M:Ich gehe früh ins Bett, weil ich morgen früh ___.::aufstehe / stehe auf / auf stehe / aufgestanden
+M:Ich hatte einen ___ mit dem Fahrrad.::Unfall / Notfall / Verband / Krankenwagen
+M:Oh, das tut mir wirklich ___!::leid / weh / schade / traurig
+M:Ich habe Angst ___ der Operation.::vor / für / über / von
+M:___ hast du nichts Schlimmes!::Hoffentlich / Hoffnung / Deshalb / Weil
+M:Die Ärztin untersucht ihn, weil er starke Schmerzen ___.::hat / haben / hat er / ist
+M:Er hat sich verletzt, ___ fährt er ins Krankenhaus.::deshalb / weil / denn / dass
+M:Ich nehme die Tablette, weil der Arzt es gesagt ___.::hat / ist / haben / wird
+M:Welcher Satz ist richtig? ___::Ich lerne viel, weil ich eine Prüfung habe. / Ich lerne viel, weil ich habe eine Prüfung. / Ich lerne viel, weil habe ich eine Prüfung. / Ich lerne viel, weil eine Prüfung ich habe.
+F:Ich rufe den Arzt, ___ mein Kind Fieber hat.::weil
+F:Mein Kind hat Fieber. ___ rufe ich den Arzt.::Deshalb
+F:Sie kann nicht laufen, weil ihr Fuß gebrochen ___. (sein)::ist
+F:Ich trinke Tee, weil ich Halsschmerzen ___. (haben)::habe
+F:Er bleibt im Krankenhaus, weil er noch nicht gesund ___. (sein)::ist
+F:Wir können nicht kommen, weil wir arbeiten ___. (müssen)::müssen
+F:Ich habe Hunger, deshalb ___ ich etwas. (essen)::esse
+F:Du hast Husten. Deshalb ___ du nicht rauchen. (sollen, Konjunktiv II)::solltest
+F:Er ist nervös, weil er morgen eine Operation ___. (haben)::hat
+F:Ich bin zu spät, weil ich den Bus verpasst ___. (Perfekt)::habe
+F:Sie weint, weil sie hingefallen ___. (Perfekt)::ist
+F:Es ist kalt, ___ ziehe ich eine Jacke an. (Folge)::deshalb
+F:Ich gehe nicht schwimmen, ___ ich bin erkältet. (Grund, Verb auf Position 2)::denn
+F:Meine Hand hat stark ___. (bluten, Perfekt)::geblutet
+F:Ich ___, es ist alles in Ordnung. (hoffen)::hoffe
+F:Er geht heute nicht aus, weil er zu Hause ___ muss. (lernen)::lernen
+F:Ich mag Herrn Dr. Wolf, weil er immer gut ___. (zuhören)::zuhört
+F:Ist alles in ___? – Ja, danke.::Ordnung
+F:Was ist ___? Du siehst schlecht aus.::los
+F:Sie spricht leise, weil das Baby ___. (schlafen)::schläft
+@9|Adjektivdeklination ohne Artikel
+#Artikl yo'q: sifat artiklning ishini qiladi|Артикля нет: его работу делает прилагательное|No article: the adjective does its job
+uz:E'lonlarda va miqdorsiz narsalarda artikl bo'lmaydi: <i>frischer Saft, kaltes Wasser</i>. Unda sifat <b>der / das / die</b> ning oxirini o'ziga oladi:<br>• de<b>r</b> Lohn → gut<b>er</b> Lohn<br>• da<b>s</b> Lager → groß<b>es</b> Lager<br>• di<b>e</b> Arbeitszeit → flexibl<b>e</b> Arbeitszeit<br>• di<b>e</b> Büros → klein<b>e</b> Büros<br>Akkusativ: de<b>n</b> → <i>gut<b>en</b> Lohn</i>.
+ru:В объявлениях и с веществами артикля нет: <i>frischer Saft, kaltes Wasser</i>. Тогда прилагательное берёт окончание <b>der / das / die</b> себе:<br>• de<b>r</b> Lohn → gut<b>er</b> Lohn<br>• da<b>s</b> Lager → groß<b>es</b> Lager<br>• di<b>e</b> Arbeitszeit → flexibl<b>e</b> Arbeitszeit<br>• di<b>e</b> Büros → klein<b>e</b> Büros<br>Akkusativ: de<b>n</b> → <i>gut<b>en</b> Lohn</i>.
+en:In adverts and with uncountable things there is no article: <i>frischer Saft, kaltes Wasser</i>. Then the adjective takes over the ending of <b>der / das / die</b>:<br>• de<b>r</b> Lohn → gut<b>er</b> Lohn<br>• da<b>s</b> Lager → groß<b>es</b> Lager<br>• di<b>e</b> Arbeitszeit → flexibl<b>e</b> Arbeitszeit<br>• di<b>e</b> Büros → klein<b>e</b> Büros<br>Accusative: de<b>n</b> → <i>gut<b>en</b> Lohn</i>.
+T:;Nominativ;Akkusativ;Dativ (bei / mit …)
+R:der Lohn;gut<b>er</b> Lohn;gut<b>en</b> Lohn;gut<b>em</b> Lohn
+R:das Lager;groß<b>es</b> Lager;groß<b>es</b> Lager;groß<b>em</b> Lager
+R:die Arbeitszeit;fest<b>e</b> Arbeitszeit;fest<b>e</b> Arbeitszeit;fest<b>er</b> Arbeitszeit
+R:die Preise;gut<b>e</b> Preise;gut<b>e</b> Preise;gut<b>en</b> Preisen
+E:Wir suchen freundliche Mitarbeiter.|Xushmuomala xodimlar qidiryapmiz.|Ищем приветливых сотрудников.|We are looking for friendly staff.
+E:Junge Studentin sucht kleine Wohnung.|Yosh talaba qiz kichkina kvartira qidiryapti.|Молодая студентка ищет маленькую квартиру.|Young student (f) looking for a small flat.
+#Dativ: <i>-em, -er, -en</i>|Dativ: <i>-em, -er, -en</i>|Dative: <i>-em, -er, -en</i>
+uz:Dativ da ham xuddi shu: de<b>m</b> → <b>-em</b>, de<b>r</b> → <b>-er</b>, de<b>n</b> (ko'plik) → <b>-en</b>:<br>• <i>mit gut<b>em</b> Lohn</i> (der Lohn)<br>• <i>bei schlecht<b>em</b> Wetter</i> (das Wetter)<br>• <i>mit viel<b>er</b> Erfahrung → mit lang<b>er</b> Erfahrung</i> (die Erfahrung)<br>• <i>zu günstig<b>en</b> Preisen</i> (ko'plik)
+ru:В Dativ так же: de<b>m</b> → <b>-em</b>, de<b>r</b> → <b>-er</b>, de<b>n</b> (множ.) → <b>-en</b>:<br>• <i>mit gut<b>em</b> Lohn</i> (der Lohn)<br>• <i>bei schlecht<b>em</b> Wetter</i> (das Wetter)<br>• <i>mit lang<b>er</b> Erfahrung</i> (die Erfahrung)<br>• <i>zu günstig<b>en</b> Preisen</i> (множ. число)
+en:The same in the dative: de<b>m</b> → <b>-em</b>, de<b>r</b> → <b>-er</b>, de<b>n</b> (plural) → <b>-en</b>:<br>• <i>mit gut<b>em</b> Lohn</i> (der Lohn)<br>• <i>bei schlecht<b>em</b> Wetter</i> (das Wetter)<br>• <i>mit lang<b>er</b> Erfahrung</i> (die Erfahrung)<br>• <i>zu günstig<b>en</b> Preisen</i> (plural)
+E:Ich arbeite gern mit netten Kollegen.|Yaxshi hamkasblar bilan ishlashni yoqtiraman.|Я люблю работать с приятными коллегами.|I like working with nice colleagues.
+E:Er hat eine Stelle mit flexibler Arbeitszeit gefunden.|U ish vaqti moslashuvchan ish topdi.|Он нашёл работу с гибким графиком.|He has found a job with flexible hours.
+uz!:<b>viele, wenige, einige, zwei, drei …</b> dan keyin ham xuddi shunday: <i>viele klein<b>e</b> Firmen, mit zwei nett<b>en</b> Kollegen</i>.
+ru!:После <b>viele, wenige, einige, zwei, drei …</b> то же самое: <i>viele klein<b>e</b> Firmen, mit zwei nett<b>en</b> Kollegen</i>.
+en!:The same after <b>viele, wenige, einige, zwei, drei …</b>: <i>viele klein<b>e</b> Firmen, mit zwei nett<b>en</b> Kollegen</i>.
+M:___ Mechaniker sucht neue Stelle.::Guter / Gute / Gutes / Guten
+M:Suche ___ Büro in der Innenstadt.::kleines / kleiner / kleinen / kleine
+M:Biete ___ Arbeitszeit.::flexible / flexibles / flexiblen / flexibler
+M:Wir suchen ___ Mitarbeiter mit Erfahrung. (Plural)::freundliche / freundlicher / freundlichen / freundliches
+M:Zahlen Sie ___ Lohn?::guten / guter / gutes / gutem
+M:Arbeit bei ___ Lohn.::gutem / guten / guter / gutes
+M:Reparaturen zu ___ Preisen!::günstigen / günstige / günstiger / günstigem
+M:Ich trinke gern ___ Kaffee.::starken / starker / starkes / starke
+M:Im Büro gibt es nur ___ Wasser.::kaltes / kalter / kalte / kalten
+M:Mit ___ Hilfe geht es schneller.::guter / gute / gutem / gutes
+M:___ Lager zu vermieten!::Großes / Großer / Große / Großen
+M:Bei ___ Wetter arbeiten wir draußen.::schönem / schönes / schönen / schöner
+M:Sie hat drei ___ Kolleginnen.::nette / netten / netter / nettes
+M:Das ist ___ Arbeit!::schwere / schweres / schwerer / schweren
+M:___ Arbeiter haben heute frei.::Viele / Vieler / Vielen / Viel
+M:Sie arbeitet in einem Team mit ___ Leuten.::jungen / junge / junger / jungem
+M:___ Musik stört mich bei der Arbeit.::Laute / Lautes / Lauter / Lauten
+M:Firma sucht Haushaltshilfe für ___ Familie.::junge / junger / jungen / junges
+M:Ich arbeite in einem Betrieb mit ___ Maschinen.::modernen / moderne / moderner / modernem
+M:Ist ___ Geld wichtig für dich?::viel / viele / vieles / vielen
+F:___ Lohn ist mir wichtig. (gut, der)::Guter
+F:Ich suche einen Job mit ___ Lohn. (gut)::gutem
+F:Wir bieten ___ Arbeitszeiten. (fest, Plural)::feste
+F:___ Studentin sucht Zimmer. (jung, die)::Junge
+F:Suche ___ Auto bis 5000 Euro. (gebraucht, das)::gebrauchtes
+F:Zum Frühstück trinke ich ___ Saft. (frisch, der)::frischen
+F:Ich esse gern Brot mit ___ Butter. (frisch, die)::frischer
+F:Er hat viele ___ Ideen. (neu)::neue
+F:Ich arbeite mit zwei ___ Ingenieuren zusammen. (jung)::jungen
+F:Bei ___ Regen bleiben wir in der Halle. (stark, der)::starkem
+F:___ Büro zu vermieten! (hell, das)::Helles
+F:Wir suchen ___ Kellner für das Wochenende. (erfahren, Plural)::erfahrene
+F:Ich mag ___ Kollegen. (nett, Plural)::nette
+F:Das ist Kleidung aus ___ Material. (gut, das)::gutem
+F:Suche dringend ___ Arbeitsplatz. (ruhig, der)::ruhigen
+F:___ Autos fahren nicht immer besser. (teuer, Plural)::Teure
+F:In ___ Firmen kennt man alle Kollegen. (klein, Plural)::kleinen
+F:Ist ___ Arbeit schlecht? (langweilig, die)::langweilige
+F:Wir suchen ___ Hilfe für die Küche. (neu, die)::neue
+F:___ Dank für Ihre Hilfe! (herzlich, der)::Herzlichen
+@10|Konjunktion dass
+#<i>dass</i>: fe'l yana oxirida|<i>dass</i>: глагол снова в конце|<i>dass</i>: the verb goes to the end again
+uz:<b>dass</b> o'zbekchadagi <b>-ligi, -ini, deb</b> ga to'g'ri keladi. U ham ergash gap ochadi, fe'l oxiriga ketadi: <i>Ich weiß, <b>dass</b> du keine Pizza <b>magst</b>.</i><br>Ko'pincha shulardan keyin keladi:<br>• fikr: <i>Ich denke / glaube / finde / weiß / hoffe, dass …</i><br>• baho: <i>Schön / Schade / Gut, dass …</i><br><b>dass</b> oldidan vergul qo'yiladi.
+ru:<b>dass</b> = русское <b>что</b>. Тоже открывает придаточное, глагол уходит в конец: <i>Ich weiß, <b>dass</b> du keine Pizza <b>magst</b>.</i><br>Часто стоит после:<br>• мнения: <i>Ich denke / glaube / finde / weiß / hoffe, dass …</i><br>• оценки: <i>Schön / Schade / Gut, dass …</i><br>Перед <b>dass</b> ставим запятую.
+en:<b>dass</b> = English <b>that</b>. It also opens a subordinate clause, so the verb goes to the end: <i>Ich weiß, <b>dass</b> du keine Pizza <b>magst</b>.</i><br>It often follows:<br>• an opinion: <i>Ich denke / glaube / finde / weiß / hoffe, dass …</i><br>• a comment: <i>Schön / Schade / Gut, dass …</i><br>Put a comma before <b>dass</b>. German never leaves the comma out.
+T:;dass;…;Verb
+R:Schade,;dass;es keine Suppe;<b>gibt</b>.
+R:Ich hoffe,;dass;wir einen Tisch;<b>bekommen</b>.
+R:Gut,;dass;du reserviert;<b>hast</b>.
+E:Ich glaube, dass der Kellner uns vergessen hat.|Menimcha, ofitsiant bizni unutdi.|Я думаю, что официант про нас забыл.|I think that the waiter has forgotten us.
+E:Schön, dass du da bist!|Kelganing yaxshi bo'libdi!|Как хорошо, что ты здесь!|How nice that you're here!
+E:Kann es sein, dass die Rechnung nicht stimmt?|Hisob noto'g'ri bo'lishi mumkinmi?|Может быть, в счёте ошибка?|Could it be that the bill is wrong?
+#<i>dass</i> yoki <i>das</i>?|<i>dass</i> или <i>das</i>?|<i>dass</i> or <i>das</i>?
+uz:Talaffuzi bir xil, yozilishi har xil:<br>• <b>das</b> — artikl yoki «bu»: <i><b>Das</b> Messer ist nicht sauber. <b>Das</b> schmeckt gut.</i><br>• <b>dass</b> — ikki gapni bog'laydi: <i>Ich finde, <b>dass</b> es gut schmeckt.</i><br>Sinash usuli: o'rniga <b>dieses</b> qo'yib ko'ring. Mos kelsa — <b>das</b>.
+ru:Звучат одинаково, пишутся по-разному:<br>• <b>das</b>: артикль или «это»: <i><b>Das</b> Messer ist nicht sauber. <b>Das</b> schmeckt gut.</i><br>• <b>dass</b>: связывает два предложения: <i>Ich finde, <b>dass</b> es gut schmeckt.</i><br>Проверка: подставьте <b>dieses</b>. Подходит? Значит <b>das</b>.
+en:They sound the same but are spelled differently:<br>• <b>das</b>: the article or “this/that”: <i><b>Das</b> Messer ist nicht sauber. <b>Das</b> schmeckt gut.</i><br>• <b>dass</b>: joins two clauses: <i>Ich finde, <b>dass</b> es gut schmeckt.</i><br>Test: try <b>dieses</b> instead. If it fits, write <b>das</b>.
+E:Ich weiß, dass das Restaurant teuer ist.|Bu restoran qimmatligini bilaman.|Я знаю, что этот ресторан дорогой.|I know that the restaurant is expensive.
+E:Das Essen war so gut, dass wir wiederkommen.|Ovqat shunchalik yaxshi ediki, yana kelamiz.|Еда была такая вкусная, что мы придём ещё.|The food was so good that we'll come back.
+uz!:<b>dass</b> siz ham aytsa bo'ladi, unda oddiy tartib: <i>Ich glaube, der Fisch <b>ist</b> frisch.</i>
+ru!:Можно и без <b>dass</b>, тогда порядок обычный: <i>Ich glaube, der Fisch <b>ist</b> frisch.</i>
+en!:You can also leave <b>dass</b> out, then the word order is normal: <i>Ich glaube, der Fisch <b>ist</b> frisch.</i>
+M:Ich hoffe, ___ der Fisch frisch ist.::dass / das / weil / deshalb
+M:Schade, dass es heute keinen Kuchen ___.::gibt / geben / es gibt / gebt
+M:Ich finde, dass die Suppe zu salzig ___.::ist / sind / sein / ist sie
+M:Gut, dass du einen Tisch ___.::reserviert hast / hast reserviert / reservierst hast / reserviert bist
+M:___ Steak ist leider kalt.::Das / Dass / Den / Der
+M:Ich weiß, dass er kein Fleisch ___.::isst / esst / essen / isst er
+M:Ich denke, dass wir jetzt ___.::bezahlen müssen / müssen bezahlen / bezahlen muss / zahlen müsst
+M:Könnte ich ___ anderes Messer bekommen?::ein / einen / eine / einem
+M:Ich nehme den Salat, aber nicht mit Öl, ___ mit Joghurt.::sondern / aber / oder / denn
+M:___ Sie mir bitte etwas Salz bringen?::Könnten / Könnte / Könntest / Könntet
+M:Wir würden gern ___.::bestellen / bestellt / zu bestellen / bestelle
+M:Ich glaube, der Kellner ___ gleich.::kommt / kommen / komme / kommt er
+M:Kann es sein, dass Sie uns vergessen ___?::haben / sind / hat / habt
+M:Es ist schön, ___ wir zusammen essen.::dass / das / denn / deshalb
+M:Die Suppe ist ___. Da ist zu viel Salz drin.::versalzen / süß / kalt / sauer
+M:Ich weiß nicht viel, aber ich weiß, ___ das Lokal gut ist.::dass / das / was / weil
+M:Er sagt, dass er keinen Hunger ___.::hat / haben / ist / hat er
+M:Zusammen oder ___? – Zusammen, bitte.::getrennt / trennen / allein / anders
+M:Ich bin sicher, dass es dir ___.::schmeckt / schmecken / schmeckst / geschmeckt
+M:Welcher Satz ist richtig? ___::Ich glaube, dass sie heute kommt. / Ich glaube, dass sie kommt heute. / Ich glaube, dass kommt sie heute. / Ich glaube, sie heute kommt.
+F:Ich hoffe, ___ du bald kommst.::dass
+F:Schade, dass du nicht mitkommen ___. (können)::kannst
+F:Ich finde, dass das Restaurant schön ___. (sein)::ist
+F:Gut, dass ihr angerufen ___. (Perfekt)::habt
+F:Er denkt, dass der Wein zu teuer ___. (sein)::ist
+F:Ich weiß, dass du keinen Fisch ___. (mögen)::magst
+F:___ Lokal ist sehr beliebt. (Artikel)::Das
+F:Sie sagt, ___ das Essen gut war.::dass
+F:Wir glauben, dass die Kellnerin neu ___. (sein)::ist
+F:Ich hoffe, dass wir noch einen Tisch ___. (bekommen)::bekommen
+F:Die ___, bitte! – Das macht 24 Euro.::Rechnung
+F:Verzeihen ___, aber die Suppe ist kalt.::Sie
+F:Ich ___ gern einen Kaffee. (haben, höflich)::hätte
+F:Könnte ich bitte eine andere ___ haben? Diese ist nicht sauber. (für die Suppe: der Löffel; für den Kaffee: die …)::Tasse
+F:Schön, dass wir uns ___. (sehen)::sehen
+F:Ich denke, dass er um acht Uhr ___. (ankommen)::ankommt
+F:Hat es Ihnen ___? – Ja, sehr gut! (schmecken, Perfekt)::geschmeckt
+F:Ich bin froh, dass die Prüfung vorbei ___. (sein)::ist
+F:Zwanzig Euro. ___ so! (Sie geben Trinkgeld.)::Stimmt
+F:Ich glaube, dass ich die Tür nicht abgeschlossen ___. (Perfekt)::habe
+@11|Reflexive Verben: sich freuen, sich erinnern
+#<i>sich</i>: harakat o'ziga qaytadi|<i>sich</i>: действие возвращается к себе|<i>sich</i>: the action comes back to the subject
+uz:Ba'zi fe'llar doim <b>sich</b> bilan yuradi: <i>sich freuen, sich ärgern, sich fühlen</i>. <b>sich</b> egaga qarab o'zgaradi:<br>• ich → <b>mich</b>, du → <b>dich</b><br>• er / sie / es / man → <b>sich</b><br>• wir → <b>uns</b>, ihr → <b>euch</b><br>• sie / Sie → <b>sich</b><br>Lug'atda <b>sich</b> ko'rsangiz, fe'lni shu so'z bilan birga yodlang.
+ru:Некоторые глаголы всегда идут с <b>sich</b>: <i>sich freuen, sich ärgern, sich fühlen</i>. Но в отличие от русского «-ся», слово <b>меняется по лицам</b>:<br>• ich → <b>mich</b>, du → <b>dich</b><br>• er / sie / es / man → <b>sich</b><br>• wir → <b>uns</b>, ihr → <b>euch</b><br>• sie / Sie → <b>sich</b><br>Если в словаре стоит <b>sich</b>, учите глагол вместе с ним.
+en:Some verbs always go with <b>sich</b>: <i>sich freuen, sich ärgern, sich fühlen</i>. The pronoun changes with the subject:<br>• ich → <b>mich</b>, du → <b>dich</b><br>• er / sie / es / man → <b>sich</b><br>• wir → <b>uns</b>, ihr → <b>euch</b><br>• sie / Sie → <b>sich</b><br>If the dictionary shows <b>sich</b>, learn the verb together with it. English often has no pronoun here: <i>I'm pleased</i>.
+T:;sich freuen
+R:ich;freue <b>mich</b>
+R:du;freust <b>dich</b>
+R:er / sie / es;freut <b>sich</b>
+R:wir;freuen <b>uns</b>
+R:ihr;freut <b>euch</b>
+R:sie / Sie;freuen <b>sich</b>
+E:Ich fühle mich heute super.|Bugun o'zimni zo'r his qilyapman.|Я сегодня отлично себя чувствую.|I feel great today.
+E:Erinnerst du dich an deinen ersten Schultag?|Maktabdagi birinchi kuningni eslaysanmi?|Ты помнишь свой первый школьный день?|Do you remember your first day at school?
+E:Meine Eltern ärgern sich oft über den Lärm.|Ota-onamning shovqindan tez-tez jahli chiqadi.|Мои родители часто злятся из-за шума.|My parents often get annoyed about the noise.
+#<i>sich</i> gapda qayerda turadi?|Где стоит <i>sich</i>?|Where does <i>sich</i> go?
+uz:• Oddiy gapda fe'ldan <b>keyin</b>: <i>Ich freue <b>mich</b> sehr.</i><br>• Ega fe'ldan keyin kelsa, olmosh eganing orqasida: <i>Heute freue ich <b>mich</b>. Freust du <b>dich</b>?</i><br>• weil / dass dan keyin eganing orqasida: <i>…, weil ich <b>mich</b> freue.</i><br>• Perfekt doim <b>haben</b> bilan: <i>Wir haben <b>uns</b> gut unterhalten.</i>
+ru:• В простом предложении <b>после</b> глагола: <i>Ich freue <b>mich</b> sehr.</i><br>• Если подлежащее стоит после глагола, то за ним: <i>Heute freue ich <b>mich</b>. Freust du <b>dich</b>?</i><br>• После weil / dass сразу за подлежащим: <i>…, weil ich <b>mich</b> freue.</i><br>• Perfekt всегда с <b>haben</b>: <i>Wir haben <b>uns</b> gut unterhalten.</i>
+en:• In a simple sentence <b>after</b> the verb: <i>Ich freue <b>mich</b> sehr.</i><br>• If the subject follows the verb, the pronoun comes after the subject: <i>Heute freue ich <b>mich</b>. Freust du <b>dich</b>?</i><br>• After weil / dass right behind the subject: <i>…, weil ich <b>mich</b> freue.</i><br>• The Perfekt always uses <b>haben</b>: <i>Wir haben <b>uns</b> gut unterhalten.</i>
+E:Hast du dich schon bei Luisa bedankt?|Luizaga rahmat aytdingmi?|Ты уже поблагодарил Луизу?|Have you already thanked Luisa?
+E:Wir treffen uns um sechs vor dem Büro.|Soat oltida ofis oldida uchrashamiz.|Мы встречаемся в шесть перед офисом.|We're meeting at six in front of the office.
+uz!:Ba'zi fe'llar ikki xil bo'ladi: <i>Ich wasche <b>mich</b></i> (o'zimni) va <i>Ich wasche <b>das Auto</b></i> (boshqa narsani).
+ru!:Некоторые глаголы бывают и такими, и такими: <i>Ich wasche <b>mich</b></i> (моюсь) и <i>Ich wasche <b>das Auto</b></i> (мою машину).
+en!:Some verbs work both ways: <i>Ich wasche <b>mich</b></i> (myself) and <i>Ich wasche <b>das Auto</b></i> (something else).
+M:Ich freue ___ sehr über das Geschenk.::mich / mir / sich / dich
+M:Freust du ___ auf die Feier?::dich / dir / sich / du
+M:Frau Bauer erinnert ___ gern an früher.::sich / sie / ihr / uns
+M:Wir treffen ___ um acht Uhr.::uns / sich / wir / euch
+M:Warum streitet ihr ___ schon wieder?::euch / sich / ihr / uns
+M:Die Kunden beschweren ___ nie.::sich / ihnen / sie / uns
+M:Ich möchte ___ bei Ihnen bedanken.::mich / sich / mir / Ihnen
+M:Haben Sie ___ gut unterhalten?::sich / Sie / Ihnen / euch
+M:Er ___ sich über das schlechte Wetter.::ärgert / ärgern / ärgerst / freut auf
+M:Ich bin froh, weil ich ___ heute gut fühle.::mich / sich / mir / dich
+M:Entschuldige ___ bitte bei deiner Schwester!::dich / sich / dir / du
+M:Wie ___ ihr euch nach der Prüfung?::fühlt / fühlen / fühle / fühlst
+M:Wir ___ uns gestern lange unterhalten.::haben / sind / hat / werden
+M:Herzlichen Glückwunsch ___ Jubiläum!::zum / zur / für / am
+M:Wir gratulieren ___ herzlich, Frau Bauer!::Ihnen / Sie / Ihr / sich
+M:Vielen Dank ___ die gute Zusammenarbeit!::für / über / an / von
+M:Man ___ sich schnell an den neuen Job.::gewöhnt / gewöhnen / gewöhnst / gewohnt
+M:Meiner Meinung ___ ist das eine gute Idee.::nach / an / zu / für
+M:Ich finde es gut, dass sie ___ für die Umwelt interessieren.::sich / ihnen / sie / uns
+M:Welcher Satz ist richtig? ___::Heute treffe ich mich mit Ali. / Heute ich treffe mich mit Ali. / Heute treffe mich ich mit Ali. / Heute treffe ich mit Ali mich.
+F:Ich erinnere ___ nicht an seinen Namen.::mich
+F:Wie fühlst du ___?::dich
+F:Sie ärgert ___ über den Müll auf der Straße.::sich
+F:Wir freuen ___ auf das Wochenende.::uns
+F:Trefft ihr ___ heute?::euch
+F:Meine Großeltern unterhalten ___ gern.::sich
+F:Herr Kim, erinnern Sie ___ an mich?::sich
+F:Er hat ___ bei mir entschuldigt.::sich
+F:Ich ___ mich sehr! Danke! (sich freuen)::freue
+F:Warum ___ du dich so? Das ist doch nicht schlimm. (sich ärgern)::ärgerst
+F:Wir möchten ___ für die Einladung bedanken.::uns
+F:Ich bin nervös, weil ich ___ heute mit dem Chef treffe.::mich
+F:Die zwei Firmen haben sich lange ___. (streiten, Perfekt)::gestritten
+F:Der Gast hat sich über das Essen ___. (beschweren, Perfekt)::beschwert
+F:Ich wünsche dir ___ Gute zum Geburtstag!::alles
+F:Wir gratulieren ___ zum Jubiläum! (du, Dativ)::dir
+F:Habt ihr ___ gut unterhalten?::euch
+F:Meine Tochter zieht ___ schon allein an.::sich
+F:Ruh ___ ein bisschen aus! (du)::dich
+F:Viel ___ für die Prüfung! (Ich wünsche dir das.)::Erfolg|Glück
+@12|Konjunktion wenn
+#<i>wenn</i>: agar / qachonki|<i>wenn</i>: если / когда|<i>wenn</i>: if / when
+uz:<b>wenn</b> ikki ma'noda ishlatiladi:<br>• <b>agar</b> (shart): <i>Wenn ich Zeit habe, koche ich.</i><br>• <b>har safar, qachonki</b>: <i>Wenn Gäste kommen, backe ich Kuchen.</i><br>Bu ham ergash gap, fe'l <b>oxirida</b>: <i>…, <b>wenn</b> es warm <b>ist</b>.</i>
+ru:<b>wenn</b> имеет два значения:<br>• <b>если</b> (условие): <i>Wenn ich Zeit habe, koche ich.</i><br>• <b>когда, каждый раз когда</b>: <i>Wenn Gäste kommen, backe ich Kuchen.</i><br>Это придаточное, глагол <b>в конце</b>: <i>…, <b>wenn</b> es warm <b>ist</b>.</i>
+en:<b>wenn</b> has two meanings:<br>• <b>if</b> (condition): <i>Wenn ich Zeit habe, koche ich.</i><br>• <b>when, whenever</b>: <i>Wenn Gäste kommen, backe ich Kuchen.</i><br>It is a subordinate clause, so the verb is <b>at the end</b>: <i>…, <b>wenn</b> es warm <b>ist</b>.</i>
+T:Hauptsatz;wenn …;Verb
+R:Wir essen Salat,;wenn es warm;<b>ist</b>.
+R:Ich koche nicht,;wenn ich müde;<b>bin</b>.
+E:Ich esse Schokolade, wenn ich traurig bin.|Xafa bo'lsam, shokolad yeyman.|Я ем шоколад, когда мне грустно.|I eat chocolate when I'm sad.
+E:Ruf mich an, wenn du Hilfe brauchst!|Yordam kerak bo'lsa, menga qo'ng'iroq qil!|Позвони мне, если нужна помощь!|Call me if you need help!
+#<i>Wenn</i> gap boshida tursa: fe'l + fe'l|<i>Wenn</i> в начале: глагол + глагол|<i>Wenn</i> first: verb + verb
+uz:Ergash gap oldin kelsa, u butunlay <b>1-o'rin</b> hisoblanadi. Shuning uchun verguldan keyin <b>darrov fe'l</b> keladi:<br><i>Wenn es warm <b>ist</b>, <b>essen</b> wir Salat.</i><br>Ikki fe'l vergul atrofida «uchrashadi». <b>dann</b> qo'shsa ham bo'ladi: <i>Wenn es warm ist, <b>dann</b> essen wir Salat.</i><br>Bu qoida <b>weil, dass, als</b> bilan ham ishlaydi.
+ru:Если придаточное стоит первым, оно целиком занимает <b>1-е место</b>. Поэтому после запятой <b>сразу глагол</b>:<br><i>Wenn es warm <b>ist</b>, <b>essen</b> wir Salat.</i><br>Два глагола «встречаются» у запятой. Можно добавить <b>dann</b>: <i>Wenn es warm ist, <b>dann</b> essen wir Salat.</i><br>Так же работает с <b>weil, dass, als</b>.
+en:When the subordinate clause comes first, the whole clause counts as <b>position 1</b>. So the <b>verb follows right after</b> the comma:<br><i>Wenn es warm <b>ist</b>, <b>essen</b> wir Salat.</i><br>The two verbs “meet” at the comma. You can add <b>dann</b>: <i>Wenn es warm ist, <b>dann</b> essen wir Salat.</i><br>The same happens with <b>weil, dass, als</b>.
+T:Wenn …;Verb,;Verb;…
+R:Wenn es schnell gehen;<b>muss</b>,;<b>gibt</b>;es Pizza.
+R:Wenn ich Geburtstag;<b>habe</b>,;<b>backt</b>;Mama einen Kuchen.
+E:Wenn Freunde kommen, kochen wir Plow.|Do'stlar kelsa, osh damlaymiz.|Когда приходят друзья, мы готовим плов.|When friends come, we cook plov.
+E:Wenn du Hunger hast, nimm dir einen Apfel.|Och bo'lsang, olma ol.|Если ты голоден, возьми яблоко.|If you're hungry, take an apple.
+uz!:<b>wenn</b> va <b>wann</b> ni aralashtirmang: <b>wann?</b> faqat savol: <i><b>Wann</b> kommst du? – <b>Wenn</b> ich fertig bin.</i>
+ru!:Не путайте <b>wenn</b> и <b>wann</b>: <b>wann?</b> только вопрос: <i><b>Wann</b> kommst du? – <b>Wenn</b> ich fertig bin.</i>
+en!:Don't mix up <b>wenn</b> and <b>wann</b>: <b>wann?</b> is only a question: <i><b>Wann</b> kommst du? – <b>Wenn</b> ich fertig bin.</i>
+M:___ es regnet, bleiben wir zu Hause.::Wenn / Wann / Dass / Deshalb
+M:___ kommst du nach Hause?::Wann / Wenn / Weil / Dass
+M:Wenn Gäste kommen, ___ ich Kuchen.::backe / ich backe / backen / backt
+M:Ich trinke Tee, wenn ich krank ___.::bin / ich bin / sein / ist
+M:Wenn es schnell gehen ___, essen wir Nudeln.::muss / müssen / musst / müsst
+M:Wenn du ___, kochen wir zusammen.::willst / will / wollen / wollt
+M:Wenn ich Hunger habe, ___ ich schlecht gelaunt.::bin / ich bin / sein / habe
+M:Ich gehe einkaufen, wenn der Kühlschrank leer ___.::ist / sein / ist er / hat
+M:Wenn du Zeit hast, ___ mich bitte an!::ruf / du rufst / rufen / anruf
+M:Wenn es heiß ist, ___ wir viel Wasser.::trinken / wir trinken / trinkt / trinke
+M:Männer essen doppelt ___ viel Fleisch wie Frauen.::so / wie / als / zu
+M:Es überrascht mich, ___ die Deutschen so viel Brot essen.::dass / wenn / das / wann
+M:Ich esse Obst, wenn ich Lust auf etwas Süßes ___.::habe / bin / hat / haben
+M:Wenn sie Geburtstag ___, darf sie das Essen aussuchen.::hat / haben / ist / hast
+M:Wenn wir fertig sind, ___ wir eine Pause.::machen / wir machen / macht / gemacht
+M:___ du vegetarisch isst, nimm den Gemüsekuchen.::Wenn / Wann / Denn / Ob
+M:Die ___ der Deutschen trinkt jeden Tag Kaffee. (50 %)::Hälfte / Halb / Halbe / Menge
+M:Wenn ich allein bin, ___ ich nicht gern.::koche / ich koche / kochen / kocht
+M:Was machst du, wenn du nicht schlafen ___?::kannst / kann / können / könnt
+M:Welcher Satz ist richtig? ___::Wenn ich müde bin, gehe ich ins Bett. / Wenn ich müde bin, ich gehe ins Bett. / Wenn ich bin müde, gehe ich ins Bett. / Wenn bin ich müde, ich gehe ins Bett.
+F:___ die Sonne scheint, essen wir im Garten.::Wenn
+F:Ich freue mich, wenn du mich ___. (besuchen)::besuchst
+F:Wenn es kalt ist, ___ ich gern Suppe. (essen)::esse
+F:Wenn wir Besuch ___, machen wir ein Buffet. (haben)::haben
+F:Er kocht nur, wenn seine Frau nicht da ___. (sein)::ist
+F:Wenn ich Zeit habe, ___ ich auf den Markt. (gehen)::gehe
+F:Wenn du sparen ___, musst du selbst kochen. (wollen)::willst
+F:___ isst du normalerweise zu Abend? – Um sieben Uhr.::Wann
+F:Ich rufe dich an, wenn ich zu Hause ___. (ankommen)::ankomme
+F:Wenn das Kind Fieber hat, ___ wir zum Arzt. (gehen)::gehen
+F:Wenn es regnet, ___ ich den Bus. (nehmen)::nehme
+F:Sie kommt mit, wenn sie nicht arbeiten ___. (müssen)::muss
+F:Wenn man gesund leben will, ___ man viel Gemüse essen. (sollen, Konjunktiv II)::sollte
+F:Wenn ihr Durst habt, ___ euch Wasser! (nehmen, Imperativ ihr)::nehmt
+F:Es wundert mich, ___ du keinen Kaffee trinkst.::dass
+F:Bei uns ist das ___. Wir essen abends warm. (nicht gleich)::anders
+F:50 Prozent = die ___::Hälfte
+F:zweimal so viel = ___ so viel::doppelt
+F:Wenn ich traurig bin, ___ ich Musik. (hören)::höre
+F:Wenn die Pizza fertig ist, ___ wir! (essen)::essen

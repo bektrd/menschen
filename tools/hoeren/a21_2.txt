@@ -1,0 +1,105 @@
+@h3-2-01
+M: Ist das deine Schwester auf dem Foto?
+F: Nein, das ist meine Cousine. Sie lebt in Graz.
+? Suratda kim? | Кто на фото? | Who is in the photo? || die Schwester / *die Cousine / die Tante / die Nichte
+_ Sie lebt in ___. = Graz
+@h3-2-02
+F: Hast du dich als Kind oft mit deinem Bruder gestritten?
+M: Ja, jeden Tag! Aber heute verstehen wir uns sehr gut.
+? Ular bolaligida qanday edi? | Какими они были в детстве? | What were they like as children? || Sie haben nie gespielt. / *Sie haben viel gestritten. / Sie waren nie zusammen. / Sie waren immer freundlich.
+_ Aber heute verstehen wir uns sehr ___. = gut
+@h3-2-03
+F: Wohin soll ich die Kommode stellen?
+M: Am besten zwischen die zwei Fenster.
+F: Gut. Und den Spiegel hängen wir darüber.
+? Komod qayerga qo'yiladi? | Куда ставят комод? | Where does the chest of drawers go? || neben die Tür / *zwischen die Fenster / unter das Fenster / in die Ecke
+_ Und den ___ hängen wir darüber. = Spiegel
+@h3-2-04
+M: Wo ist mein Heft? Es war doch auf dem Tisch!
+F: Schau mal unter das Kissen. Da liegt es.
+? Daftar qayerda? | Где тетрадь? | Where is the exercise book? || auf dem Tisch / *unter dem Kissen / im Regal / neben dem Bett
+_ Schau mal unter das ___. = Kissen
+@h3-2-05
+F: Wie war euer Urlaub auf dem Bauernhof?
+M: Sehr ruhig. Nur die Frösche waren laut, die ganze Nacht!
+? Kechasi nima shovqin qilgan? | Что шумело ночью? | What was loud at night? || die Hunde / *die Frösche / die Kinder / die Autos
+? Ular qayerda dam olishgan? | Где они отдыхали? | Where were they on holiday? || am Meer / *auf dem Bauernhof / im Hotel / auf dem Campingplatz
+@h3-2-06
+M: Ich möchte einen Surfkurs machen, aber ich bin Anfänger.
+F: Kein Problem. Der Kurs für Anfänger beginnt am Montag um zehn.
+? Kurs qachon boshlanadi? | Когда начинается курс? | When does the course start? || Montag, 9 Uhr / *Montag, 10 Uhr / Dienstag, 10 Uhr / Sonntag, 12 Uhr
+_ Ich möchte einen Surfkurs machen, aber ich bin ___. = Anfänger
+@h3-2-07
+M: Was darf es sein?
+F: Ein Kilo Birnen und fünf Bananen, bitte.
+M: Gern. Das macht vier Euro achtzig.
+? Hammasi qancha bo'ldi? | Сколько стоит всё? | How much is it altogether? || 4,08 € / *4,80 € / 5,80 € / 8,40 €
+? Ayol nima oldi? | Что купила женщина? | What did the woman buy? || Äpfel und Birnen / *Birnen und Bananen / Bananen und Trauben / Pfirsiche und Birnen
+@h3-2-08
+F: Nimmst du Hafermilch oder normale Milch?
+M: Normale. Hafermilch schmeckt mir nicht.
+? U qanday sut oladi? | Какое молоко он берёт? | Which milk does he take? || Hafermilch / *normale Milch / gar keine Milch / kalte Milch
+_ Hafermilch schmeckt mir ___. = nicht
+@h3-2-09
+F: Wann beginnt die nächste Führung?
+M: Um halb drei. Treffpunkt ist vor dem Rathaus.
+? Ekskursiya soat nechada? | Во сколько экскурсия? | What time is the tour? || 3:30 / *2:30 / 2:00 / 3:00
+_ Treffpunkt ist vor dem ___. = Rathaus
+@h3-2-10
+M: Wollen wir zuerst das Schloss besichtigen?
+F: Ich bin dagegen. Lass uns lieber eine Schifffahrt machen!
+? Ayol nimani xohlaydi? | Чего хочет женщина? | What does the woman want? || ins Schloss gehen / *mit dem Schiff fahren / ins Museum gehen / einkaufen
+_ Ich bin ___. = dagegen
+@h3-2-11
+F: Möchtest du am Samstag mit ins Konzert kommen?
+M: Sehr nett, aber da kann ich leider nicht. Ich muss arbeiten.
+? Erkak nega bormaydi? | Почему он не пойдёт? | Why isn't he going? || Er hat kein Geld. / *Er muss arbeiten. / Er ist krank. / Er mag keine Musik.
+_ Sehr nett, aber da kann ich ___ nicht. = leider
+@h3-2-12
+M: Was kostet der Eintritt?
+F: Zwölf Euro, mit Ermäßigung acht.
+M: Ich bin Student. Hier ist mein Ausweis.
+? U qancha to'laydi? | Сколько он заплатит? | How much will he pay? || 12 € / *8 € / 4 € / 20 €
+_ Ich bin ___. = Student
+@h3-2-13
+F: Welche Sportart würdest du mir empfehlen?
+M: Du könntest schwimmen gehen. Das ist gut für den Rücken.
+? U qaysi sportni tavsiya qiladi? | Какой спорт он советует? | Which sport does he recommend? || Joggen / *Schwimmen / Yoga / Tennis
+_ Das ist gut für den ___. = Rücken
+@h3-2-14
+M: Wann hast du morgen Zeit?
+F: Zwischen elf und zwölf. Danach habe ich Training.
+? Ayol qachon bo'sh? | Когда она свободна? | When is she free? || 10–11 Uhr / *11–12 Uhr / 12–13 Uhr / 13–14 Uhr
+_ Danach habe ich ___. = Training
+@h3-2-15
+M: Was ist los? Du siehst schlecht aus.
+F: Ich habe schlimme Magenschmerzen.
+M: Oh, das tut mir leid! Warst du schon beim Arzt?
+? Uning nimasi og'riyapti? | Что у неё болит? | What hurts? || der Kopf / *der Magen / der Zahn / der Rücken
+_ Warst du schon beim ___? = Arzt
+@h3-2-16
+F: Warum hast du einen Verband?
+M: Ich bin mit dem Fahrrad hingefallen und habe mir die Hand verletzt.
+? U qayerini jarohatlagan? | Что он повредил? | What did he injure? || das Knie / *die Hand / den Fuß / den Kopf
+_ Warum hast du einen ___? = Verband
+@h3-2-17
+M: Was ist dir bei der Arbeit wichtig?
+F: Nette Kollegen und ein guter Lohn. Die Arbeitszeit ist mir nicht so wichtig.
+? Ayol uchun nima unchalik muhim emas? | Что для неё не так важно? | What is not so important to her? || der Lohn / *die Arbeitszeit / die Kollegen / der Urlaub
+_ Nette Kollegen und ein guter ___. = Lohn
+@h3-2-18
+F: Wir würden gern zahlen.
+M: Zusammen oder getrennt?
+F: Getrennt, bitte. Ich hatte die Suppe und ein Wasser.
+? Ular qanday to'laydi? | Как они платят? | How do they pay? || zusammen / *getrennt / mit Karte / später
+_ Ich hatte die ___ und ein Wasser. = Suppe
+@h3-2-19
+M: Erinnerst du dich noch an unseren ersten Chef?
+F: Natürlich! Er hat sich immer über alles geärgert.
+? Boshliq qanday edi? | Каким был начальник? | What was the boss like? || Er war lustig. / *Er war oft böse. / Er war sehr ruhig. / Er war nie da.
+_ Erinnerst du dich noch an unseren ersten ___? = Chef
+@h3-2-20
+F: Was machst du, wenn du keine Zeit zum Kochen hast?
+M: Dann esse ich ein Brot oder bestelle eine Pizza.
+? Vaqti bo'lmasa u nima qiladi? | Что он делает, если нет времени? | What does he do when he has no time? || Er kocht schnell. / *Er bestellt Pizza oder isst Brot. / Er geht ins Restaurant. / Er isst nichts.
+_ Dann esse ich ein ___ oder bestelle eine Pizza. = Brot

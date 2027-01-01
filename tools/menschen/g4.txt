@@ -1,0 +1,387 @@
+@19|Woher? – Wo? – Wohin? · aus, von, bei, zu
+#Uch savol: qayerdan, qayerda, qayerga?|Три вопроса: откуда, где, куда?|Three questions: where from, where, where to?
+uz:Joy turi uchta: <b>bino/joy ichi</b>, <b>mashg'ulot</b>, <b>odam</b>.<br>• <b>Bino</b>: aus dem Kino – im Kino – ins Kino<br>• <b>Mashg'ulot</b> (Sport, Essen, Arbeit): vom Sport – beim Sport – zum Sport<br>• <b>Odam</b>: vom Arzt / von Jana – beim Arzt / bei Jana – zum Arzt / zu Jana<br><b>aus, von, bei, zu</b> doim <b>Dativ</b> oladi.
+ru:Есть три типа мест: <b>внутри здания</b>, <b>занятие</b>, <b>человек</b>.<br>• <b>Здание</b>: aus dem Kino – im Kino – ins Kino<br>• <b>Занятие</b> (Sport, Essen, Arbeit): vom Sport – beim Sport – zum Sport<br>• <b>Человек</b>: vom Arzt / von Jana – beim Arzt / bei Jana – zum Arzt / zu Jana<br><b>aus, von, bei, zu</b> всегда требуют <b>Dativ</b>.
+en:There are three kinds of places: <b>inside a building</b>, an <b>activity</b>, a <b>person</b>.<br>• <b>Building</b>: aus dem Kino – im Kino – ins Kino<br>• <b>Activity</b> (Sport, Essen, Arbeit): vom Sport – beim Sport – zum Sport<br>• <b>Person</b>: vom Arzt / von Jana – beim Arzt / bei Jana – zum Arzt / zu Jana<br><b>aus, von, bei, zu</b> always take the <b>dative</b>.
+T:;Woher?;Wo?;Wohin?
+R:Ort (das Kino);<b>aus dem</b> Kino;<b>im</b> Kino;<b>ins</b> Kino
+R:Aktivität (der Sport);<b>vom</b> Sport;<b>beim</b> Sport;<b>zum</b> Sport
+R:Person (der Arzt);<b>vom</b> Arzt;<b>beim</b> Arzt;<b>zum</b> Arzt
+R:Person (Jana);<b>von</b> Jana;<b>bei</b> Jana;<b>zu</b> Jana
+E:Woher kommst du so spät? – Aus dem Theater.|Bunchalik kech qayerdan kelyapsan? – Teatrdan.|Откуда ты так поздно? – Из театра.|Where are you coming from so late? – From the theatre.
+E:Ich war beim Friseur und gehe jetzt zum Sport.|Sartaroshda edim, endi sportga ketyapman.|Я был у парикмахера, а теперь иду на тренировку.|I was at the hairdresser's and now I'm going to do sport.
+E:Kommst du heute Abend zu uns?|Bugun kechqurun bizga kelasanmi?|Придёшь к нам сегодня вечером?|Are you coming to our place tonight?
+#Qisqartmalar: <i>vom, beim, zum, zur</i>|Сокращения: <i>vom, beim, zum, zur</i>|Short forms: <i>vom, beim, zum, zur</i>
+uz:Predlog va artikl birlashadi:<br>• von dem = <b>vom</b>, bei dem = <b>beim</b>, zu dem = <b>zum</b>, zu der = <b>zur</b><br>• <b>aus dem</b>, <b>aus der</b>, <b>von der</b>, <b>bei der</b> birlashmaydi<br>Ism oldida artikl yo'q: <i>bei Oma, zu Peter, von Lola</i>.<br>Davlat va shahar: <i>aus Usbekistan, aus Berlin, <b>aus der</b> Türkei</i>.
+ru:Предлог сливается с артиклем:<br>• von dem = <b>vom</b>, bei dem = <b>beim</b>, zu dem = <b>zum</b>, zu der = <b>zur</b><br>• <b>aus dem</b>, <b>aus der</b>, <b>von der</b>, <b>bei der</b> не сливаются<br>Перед именем артикля нет: <i>bei Oma, zu Peter, von Lola</i>.<br>Страны и города: <i>aus Usbekistan, aus Berlin, <b>aus der</b> Türkei</i>.
+en:The preposition and article melt together:<br>• von dem = <b>vom</b>, bei dem = <b>beim</b>, zu dem = <b>zum</b>, zu der = <b>zur</b><br>• <b>aus dem</b>, <b>aus der</b>, <b>von der</b>, <b>bei der</b> stay separate<br>No article before a name: <i>bei Oma, zu Peter, von Lola</i>.<br>Countries and cities: <i>aus Usbekistan, aus Berlin, <b>aus der</b> Türkei</i>.
+E:Ich komme gerade von der Arbeit.|Hozirgina ishdan kelyapman.|Я только что с работы.|I've just come from work.
+E:Beim Essen sprechen wir nicht über Politik.|Ovqat paytida siyosat haqida gapirmaymiz.|За едой мы не говорим о политике.|We don't talk about politics while eating.
+uz!:<b>aus</b> = ichidan chiqib, <b>von</b> = yonidan yoki birovning oldidan: <i>aus dem Haus</i>, lekin <i>vom Bahnhof, von Maria</i>.
+ru!:<b>aus</b> = изнутри, <b>von</b> = от места или от человека: <i>aus dem Haus</i>, но <i>vom Bahnhof, von Maria</i>.
+en!:<b>aus</b> = out of, <b>von</b> = from a place or person: <i>aus dem Haus</i> but <i>vom Bahnhof, von Maria</i>.
+M:Woher kommst du? – ___ Arzt.::Vom / Beim / Zum / Aus
+M:Wo warst du? – ___ Arzt.::Beim / Vom / Zum / Im
+M:Wohin gehst du? – ___ Arzt.::Zum / Beim / Vom / Ins
+M:Bruno kommt gerade ___ Kino.::aus dem / vom der / ins / zum
+M:Wir gehen heute Abend ___ Kino.::ins / im / beim / in den
+M:Ich war gestern ___ Oper.::in der / in die / aus der / zu der
+M:Sie geht jeden Montag ___ Yoga.::zum / beim / vom / ins
+M:Er hat sich ___ Sport verletzt.::beim / zum / vom / im
+M:Kommst du mit ___ Jana?::zu / bei / von / nach
+M:Das Buch habe ich ___ Jana bekommen.::von / zu / bei / aus
+M:Ich wohne noch ___ meinen Eltern.::bei / zu / von / mit dem
+M:Wie komme ich ___ Kunsthalle?::zur / zum / beim / ins
+M:Nach dem Konzert sind alle ___ Hause gegangen.::nach / zu / von / in
+M:___ bist du? – In der Bibliothek.::Wo / Woher / Wohin / Wann
+M:___ kommt die Musik? – Aus dem Café.::Woher / Wo / Wohin / Wer
+M:___ fährst du in den Ferien? – Zu meiner Tante.::Wohin / Wo / Woher / Wem
+M:Ich komme gerade ___ Arbeit.::von der / aus der / bei der / zur
+M:Der Poetry Slam findet ___ Café Kurt statt.::im / ins / aus dem / zum
+M:Alle Karten sind weg. Die Vorstellung ist ___.::ausverkauft / kostenlos / eröffnet / verkauft
+M:Der Eintritt ist frei, also ___.::kostenlos / ausverkauft / teuer / getrennt
+F:Ich gehe nach der Schule ___ Sport. (zu + dem)::zum
+F:Papa ist noch ___ Training. (bei + dem)::beim
+F:Um neun komme ich ___ Training zurück. (von + dem)::vom
+F:Wir waren heute ___ Theater. (in + dem)::im
+F:Am Samstag gehen wir ___ Theater. (in + das)::ins
+F:Sie kommt gerade ___ dem Theater.::aus
+F:Gehst du bitte ___ Post? (zu + der)::zur
+F:Ich muss morgen ___ Chef. (zu + dem)::zum
+F:Die Kinder sind ___ Oma. (Sie besuchen sie gerade.)::bei
+F:Ich habe einen Brief ___ meiner Freundin bekommen.::von
+F:Mein Kollege kommt ___ der Schweiz. (Herkunft)::aus
+F:Wir treffen uns ___ mir zu Hause.::bei
+F:Kommst du heute ___ mir?::zu
+F:___ gehen wir heute? – Ins Museum.::Wohin
+F:___ kommst du gerade? – Vom Einkaufen.::Woher
+F:Beim ___ höre ich Musik. (kochen → Nomen)::Kochen
+F:Er geht ins Bad. Später kommt er aus ___ Bad. (das)::dem
+F:Wir fahren zu ___ Großeltern. (unser)::unseren
+F:Ich bin bei ___ Zahnärztin. (die)::der
+F:Das ist wirklich mal ___ Neues! (nicht nichts, sondern …)::etwas
+@20|Präteritum der Modalverben: durfte, konnte, wollte …
+#Majbur edim, mumkin edi: <i>musste, durfte</i>|Должен был, можно было: <i>musste, durfte</i>|Had to, was allowed to: <i>musste, durfte</i>
+uz:O'tgan zamonda modal fe'llar <b>Präteritum</b> da ishlatiladi (Perfekt emas). Yasalishi oson: <b>umlaut tushadi</b> va <b>-te</b> qo'shiladi:<br>• können → <b>konnte</b>, müssen → <b>musste</b>, dürfen → <b>durfte</b><br>• mögen → <b>mochte</b> (ch!)<br>• wollen → <b>wollte</b>, sollen → <b>sollte</b><br><b>ich</b> va <b>er/sie</b> shakllari bir xil. Ikkinchi fe'l oxirida: <i>Ich <b>durfte</b> keine Comics <b>lesen</b>.</i>
+ru:В прошлом модальные глаголы ставим в <b>Präteritum</b> (не в Perfekt). Образуется легко: <b>умлаут исчезает</b> и добавляется <b>-te</b>:<br>• können → <b>konnte</b>, müssen → <b>musste</b>, dürfen → <b>durfte</b><br>• mögen → <b>mochte</b> (ch!)<br>• wollen → <b>wollte</b>, sollen → <b>sollte</b><br>Формы <b>ich</b> и <b>er/sie</b> одинаковые. Второй глагол в конце: <i>Ich <b>durfte</b> keine Comics <b>lesen</b>.</i>
+en:In the past, modal verbs use the <b>Präteritum</b> (not the Perfekt). It is easy to form: <b>drop the umlaut</b> and add <b>-te</b>:<br>• können → <b>konnte</b>, müssen → <b>musste</b>, dürfen → <b>durfte</b><br>• mögen → <b>mochte</b> (ch!)<br>• wollen → <b>wollte</b>, sollen → <b>sollte</b><br>The forms for <b>ich</b> and <b>er/sie</b> are the same. The second verb goes to the end: <i>Ich <b>durfte</b> keine Comics <b>lesen</b>.</i>
+T:;können;müssen;dürfen;wollen
+R:ich / er / sie;konn<b>te</b>;muss<b>te</b>;durf<b>te</b>;woll<b>te</b>
+R:du;konn<b>test</b>;muss<b>test</b>;durf<b>test</b>;woll<b>test</b>
+R:wir / sie / Sie;konn<b>ten</b>;muss<b>ten</b>;durf<b>ten</b>;woll<b>ten</b>
+R:ihr;konn<b>tet</b>;muss<b>tet</b>;durf<b>tet</b>;woll<b>tet</b>
+E:Als Kind durfte ich nur eine Stunde fernsehen.|Bolaligimda faqat bir soat televizor ko'rishga ruxsat bor edi.|В детстве мне можно было смотреть телевизор только час.|As a child I was only allowed to watch TV for an hour.
+E:Wir mussten früh ins Bett gehen.|Erta yotishimiz kerak edi.|Нам приходилось рано ложиться спать.|We had to go to bed early.
+E:Mit fünf konnte sie schon lesen.|Besh yoshida o'qiy olardi.|В пять лет она уже умела читать.|At five she could already read.
+#Ma'no farqi: qaysi modal fe'l?|Какой глагол выбрать?|Which modal verb?
+uz:• <b>konnte</b> — qila olardim (imkoniyat, mahorat)<br>• <b>durfte</b> — ruxsat bor edi; <b>durfte nicht / kein</b> — mumkin emas edi<br>• <b>musste</b> — majbur edim; <b>musste nicht</b> — shart emas edi<br>• <b>wollte</b> — xohlardim<br>• <b>sollte</b> — boshqa odam aytgan edi<br>• <b>mochte</b> — yoqtirardim: <i>Ich <b>mochte</b> Märchen.</i>
+ru:• <b>konnte</b>: мог, умел<br>• <b>durfte</b>: было можно; <b>durfte nicht / kein</b>: было нельзя<br>• <b>musste</b>: был вынужден; <b>musste nicht</b>: не было нужно<br>• <b>wollte</b>: хотел<br>• <b>sollte</b>: должен был (сказал кто-то другой)<br>• <b>mochte</b>: любил, нравилось: <i>Ich <b>mochte</b> Märchen.</i>
+en:• <b>konnte</b>: could, was able to<br>• <b>durfte</b>: was allowed to; <b>durfte nicht / kein</b>: was not allowed to<br>• <b>musste</b>: had to; <b>musste nicht</b>: didn't have to<br>• <b>wollte</b>: wanted to<br>• <b>sollte</b>: was supposed to (someone else said so)<br>• <b>mochte</b>: liked: <i>Ich <b>mochte</b> Märchen.</i>
+E:Ich wollte ins Kino gehen, aber ich musste lernen.|Kinoga bormoqchi edim, lekin dars qilishim kerak edi.|Я хотел пойти в кино, но мне нужно было учиться.|I wanted to go to the cinema but I had to study.
+E:Früher mochte ich keine Krimis.|Ilgari detektivlarni yoqtirmasdim.|Раньше я не любил детективы.|I didn't use to like crime novels.
+uz!:Umlautga e'tibor bering: <b>konnte</b> = qila oldi (o'tgan zamon), <b>könnte</b> = qilsa bo'lardi (taklif).
+ru!:Следите за умлаутом: <b>konnte</b> = мог (прошлое), <b>könnte</b> = мог бы (предложение).
+en!:Watch the umlaut: <b>konnte</b> = was able to (past), <b>könnte</b> = could (suggestion).
+M:Als Kind ___ ich keine Comics lesen. Meine Eltern haben es verboten.::durfte / konnte nicht / musste / dürfte
+M:Gestern ___ ich nicht kommen, ich war krank.::konnte / könnte / kann / konntest
+M:Wir ___ am Sonntag arbeiten. Der Chef hat es gesagt.::mussten / müsst / musste / musstet
+M:Früher ___ ich Astronaut werden.::wollte / wollt / möchte / wollen
+M:Mein Bruder ___ kein Gemüse. Er hat es nie gegessen.::mochte / möchte / mag / mochten
+M:___ du als Kind lange aufbleiben?::Durftest / Durfte / Durftet / Dürfen
+M:Ihr ___ doch gestern anrufen! Warum habt ihr es nicht gemacht?::wolltet / wollten / wolltest / wollte
+M:Mit vier Jahren ___ Anna schon schwimmen.::konnte / musste nicht / durften / konnten
+M:Die Kinder ___ das Buch unbedingt haben.::wollten / wollte / wolltet / wolltest
+M:Meine Eltern ___ jeden Samstag im Garten helfen.::mussten / musste / musstest / musstet
+M:Ich ___ für die Schule viele Bücher lesen. Die Lehrerin hat das gesagt.::sollte / sollten / solltest / solltet
+M:Opa ___ nicht studieren, denn er hatte kein Geld.::konnte / könnte / kannte / konntet
+M:In der Schule ___ man nicht essen.::durfte / durften / durftest / dürft
+M:Was ___ ihr als Kinder gern lesen?::wolltet / wollten / wollte / wollt ihr
+M:Interessierst du dich ___ Krimis?::für / an / auf / über
+M:Hast du Interesse ___ Gedichten?::an / für / über / auf
+M:Der Film war so traurig, ich ___ weinen.::musste / musstest / mussten / musstet
+M:Ich ___ nicht schlafen, weil das Buch so spannend war.::konnte / kann / können / könnten
+M:___ Sie als Kind gern lesen, Herr Gül?::Wollten / Wollte / Wolltet / Wolltest
+M:Welcher Satz ist richtig? ___::Ich musste gestern lernen. / Ich gestern musste lernen. / Ich musste lernen gestern. / Ich habe gestern lernen musste.
+F:Ich ___ gestern nicht ins Kino gehen. (können, Präteritum)::konnte
+F:Er ___ als Kind Pilot werden. (wollen)::wollte
+F:Wir ___ zu Hause kein Handy benutzen. (dürfen)::durften
+F:Du ___ doch einkaufen gehen! (sollen)::solltest
+F:Sie (Anna) ___ um sechs Uhr aufstehen. (müssen)::musste
+F:Ich ___ früher keinen Kaffee. (mögen)::mochte
+F:Ihr ___ gestern lange arbeiten, oder? (müssen)::musstet
+F:Die Gäste ___ noch nicht gehen. (wollen)::wollten
+F:___ du mit sechs schon lesen? (können)::Konntest
+F:Meine Schwester ___ nicht allein reisen. (dürfen)::durfte
+F:Als ich klein war, ___ ich Märchen sehr. (mögen)::mochte
+F:Wir ___ den Roman für die Schule lesen. (müssen)::mussten
+F:Papa ___ uns jeden Abend etwas vorlesen. (müssen)::musste
+F:Ich wollte das Buch kaufen, aber ich ___ kein Geld. (haben, Präteritum)::hatte
+F:Warum ___ ihr gestern nicht kommen? (können)::konntet
+F:Als Kind durfte ich keine Cola ___. (trinken)::trinken
+F:Das interessiert ___ überhaupt nicht. (ich)::mich
+F:Ich habe großes ___ an Geschichte. (sich interessieren → Nomen)::Interesse
+F:Der Schüler ___ einen Text schreiben, aber er hatte keine Lust. (sollen)::sollte
+F:Krimis finde ich ehrlich ___ langweilig. (sagen, Partizip)::gesagt
+@21|welcher? – dieser, der · Verb lassen
+#Qaysi? – Bu! <i>welcher? – dieser / der</i>|Какой? – Этот! <i>welcher? – dieser / der</i>|Which one? – This one! <i>welcher? – dieser / der</i>
+uz:Bir nechtasidan birini tanlashda <b>welch-</b> bilan so'raymiz, <b>dies-</b> yoki urg'u bilan <b>der / das / die</b> deb javob beramiz.<br>Qo'shimchalar <b>der, das, die</b> dagi bilan bir xil:<br>• d<b>er</b> → welch<b>er</b>, dies<b>er</b>; d<b>en</b> → welch<b>en</b>, dies<b>en</b><br>• da<b>s</b> → welch<b>es</b>, dies<b>es</b>; di<b>e</b> → welch<b>e</b>, dies<b>e</b><br>• d<b>em</b> → welch<b>em</b>, dies<b>em</b><br><i><b>Welchen</b> Mann meinen Sie? – <b>Den</b> da!</i>
+ru:Когда выбираем из нескольких, спрашиваем <b>welch-</b>, а отвечаем <b>dies-</b> или ударным <b>der / das / die</b>.<br>Окончания такие же, как у <b>der, das, die</b>:<br>• d<b>er</b> → welch<b>er</b>, dies<b>er</b>; d<b>en</b> → welch<b>en</b>, dies<b>en</b><br>• da<b>s</b> → welch<b>es</b>, dies<b>es</b>; di<b>e</b> → welch<b>e</b>, dies<b>e</b><br>• d<b>em</b> → welch<b>em</b>, dies<b>em</b><br><i><b>Welchen</b> Mann meinen Sie? – <b>Den</b> da!</i>
+en:When choosing from several, ask with <b>welch-</b> and answer with <b>dies-</b> or stressed <b>der / das / die</b>.<br>The endings are the same as in <b>der, das, die</b>:<br>• d<b>er</b> → welch<b>er</b>, dies<b>er</b>; d<b>en</b> → welch<b>en</b>, dies<b>en</b><br>• da<b>s</b> → welch<b>es</b>, dies<b>es</b>; di<b>e</b> → welch<b>e</b>, dies<b>e</b><br>• d<b>em</b> → welch<b>em</b>, dies<b>em</b><br><i><b>Welchen</b> Mann meinen Sie? – <b>Den</b> da!</i>
+T:;Nominativ;Akkusativ;Dativ
+R:der Ausweis;welch<b>er</b>? dies<b>er</b> / der;welch<b>en</b>? dies<b>en</b> / den;welch<b>em</b>? dies<b>em</b> / dem
+R:das Auto;welch<b>es</b>? dies<b>es</b> / das;welch<b>es</b>? dies<b>es</b> / das;welch<b>em</b>? dies<b>em</b> / dem
+R:die Karte;welch<b>e</b>? dies<b>e</b> / die;welch<b>e</b>? dies<b>e</b> / die;welch<b>er</b>? dies<b>er</b> / der
+R:die Fotos;welch<b>e</b>? dies<b>e</b> / die;welch<b>e</b>? dies<b>e</b> / die;welch<b>en</b>? dies<b>en</b> / denen
+E:Welcher Koffer gehört Ihnen? – Dieser hier.|Qaysi chamadon Sizniki? – Mana bu.|Какой чемодан ваш? – Вот этот.|Which suitcase is yours? – This one here.
+E:Den Mann kenne ich. Den habe ich gestern gesehen.|Bu odamni taniyman. Uni kecha ko'rganman.|Этого мужчину я знаю. Я видел его вчера.|I know that man. I saw him yesterday.
+#Ishni boshqaga qildirish: <i>lassen</i>|Когда делает другой: <i>lassen</i>|Having something done: <i>lassen</i>
+uz:Ishni o'zimiz qilmay, boshqaga qildirsak, <b>lassen + Infinitiv</b> ishlatamiz. O'zbekchadagi <b>-tir, -dir, -t</b> qo'shimchasi bilan bir xil:<br>• <i>Ich <b>repariere</b> das Auto.</i> = Mashinani tuzataman (o'zim).<br>• <i>Ich <b>lasse</b> das Auto <b>reparieren</b>.</i> = Mashinani tuzattiraman (usta).<br><b>lassen</b> 2-o'rinda, ikkinchi fe'l <b>Infinitiv</b> da oxirida. Tuslanishi: du <b>lässt</b>, er <b>lässt</b>.
+ru:Если дело делаем не сами, а поручаем другому, используем <b>lassen + Infinitiv</b>:<br>• <i>Ich <b>repariere</b> das Auto.</i> = Чиню машину (сам).<br>• <i>Ich <b>lasse</b> das Auto <b>reparieren</b>.</i> = Отдаю машину в ремонт (чинит мастер).<br><b>lassen</b> на 2-м месте, второй глагол в <b>Infinitiv</b> в конце. Спряжение: du <b>lässt</b>, er <b>lässt</b>.
+en:If we don't do something ourselves but have someone else do it, use <b>lassen + infinitive</b>:<br>• <i>Ich <b>repariere</b> das Auto.</i> = I repair the car (myself).<br>• <i>Ich <b>lasse</b> das Auto <b>reparieren</b>.</i> = I have the car repaired (by a mechanic).<br><b>lassen</b> is in position 2, the second verb goes to the end in the <b>infinitive</b>. Forms: du <b>lässt</b>, er <b>lässt</b>.
+T:;lassen
+R:ich;lasse
+R:du / er / sie;l<b>ä</b>sst
+R:wir / sie / Sie;lassen
+R:ihr;lasst
+E:Ich lasse mir morgen die Haare schneiden.|Ertaga sochimni oldiraman.|Завтра я стригусь (у парикмахера).|I'm having my hair cut tomorrow.
+E:Lassen Sie die Kreditkarte sofort sperren!|Kredit kartani darhol bloklating!|Немедленно заблокируйте кредитную карту!|Have the credit card blocked immediately!
+uz!:<b>lassen</b> ning yana bir ma'nosi — qoldirmoq: <i>Ich <b>lasse</b> mein Auto zu Hause.</i>
+ru!:<b>lassen</b> значит ещё «оставлять»: <i>Ich <b>lasse</b> mein Auto zu Hause.</i>
+en!:<b>lassen</b> can also mean “to leave”: <i>Ich <b>lasse</b> mein Auto zu Hause.</i>
+M:___ Ausweis ist das? Der von Maria?::Welcher / Welchen / Welches / Welche
+M:___ Mann haben Sie gesehen?::Welchen / Welcher / Welchem / Welches
+M:___ Auto gehört Ihnen? – Das rote dort.::Welches / Welcher / Welche / Welchen
+M:___ Tasche ist gestohlen worden? – Diese hier.::Welche / Welcher / Welches / Welchen
+M:Ich nehme ___ Koffer hier.::diesen / dieser / diesem / dieses
+M:___ Kreditkarte funktioniert nicht.::Diese / Dieser / Dieses / Diesen
+M:Mit ___ Karte möchten Sie zahlen?::welcher / welche / welchem / welchen
+M:Siehst du den Mann da? – Ja, ___ kenne ich.::den / der / dem / das
+M:Der Täter? Ja, ___ war es!::der / den / dem / das da
+M:Ich ___ mein Fahrrad reparieren.::lasse / lässt / lass / lassen
+M:Er ___ seine Hemden bügeln.::lässt / lasst / lasse / lässen
+M:Wo ___ du dir die Haare schneiden?::lässt / lasst / lasse / lassen
+M:Wir lassen heute die Pizza ___.::bringen / gebracht / bringt / zu bringen
+M:Lassen Sie bitte die Karte ___!::sperren / gesperrt / sperrt / sperre
+M:___ ihr das Haus renovieren oder macht ihr es selbst?::Lasst / Lässt / Lassen / Lasse
+M:Ich war gerade beim Friseur. Ich lasse mir immer dort die Haare ___.::schneiden / geschnitten / schneide / schneidet
+M:Ich bezahle nicht mit Karte, sondern ___.::bar / Bargeld / teuer / kostenlos
+M:In ___ Stadt sind Sie geboren?::welcher / welche / welchem / welchen
+M:Haben Sie ___ Zeugen? – Ja, diese Frau hat alles gesehen.::einen / ein / einem / eines
+M:Welcher Satz ist richtig? ___::Ich lasse das Fenster reparieren. / Ich lasse reparieren das Fenster. / Ich lasse das Fenster repariert. / Ich reparieren lasse das Fenster.
+F:___ Bus fährt zum Bahnhof? (der Bus)::Welcher
+F:___ Film hast du gesehen? (der Film)::Welchen
+F:___ Buch liest du gerade? (das Buch)::Welches
+F:___ Schuhe gefallen dir? (Plural)::Welche
+F:Ich kenne ___ Mann nicht. (dies-, der)::diesen
+F:___ Haus ist sehr alt. (dies-, das)::Dieses
+F:___ Frau hat angerufen. (dies-, die)::Diese
+F:In ___ Haus wohne ich. (dies-, das)::diesem
+F:Ich ___ mein Auto waschen. (lassen)::lasse
+F:Maria ___ ihr Kleid ändern. (lassen)::lässt
+F:___ ihr die Fenster putzen? (lassen)::Lasst
+F:Du ___ dein Handy immer zu Hause! (lassen)::lässt
+F:Wir lassen unsere Wohnung ___. (renovieren)::renovieren
+F:Meine Eltern ___ sich das Essen bringen. (lassen)::lassen
+F:Der Anzug ist zu lang. Ich lasse ihn ___. (ändern)::ändern
+F:Zu ___ Arzt gehst du? (welch-, der)::welchem
+F:Den Film kenne ich nicht. – Echt? ___ musst du sehen! (der Film)::Den
+F:Die Tasche ist schön. – Ja, ___ habe ich in Rom gekauft. (die Tasche)::die
+F:An den Mann kann ich mich gut ___.::erinnern
+F:Jemand hat meine Geldbörse ___. (stehlen, Perfekt)::gestohlen
+@22|Konjunktionen bis und seit(dem)
+#Shungacha: <i>bis</i>|До тех пор пока: <i>bis</i>|Until: <i>bis</i>
+uz:<b>bis</b> = «…guncha». U ergash gap ochadi, fe'l <b>oxirida</b>: <i>Ich warte, <b>bis</b> du <b>kommst</b>.</i> (Sen kelguningcha kutaman.)<br>Vaqt chizig'i: hozir ———→ | shu paytgacha.<br>bis-gap oldin kelsa, verguldan keyin darrov fe'l: <i>Bis der Zug <b>kommt</b>, <b>trinken</b> wir Kaffee.</i>
+ru:<b>bis</b> = «пока не». Открывает придаточное, глагол <b>в конце</b>: <i>Ich warte, <b>bis</b> du <b>kommst</b>.</i> (Подожду, пока ты не придёшь.)<br>На линии времени: сейчас ———→ | до этого момента.<br>Если bis-предложение первое, после запятой сразу глагол: <i>Bis der Zug <b>kommt</b>, <b>trinken</b> wir Kaffee.</i>
+en:<b>bis</b> = until. It opens a subordinate clause, the verb is at the <b>end</b>: <i>Ich warte, <b>bis</b> du <b>kommst</b>.</i> (I'll wait until you come.)<br>On the time line: now ———→ | up to that moment.<br>If the bis-clause comes first, the verb follows right after the comma: <i>Bis der Zug <b>kommt</b>, <b>trinken</b> wir Kaffee.</i>
+T:Hauptsatz;bis …;Verb
+R:Bleib hier,;bis der Regen;<b>aufhört</b>!
+R:Es dauert noch,;bis das Programm heruntergeladen;<b>ist</b>.
+E:Warte bitte, bis ich das Passwort eingegeben habe!|Parolni kiritib bo'lgunimcha kutib tur!|Подожди, пока я введу пароль!|Please wait until I've entered the password!
+E:Bis ich einen Parkplatz finde, ist der Film vorbei.|Joy topgunimcha film tugab qoladi.|Пока я найду парковку, фильм закончится.|By the time I find a parking space the film will be over.
+#O'shandan beri: <i>seit / seitdem</i>|С тех пор как: <i>seit / seitdem</i>|Since: <i>seit / seitdem</i>
+uz:<b>seit</b> yoki <b>seitdem</b> (ma'nosi bir xil) = «…gandan beri». Ish o'tmishda boshlangan va <b>hozir ham davom etyapti</b>: <i><b>Seit</b> ich in Bonn <b>wohne</b>, fahre ich Rad.</i><br>• hali davom etayotgan ish → <b>hozirgi zamon</b>: <i>Seit ich hier <b>arbeite</b>, …</i><br>• bir marta bo'lib o'tgan ish → <b>Perfekt</b>: <i>Seit ich mein Auto <b>verkauft habe</b>, …</i><br>Ot bilan oddiy predlog: <i>seit einem Jahr, seit Montag</i>.
+ru:<b>seit</b> или <b>seitdem</b> (значат одно и то же) = «с тех пор как». Началось в прошлом и <b>продолжается сейчас</b>: <i><b>Seit</b> ich in Bonn <b>wohne</b>, fahre ich Rad.</i><br>• действие ещё длится → <b>настоящее время</b>: <i>Seit ich hier <b>arbeite</b>, …</i><br>• случилось один раз → <b>Perfekt</b>: <i>Seit ich mein Auto <b>verkauft habe</b>, …</i><br>С существительным это просто предлог: <i>seit einem Jahr, seit Montag</i>.
+en:<b>seit</b> or <b>seitdem</b> (same meaning) = since. It started in the past and <b>is still true</b>: <i><b>Seit</b> ich in Bonn <b>wohne</b>, fahre ich Rad.</i><br>• still going on → <b>present tense</b>: <i>Seit ich hier <b>arbeite</b>, …</i><br>• happened once → <b>Perfekt</b>: <i>Seit ich mein Auto <b>verkauft habe</b>, …</i><br>With a noun it is a simple preposition: <i>seit einem Jahr, seit Montag</i>.
+T:Seit(dem) …;Verb,;Verb;…
+R:Seit ich ein Fahrrad;<b>habe</b>,;<b>bin</b>;ich viel fitter.
+R:Seitdem wir umgezogen;<b>sind</b>,;<b>brauchen</b>;wir kein Auto.
+E:Seit ich Carsharing mache, spare ich viel Geld.|Karsheringdan foydalanganimdan beri ko'p pul tejayman.|С тех пор как я пользуюсь каршерингом, я экономлю много денег.|Since I started car sharing, I've saved a lot of money.
+E:Seitdem er in Rente ist, reist er viel.|Pensiyaga chiqqandan beri ko'p sayohat qiladi.|С тех пор как он на пенсии, он много путешествует.|Since he retired, he has travelled a lot.
+uz!:Qoidalar bir xil: <b>weil, dass, wenn, als, ob, bis, seit(dem)</b> dan keyin fe'l doim <b>oxirida</b>.
+ru!:Правило одно: после <b>weil, dass, wenn, als, ob, bis, seit(dem)</b> глагол всегда <b>в конце</b>.
+en!:One rule for all: after <b>weil, dass, wenn, als, ob, bis, seit(dem)</b> the verb is always <b>at the end</b>.
+M:Ich warte hier, ___ du fertig bist.::bis / seit / als / ob
+M:___ ich in der Stadt wohne, brauche ich kein Auto.::Seit / Bis / Ob / Als
+M:Seitdem Dana Carsharing nutzt, ___ sie flexibler.::ist / sie ist / sein / hat
+M:Bis der Bus kommt, ___ wir ein Eis.::essen / wir essen / isst / gegessen
+M:Es dauert noch zwei Stunden, bis wir ___.::ankommen / kommen an / angekommen / ankommt
+M:Seit ich mein Auto verkauft ___, fahre ich Fahrrad.::habe / bin / hatte ich / hat
+M:Bleib im Bett, ___ das Fieber weg ist!::bis / seit / als / dass
+M:___ sie das neue Handy hat, chattet sie immer.::Seitdem / Bis / Als / Ob
+M:Seit wir umgezogen ___, ist der Weg zur Arbeit kurz.::sind / haben / ist / waren wir
+M:Ich kenne ihn, ___ ich zur Schule gehe.::seit / bis / ob / wann
+M:Ich habe das Auto behalten, ___ ich gemerkt habe: Das ist zu teuer.::bis / seit / ob / weil
+M:Zuerst musst du ___ online anmelden.::dich / sich / dir / mich
+M:Gib bitte deinen Benutzernamen ___!::ein / an / aus / auf
+M:Klicken Sie ___ „Weiter“!::auf / an / in / zu
+M:Ich muss den Vertrag noch ___.::ausdrucken / einloggen / anklicken / losfahren
+M:Können Sie mir sagen, ___ das funktioniert?::wie / dass / was / ob wie
+M:Seit ___ Jahr fahre ich nur noch Bahn.::einem / ein / einen / einer
+M:Das Auto kostet ___ 30 Euro am Tag, nicht mehr.::höchstens / mindestens / seitdem / außerhalb
+M:___ du den Führerschein hast, kannst du nicht fahren.::Bis / Seit / Als / Seitdem
+M:Welcher Satz ist richtig? ___::Seit ich hier wohne, bin ich glücklich. / Seit ich hier wohne, ich bin glücklich. / Seit ich wohne hier, bin ich glücklich. / Seit wohne ich hier, bin ich glücklich.
+F:Warte, ___ ich die Datei heruntergeladen habe!::bis
+F:___ ich Sport mache, geht es mir besser.::Seit|Seitdem
+F:Bis der Film anfängt, ___ wir noch Zeit. (haben)::haben
+F:Seit er in Wien arbeitet, ___ wir ihn selten. (sehen)::sehen
+F:Bleib sitzen, bis ich dich ___! (rufen)::rufe
+F:Seit sie ein Kind ___, schläft sie wenig. (haben)::hat
+F:Seitdem ich weniger arbeite, ___ ich glücklicher. (sein)::bin
+F:Es dauert lange, bis man eine Sprache gut sprechen ___. (können)::kann
+F:Ich lerne, ___ ich müde bin. Dann gehe ich ins Bett.::bis
+F:Seit ich nicht mehr ___, habe ich mehr Geld. (rauchen)::rauche
+F:Seitdem wir ein Auto haben, ___ wir oft aufs Land. (fahren)::fahren
+F:Loggen Sie sich mit Ihrem ___ ein! (geheimes Wort)::Passwort
+F:Füllen Sie das Formular bitte ___! (ausfüllen)::aus
+F:Sie können die App kostenlos ___. (auf das Handy laden)::herunterladen|runterladen
+F:Ich wohne ___ drei Jahren in Leipzig.::seit
+F:Der Laden ist von 9 ___ 18 Uhr offen.::bis
+F:Seit der Kurs begonnen ___, lerne ich jeden Tag. (Perfekt)::hat
+F:Wir warten, bis alle da ___. (sein)::sind
+F:Zuerst klicken Sie hier, ___ wählen Sie ein Auto. (als Nächstes)::dann|danach
+F:___ müssen Sie das Auto zurückbringen. (am Ende)::Zuletzt|Zum Schluss
+@23|Relativsätze im Nominativ und Akkusativ
+#…gan odam: <i>der Mann, der …</i>|Который: <i>der Mann, der …</i>|Who, which, that: <i>der Mann, der …</i>
+uz:Ot haqida qo'shimcha ma'lumot berish uchun <b>Relativsatz</b> ishlatamiz. O'zbekchada bu «…gan / …digan»: <i>der Beruf, <b>der</b> zu mir <b>passt</b></i> = menga mos keladigan kasb.<br>• bog'lovchi so'z (<b>der / das / die</b>) oldingi otning <b>jinsiga</b> mos<br>• fe'l <b>oxirida</b><br>• ikki tomonidan vergul<br><i>Das ist das Buch, <b>das</b> so interessant <b>ist</b>.</i>
+ru:Чтобы добавить информацию о предмете или человеке, используем <b>Relativsatz</b>. По-русски это «который»: <i>der Beruf, <b>der</b> zu mir <b>passt</b></i> = профессия, которая мне подходит.<br>• связующее слово (<b>der / das / die</b>) согласуется с <b>родом</b> предыдущего существительного<br>• глагол <b>в конце</b><br>• с двух сторон запятые<br><i>Das ist das Buch, <b>das</b> so interessant <b>ist</b>.</i>
+en:To add information about a noun, use a <b>relative clause</b> (who / which / that): <i>der Beruf, <b>der</b> zu mir <b>passt</b></i> = the job that suits me.<br>• the linking word (<b>der / das / die</b>) matches the <b>gender</b> of the noun before it<br>• the verb is <b>at the end</b><br>• commas on both sides<br><i>Das ist das Buch, <b>das</b> so interessant <b>ist</b>.</i><br>Unlike in English, you can never leave the linking word out.
+T:Nomen;Relativpronomen;…;Verb
+R:der Kollege,;<b>der</b>;immer pünktlich;<b>ist</b>
+R:das Zeugnis,;<b>das</b>;auf dem Tisch;<b>liegt</b>
+R:die Chefin,;<b>die</b>;alles besser;<b>weiß</b>
+R:die Leute,;<b>die</b>;hier;<b>arbeiten</b>
+E:Ich suche einen Job, der Spaß macht.|Zavq bag'ishlaydigan ish qidiryapman.|Я ищу работу, которая приносит удовольствие.|I'm looking for a job that is fun.
+E:Kennst du die Frau, die dort steht?|Anavi yerda turgan ayolni taniysanmi?|Ты знаешь женщину, которая там стоит?|Do you know the woman who is standing there?
+#Nominativ yoki Akkusativ? <i>der – den</i>|Nominativ или Akkusativ? <i>der – den</i>|Nominative or accusative? <i>der – den</i>
+uz:Bog'lovchi so'zning <b>kelishigi</b> ikkinchi gapdagi vazifasiga bog'liq:<br>• u o'zi ish qilsa (kim?) → <b>Nominativ</b>: <i>der Beruf, <b>der</b> mir gefällt</i> (kasb menga yoqadi)<br>• boshqa birov uni … qilsa (kimni? nimani?) → <b>Akkusativ</b>: <i>der Beruf, <b>den</b> ich liebe</i> (men kasbni yaxshi ko'raman)<br>Yaxshi xabar: faqat <b>erkak jins</b> o'zgaradi: <b>der → den</b>. das, die va ko'plik bir xil qoladi.<br>Sinash: ikkinchi gapda <b>ich, du, wir …</b> kabi boshqa ega bormi? Bo'lsa, Akkusativ.
+ru:<b>Падеж</b> связующего слова зависит от его роли во втором предложении:<br>• оно само действует (кто?) → <b>Nominativ</b>: <i>der Beruf, <b>der</b> mir gefällt</i><br>• с ним что-то делают (кого? что?) → <b>Akkusativ</b>: <i>der Beruf, <b>den</b> ich liebe</i><br>Хорошая новость: меняется только <b>мужской род</b>: <b>der → den</b>. das, die и множественное число остаются.<br>Проверка: есть ли во втором предложении другое подлежащее (<b>ich, du, wir …</b>)? Если да, нужен Akkusativ.
+en:The <b>case</b> of the linking word depends on its job in the second clause:<br>• it is the subject (who?) → <b>nominative</b>: <i>der Beruf, <b>der</b> mir gefällt</i><br>• it is the object (whom? what?) → <b>accusative</b>: <i>der Beruf, <b>den</b> ich liebe</i><br>Good news: only the <b>masculine</b> changes: <b>der → den</b>. das, die and the plural stay the same.<br>Test: does the second clause have another subject (<b>ich, du, wir …</b>)? Then you need the accusative.
+T:;Nominativ;Akkusativ
+R:der Beruf,;<b>der</b> zu mir passt;<b>den</b> ich liebe
+R:das Buch,;<b>das</b> neu ist;<b>das</b> ich lese
+R:die Arbeit,;<b>die</b> mir gefällt;<b>die</b> ich mache
+R:die Jobs,;<b>die</b> gut sind;<b>die</b> ich kenne
+E:Das ist der Lehrer, den alle mögen.|Bu hamma yaxshi ko'radigan o'qituvchi.|Это учитель, которого все любят.|That's the teacher everyone likes.
+E:Die Ausbildung, die ich mache, dauert drei Jahre.|Men olayotgan kasb ta'limi uch yil davom etadi.|Обучение, которое я прохожу, длится три года.|The training I'm doing takes three years.
+uz!:Relativsatz gap o'rtasida ham turishi mumkin: <i>Der Mann, <b>der dort steht</b>, ist mein Chef.</i>
+ru!:Relativsatz может стоять и в середине: <i>Der Mann, <b>der dort steht</b>, ist mein Chef.</i>
+en!:The relative clause can also stand in the middle: <i>Der Mann, <b>der dort steht</b>, ist mein Chef.</i>
+M:Das ist ein Beruf, ___ mir gefällt.::der / den / das / die
+M:Das ist ein Beruf, ___ ich interessant finde.::den / der / dem / das
+M:Das ist das Buch, ___ ich gerade lese.::das / den / dass / die
+M:Das ist die Kollegin, ___ immer hilft.::die / der / das / den
+M:Die Frau, ___ dort steht, ist meine Chefin.::die / der / den / das
+M:Kennst du den Mann, ___ dort sitzt?::der / den / dem / das
+M:Kennst du den Mann, ___ ich gestern getroffen habe?::den / der / dem / wer
+M:Ich habe Freunde, ___ in Berlin studieren.::die / den / der / das
+M:Die Noten, ___ ich bekommen habe, sind gut.::die / den / das / der
+M:Er sucht eine Arbeit, ___ nicht langweilig ist.::die / der / das / den
+M:Das ist der Junge, der so gut Deutsch ___.::spricht / sprechen / sprichst / er spricht
+M:Das Zeugnis, das auf dem Tisch ___, gehört mir.::liegt / legt / liegen / es liegt
+M:Ein Mensch, ___ Holz liebt, kann Schreiner werden.::der / den / das / wer
+M:Ist das der Lebenslauf, ___ du geschrieben hast?::den / der / das / dem
+M:Das Gymnasium, ___ ich besucht habe, war groß.::das / den / die / dass
+M:Ich bin sehr zufrieden ___ meiner Ausbildung.::mit / für / über / von
+M:Nach der Schule macht er eine ___ als Koch.::Ausbildung / Prüfung / Bewerbung / Zeugnis
+M:Mit dem ___ kann man an der Universität studieren.::Abitur / Kindergarten / Praktikum / Lebenslauf
+M:Die Arbeit ___ mir großen Spaß.::macht / gibt / hat / ist
+M:Welcher Satz ist richtig? ___::Das ist der Job, den ich möchte. / Das ist der Job, der ich möchte. / Das ist der Job, den möchte ich. / Das ist der Job, dass ich möchte.
+F:Das ist der Lehrer, ___ Mathematik unterrichtet.::der
+F:Das ist der Lehrer, ___ ich besonders mag.::den
+F:Wie heißt das Kind, ___ dort spielt?::das
+F:Die Schule, ___ ich besuche, ist neu.::die
+F:Das sind die Schüler, ___ das Abitur gemacht haben.::die
+F:Ich suche einen Job, ___ gut bezahlt ist.::der
+F:Ich habe einen Job gefunden, ___ ich liebe.::den
+F:Das ist das Auto, ___ er kaufen möchte.::das
+F:Der Kuchen, ___ du gebacken hast, war super!::den
+F:Die Nachbarin, ___ oben wohnt, ist Ärztin.::die
+F:Ein Mann, ___ ich nicht kenne, hat angerufen.::den
+F:Die Bücher, ___ hier liegen, sind von mir.::die
+F:Das ist ein Problem, das ich nicht lösen ___. (können)::kann
+F:Ist das die Firma, die dir ___? (gefallen)::gefällt
+F:Der Zug, ___ um acht Uhr fährt, ist immer voll.::der
+F:Das Studium, das ich begonnen ___, dauert fünf Jahre. (Perfekt)::habe
+F:Bist du mit deinem Beruf ___? – Ja, er macht Spaß.::zufrieden
+F:Ich habe mich um eine Stelle ___. (sich bewerben, Perfekt)::beworben
+F:Wo ist der Stift, ___ hier war?::der
+F:Hast du den Brief gelesen, ___ ich dir geschickt habe?::den
+@24|Präteritum: kam, sagte, gab, fand
+#Hikoya qilish uchun: <i>er kam, sie sagte</i>|Для рассказа: <i>er kam, sie sagte</i>|For telling stories: <i>er kam, sie sagte</i>
+uz:<b>Präteritum</b> o'tgan zamonning yozma shakli: hikoya, maqola, kundalikda uchraydi. Suhbatda ko'proq <b>Perfekt</b> ishlatiladi, lekin <b>war, hatte, konnte, kam, ging, gab, fand, sagte</b> gaplashganda ham tez-tez eshitiladi.<br>• <b>to'g'ri fe'llar</b>: o'zak + <b>-te</b>: <i>sagen → sag<b>te</b>, machen → mach<b>te</b></i><br>• <b>noto'g'ri fe'llar</b>: unli o'zgaradi, qo'shimcha yo'q: <i>kommen → k<b>a</b>m, geben → g<b>a</b>b</i>
+ru:<b>Präteritum</b>: письменная форма прошедшего времени (рассказы, статьи, дневники). В разговоре чаще <b>Perfekt</b>, но <b>war, hatte, konnte, kam, ging, gab, fand, sagte</b> часто слышны и в речи.<br>• <b>правильные глаголы</b>: основа + <b>-te</b>: <i>sagen → sag<b>te</b>, machen → mach<b>te</b></i><br>• <b>неправильные</b>: меняется гласная, окончания нет: <i>kommen → k<b>a</b>m, geben → g<b>a</b>b</i>
+en:The <b>Präteritum</b> is the written past tense: stories, articles, diaries. In conversation the <b>Perfekt</b> is more common, but you will often hear <b>war, hatte, konnte, kam, ging, gab, fand, sagte</b> too.<br>• <b>regular verbs</b>: stem + <b>-te</b>: <i>sagen → sag<b>te</b>, machen → mach<b>te</b></i><br>• <b>irregular verbs</b>: the vowel changes, no ending: <i>kommen → k<b>a</b>m, geben → g<b>a</b>b</i>
+T:;sagen;kommen;geben;finden;sehen
+R:ich / er / sie;sag<b>te</b>;k<b>a</b>m;g<b>a</b>b;f<b>a</b>nd;s<b>a</b>h
+R:du;sag<b>test</b>;k<b>a</b>m<b>st</b>;g<b>a</b>b<b>st</b>;f<b>a</b>nd<b>est</b>;s<b>a</b>h<b>st</b>
+R:wir / sie / Sie;sag<b>ten</b>;k<b>a</b>m<b>en</b>;g<b>a</b>b<b>en</b>;f<b>a</b>nd<b>en</b>;s<b>a</b>h<b>en</b>
+R:ihr;sag<b>tet</b>;k<b>a</b>m<b>t</b>;g<b>a</b>b<b>t</b>;f<b>a</b>nd<b>et</b>;s<b>a</b>h<b>t</b>
+E:Ich kam spät nach Hause und fand einen Brief.|Uyga kech keldim va bir xat topdim.|Я поздно пришёл домой и нашёл письмо.|I came home late and found a letter.
+E:Es gab dort kein Internet.|U yerda internet yo'q edi.|Там не было интернета.|There was no Internet there.
+E:Alle sagten, dass die Arbeit gut war.|Hamma ish yaxshi bo'lganini aytdi.|Все говорили, что работа была хорошей.|Everyone said that the work was good.
+#Muhim noto'g'ri fe'llar ro'yxati|Главные неправильные глаголы|The most important irregular verbs
+uz:<b>ich</b> va <b>er/sie</b> shakllari doim bir xil va oxirida <b>-t yo'q</b>: <i>ich kam, er kam</i> (<s>er kamt</s>).<br>Eng ko'p uchraydiganlarini jadvaldan yodlang. Har birini uch shaklda ayting: <i>gehen – ging – gegangen</i>.
+ru:Формы <b>ich</b> и <b>er/sie</b> всегда одинаковые, и <b>-t в конце нет</b>: <i>ich kam, er kam</i> (<s>er kamt</s>).<br>Самые частые выучите по таблице. Проговаривайте три формы: <i>gehen – ging – gegangen</i>.
+en:The forms for <b>ich</b> and <b>er/sie</b> are always the same and have <b>no -t</b>: <i>ich kam, er kam</i> (<s>er kamt</s>).<br>Learn the most common ones from the table. Say all three forms: <i>gehen – ging – gegangen</i>.
+T:Infinitiv;Präteritum;Perfekt
+R:gehen;<b>ging</b>;ist gegangen
+R:bleiben;<b>blieb</b>;ist geblieben
+R:fahren;<b>fuhr</b>;ist gefahren
+R:schreiben;<b>schrieb</b>;hat geschrieben
+R:essen;<b>aß</b>;hat gegessen
+R:bekommen;<b>bekam</b>;hat bekommen
+E:Nach dem Studium ging sie ins Ausland und blieb dort zwei Jahre.|Universitetdan keyin chet elga ketdi va u yerda ikki yil qoldi.|После учёбы она уехала за границу и осталась там на два года.|After her studies she went abroad and stayed there for two years.
+E:Wie sah dein Alltag aus? – Ich fuhr jeden Tag ins Krankenhaus.|Kundalik hayoting qanday edi? – Har kuni kasalxonaga borardim.|Как выглядели твои будни? – Я каждый день ездила в больницу.|What was your everyday life like? – I went to the hospital every day.
+uz!:<b>fand</b> ikki ma'noda: topdi va deb hisobladi: <i>Ich <b>fand</b> das Projekt toll.</i>
+ru!:<b>fand</b> значит и «нашёл», и «считал»: <i>Ich <b>fand</b> das Projekt toll.</i>
+en!:<b>fand</b> means both “found” and “thought”: <i>Ich <b>fand</b> das Projekt toll.</i>
+M:Gestern ___ ich spät nach Hause.::kam / kamt / komme / kommte
+M:Sie ___, dass sie müde war.::sagte / sagt hat / sagten / sag
+M:In dem Dorf ___ es kein Krankenhaus.::gab / gabt / gibte / gaben
+M:Wir ___ das Essen sehr lecker.::fanden / fand / findeten / fandet
+M:Er ___ einen Mann auf der Straße.::sah / sahte / seht / sahen
+M:Die Kollegen ___ aus vielen Ländern.::kamen / kam / kommten / kamt
+M:Patricia ___ sechs Monate im Sudan.::war / waren / ist / wart
+M:Sie ___ dort viel Arbeit.::hatte / habt / hat gestern / hatten
+M:Nach der Schule ___ er nach Kanada.::ging / geht / gehte / gingen
+M:Wir ___ zwei Wochen in Nigeria.::blieben / blieb / bleibten / geblieben
+M:Ich ___ meinen Pass verlängern lassen.::musste / musstest / mussten / musstet
+M:Wie ___ dein Alltag aus?::sah / sahen / seht / sehte
+M:Alle ___ gern mit ihr.::arbeiteten / arbeitete / arbeitet / arbeiteten an
+M:Der Arzt ___ mir eine Impfung.::gab / gebte / gaben / gibst
+M:Oma ___ mir jeden Monat einen Brief.::schrieb / schreibte / schrieben / geschrieben
+M:Mein Pass ist nicht mehr ___. Ich muss einen neuen beantragen.::gültig / ähnlich / möglich / pünktlich
+M:Für die Reise nach China brauche ich ein ___.::Visum / Konsulat / Zoll / Anschluss
+M:Ich habe dort viele Erfahrungen ___.::gesammelt / gelernt / geworden / gespielt
+M:Ich fand es traurig, ___ niemand mich besucht hat.::dass / das / ob / bis
+M:Das hat leider nicht ___.::geklappt / klappt / geklappen / klappen
+F:Er ___ um neun Uhr. (kommen, Präteritum)::kam
+F:Sie ___: „Ich bin zufrieden.“ (sagen, Präteritum)::sagte
+F:Es ___ viele Probleme. (geben, Präteritum)::gab
+F:Ich ___ das Projekt interessant. (finden, Präteritum)::fand
+F:Wir ___ dort viele Tiere. (sehen, Präteritum)::sahen
+F:Die Kinder ___ jeden Tag zu uns. (kommen, Präteritum)::kamen
+F:Ich ___ nach dem Studium ins Ausland. (gehen, Präteritum)::ging
+F:Er ___ nur eine Woche. (bleiben, Präteritum)::blieb
+F:Wir ___ mit dem Bus. (fahren, Präteritum)::fuhren
+F:Meine Freundin ___ mir eine lange E-Mail. (schreiben, Präteritum)::schrieb
+F:Ich ___ oft Heimweh. (haben, Präteritum)::hatte
+F:Die Arbeit ___ sehr anstrengend. (sein, Präteritum)::war
+F:Alle ___ das Team super. (finden, Präteritum)::fanden
+F:Sie ___ eine Frage. (machen → stellen, Präteritum)::stellte
+F:Ich musste ein Visum ___. (Antrag stellen)::beantragen
+F:Ich habe meine Familie sehr ___. (vermissen, Perfekt)::vermisst
+F:Der Flug ist leider ___. Wir mussten warten. (ausfallen, Perfekt)::ausgefallen
+F:Am besten hat ___ die Natur gefallen. (ich)::mir
+F:Das würde ich jedem ___. (Das war toll!)::empfehlen|weiterempfehlen
+F:Zum Frühstück ___ wir immer Brot und Käse. (essen, Präteritum)::aßen

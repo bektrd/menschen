@@ -13,7 +13,7 @@ begin
   -- faqat ma'lum maydonlar va ma'lum qiymatlar saqlanadi
   q := jsonb_strip_nulls(jsonb_build_object(
     'why',  case when p->>'why' in ('uni', 'telc', 'move', 'self') then p->>'why' end,
-    'book', case when p->>'book' ~ '^[am]1\.[12]$' then p->>'book' end,
+    'book', case when p->>'book' ~ '^(a[12]|m1)\.[12]$' then p->>'book' end,
     'u',    case when p->>'u' ~ '^\d{1,2}$' then (p->>'u')::int end,
     'zero', case when p->>'zero' = 'true' then true end,
     'goal', case when p->>'goal' in ('5', '10', '15') then (p->>'goal')::int end,

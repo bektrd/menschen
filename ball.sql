@@ -55,9 +55,9 @@ begin
     n := n + 1; u := null; m := 1; iid := x->>'id'; if iid is null then continue; end if;
     k := coalesce(x->>'k', '');
     if a.mode = 'grammar' then
-      key := 'g:' || iid; u := nullif(substring(iid from '^g(\d+)-'), '')::int; typed := iid ~ '^g\d+-f';
+      key := 'g:' || iid; u := nullif(substring(iid from '^g(\d+)-'), '')::int + case when iid ~ 'b$' then 24 else 0 end; typed := iid ~ '^g\d+-f';   -- oxirida "b": Menschen A2 (L1 = 25-dars)
     elsif a.mode = 'lesen' then
-      key := iid; u := nullif(split_part(iid, ':', 2), '')::int; typed := coalesce(x->>'t', '') = '1';
+      key := iid; u := nullif(split_part(iid, ':', 2), '')::int + case when iid like 'Lme-a2.%' then 24 else 0 end; typed := coalesce(x->>'t', '') = '1';
     elsif a.mode = 'artikel' then
       key := 'a:' || iid; typed := false;
       select vu.u into u from vocab_units vu where vu.id = (case when iid ~ '^a?\d+$' then ltrim(iid, 'a')::int end);
@@ -65,9 +65,9 @@ begin
       key := 's:' || iid; u := nullif(substring(iid from '^s(\d+)-'), '')::int; typed := k = 'wr';
       m := case k when 'tde' then 1.3 when 'ord' then 1.3 when 'gap' then 1.2 when 'wr' then 1.15 else 1.0 end;
     elsif a.mode = 'hoeren' then
-      key := 'h:' || iid; hm := regexp_match(iid, '^h([12])-([123])-');
+      key := 'h:' || iid; hm := regexp_match(iid, '^h([1-4])-([123])-');
       typed := k = 'fill';
-      u := case when hm is null then 1 when hm[1] = '2' then 13 else 1 end;
+      u := case when hm is null then 1 else (hm[1]::int - 1) * 12 + 1 end;   -- A1.1 = 1, A1.2 = 13, A2.1 = 25, A2.2 = 37
       m := case when hm is null then 1 when hm[2] = '3' then 1.6 when hm[2] = '2' then 1.3 else 1.0 end;
     else
       key := 'v:' || iid; select vu.u into u from vocab_units vu where vu.id = (case when iid ~ '^\d+$' then iid::int end);

@@ -1,0 +1,487 @@
+# Menschen A2.2 lug'ati: de|uz|ru|en|emoji|toifa[|sinonim guruhi]. Faqat dars oxiriga qo'shing (id tartib bo'yicha beriladi).
+@13|Til o'rganish|Изучение языков|Learning languages
+der Lerntipp, -s|o'rganish uchun maslahat|совет по учёбе|study tip|💡|learn
+die Vokabel, -n|yangi so'z (chet tilida)|новое слово (иностранное)|vocabulary item, word|🔤|learn
+die Karteikarte, -n|so'z yozilgan kartochka|карточка (для слов)|flash card|🗂️|learn
+der Satz, ¨-e|gap|предложение|sentence|📝|learn
+der Test, -s|test, sinov|тест|test|📋|learn
+das Semester, -|semestr, yarim yillik|семестр|semester|🎓|study
+das Stipendium, Stipendien|stipendiya|стипендия|scholarship, grant|💶|study
+die Nachricht, -en|xabar, yangilik|новость, сообщение|(piece of) news, message|📰|media
+der Muttersprachler, - / die Muttersprachlerin, -nen|ona tili sohibi|носитель языка|native speaker|🗣️|people
+der Typ, -en|tur, tip|тип|type|🧬|idea
+der Klang, ¨-e|tovush, ohang|звучание, звук|sound|🔔|idea
+die Gegenwart (Sg.)|hozirgi zamon|настоящее (время)|the present|⏺️|past
+die Vergangenheit (Sg.)|o'tmish|прошлое|the past|⏪|past
+die Sternschnuppe, -n|uchar yulduz|падающая звезда|shooting star|🌠|nature
+sich verlieben (in)|sevib qolmoq|влюбляться|to fall in love (with)|😍|reflv
+sich bewegen|harakatlanmoq|двигаться|to move|🏃|reflv
+sich merken|yodda saqlamoq|запоминать|to memorise, to remember|🧠|reflv
+verreisen|sayohatga ketmoq|уезжать, путешествовать|to go away (on a trip)|🧳|tripv
+wiederholen|takrorlamoq|повторять|to repeat, to revise|🔁|learnv
+übersetzen|tarjima qilmoq|переводить|to translate|🌐|learnv
+auf.schreiben|yozib qo'ymoq|записывать|to write down|✍️|learnv
+nach.sprechen|ortidan takrorlab aytmoq|повторять вслух (за кем-то)|to repeat (after sb)|🗨️|learnv
+mit.singen|birga kuylamoq|подпевать|to sing along|🎤|learnv
+korrigieren|tuzatmoq (xatoni)|исправлять|to correct|🖍️|learnv
+lösen|yechmoq (masalani)|решать|to solve|🧩|learnv
+klingen|eshitilmoq, jaranglamoq|звучать|to sound|🔊|learnv
+melodisch|ohangdor|мелодичный|melodious|🎶|adjs
+häufig|tez-tez|часто|frequent(ly)|🔁|tadv
+möglich|mumkin bo'lgan|возможный|possible|✅|adjp
+als (ich 20 war)|(men 20 yoshda bo'lgan)imda|когда (мне было 20)|when (I was 20)|🔗|conj
+so viel wie möglich|iloji boricha ko'p|как можно больше|as much as possible|💯|phrv
+Für mich gibt es nur einen Weg: …|Men uchun faqat bitta yo'l bor: …|Для меня есть только один путь: …|For me there is only one way: …|🛣️|popen
+@14|Pochta va sovg'alar|Почта и подарки|Post and presents
+das Paket, -e|posilka|посылка|parcel|📦|postn
+das Päckchen, -|kichik posilka|маленькая посылка, бандероль|small parcel|🎁|postn
+der Absender, -|jo'natuvchi|отправитель|sender|📤|postn
+der Empfänger, -|oluvchi|получатель|recipient|📥|postn
+die Adresse, -n|manzil|адрес|address|🏠|postn
+der Schalter, -|xizmat ko'rsatish oynasi|окошко, стойка (на почте)|counter|🪟|postn
+der Briefkasten, ¨-|pochta qutisi|почтовый ящик|letterbox|📮|postn
+der Karton, -s|karton quti|картонная коробка|cardboard box|📦|postn
+die Unterschrift, -en|imzo|подпись|signature|✍️|postn
+der Gutschein, -e|sovg'a cheki, vaucher|подарочный сертификат|voucher|🎟️|gift
+die Creme, -s|krem|крем|cream|🧴|gift
+die Tafel Schokolade, Tafeln Schokolade|bir plitka shokolad|плитка шоколада|bar of chocolate|🍫|gift
+das Stofftier, -e|yumshoq o'yinchoq|мягкая игрушка|cuddly toy|🧸|gift
+der Schal, -s|sharf|шарф|scarf|🧣|clothes
+der Handschuh, -e|qo'lqop|перчатка|glove|🧤|clothes
+die Nuss, ¨-e|yong'oq|орех|nut|🥜|food
+das Gesicht, -er|yuz, bet|лицо|face|🙂|body
+das Alter (Sg.)|yosh (necha yoshda)|возраст|age|🎂|data
+das Geschlecht, -er|jins (erkak/ayol)|пол|sex, gender|⚧️|data
+die Freude, -n|xursandchilik, quvonch|радость|joy|😄|feeln
+der Junge, -n|o'g'il bola|мальчик|boy|👦|people
+das Mädchen, -|qiz bola|девочка|girl|👧|people
+die Gebrauchsanweisung, -en|foydalanish yo'riqnomasi|инструкция по применению|instructions for use|📖|postn
+das Geräusch, -e|shovqin, tovush|шум, звук|noise, sound|🔊|idea
+packen|joylamoq, o'ramoq (narsalarni)|упаковывать, собирать|to pack|🧳|postv
+verschicken|jo'natmoq|отправлять, рассылать|to send off|📨|postv
+auf.kleben|yopishtirmoq (ustiga)|наклеивать|to stick on|🏷️|postv
+unterschreiben|imzolamoq|подписывать|to sign|🖊️|postv
+verschließen|yopib qo'ymoq, berkitmoq|закрывать, запечатывать|to close, to seal|🔒|postv
+benutzen|foydalanmoq|использовать, пользоваться|to use|🛠️|actv|use
+gebrauchen können|kerak bo'lmoq, asqotmoq|быть нужным, пригодиться|to be able to use|👍|actv
+arm|kambag'al|бедный|poor|🥺|chara
+schließlich|nihoyat, oxirida|наконец, в конце концов|finally|🏁|order
+Vielen Dank für deine tollen Geschenke!|Ajoyib sovg'alaring uchun katta rahmat!|Большое спасибо за твои чудесные подарки!|Thank you very much for your lovely presents!|💐|wishph
+@15|Televizor va media|Телевидение и медиа|TV and media
+der Krimi, -s|detektiv (film yoki kitob)|детектив|crime film, crime novel|🕵️|tvf
+der Spielfilm, -e|badiiy film|художественный фильм|feature film|🎬|tvf
+der Liebesfilm, -e|sevgi haqidagi film|мелодрама|romantic film|💕|tvf
+die Serie, -n|serial|сериал|series|📺|tvf
+die Folge, -n|qism, seriya|серия, выпуск|episode|🎞️|tvf
+die Sendung, -en|ko'rsatuv|передача|programme, broadcast|📡|tvf
+der Sender, -|telekanal|телеканал|channel, station|📶|tv
+das Programm, -e|dastur|программа|programme|🗓️|tv
+die Mediathek, -en|onlayn videoarxiv (telekanalniki)|медиатека (онлайн-архив канала)|online media library|💻|tv
+der Rundfunk (Sg.)|radio va televideniye|радиовещание|broadcasting, radio|📻|tv
+die Fernbedienung, -en|televizor pulti|пульт (дистанционного управления)|remote control|🎛️|tv
+die DVD, -s|DVD disk|DVD-диск|DVD|💿|tv
+der Zuschauer, - / die Zuschauerin, -nen|tomoshabin|зритель|viewer, spectator|👀|people
+der Regisseur, -e / die Regisseurin, -nen|rejissyor|режиссёр|director|🎬|job
+der Darsteller, - / die Darstellerin, -nen|rol ijrochisi, aktyor|исполнитель роли, актёр|actor|🎭|job
+der Kommissar, -e / die Kommissarin, -nen|politsiya tergovchisi, komissar|комиссар полиции|police inspector|👮|job
+der Fall, ¨-e|ish, voqea (jinoyat)|дело, случай|case|📁|crime
+der Tatort, -e|jinoyat joyi|место преступления|crime scene|🚧|crime
+die Abwechslung, -en|xilma-xillik, o'zgarish|разнообразие|variety, change|🔀|idea
+das Netzwerk, -e|tarmoq|сеть|network|🌐|tech
+die Kneipe, -n|pivoxona|пивная|pub|🍺|place
+die Badewanne, -n|vanna|ванна|bathtub|🛁|room
+die Erdnuss, ¨-e|yeryong'oq|арахис|peanut|🥜|food
+gucken|qaramoq (so'zlashuvda)|смотреть (разг.)|to look, to watch (coll.)|👁️|mediav
+sich an.sehen|tomosha qilmoq|посмотреть (фильм и т. п.)|to watch|🍿|mediav
+chatten|chatda yozishmoq|переписываться в чате|to chat (online)|💬|mediav
+nutzen|foydalanmoq (imkoniyat, internetdan)|пользоваться, использовать|to use|🛠️|mediav|use
+drehen (einen Film)|film suratga olmoq|снимать (фильм)|to shoot (a film)|🎥|mediav
+begegnen|uchrab qolmoq, duch kelmoq|встретить (случайно)|to meet (by chance)|🚶|socialv
+anschließend|keyin, undan so'ng|затем, после этого|afterwards|➡️|order
+knapp (2 Stunden)|2 soatga yaqin (sal kam)|чуть меньше (2 часов)|just under (2 hours)|⏱️|amounta
+überall|hamma joyda|везде|everywhere|🌍|where
+einsam|yolg'iz|одинокий|lonely|🥀|chara
+Meine Lieblingssendung ist …|Sevimli ko'rsatuvim — …|Моя любимая передача — …|My favourite programme is …|❤️|popen
+Gleich geht's los!|Hozir boshlanadi!|Сейчас начнётся!|It's about to start!|🚀|phr
+@16|Mehmonxonada|В гостинице|At the hotel
+die Rezeption, -en|qabulxona (mehmonxonada)|стойка регистрации, ресепшн|reception|🛎️|hoteln
+das Einzelzimmer, -|bir kishilik xona|одноместный номер|single room|🛏️|hoteln
+das Doppelzimmer, -|ikki kishilik xona|двухместный номер|double room|🛌|hoteln
+das Nichtraucherzimmer, -|chekilmaydigan xona|номер для некурящих|non-smoking room|🚭|hoteln
+die Halbpension (Sg.)|nonushta va kechki ovqat bilan|полупансион|half board|🍽️|hoteln
+die Vollpension (Sg.)|uch mahal ovqat bilan|полный пансион|full board|🍲|hoteln
+der Frühstücksraum, ¨-e|nonushta zali|зал для завтраков|breakfast room|🥐|hoteln
+der Konferenzraum, ¨-e|konferensiya zali|конференц-зал|conference room|🧑‍💼|hoteln
+der Fitnessraum, ¨-e|trenajyor zali (mehmonxonada)|тренажёрный зал|fitness room|🏋️|hoteln
+die Sauna, Saunen|sauna|сауна|sauna|🧖|hoteln
+das Schwimmbad, ¨-er|basseyn|бассейн|swimming pool|🏊|hoteln
+die Bar, -s|bar|бар|bar|🍸|hoteln
+der Kiosk, -e|kiosk, do'koncha|киоск|kiosk|🗞️|place
+der Parkplatz, ¨-e|avtoturargoh|парковка|car park, parking space|🅿️|place
+das Treppenhaus, ¨-er|zinapoya yo'lagi|лестничная клетка|stairwell|🏢|room
+die Glastür, -en|shisha eshik|стеклянная дверь|glass door|🚪|room
+die Empfangshalle, -n|kutib olish zali|холл, вестибюль|lobby|🏨|hoteln
+der/die Hotelangestellte, -n|mehmonxona xodimi|служащий гостиницы|hotel employee|🧑‍💼|job
+der Postbote, -n / die Postbotin, -nen|pochtachi|почтальон|postman|📬|job
+der Anrufer, - / die Anruferin, -nen|qo'ng'iroq qilgan kishi|звонящий|caller|📞|people
+der Aufenthalt, -e|bo'lish, turish (bir joyda)|пребывание|stay|🏨|hoteln
+der Ärger (Sg.)|jahl, noxushlik|неприятность, досада|trouble, annoyance|😠|feeln
+die Öffnungszeit, -en|ish vaqti (ochiq soatlari)|часы работы|opening hours|🕗|hoteln
+der Zimmerschlüssel, -|xona kaliti|ключ от номера|room key|🔑|hoteln
+ausgebucht|hamma joy band|всё занято, нет мест|fully booked|⛔|adjc
+angenehm|yoqimli|приятный|pleasant|😊|adjc
+klopfen|taqillatmoq|стучать|to knock|🚪|actv
+erklären|tushuntirmoq|объяснять|to explain|🧑‍🏫|comm
+gegenüber (von)|qarshisida, ro'parasida|напротив|opposite|↔️|prepL
+an … vorbei|…ning yonidan o'tib|мимо|past|🚶|prepL
+durch|orqali, ichidan|через, сквозь|through|➡️|prepL
+ob|…-mi (bog'lovchi)|ли (союз)|whether, if|🔗|conj
+Darf ich fragen, ob …?|So'rasam maylimi, …?|Можно спросить, …?|May I ask whether …?|🙋|hotelph
+Haben Sie noch ein Zimmer frei?|Sizda bo'sh xona bormi?|У вас есть свободный номер?|Do you have a room available?|🛏️|hotelph
+Ich wünsche Ihnen einen angenehmen Aufenthalt.|Xonamizda yaxshi dam oling.|Желаю вам приятного пребывания.|I wish you a pleasant stay.|🛎️|hotelph
+Gehen Sie am Frühstücksraum vorbei.|Nonushta zali yonidan o'ting.|Пройдите мимо зала для завтраков.|Go past the breakfast room.|🥐|hotelph
+@17|Sayohat va transport|Путешествия и транспорт|Travel and transport
+die Abfahrt, -en|jo'nash (poyezd, avtobus)|отправление, отъезд|departure|🚌|trip
+die Ankunft, ¨-e|yetib kelish|прибытие|arrival|🛬|trip
+die Autobahn, -en|avtomagistral|автострада|motorway|🛣️|traf
+die Tankstelle, -n|yoqilg'i quyish shoxobchasi|заправка|petrol station|⛽|traf
+die Werkstatt, ¨-en|ustaxona|мастерская, автосервис|garage, workshop|🔧|traf
+der Reifen, -|shina, balon|шина, колесо|tyre|🛞|traf
+die Reifenpanne, -n|balon teshilishi|прокол шины|flat tyre|🛞|traf
+der Motor, -en|motor, dvigatel|мотор, двигатель|engine|⚙️|traf
+die Fähre, -n|parom|паром|ferry|⛴️|transport
+das Schiff, -e|kema|корабль|ship|🚢|transport
+der Wagen, -|avtomobil|машина, автомобиль|car|🚙|transport
+das Gebirge, -|tog'lar, tog' tizmasi|горы, горный массив|mountains, mountain range|🏔️|land
+die Küste, -n|dengiz qirg'og'i|побережье|coast|🌊|land
+die Insel, -n|orol|остров|island|🏝️|land
+die Wüste, -n|cho'l, sahro|пустыня|desert|🏜️|land
+das Feld, -er|dala|поле|field|🌾|land
+das Land (Sg.) (auf dem Land)|qishloq joy|сельская местность|countryside|🚜|land
+die Grenze, -n|chegara|граница|border|🚧|geo
+der Friedhof, ¨-e|qabriston|кладбище|cemetery|🪦|place
+das Bauernhaus, ¨-er|dehqon uyi|крестьянский дом|farmhouse|🏡|place
+das Tier, -e|hayvon|животное|animal|🐾|animal
+das Pferd, -e|ot|лошадь|horse|🐎|animal
+der Geldschein, -e|qog'oz pul|банкнота, купюра|banknote|💶|money
+die Münze, -n|tanga|монета|coin|🪙|money
+das Wechselgeld (Sg.)|qaytim|сдача|change|💰|money
+das Tagebuch, ¨-er|kundalik|дневник|diary|📔|thing
+das Pärchen, -|juftlik (sevishganlar)|парочка|couple|👫|people
+der Zufall, ¨-e|tasodif|случайность, совпадение|coincidence|🎲|idea
+das Pech (Sg.)|omadsizlik|невезение|bad luck|🐈‍⬛|idea
+tanken|yoqilg'i quymoq|заправляться|to fill up (with petrol)|⛽|trafv
+wechseln|almashtirmoq|менять|to change|🔄|trafv
+überqueren|kesib o'tmoq|пересекать|to cross|🚸|trafv
+duschen|dush qabul qilmoq|принимать душ|to have a shower|🚿|daily
+verkaufen|sotmoq|продавать|to sell|🏷️|workv
+niemand|hech kim|никто|nobody|🚫|pron
+jemand|kimdir, birov|кто-то|somebody|🧍|pron
+unangenehm|yoqimsiz|неприятный|unpleasant|😖|adjc
+ärgerlich|achchiqlantiradigan|досадный, неприятный|annoying|😤|adjc
+romantisch|romantik|романтичный|romantic|🌹|adjc
+mitten in|…ning qoq o'rtasida|посреди|in the middle of|🎯|prepL
+Nicht zu glauben!|Ishonib bo'lmaydi!|Невероятно!|Unbelievable!|😲|commph
+So ein Zufall!|Qanday tasodif!|Какое совпадение!|What a coincidence!|🎲|commph
+So ein Pech!|Omad kelmadi-da!|Вот невезение!|What bad luck!|😩|commph
+@18|Ob-havo va iqlim|Погода и климат|Weather and climate
+das Klima (Sg.)|iqlim|климат|climate|🌍|weather
+die Temperatur, -en|harorat|температура|temperature|🌡️|weather
+das Hoch, -s|yuqori bosim (antitsiklon)|антициклон|high pressure area|☀️|weather
+das Tief, -s|past bosim (siklon)|циклон|low pressure area|🌀|weather
+der Niederschlag, ¨-e|yog'ingarchilik|осадки|precipitation|🌧️|weather
+der Schauer, -|qisqa jala|ливень (короткий)|shower (of rain)|🌦️|weather
+der Hagel (Sg.)|do'l|град|hail|🧊|weather
+der Frost, ¨-e|ayoz|мороз|frost|❄️|weather
+das Eis (Sg.)|muz; muzqaymoq|лёд; мороженое|ice; ice cream|🍦|weather
+die Kälte (Sg.)|sovuq|холод|cold|🥶|weather
+die Wärme (Sg.)|iliqlik|тепло|warmth|🌤️|weather
+die Hitze (Sg.)|jazirama, issiq|жара|heat|🥵|weather
+die Trockenheit (Sg.)|qurg'oqchilik|засуха, сухость|dryness, drought|🏜️|weather
+der Regentropfen, -|yomg'ir tomchisi|капля дождя|raindrop|💧|weather
+die Schneeflocke, -n|qor uchquni|снежинка|snowflake|❄️|weather
+der Westwind, -e|g'arbiy shamol|западный ветер|west wind|💨|weather
+der Kontinent, -e|qit'a|континент|continent|🗺️|geo
+der Wintersport (Sg.)|qishki sport|зимний спорт|winter sports|⛷️|sportn
+die Meinung, -en|fikr|мнение|opinion|🗣️|idea
+das Gegenteil, -e|teskarisi|противоположность|opposite|🔄|idea
+die Hauptstadt, ¨-e|poytaxt|столица|capital|🏛️|geo
+feucht|nam|влажный|damp, humid|💦|weathera
+trocken|quruq|сухой|dry|🌵|weathera
+eisig|muzdek|ледяной|icy|🧊|weathera
+stürmisch|bo'ronli|штормовой, бурный|stormy|🌪️|weathera
+niedrig|past|низкий|low|⬇️|weathera
+stabil|barqaror|стабильный, устойчивый|stable|⚖️|weathera
+typisch (für)|xos, tipik|типичный|typical (of)|🔖|adjp
+sich interessieren (für)|qiziqmoq|интересоваться|to be interested (in)|🤓|reflv
+sich freuen auf|intiqib kutmoq|радоваться (предстоящему)|to look forward to|🤩|reflv
+sich freuen über|…dan xursand bo'lmoq|радоваться (чему-то полученному)|to be pleased about|😄|reflv
+sich ärgern über|…dan jahli chiqmoq|злиться из-за|to be annoyed about|😤|reflv
+träumen (von)|orzu qilmoq; tush ko'rmoq|мечтать; видеть сны|to dream (of)|💭|feelv
+fallen|tushmoq, yog'moq|падать|to fall|🍁|weatherv
+Worauf?|Nimaga? (freuen auf bilan)|На что? Чему?|(On/to) what?|❓|wow
+Worüber?|Nima haqida? Nimadan?|О чём? Из-за чего?|About what?|❓|wow
+Wofür?|Nima uchun? Nimaga?|Для чего? Чем?|For what?|❓|wow
+Womit?|Nima bilan?|С чем? Чем?|With what?|❓|wow
+Wovon?|Nima haqida? Nimani?|О чём? От чего?|Of/from what?|❓|wow
+darauf|shunga, buni (kutib)|на это, этому|(on/to) it, that|👉|daw
+darüber|shu haqda, shundan|об этом, из-за этого|about it, that|👉|daw
+dafür|shuning uchun, shunga|для этого, этим|for it, that|👉|daw
+Quatsch!|Bekor gap!|Ерунда!|Nonsense!|🙄|commph
+@19|Madaniy tadbirlar|Культурные мероприятия|Cultural events
+die Lesung, -en|kitobxonlik kechasi|литературные чтения|reading (event)|📖|show
+das Ballett, -e|balet|балет|ballet|🩰|show
+die Oper, -n|opera|опера|opera|🎶|show
+das Musical, -s|myuzikl|мюзикл|musical|🎼|show
+der Zirkus, -se|sirk|цирк|circus|🎪|show
+das Puppentheater, -|qo'g'irchoq teatri|кукольный театр|puppet theatre|🎎|show
+der Workshop, -s|amaliy mashg'ulot, vorkshop|мастер-класс|workshop|🛠️|show
+der Stadtspaziergang, ¨-e|shahar bo'ylab sayr|прогулка по городу|walk around the city|🚶|show
+der Poetry Slam, -s|she'rxonlik musobaqasi|поэтический слэм|poetry slam|🎙️|show
+das Gedicht, -e|she'r|стихотворение|poem|📜|lit
+das Publikum (Sg.)|tomoshabinlar|публика|audience|👏|cult
+die Jury, -s|hakamlar hay'ati|жюри|jury|⚖️|cult
+der Clown, -s|masxaraboz|клоун|clown|🤡|job
+der Artist, -en / die Artistin, -nen|sirk artisti|артист цирка|circus performer|🤸|job
+die Vorstellung, -en|tomosha, namoyish|представление, сеанс|performance, showing|🎟️|cult
+die Eröffnung, -en|ochilish marosimi|открытие|opening|🎀|cult
+der Veranstaltungskalender, -|tadbirlar taqvimi|календарь мероприятий|calendar of events|🗓️|cult
+das Erlebnis, -se|unutilmas voqea, taassurot|переживание, впечатление|experience|✨|past
+die Konzertkarte, -n|konsert chiptasi|билет на концерт|concert ticket|🎫|cult
+der Vorschlag, ¨-e|taklif|предложение|suggestion|💡|idea
+eröffnen|ochmoq (rasman)|открывать (торжественно)|to open (officially)|🎊|eventv
+überzeugen|ishontirmoq|убеждать|to convince|🗣️|eventv
+begeistern|ilhomlantirmoq, zavqlantirmoq|воодушевлять|to fill with enthusiasm|🤩|eventv
+unternehmen|biror ish qilmoq (dam olib)|предпринимать, заняться чем-то|to do something (go out)|🎡|eventv
+weg.gehen|uydan chiqib ketmoq|уходить|to go out, to leave|🚪|eventv
+verpassen|o'tkazib yubormoq|пропустить, упустить|to miss|⏰|eventv
+probieren|sinab ko'rmoq|пробовать|to try|😋|actv
+vor.tragen|so'zlab bermoq (she'r)|декламировать, выступать|to recite, to perform|🎤|eventv
+sich an.hören|eshitilmoq (taassurot); tinglamoq|звучать; послушать|to sound; to listen to|👂|reflv
+sich lohnen|arzimoq|стоить того|to be worth it|💎|reflv
+ausverkauft|chiptasi tugagan|распродан|sold out|🚫|adjc
+kostenlos|tekin, bepul|бесплатный|free (of charge)|🆓|adjc
+neugierig|qiziquvchan|любопытный|curious|🧐|chara
+ausgezeichnet|a'lo darajada|отличный, превосходный|excellent|🏆|adjc
+uninteressant|qiziq emas|неинтересный|uninteresting|🥱|adjc
+wahr|haqiqiy, rost|правдивый, верный|true|✔️|adjp
+sowohl … als auch|ham …, ham …|как …, так и …|both … and|➕|conj
+Das hört sich nicht so toll an.|Bu unchalik qiziq ko'rinmayapti.|Звучит не очень.|That doesn't sound so great.|😕|commph
+Das lohnt sich bestimmt.|Bu albatta arziydi.|Это точно стоит того.|It's definitely worth it.|💯|commph
+Du hast recht.|Sen haqsan.|Ты прав(а).|You're right.|👍|commph
+Lass uns da hingehen!|Keling, o'sha yerga boramiz!|Давай туда сходим!|Let's go there!|🙌|invph
+@20|Kitoblar va matbuot|Книги и пресса|Books and the press
+die Presse (Sg.)|matbuot|пресса|the press|🗞️|media
+der Roman, -e|roman|роман|novel|📕|lit
+das Sachbuch, ¨-er|ilmiy-ommabop kitob|научно-популярная книга|non-fiction book|📗|lit
+das Hörbuch, ¨-er|audiokitob|аудиокнига|audio book|🎧|lit
+das Kinderbuch, ¨-er|bolalar kitobi|детская книга|children's book|📚|lit
+das Bilderbuch, ¨-er|rasmli kitob|книжка с картинками|picture book|🖼️|lit
+das Märchen, -|ertak|сказка|fairy tale|🧚|lit
+die Kurzgeschichte, -n|qisqa hikoya|рассказ|short story|📄|lit
+der Ratgeber, -|maslahatlar kitobi|книга советов|self-help book, guide|📘|lit
+das Schulbuch, ¨-er|darslik|школьный учебник|school book|📓|lit
+die Literatur, -en|adabiyot|литература|literature|🖋️|lit
+der Autor, -en / die Autorin, -nen|muallif|автор|author|✍️|job
+der Titel, -|nom, sarlavha|название, заголовок|title|🏷️|lit
+der Band, ¨-e|jild (kitob)|том|volume|📚|lit
+der Buchtipp, -s|kitob tavsiyasi|книжная рекомендация|book recommendation|💡|lit
+die Hauptrolle, -n|bosh rol|главная роль|leading role|🌟|cult
+die Kindheit (Sg.)|bolalik|детство|childhood|🧒|past
+der Alltag (Sg.)|kundalik hayot|будни, повседневность|everyday life|📆|past
+die Bettdecke, -n|ko'rpa|одеяло|duvet|🛏️|homen
+die Taschenlampe, -n|qo'l chirog'i, fonar|карманный фонарик|torch|🔦|thing
+der Teddy, -s|ayiqcha (o'yinchoq)|плюшевый мишка|teddy bear|🧸|kid
+der Befehl, -e|buyruq|приказ|order, command|📢|idea
+die Empfehlung, -en|tavsiya|рекомендация|recommendation|👍|idea
+vor.lesen|ovoz chiqarib o'qib bermoq|читать вслух|to read aloud|📖|learnv
+weinen|yig'lamoq|плакать|to cry|😢|emov
+verfilmen|film qilmoq (asarni)|экранизировать|to make a film of|🎬|mediav
+bedienen|xizmat qilmoq; boshqarmoq|обслуживать; управлять|to serve; to operate|🛎️|restv
+zu.geben|tan olmoq|признавать|to admit|😅|comm
+konnte|qila oldi, qila olardi|мог(ла)|could (was able to)|✅|modalp
+musste|majbur edi, kerak bo'ldi|должен был(а), пришлось|had to|❗|modalp
+durfte|ruxsat bor edi|можно было, разрешалось|was allowed to|🟢|modalp
+wollte|xohlardi, xohladi|хотел(а)|wanted to|🎯|modalp
+sollte|kerak edi (topshirilgan)|должен был(а) (по указанию)|was supposed to|📋|modalp
+mochte|yoqtirardi|любил(а), нравилось|liked|❤️|modalp
+heimlich|yashirincha|тайком|secretly|🤫|adv
+fantastisch|ajoyib, xayoliy|фантастический|fantastic|🦄|adjc
+elektrisch|elektr, elektrli|электрический|electric|⚡|adjp
+egal|farqi yo'q, baribir|всё равно|no matter, it's all the same|🤷|adjp
+Das interessiert mich überhaupt nicht.|Bu meni umuman qiziqtirmaydi.|Меня это совсем не интересует.|That doesn't interest me at all.|😑|commph
+Na ja, es geht.|Ha endi, bo'ladi.|Ну, так себе.|Well, it's OK.|😐|commph
+Und wie!|Yana qanday!|Ещё как!|And how! (Very much!)|🤩|commph
+@21|Hujjatlar va politsiya|Документы и полиция|Documents and the police
+der Ausweis, -e|shaxsni tasdiqlovchi hujjat|удостоверение личности|ID card|🪪|docu
+das Dokument, -e|hujjat|документ|document|📄|docu
+die EC-Karte, -n|bank kartasi (debet)|банковская карта (дебетовая)|debit card|💳|docu
+die Gesundheitskarte, -n|tibbiy sug'urta kartasi|карта медстрахования|health insurance card|🏥|docu
+die Kundenkarte, -n|mijoz kartasi (chegirmali)|карта клиента|loyalty card|🛍️|docu
+das Bargeld (Sg.)|naqd pul|наличные|cash|💵|money
+der Einbruch, ¨-e|o'g'irlik uchun bostirib kirish|взлом, ограбление|burglary, break-in|🏚️|crime
+der Einbrecher, - / die Einbrecherin, -nen|uyga tushgan o'g'ri|взломщик|burglar|🥷|crime
+der Täter, - / die Täterin, -nen|jinoyatchi|преступник|culprit|🕵️|crime
+der Zeuge, -n / die Zeugin, -nen|guvoh|свидетель|witness|👁️|crime
+der Polizist, -en / die Polizistin, -nen|politsiyachi|полицейский|police officer|👮|job
+die Feuerwehr, -en|o't o'chirish xizmati|пожарная служба|fire brigade|🚒|crime
+die Versicherung, -en|sug'urta|страховка|insurance|🛡️|docu
+das Alibi, -s|alibi|алиби|alibi|🕰️|crime
+der Fingerabdruck, ¨-e|barmoq izi|отпечаток пальца|fingerprint|👆|crime
+die Beschreibung, -en|tavsif, tasvir|описание|description|📝|crime
+der Wertgegenstand, ¨-e|qimmatbaho buyum|ценная вещь|valuable (item)|💎|thing
+das Schloss, ¨-er (an der Tür)|qulf|замок (дверной)|lock|🔐|homen
+die Wohnungstür, -en|kvartira eshigi|дверь квартиры|front door (of a flat)|🚪|homen
+die Fußmatte, -n|eshik oldidagi gilamcha|коврик у двери|doormat|🟫|homen
+die Autoscheibe, -n|mashina oynasi|стекло автомобиля|car window|🚘|traf
+der Hammer, ¨-|bolg'a|молоток|hammer|🔨|thing
+der Babysitter, - / die Babysitterin, -nen|enaga|няня|babysitter|👶|job
+stehlen|o'g'irlamoq|красть|to steal|🥷|crimev
+auf.brechen|buzib ochmoq|взламывать|to break open|🔨|crimev
+weg.laufen|qochib ketmoq|убегать|to run away|🏃|crimev
+sperren|bloklamoq (kartani)|блокировать|to block (a card)|⛔|crimev
+an.fassen|ushlamoq, tegmoq|трогать|to touch|🖐️|crimev
+ein.bauen|o'rnatmoq|встраивать, устанавливать|to install, to fit|🛠️|homev
+leeren|bo'shatmoq|опустошать|to empty|🗑️|homev
+ändern|o'zgartirmoq|менять, изменять|to alter, to change|✂️|actv
+lassen (reparieren lassen)|qildirmoq (birovga)|поручать сделать|to have (sth done)|🧰|actv
+dieser / diese / dieses|bu, shu|этот / эта / это|this|👉|pron
+welcher / welche / welches|qaysi|какой / какая / какое|which|❓|pron
+ungefähr|taxminan|примерно|approximately|≈|amounta
+bar|naqd (to'lov)|наличными|in cash|💶|adjp
+schmal|ingichka, tor|узкий|narrow, thin|📏|look
+Daran kann ich mich nicht erinnern.|Buni eslay olmayman.|Я этого не помню.|I can't remember that.|🤔|commph
+Können Sie ihn näher beschreiben?|Uni batafsilroq tasvirlab bera olasizmi?|Можете описать его подробнее?|Can you describe him in more detail?|👮|commph
+@22|Internet va transport|Интернет и транспорт|Internet and mobility
+das Internet (Sg.)|internet|интернет|Internet|🌐|web
+die Anmeldung, -en|ro'yxatdan o'tish|регистрация, вход|registration, login|📝|web
+der Benutzername, -n|foydalanuvchi nomi, login|имя пользователя, логин|user name|👤|web
+das Passwort, ¨-er|parol|пароль|password|🔑|web
+die Zugangsdaten (Pl.)|kirish ma'lumotlari (login, parol)|данные для входа|login details|🔐|web
+das Sonderzeichen, -|maxsus belgi (#, %, @)|специальный символ|special character|#️⃣|web
+die Online-Buchung, -en|onlayn band qilish|онлайн-бронирование|online booking|💻|web
+die Anleitung, -en|yo'riqnoma|инструкция|instructions|📖|web
+der Podcast, -s|podkast|подкаст|podcast|🎙️|media
+der Radiomoderator, -en / die Radiomoderatorin, -nen|radio boshlovchisi|радиоведущий|radio presenter|📻|job
+das Carsharing (Sg.)|mashinani birgalikda ishlatish xizmati|каршеринг|car sharing|🚘|mobil
+der Vertrag, ¨-e|shartnoma|договор|contract|📃|docu
+die Filiale, -n|filial, shoxobcha|филиал|branch|🏬|firm
+die Chipkarte, -n|chipli karta|чип-карта|chip card|💳|docu
+die Steuer, -n|soliq|налог|tax|🏛️|money
+das Verkehrsmittel, -|transport turi|вид транспорта|means of transport|🚊|mobil
+das Mofa, -s|mopedcha|мопед|moped|🛵|transport
+der Stadtrand, ¨-er|shahar chekkasi|окраина города|outskirts|🏘️|geo
+die Auskunft, ¨-e|ma'lumot (so'rab olinadigan)|справка, информация|information|ℹ️|mobil
+die Verbindung, -en|aloqa; qatnov (poyezd)|соединение; рейс|connection|🔗|mobil
+das Ziel, -e|maqsad; manzil (boriladigan joy)|цель; место назначения|goal; destination|🎯|mobil
+das Mitglied, -er|a'zo|член (клуба)|member|🧑‍🤝‍🧑|people
+ein.loggen|tizimga kirmoq|войти в систему|to log in|🔓|webv
+an.klicken|ustiga bosmoq (sichqoncha bilan)|кликнуть, нажать|to click on|🖱️|webv
+ein.geben|kiritmoq (ma'lumot)|вводить|to enter, to type in|⌨️|webv
+aus.füllen|to'ldirmoq (shaklni)|заполнять|to fill in|📝|webv
+aus.drucken|chop etmoq (printerda)|распечатывать|to print out|🖨️|webv
+herunter.laden|yuklab olmoq|скачивать|to download|⬇️|webv
+bestätigen|tasdiqlamoq|подтверждать|to confirm|✅|webv
+öffnen|ochmoq|открывать|to open|📂|webv
+mieten|ijaraga olmoq|брать в аренду, снимать|to rent, to hire|🔑|mobilv
+zurück.bringen|qaytarib olib kelmoq|возвращать, приносить назад|to bring back|↩️|mobilv
+erreichen|yetib bormoq, erishmoq|достигать, добираться|to reach|🏁|mobilv
+teilen|bo'lishmoq, ulashmoq|делить(ся)|to share|➗|mobilv
+umweltfreundlich|tabiatga zararsiz|экологичный|environmentally friendly|🌱|adjw
+preiswert|arzon va sifatli|недорогой|good value, inexpensive|💲|adjw
+höchstens|ko'pi bilan|не больше, максимум|at most|🔝|amounta
+außerhalb|tashqarisida|за пределами|outside|🚪|prepL
+beruflich|ish yuzasidan|по работе|for work, professionally|💼|adv
+bis (bis er kommt)|…guncha|пока (не)|until|⏳|conj
+seitdem|o'shandan beri|с тех пор как|since (then)|⌛|conj
+Wie funktioniert das?|Bu qanday ishlaydi?|Как это работает?|How does it work?|⚙️|commph
+Das ist ganz einfach.|Bu juda oson.|Это совсем просто.|It's quite simple.|👌|commph
+@23|Ta'lim va kasb|Образование и профессия|Education and careers
+die Krippe, -n|yasli|ясли|crèche|👶|edu
+die Grundschule, -n|boshlang'ich maktab (1–4-sinf)|начальная школа|primary school|🏫|edu
+das Gymnasium, Gymnasien|gimnaziya (Abiturga tayyorlaydi)|гимназия|grammar school|🎒|edu
+die Realschule, -n|o'rta maktab turi (10-sinfgacha)|реальная школа (до 10 класса)|secondary school (to year 10)|🏫|edu
+die Gesamtschule, -n|umumiy o'rta maktab|общая (объединённая) школа|comprehensive school|🏫|edu
+die Berufsschule, -n|kasb-hunar maktabi|профессиональное училище|vocational school|🔧|edu
+die Fachhochschule, -n|amaliy fanlar oliygohi|профильный вуз|university of applied sciences|🏛️|edu
+die Universität, -en|universitet|университет|university|🎓|edu
+die Klasse, -n|sinf|класс|class, year|🧑‍🎓|edu
+das Abitur (Sg.)|maktabni tugatish imtihoni|экзамены на аттестат зрелости|school-leaving exam (A levels)|📜|exam
+der Schulabschluss, ¨-e|maktabni tugatganlik (ma'lumot)|окончание школы, аттестат|school-leaving qualification|🎓|exam
+das Zeugnis, -se|tabel, shahodatnoma|табель, аттестат|school report, certificate|📄|exam
+die Note, -n|baho|оценка, отметка|mark, grade|💯|exam
+die Lehre, -n|shogirdlik ta'limi|обучение профессии, ученичество|apprenticeship|🛠️|edu|appr
+die Bewerbung, -en|ishga ariza|заявление о приёме, заявка|application|📮|workn
+der Lebenslauf, ¨-e|rezyume, tarjimai hol|резюме, биография|CV|📃|workn
+das Einkommen, -|daromad|доход|income|💰|workn
+die Tätigkeit, -en|faoliyat, mashg'ulot|деятельность|activity, job|⚙️|workn
+die Berufswahl (Sg.)|kasb tanlash|выбор профессии|choice of career|🧭|workn
+der Schreiner, - / die Schreinerin, -nen|duradgor|столяр|carpenter, joiner|🪚|job
+der Gärtner, - / die Gärtnerin, -nen|bog'bon|садовник|gardener|🌷|job
+der Elektriker, - / die Elektrikerin, -nen|elektrik|электрик|electrician|🔌|job
+die Gartenarbeit, -en|bog' ishlari|работа в саду|gardening|🌻|chore
+die Medizin (Sg.)|tibbiyot|медицина|medicine (subject)|⚕️|study
+Jura (ohne Artikel)|huquqshunoslik|юриспруденция|law (subject)|⚖️|study
+das Bundesland, ¨-er|federal yer (Germaniyada)|федеральная земля|federal state|🗺️|geo
+die Zufriedenheit (Sg.)|mamnunlik|удовлетворённость|satisfaction|😌|feeln
+sich bewerben (um)|ishga ariza topshirmoq|подавать заявление (на работу)|to apply (for)|📨|reflv
+vor.haben|niyat qilmoq, rejalashtirmoq|намереваться, планировать|to plan, to intend|🗒️|workv
+auf.hören|to'xtatmoq, tugatmoq|прекращать|to stop, to quit|🛑|workv
+stören|xalaqit bermoq, bezovta qilmoq|мешать|to disturb, to bother|🔕|feelv
+aus.probieren|ishlatib (qilib) ko'rmoq|испробовать|to try out|🧪|actv
+mündlich|og'zaki|устный|oral|🗣️|adjs
+schriftlich|yozma|письменный|written|✍️|adjs
+unzufrieden|norozi, qoniqmagan|недовольный|dissatisfied|😒|chara
+empfehlenswert|tavsiya qilsa arziydigan|рекомендуемый, достойный|recommendable|👍|adjc
+freiwillig|ixtiyoriy|добровольный|voluntary|🙋|adjw
+Ich habe genug.|Yetar, jonimga tegdi.|С меня хватит.|I've had enough.|😩|commph
+Das habe ich fest vor.|Buni albatta qilmoqchiman.|Я твёрдо намерен это сделать.|I'm determined to do it.|💪|commph
+Die Arbeit macht mir großen Spaß.|Ishim menga juda yoqadi.|Работа доставляет мне большое удовольствие.|I really enjoy my work.|😄|commph
+@24|Chet elda ishlash|Работа за границей|Working abroad
+der Pass, ¨-e|pasport|паспорт|passport|🛂|docu
+das Visum, Visa|viza|виза|visa|🛂|docu
+das Konsulat, -e|konsullik|консульство|consulate|🏛️|place
+die Impfung, -en|emlash|прививка|vaccination|💉|hosp
+der Zoll (Sg.)|bojxona|таможня|customs|🛃|trip
+die Kontrolle, -n|nazorat, tekshiruv|контроль, проверка|check, control|🔎|trip
+der Abflug, ¨-e|uchib ketish|вылет|departure (by plane)|🛫|trip
+der Anschluss, ¨-e|keyingi reys (ulanish)|стыковка, пересадка|connection (flight, train)|🔀|trip
+der Auslandsaufenthalt, -e|chet elda bo'lish|пребывание за границей|stay abroad|🧳|trip
+die Vorbereitung, -en|tayyorgarlik|подготовка|preparation|📋|idea
+das Projekt, -e|loyiha|проект|project|📊|work
+das Team, -s|jamoa|команда|team|👥|work
+die Zusammenarbeit (Sg.)|hamkorlik|сотрудничество|cooperation|🤝|work
+der Kontakt, -e|aloqa|контакт|contact|📇|work
+die Hebamme, -n|doya|акушерка|midwife|🤱|job
+die Geburt, -en|tug'ilish, tug'ruq|рождение, роды|birth|👶|past
+der Zwilling, -e|egizak|близнец|twin|👯|kin
+die Komplikation, -en|asorat, qiyinchilik|осложнение|complication|⚠️|illn
+die Büroarbeit, -en|ofis ishi|офисная работа|office work|🗂️|workn
+der Sekretär, -e / die Sekretärin, -nen|kotib(a)|секретарь|secretary|📠|job
+die Begeisterung (Sg.)|zavq, ishtiyoq|восторг, воодушевление|enthusiasm|🤩|feeln
+die Enttäuschung, -en|hafsalasi pir bo'lish|разочарование|disappointment|😞|feeln
+das Heimweh (Sg.)|uyni sog'inish|тоска по дому|homesickness|🏠|feeln
+die Zukunft (Sg.)|kelajak|будущее|future|🔮|past
+beantragen|ariza berib so'ramoq (viza)|подавать заявление на (визу)|to apply for (a visa)|📝|abrv
+verlängern|uzaytirmoq|продлевать|to extend, to renew|➕|abrv
+leiten|boshqarmoq, rahbarlik qilmoq|руководить|to lead, to manage|👩‍💼|abrv
+vermissen|sog'inmoq|скучать (по)|to miss (sb/sth)|💔|feelv
+erleben|boshdan kechirmoq|переживать, испытывать|to experience|🌟|feelv
+aus.fallen|bo'lmay qolmoq, bekor bo'lmoq|не состояться, отменяться|to be cancelled|🚫|eventv
+erfinden|o'ylab topmoq, ixtiro qilmoq|изобретать, придумывать|to invent, to make up|💡|actv
+weiter.empfehlen|boshqalarga tavsiya qilmoq|рекомендовать другим|to recommend (to others)|📣|comm
+Erfahrungen sammeln|tajriba orttirmoq|набираться опыта|to gain experience|🧠|phrv
+gültig|amalda, kuchga ega|действительный|valid|✅|adjp
+ähnlich|o'xshash|похожий|similar|👯|adjp
+international|xalqaro|международный|international|🌐|adjw
+freiberuflich|erkin faoliyat yurituvchi, frilanser|на фрилансе|freelance|💻|adjw
+kam|keldi (kommen)|пришёл, приехал|came|🚶|pastv
+ging|ketdi, bordi (gehen)|пошёл, ушёл|went|🚶|pastv
+gab|berdi; bor edi (geben, es gab)|дал; было (es gab)|gave; there was|🤲|pastv
+fand|topdi; deb hisobladi (finden)|нашёл; считал|found; thought|🔍|pastv
+sah|ko'rdi (sehen)|видел, увидел|saw|👀|pastv
+sagte|aytdi (sagen)|сказал|said|💬|pastv
+blieb|qoldi (bleiben)|остался|stayed|🏠|pastv
+Das hat leider nicht geklappt.|Afsus, bu o'xshamadi.|К сожалению, не получилось.|Unfortunately it didn't work out.|😔|commph
+Das würde ich jedem empfehlen.|Buni hammaga tavsiya qilaman.|Я бы всем это посоветовал.|I'd recommend it to everyone.|🌟|commph
+Es war keine schöne Zeit.|Bu yaxshi davr bo'lmagan.|Это было не лучшее время.|It wasn't a good time.|🌧️|commph

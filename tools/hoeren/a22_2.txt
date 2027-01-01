@@ -1,0 +1,103 @@
+@h4-2-01
+M: Wie hast du so gut Deutsch gelernt?
+F: Ich habe viele Filme angeschaut und jeden Tag mit Muttersprachlern gesprochen.
+? U qanday o'rgangan? | Как она учила язык? | How did she learn? || nur im Kurs / *mit Filmen und Gesprächen / mit Büchern / mit einer App
+_ Ich habe viele ___ angeschaut und jeden Tag mit Muttersprachlern gesprochen. = Filme
+@h4-2-02
+M: Wann hast du deinen Mann kennengelernt?
+F: Als ich im dritten Semester war. Wir waren im gleichen Kurs.
+? Ular qayerda tanishgan? | Где они познакомились? | Where did they meet? || auf einer Party / *an der Universität / bei der Arbeit / im Urlaub
+_ Als ich im ___ Semester war. = dritten
+@h4-2-03
+M: Ich möchte dieses Päckchen nach Usbekistan schicken.
+F: Das kostet siebzehn Euro. Schreiben Sie bitte noch den Absender auf den Karton.
+? Jo'natish qancha turadi? | Сколько стоит отправка? | How much does it cost to send? || 7 € / *17 € / 70 € / 27 €
+_ Schreiben Sie bitte noch den ___ auf den Karton. = Absender
+@h4-2-04
+F: Was wird hier gefeiert?
+M: Weihnachten! Die Geschenke werden heute Abend verteilt.
+? Sovg'alar qachon tarqatiladi? | Когда раздают подарки? | When are the presents handed out? || morgen früh / *heute Abend / am Mittag / nächste Woche
+_ Die ___ werden heute Abend verteilt. = Geschenke
+@h4-2-05
+M: Was siehst du am liebsten im Fernsehen?
+F: Serien. Aber nicht im Fernsehen, sondern in der Mediathek. Da kann ich sehen, wann ich will.
+? Ayol nimani ko'rishni yoqtiradi? | Что она любит смотреть? | What does she like to watch? || Nachrichten / *Serien / Sport / Krimis
+_ Da kann ich sehen, ___ ich will. = wann
+@h4-2-06
+F: Hast du Tim das Buch schon gegeben?
+M: Nein, ich gebe es ihm morgen in der Schule.
+? Kitobni qachon beradi? | Когда он отдаст книгу? | When will he give him the book? || heute / *morgen / nächste Woche / Er hat es schon gegeben.
+_ Nein, ich gebe es ihm morgen in der ___. = Schule
+@h4-2-07
+M: Ich würde gern wissen, ob Sie noch ein Doppelzimmer frei haben.
+F: Ja, im dritten Stock. Möchten Sie mit Halbpension?
+M: Nein, nur mit Frühstück, bitte.
+? Mehmon nimani xohlaydi? | Чего хочет гость? | What does the guest want? || mit Halbpension / *nur Frühstück / kein Essen / mit Vollpension
+_ Ja, im ___ Stock. = dritten
+@h4-2-08
+F: Entschuldigung, wo ist die Sauna?
+M: Im Keller, gegenüber vom Schwimmbad.
+? Sauna qayerda? | Где сауна? | Where is the sauna? || im Erdgeschoss / *im Keller / im ersten Stock / im Garten
+_ Im Keller, gegenüber vom ___. = Schwimmbad
+@h4-2-09
+M: Wo wart ihr im Urlaub?
+F: Auf einer kleinen Insel. Das Wasser war warm, aber die Fähre hatte vier Stunden Verspätung!
+? Ular qayerda edi? | Где они были? | Where were they? || in den Bergen / *auf einer Insel / auf dem Land / in der Wüste
+? Parom qancha kechikkan? | На сколько опоздал паром? | How late was the ferry? || 2 Stunden / *4 Stunden / 14 Stunden / 1 Tag
+@h4-2-10
+F: Was ist passiert? Warum kommst du so spät?
+M: Ich hatte eine Reifenpanne auf der Autobahn. So ein Pech!
+? Nega u kech qoldi? | Почему он опоздал? | Why is he late? || Er hatte einen Unfall. / *Ein Reifen war kaputt. / Er hat verschlafen. / Es gab viel Schnee.
+_ So ein ___! = Pech
+@h4-2-11
+F: Worüber ärgerst du dich so?
+M: Über das Wetter. Es regnet schon seit einer Woche.
+? Nima uni g'azablantiryapti? | Что его злит? | What annoys him? || die Arbeit / *das Wetter / der Chef / der Verkehr
+_ Es regnet schon seit einer ___. = Woche
+@h4-2-12
+M: Interessierst du dich für Wintersport?
+F: Nein, überhaupt nicht. Ich freue mich immer auf den Sommer.
+? Ayol nimani kutadi? | Чего ждёт женщина? | What does she look forward to? || auf den Winter / *auf den Sommer / auf den Schnee / auf die Ferien
+_ Ich freue mich immer auf den ___. = Sommer
+@h4-2-13
+F: Wollen wir heute zum Poetry Slam gehen?
+M: Das hört sich nicht so toll an. Ist das nicht langweilig?
+F: Glaub mir, es lohnt sich! Und der Eintritt ist kostenlos.
+? Kirish qancha turadi? | Сколько стоит вход? | How much is admission? || 5 € / *nichts / 10 € / 15 €
+_ Glaub mir, es ___ sich! = lohnt
+@h4-2-14
+M: Woher kommst du gerade?
+F: Aus der Bibliothek. Und jetzt gehe ich noch zum Sport.
+? Ayol endi qayerga boradi? | Куда она идёт теперь? | Where is she going now? || nach Hause / *zum Sport / in die Bibliothek / zur Arbeit
+_ Aus der ___. = Bibliothek
+@h4-2-15
+F: Musstest du als Kind viel lesen?
+M: Ja, aber ich wollte lieber Fußball spielen.
+? U nima qilishni xohlagan? | Что он хотел делать? | What did he want to do? || lesen / *Fußball spielen / fernsehen / schlafen
+_ Ja, aber ich ___ lieber Fußball spielen. = wollte
+@h4-2-16
+M: Welcher Mann war es? Dieser hier?
+F: Nein, der andere. Der mit dem schmalen Gesicht.
+? Odam qanday ko'rinishda edi? | Как выглядел мужчина? | What did the man look like? || Er hatte einen Bart. / *Er hatte ein schmales Gesicht. / Er war dick. / Er hatte eine Brille.
+_ Der mit dem ___ Gesicht. = schmalen
+@h4-2-17
+F: Wie geht das mit dem Ticket auf dem Handy?
+M: Ganz einfach. Zuerst lädst du die App herunter, dann meldest du dich an.
+? Birinchi nima qilish kerak? | Что нужно сделать сначала? | What do you have to do first? || sich anmelden / *die App herunterladen / bezahlen / das Ticket ausdrucken
+_ Zuerst lädst du die ___ herunter, dann meldest du dich an. = App
+@h4-2-18
+M: Bleib bitte hier, bis ich zurückkomme.
+F: Wie lange dauert es?
+M: Höchstens zehn Minuten.
+? Qancha davom etadi? | Сколько это займёт? | How long will it take? || genau eine Stunde / *nicht mehr als 10 Minuten / mehr als 10 Minuten / den ganzen Tag
+_ Bleib bitte hier, ___ ich zurückkomme. = bis
+@h4-2-19
+F: Bist du zufrieden mit deiner Ausbildung?
+M: Ja, sehr. Die Kollegen, die mir helfen, sind super. Nur das Einkommen ist klein.
+? Unga nima yoqmaydi? | Что ему не нравится? | What doesn't he like? || die Kollegen / *das Geld / die Arbeit / der Chef
+_ Bist du zufrieden mit deiner ___? = Ausbildung
+@h4-2-20
+M: Wie war dein Jahr in Kanada?
+F: Es war eine tolle Zeit. Am Anfang hatte ich Heimweh, aber dann fand ich schnell Freunde.
+? Boshida qanday bo'lgan? | Как было сначала? | What was it like at first? || Sie war sehr glücklich. / *Sie hat ihr Zuhause vermisst. / Sie war krank. / Sie hatte viel Arbeit.
+_ Es war eine tolle ___. = Zeit

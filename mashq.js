@@ -38,10 +38,10 @@ Object.assign(window.T2, {
 const mxMap = (f, key = x => x.id, att = mine()) => { const m = new Map(); [...att].reverse().forEach(a => { if (f(a)) (a.answers || []).forEach(x => { const k = key(x); if (k != null) { m.delete(k); m.set(k, !!x.ok) } }) }); return m };
 const mxWrong = m => [...m].filter(x => !x[1]).map(x => x[0]).reverse();   // eng yangi xato birinchi
 const secOf = a => ['grammar', 'lesen', 'saetze', 'hoeren', 'artikel', 'exam', 'live', 'bonus'].includes(a.mode) ? a.mode : 'vocab';
-// grammatika savolini id dan topish: g<dars>-m<n> (tanlash), g<dars>-f<n> (to'ldirish), Momente — oxirida "m"
+// grammatika savolini id dan topish: g<dars>-m<n> (tanlash), g<dars>-f<n> (to'ldirish), Momente — oxirida "m", Menschen A2 — "b"
 function gQ(id) {
-  const m = /^g(\d+)-([mf])(\d+)(m?)$/.exec(id || ''); if (!m) return null;
-  const u = +m[1], b = (m[4] ? 'm' : 'a') + (u > 12 ? '1.2' : '1.1'), mc = m[2] == 'm', q = lnG(b, u)?.[mc ? 'mc' : 'fill']?.[+m[3]]; if (!q) return null;
+  const m = /^g(\d+)-([mf])(\d+)([mb]?)$/.exec(id || ''); if (!m) return null;
+  const u = +m[1], b = ({ m: 'm1.', b: 'a2.' }[m[4]] || 'a1.') + (u > 12 ? 2 : 1), mc = m[2] == 'm', q = lnG(b, u)?.[mc ? 'mc' : 'fill']?.[+m[3]]; if (!q) return null;
   const acc = mc ? [q[1][q[2]]] : q[1].split('|'); return { id, b, u, q: q[0], a: acc[0], acc, o: mc ? q[1] : null };
 }
 const mxVoc = x => typeof x.id == 'number' && WMAP[x.id] ? x.id : null, mistakeIds = att => mxWrong(mxMap(a => secOf(a) == 'vocab', mxVoc, att));   // att — yangidan eskiga
@@ -110,7 +110,7 @@ function tyStats() {   // id → { r, w, n (necha marta ishlangan), last }
 }
 // navbat: avval ishlanmaganlar (osondan qiyinga), ro'yxat tugasa — eng kam ishlanganlar
 function tyQueue(xs, n) { const st = tyStats(), r = new Map(xs.map(x => [x, Math.random()])); return xs.slice().sort((a, b) => (st[a.id]?.n || 0) - (st[b.id]?.n || 0) || a.u - b.u || r.get(a) - r.get(b)).slice(0, n) }
-const tyOpt = () => { const o = LS('mz_ty', null) || {}, d = planGet()?.book?.endsWith('1.2') ? 'a1.2' : 'a1.1'; return { part: o.part == 'w' ? 'w' : 's', lw: o.lw || d, ls: o.ls || d, r: o.r == 1 ? 1 : 3, n: [3, 5, 10, 20].includes(o.n) ? o.n : 5, lang: o.lang || '', spd: o.spd || 1 } };
+const tyOpt = () => { const o = LS('mz_ty', null) || {}, d = lvB(planToday()?.b || 'a1.1'); return { part: o.part == 'w' ? 'w' : 's', lw: o.lw || d, ls: o.ls || d, r: o.r == 1 ? 1 : 3, n: [3, 5, 10, 20].includes(o.n) ? o.n : 5, lang: o.lang || '', spd: o.spd || 1 } };
 const tyLang = () => tyOpt().lang || LANG;
 const tyPut = x => jset('mz_ty', { ...tyOpt(), ...x });
 function tyHome() {
@@ -294,7 +294,7 @@ function artStats() {   // ot → necha marta ishlangan
 // joriy aylanish: eng kam ishlangan so'zlar "hali ishlanmagan" hisoblanadi, hammasi bir martadan ishlansa ro'yxat qaytadan boshlanadi
 const artLeft = lv => { const st = artStats(), xs = artOf(lv), mn = Math.min(...xs.map(x => st[x.noun] || 0)); return xs.filter(x => (st[x.noun] || 0) == mn) };
 function artQueue(lv, n) { const st = artStats(); return shuffle(artOf(lv).slice()).sort((a, b) => (st[a.noun] || 0) - (st[b.noun] || 0)).slice(0, n) }
-const ARTS = () => { const o = LS('mz_art', null) || {}; return { lv: [...wLvs(), ''].includes(o.lv) ? o.lv : planGet()?.book?.endsWith('1.2') ? 'a1.2' : 'a1.1', mode: ['type', 'blitz', 'lives', 'calm'].includes(o.mode) && o.v == 2 ? o.mode : 'type', tr: o.tr !== false, n: [10, 20, 30, 50].includes(o.n) ? o.n : 20, v: 2 } };
+const ARTS = () => { const o = LS('mz_art', null) || {}; return { lv: [...wLvs(), ''].includes(o.lv) ? o.lv : lvB(planToday()?.b || 'a1.1'), mode: ['type', 'blitz', 'lives', 'calm'].includes(o.mode) && o.v == 2 ? o.mode : 'type', tr: o.tr !== false, n: [10, 20, 30, 50].includes(o.n) ? o.n : 20, v: 2 } };
 const artBest = m => LS('mz_artbest_' + ME + '_' + m, 0);
 function artikelHome() {
   const o = ARTS(), M = (m, l, d) => `<button type="button" class="qt${o.mode == m ? ' on' : ''}" data-ao="mode" data-v="${m}" aria-pressed="${o.mode == m}"><b>${l}</b><small>${d}</small>${artBest(m) ? `<small>🏆 ${t('artBest')}: ${artBest(m)}</small>` : ''}</button>`;

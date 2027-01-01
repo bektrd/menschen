@@ -1,0 +1,60 @@
+@h4-1-01
+F: Als ich zwanzig war, habe ich ein Jahr in Wien gelebt.
+? U Venada qancha yashagan? | Сколько она жила в Вене? | How long did she live in Vienna? || einen Monat / *ein Jahr / zwei Jahre / zwanzig Jahre
+@h4-1-02
+M: Ich schreibe neue Wörter immer auf kleine Karten.
+_ Ich schreibe neue Wörter immer auf kleine ___. = Karten
+@h4-1-03
+F: Die Pakete werden jeden Morgen um neun abgeholt.
+? Posilkalar qachon olib ketiladi? | Когда забирают посылки? | When are the parcels collected? || um acht / *um neun / am Abend / am Mittag
+@h4-1-04
+M: Bitte unterschreiben Sie hier unten.
+_ Bitte ___ Sie hier unten. = unterschreiben
+@h4-1-05
+F: Ich schenke meinem Bruder einen spannenden Krimi.
+? U akasiga nima sovg'a qiladi? | Что она дарит брату? | What is she giving her brother? || eine DVD / *einen Krimi / ein Spiel / eine Uhr
+@h4-1-06
+M: Gib mir bitte die Fernbedienung.
+_ Gib mir bitte die ___. = Fernbedienung
+@h4-1-07
+F: Können Sie mir sagen, wann das Restaurant öffnet?
+? Ayol nimani bilmoqchi? | Что хочет узнать женщина? | What does the woman want to know? || wo das Restaurant ist / *wann das Restaurant öffnet / was das Essen kostet / ob es ein Restaurant gibt
+@h4-1-08
+M: Gehen Sie an der Rezeption vorbei und dann nach links.
+_ Gehen Sie an der ___ vorbei und dann nach links. = Rezeption
+@h4-1-09
+F: Im August fahren wir zwei Wochen ans Meer.
+? Ular qayerga boradi? | Куда они едут? | Where are they going? || in die Berge / *ans Meer / aufs Land / auf eine Insel
+@h4-1-10
+M: Wir müssen noch tanken. Die nächste Tankstelle ist in fünf Kilometern.
+? Yoqilg'i shoxobchasigacha qancha? | Сколько до заправки? | How far is the petrol station? || 2 km / *5 km / 15 km / 50 km
+@h4-1-11
+F: Ich freue mich schon auf den Winter.
+_ Ich freue mich schon ___ den Winter. = auf
+@h4-1-12
+M: Morgen wird es stürmisch und es gibt Schauer.
+? Ertaga havo qanday bo'ladi? | Какая завтра погода? | What will the weather be like tomorrow? || sonnig und warm / *Wind und Regen / Schnee und Frost / heiß und trocken
+@h4-1-13
+F: Ich komme gerade vom Zahnarzt.
+? U qayerdan kelyapti? | Откуда она идёт? | Where is she coming from? || vom Sport / *vom Zahnarzt / aus dem Kino / von der Arbeit
+@h4-1-14
+M: Die Vorstellung ist leider ausverkauft.
+_ Die Vorstellung ist leider ___. = ausverkauft
+@h4-1-15
+F: Als Kind durfte ich keine Comics lesen.
+? Bolaligida unga nima mumkin emas edi? | Что ей было нельзя в детстве? | What was she not allowed to do? || fernsehen / *Comics lesen / spät ins Bett gehen / Süßigkeiten essen
+@h4-1-16
+M: Ich lasse mein Auto in der Werkstatt reparieren.
+? Mashinani kim tuzatadi? | Кто ремонтирует машину? | Who repairs the car? || der Mann selbst / *die Werkstatt / sein Bruder / niemand
+@h4-1-17
+F: Geben Sie bitte Ihren Benutzernamen und das Passwort ein.
+_ Geben Sie bitte Ihren Benutzernamen und das ___ ein. = Passwort
+@h4-1-18
+M: Seit ich in der Stadt wohne, brauche ich kein Auto mehr.
+? Nega unga mashina kerak emas? | Почему ему не нужна машина? | Why doesn't he need a car? || Er hat kein Geld. / *Er wohnt in der Stadt. / Er ist zu alt. / Er arbeitet zu Hause.
+@h4-1-19
+F: Das ist der Beruf, der zu mir passt.
+_ Das ist der ___, der zu mir passt. = Beruf
+@h4-1-20
+M: Für die Reise nach Indien brauchte ich ein Visum und eine Impfung.
+? Unga vizadan tashqari nima kerak bo'lgan? | Что ему было нужно, кроме визы? | What did he need besides a visa? || ein neuer Pass / *eine Impfung / eine Versicherung / ein Ticket

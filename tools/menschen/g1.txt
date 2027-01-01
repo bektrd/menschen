@@ -1,0 +1,405 @@
+@1|Possessivartikel unser / euer · Perfekt (Wiederholung)
+#Bizning, sizlarning: <i>unser, euer, ihr, Ihr</i>|Наш, ваш, их: <i>unser, euer, ihr, Ihr</i>|Our, your, their: <i>unser, euer, ihr, Ihr</i>
+uz:Egalik so'zlari kimga tegishli ekanini aytadi:<br>• wir → <b>unser</b> (bizning), ihr → <b>euer</b> (sizlarning)<br>• sie → <b>ihr</b> (ularning), Sie → <b>Ihr</b> (Sizning, hurmat bilan)<br>Oxiri <b>ein / kein</b> dagidek o'zgaradi: ayol jinsida va ko'plikda <b>-e</b> qo'shiladi: <i>unser Opa, unser<b>e</b> Oma, unser<b>e</b> Eltern</i>.<br><b>euer</b> ga qo'shimcha qo'shilsa, o'rtadagi <b>e</b> tushadi: <i>euer Opa</i>, lekin <i><b>eure</b> Oma</i>.
+ru:Притяжательные слова показывают, чьё это:<br>• wir → <b>unser</b> (наш), ihr → <b>euer</b> (ваш, друзьям)<br>• sie → <b>ihr</b> (их), Sie → <b>Ihr</b> (Ваш, вежливо)<br>Окончания такие же, как у <b>ein / kein</b>: в женском роде и во множественном числе добавляется <b>-e</b>: <i>unser Opa, unser<b>e</b> Oma, unser<b>e</b> Eltern</i>.<br>Если к <b>euer</b> добавляется окончание, средняя <b>e</b> выпадает: <i>euer Opa</i>, но <i><b>eure</b> Oma</i>.
+en:Possessives say whose it is:<br>• wir → <b>unser</b> (our), ihr → <b>euer</b> (your, to friends)<br>• sie → <b>ihr</b> (their), Sie → <b>Ihr</b> (your, formal)<br>The endings are the same as for <b>ein / kein</b>: feminine and plural add <b>-e</b>: <i>unser Opa, unser<b>e</b> Oma, unser<b>e</b> Eltern</i>.<br>When <b>euer</b> takes an ending, the middle <b>e</b> disappears: <i>euer Opa</i> but <i><b>eure</b> Oma</i>.
+T:;wir;ihr;sie;Sie
+R:der Opa;unser;euer;ihr;Ihr
+R:das Haus;unser;euer;ihr;Ihr
+R:die Tante;unser<b>e</b>;eur<b>e</b>;ihr<b>e</b>;Ihr<b>e</b>
+R:die Eltern;unser<b>e</b>;eur<b>e</b>;ihr<b>e</b>;Ihr<b>e</b>
+E:Das ist unser Onkel Karim.|Bu bizning Karim amakimiz.|Это наш дядя Карим.|This is our uncle Karim.
+E:Wo wohnt eure Großmutter?|Buvingiz qayerda yashaydi?|Где живёт ваша бабушка?|Where does your grandmother live?
+E:Die Kinder spielen mit ihren Cousins.|Bolalar amakivachchalari bilan o'ynayapti.|Дети играют со своими двоюродными братьями.|The children are playing with their cousins.
+#Egalik so'zlari Akkusativ va Dativ da|Притяжательные в Akkusativ и Dativ|Possessives in the accusative and dative
+uz:Qo'shimchalar hamma egalik so'zida bir xil (mein, dein, sein, ihr, unser, euer):<br>• <b>Akkusativ</b> da faqat erkak jins o'zgaradi: <i>Ich besuche mein<b>en</b> Opa.</i><br>• <b>Dativ</b> da (mit, bei, von dan keyin): erkak va o'rta jins <b>-em</b>, ayol jinsi <b>-er</b>, ko'plik <b>-en</b>: <i>mit mein<b>em</b> Opa, mit mein<b>er</b> Oma, mit mein<b>en</b> Eltern</i>.
+ru:Окончания у всех притяжательных одинаковые (mein, dein, sein, ihr, unser, euer):<br>• в <b>Akkusativ</b> меняется только мужской род: <i>Ich besuche mein<b>en</b> Opa.</i><br>• в <b>Dativ</b> (после mit, bei, von): мужской и средний <b>-em</b>, женский <b>-er</b>, множественное <b>-en</b>: <i>mit mein<b>em</b> Opa, mit mein<b>er</b> Oma, mit mein<b>en</b> Eltern</i>.
+en:All possessives take the same endings (mein, dein, sein, ihr, unser, euer):<br>• in the <b>accusative</b> only the masculine changes: <i>Ich besuche mein<b>en</b> Opa.</i><br>• in the <b>dative</b> (after mit, bei, von): masculine and neuter <b>-em</b>, feminine <b>-er</b>, plural <b>-en</b>: <i>mit mein<b>em</b> Opa, mit mein<b>er</b> Oma, mit mein<b>en</b> Eltern</i>.
+T:;Nominativ;Akkusativ;Dativ (mit …)
+R:der Opa;mein Opa;mein<b>en</b> Opa;mein<b>em</b> Opa
+R:das Kind;mein Kind;mein Kind;mein<b>em</b> Kind
+R:die Tante;mein<b>e</b> Tante;mein<b>e</b> Tante;mein<b>er</b> Tante
+R:die Neffen;mein<b>e</b> Neffen;mein<b>e</b> Neffen;mein<b>en</b> Neffen
+E:Wir haben unseren Cousin eingeladen.|Biz amakivachchamizni taklif qildik.|Мы пригласили нашего двоюродного брата.|We invited our cousin.
+E:Ich war gestern bei meiner Nichte.|Kecha jiyanimnikida edim.|Вчера я был у племянницы.|Yesterday I was at my niece's.
+#Takrorlash: Perfekt ning 4 turi|Повторение: 4 типа Perfekt|Revision: four types of Perfekt
+uz:O'tgan voqeani aytish uchun: <b>haben / sein + Partizip II</b> (oxirida).<br>• oddiy fe'l: <b>ge-</b>…<b>-t / -en</b>: <i>gemacht, gefahren</i><br>• ajraladigan fe'l: old qo'shimcha + <b>ge</b>: <i>auf<b>ge</b>macht, ein<b>ge</b>kauft</i><br>• <b>-ieren</b>: ge- yo'q: <i>telefoniert, fotografiert</i><br>• <b>be-, ge-, er-, ver-, über-</b>: ge- yo'q: <i>besucht, verkauft, erzählt</i><br><b>sein</b> bilan: harakat (<i>gehen, fahren, kommen</i>) va <i>passieren, werden, bleiben</i>.
+ru:Чтобы рассказать о прошлом: <b>haben / sein + Partizip II</b> (в конце).<br>• обычный глагол: <b>ge-</b>…<b>-t / -en</b>: <i>gemacht, gefahren</i><br>• отделяемая приставка + <b>ge</b>: <i>auf<b>ge</b>macht, ein<b>ge</b>kauft</i><br>• <b>-ieren</b>: без ge-: <i>telefoniert, fotografiert</i><br>• <b>be-, ge-, er-, ver-, über-</b>: без ge-: <i>besucht, verkauft, erzählt</i><br>С <b>sein</b>: движение (<i>gehen, fahren, kommen</i>) и <i>passieren, werden, bleiben</i>.
+en:To talk about the past: <b>haben / sein + past participle</b> (at the end).<br>• ordinary verb: <b>ge-</b>…<b>-t / -en</b>: <i>gemacht, gefahren</i><br>• separable prefix + <b>ge</b>: <i>auf<b>ge</b>macht, ein<b>ge</b>kauft</i><br>• <b>-ieren</b>: no ge-: <i>telefoniert, fotografiert</i><br>• <b>be-, ge-, er-, ver-, über-</b>: no ge-: <i>besucht, verkauft, erzählt</i><br>With <b>sein</b>: movement (<i>gehen, fahren, kommen</i>) and <i>passieren, werden, bleiben</i>.
+T:Typ;Infinitiv;Partizip II
+R:ge-;streiten;<b>ge</b>stritten
+R:trennbar;anrufen;an<b>ge</b>rufen
+R:-ieren;passieren;passiert
+R:be-, ver-, er- …;vergessen;vergessen
+E:Was ist gestern passiert?|Kecha nima bo'ldi?|Что случилось вчера?|What happened yesterday?
+E:Als Kinder haben wir oft gestritten.|Bolaligimizda ko'p janjallashardik.|В детстве мы часто ссорились.|As children we often argued.
+uz!:<b>war / hatte</b> ni Perfekt dan ko'ra ko'proq ishlating: <i>Ich <b>war</b> krank. Ich <b>hatte</b> keine Zeit.</i>
+ru!:<b>war / hatte</b> звучат естественнее, чем Perfekt: <i>Ich <b>war</b> krank. Ich <b>hatte</b> keine Zeit.</i>
+en!:<b>war / hatte</b> sound more natural than the Perfekt: <i>Ich <b>war</b> krank. Ich <b>hatte</b> keine Zeit.</i>
+M:Wir haben einen Garten. Das ist ___ Garten.::unser / unsere / euer / unseren
+M:Kinder, ist das ___ Hund?::euer / eure / ihr / euren
+M:Kinder, wo ist ___ Mutter?::eure / euer / ihre / euere
+M:Herr und Frau Aliyev, ist das ___ Tochter?::Ihre / euer / Ihr / eure
+M:Meine Großeltern sind umgezogen. ___ Haus ist jetzt klein.::Ihr / Ihre / Euer / Sein
+M:Wir fahren morgen zu ___ Tante.::unserer / unsere / unserem / unseren
+M:Besucht ihr oft ___ Opa?::euren / euer / eurem / eure
+M:Ich telefoniere jeden Tag mit ___ Eltern.::meinen / meine / meinem / meiner
+M:Er spielt gern mit ___ Neffen Tim.::seinem / seinen / seiner / sein
+M:Der Bruder von meinem Vater ist mein ___.::Onkel / Neffe / Cousin / Opa
+M:Die Tochter von meiner Schwester ist meine ___.::Nichte / Tante / Cousine / Oma
+M:Der Sohn von meiner Tante ist mein ___.::Cousin / Neffe / Onkel / Schwiegersohn
+M:Wir haben gestern die Nachbarn ___.::besucht / gebesucht / besuchen / besuchtet
+M:Mein Opa hat die Bäckerei nicht ___.::aufgemacht / geaufmacht / aufmacht / aufgemachen
+M:Was ___ dann passiert?::ist / hat / wird / sind
+M:Onkel Rustam ___ nach Indien gefahren.::ist / hat / war / wird
+M:Die zwei Brüder haben laut ___.::gestritten / gestreitet / streiten / gestreiten
+M:Ich habe meine Tasche im Bus ___.::vergessen / gevergessen / vergesst / vergasst
+M:Hast du schon mit Oma ___?::telefoniert / getelefoniert / telefonieren / telefoniern
+M:___ sind wir aufgestanden, dann haben wir gefrühstückt.::Zuerst / Danach / Zum Schluss / Später
+F:Das sind ___ Eltern. (wir)::unsere
+F:Ist das ___ Auto, Anna und Paul? (ihr)::euer
+F:Wie heißt ___ Lehrerin, Kinder? (ihr)::eure
+F:Lena und Max suchen ___ Katze. (sie, Plural)::ihre
+F:Ich wohne noch bei ___ Mutter. (mein)::meiner
+F:Wir besuchen am Sonntag ___ Großvater. (unser)::unseren
+F:Sie geht mit ___ Mann tanzen. (ihr)::ihrem
+F:Kommt ihr mit ___ Kindern? (euer)::euren
+F:Der Vater von meiner Frau ist mein ___.::Schwiegervater
+F:Der Sohn von meinem Bruder ist mein ___.::Neffe
+F:Mein Opa hat uns oft Geschichten ___. (erzählen)::erzählt
+F:Gestern hat mich meine Cousine ___. (anrufen)::angerufen
+F:Wir haben früher Fußballbilder ___. (sammeln)::gesammelt
+F:Die Kinder sind auf den Baum ___. (klettern)::geklettert
+F:Habt ihr die alten Möbel ___? (verkaufen)::verkauft
+F:Letzten Sommer haben wir draußen ___. (übernachten)::übernachtet
+F:Wo ___ du gestern? (sein, Präteritum)::warst
+F:Als Kind ___ ich viele Puppen. (haben, Präteritum)::hatte
+F:Mein Bruder ___ lange in Köln geblieben. (haben / sein)::ist
+F:Mein Onkel ist Bäcker ___. (werden)::geworden
+@2|Wechselpräpositionen: Wo? / Wohin?
+#Qayerda yoki qayerga? 9 ta ikki tomonlama predlog|Где или куда? 9 предлогов с двумя падежами|Where or where to? The nine two-way prepositions
+uz:Bu 9 ta predlog ikki xil ishlaydi: <b>an, auf, hinter, in, neben, über, unter, vor, zwischen</b>.<br>• <b>Wo?</b> (qayerda turibdi) → <b>Dativ</b>: <i>Das Bild hängt an <b>der</b> Wand.</i><br>• <b>Wohin?</b> (qayerga qo'yaman) → <b>Akkusativ</b>: <i>Ich hänge das Bild an <b>die</b> Wand.</i><br>O'zbekchada ham xuddi shunday: <b>-da</b> bo'lsa Dativ, <b>-ga</b> bo'lsa Akkusativ.
+ru:Эти 9 предлогов работают по-разному: <b>an, auf, hinter, in, neben, über, unter, vor, zwischen</b>.<br>• <b>Wo?</b> (где находится) → <b>Dativ</b>: <i>Das Bild hängt an <b>der</b> Wand.</i><br>• <b>Wohin?</b> (куда кладу) → <b>Akkusativ</b>: <i>Ich hänge das Bild an <b>die</b> Wand.</i><br>В русском похоже: «на стене» (где) и «на стену» (куда).
+en:These nine prepositions work in two ways: <b>an, auf, hinter, in, neben, über, unter, vor, zwischen</b>.<br>• <b>Wo?</b> (where is it) → <b>dative</b>: <i>Das Bild hängt an <b>der</b> Wand.</i><br>• <b>Wohin?</b> (where are you putting it) → <b>accusative</b>: <i>Ich hänge das Bild an <b>die</b> Wand.</i><br>Think of English <i>in</i> (position) and <i>into</i> (direction).
+T:;Wohin? + Akkusativ;Wo? + Dativ
+R:der Tisch;auf <b>den</b> Tisch;auf <b>dem</b> Tisch
+R:das Regal;auf <b>das</b> Regal;auf <b>dem</b> Regal
+R:die Wand;an <b>die</b> Wand;an <b>der</b> Wand
+R:die Türen;zwischen <b>die</b> Türen;zwischen <b>den</b> Türen
+E:Die Lampe steht neben dem Sofa.|Chiroq divan yonida turibdi.|Лампа стоит рядом с диваном.|The lamp is next to the sofa.
+E:Stell die Lampe bitte neben das Sofa!|Chiroqni divan yoniga qo'y!|Поставь, пожалуйста, лампу рядом с диваном!|Please put the lamp next to the sofa!
+E:Die Katze schläft unter dem Bett.|Mushuk karavot tagida uxlayapti.|Кошка спит под кроватью.|The cat is sleeping under the bed.
+uz!:Qisqa shakllar: in dem = <b>im</b>, an dem = <b>am</b>, in das = <b>ins</b>, an das = <b>ans</b>.
+ru!:Краткие формы: in dem = <b>im</b>, an dem = <b>am</b>, in das = <b>ins</b>, an das = <b>ans</b>.
+en!:Short forms: in dem = <b>im</b>, an dem = <b>am</b>, in das = <b>ins</b>, an das = <b>ans</b>.
+#Juft fe'llar: <i>stellen – stehen, legen – liegen</i>|Парные глаголы: <i>stellen – stehen, legen – liegen</i>|Verb pairs: <i>stellen – stehen, legen – liegen</i>
+uz:Nemischada «qo'ymoq» uchun bir necha fe'l bor. Juft qilib yodlang:<br>• <b>stellen</b> (tik qo'ymoq) → <b>stehen</b> (tik turmoq)<br>• <b>legen</b> (yotqizib qo'ymoq) → <b>liegen</b> (yotmoq)<br>• <b>hängen</b> (osmoq) → <b>hängen</b> (osilib turmoq)<br>Birinchisi — harakat (<b>Wohin?</b> + Akkusativ), ikkinchisi — holat (<b>Wo?</b> + Dativ).<br>Shisha, chiroq, stul — <b>stellen</b>; kitob, qog'oz, gilam — <b>legen</b>.
+ru:В немецком вместо «положить/поставить» есть пары. Учите их вместе:<br>• <b>stellen</b> (ставить) → <b>stehen</b> (стоять)<br>• <b>legen</b> (класть) → <b>liegen</b> (лежать)<br>• <b>hängen</b> (вешать) → <b>hängen</b> (висеть)<br>Первый глагол — действие (<b>Wohin?</b> + Akkusativ), второй — положение (<b>Wo?</b> + Dativ).
+en:German has pairs for “to put” and “to be somewhere”. Learn them together:<br>• <b>stellen</b> (put upright) → <b>stehen</b> (stand)<br>• <b>legen</b> (lay flat) → <b>liegen</b> (lie)<br>• <b>hängen</b> (hang sth) → <b>hängen</b> (be hanging)<br>The first is an action (<b>Wohin?</b> + accusative), the second a position (<b>Wo?</b> + dative).<br>Bottles, lamps and chairs: <b>stellen</b>; books, paper and rugs: <b>legen</b>.
+T:Harakat (Wohin?);Holat (Wo?)
+R:Ich <b>stelle</b> die Vase auf <b>den</b> Tisch.;Die Vase <b>steht</b> auf <b>dem</b> Tisch.
+R:Ich <b>lege</b> das Buch auf <b>das</b> Bett.;Das Buch <b>liegt</b> auf <b>dem</b> Bett.
+R:Ich <b>hänge</b> den Mantel an <b>die</b> Tür.;Der Mantel <b>hängt</b> an <b>der</b> Tür.
+E:Wohin soll ich die Kommode stellen?|Komodni qayerga qo'yay?|Куда мне поставить комод?|Where should I put the chest of drawers?
+E:Der Teppich liegt vor dem Bett.|Gilam karavot oldida yotibdi.|Ковёр лежит перед кроватью.|The rug is in front of the bed.
+M:Die Lampe steht auf ___ Tisch.::dem / den / der / das
+M:Stell die Lampe bitte auf ___ Tisch!::den / dem / der / das
+M:Das Bild hängt über ___ Sofa.::dem / das / den / der
+M:Wir hängen das Bild über ___ Sofa.::das / dem / den / der
+M:Der Teppich liegt vor ___ Tür.::der / die / dem / den
+M:Leg den Teppich bitte vor ___ Tür!::die / der / den / dem
+M:Die Kommode steht zwischen ___ Fenstern.::den / die / das / dem
+M:Stellen Sie das Regal zwischen ___ Fenster! (Plural)::die / den / das / dem
+M:Die Bücher sind ___ Regal.::im / in den / ins / in die
+M:Ich stelle die Bücher ___ Regal.::ins / im / in dem / in der
+M:Wohin ___ wir den Schrank?::stellen / stehen / liegen / legt
+M:Das Kissen ___ auf dem Sofa.::liegt / legt / stellt / steht
+M:___ du die Zeitung bitte auf den Tisch?::Legst / Liegst / Stehst / Steht
+M:Die Flasche ___ neben dem Glas.::steht / stellt / legt / hängt
+M:Der Hund schläft unter ___ Bett.::dem / das / der / den
+M:Die Katze springt auf ___ Stuhl.::den / dem / der / das
+M:Die Schuhe stehen hinter ___ Tür.::der / die / dem / den
+M:Leg die T-Shirts bitte ___ die Schublade!::in / an / im / ins
+M:___ liegt mein Handy? – Auf dem Regal.::Wo / Wohin / Woher / Wer
+M:Ich stelle den Tisch neben ___ Fenster.::das / dem / den / der
+F:Der Spiegel hängt an ___ Wand. (die)::der
+F:Häng den Spiegel bitte an ___ Wand! (die)::die
+F:Die Pflanze steht neben ___ Schrank. (der)::dem
+F:Ich stelle die Pflanze neben ___ Schrank. (der)::den
+F:Das Heft liegt unter ___ Buch. (das)::dem
+F:Leg das Heft bitte unter ___ Buch! (das)::das
+F:Der Fernseher steht ___ Wohnzimmer. (in + das)::im
+F:Wir stellen den Fernseher ___ Wohnzimmer. (in + das)::ins
+F:Die Uhr hängt ___ Fenster. (an + das)::am
+F:Das Auto steht vor ___ Haus. (das)::dem
+F:Ich ___ das Kissen auf das Bett. (Das Kissen liegt dann da.)::lege
+F:Er ___ die Vase auf den Tisch. (Die Vase steht dann da.)::stellt
+F:Die Hose ___ auf dem Boden. (Sie ist nicht im Schrank.)::liegt
+F:Der Sessel ___ in der Ecke.::steht
+F:___ soll ich das Bild hängen? – An die Wand.::Wohin
+F:___ hängt das Bild? – An der Wand.::Wo
+F:Der Ball liegt zwischen ___ Stühlen. (die, Plural)::den
+F:Die Kinder verstecken sich hinter ___ Haus. (das)::dem
+F:Ich habe das Geld in ___ Tasche gelegt. (die)::die
+F:Das Geld ist in ___ Tasche. (die)::der
+@3|Wortbildung: -er, -ung · gern – lieber – am liebsten
+#Fe'l + <i>-er</i>: kim bu ishni qiladi?|Глагол + <i>-er</i>: кто это делает?|Verb + <i>-er</i>: who does it?
+uz:Fe'lning oxiridagi <b>-en</b> ni olib, <b>-er</b> qo'shsangiz, shu ishni qiladigan odam chiqadi: <i>wandern → der Wander<b>er</b></i>, <i>fahren → der Fahr<b>er</b></i>. O'zbekchadagi <b>-chi, -uvchi</b> kabi.<br>• bu so'zlar doim <b>der</b><br>• ko'pligi o'zgarmaydi: <i>der Fahrer, die Fahrer</i><br>• ayol bo'lsa <b>-in</b> qo'shiladi: <i>die Fahrer<b>in</b>, die Fahrer<b>innen</b></i><br>Ba'zilarida unli o'zgaradi: <i>kaufen → der K<b>äu</b>fer</i>.
+ru:Если убрать у глагола <b>-en</b> и добавить <b>-er</b>, получится человек, который это делает: <i>wandern → der Wander<b>er</b></i>, <i>fahren → der Fahr<b>er</b></i>. Как русское <b>-тель, -ник</b>.<br>• такие слова всегда <b>der</b><br>• во множественном числе не меняются: <i>der Fahrer, die Fahrer</i><br>• для женщин добавляем <b>-in</b>: <i>die Fahrer<b>in</b>, die Fahrer<b>innen</b></i><br>Иногда меняется гласная: <i>kaufen → der K<b>äu</b>fer</i>.
+en:Take <b>-en</b> off the verb and add <b>-er</b>: you get the person who does it: <i>wandern → der Wander<b>er</b></i>, <i>fahren → der Fahr<b>er</b></i>. Just like English <i>drive → driver</i>.<br>• these nouns are always <b>der</b><br>• the plural does not change: <i>der Fahrer, die Fahrer</i><br>• for women add <b>-in</b>: <i>die Fahrer<b>in</b>, die Fahrer<b>innen</b></i><br>Sometimes the vowel changes: <i>kaufen → der K<b>äu</b>fer</i>.
+T:Verb;Person (Mann);Person (Frau)
+R:vermieten;der Vermiet<b>er</b>;die Vermiet<b>erin</b>
+R:lehren;der Lehr<b>er</b>;die Lehr<b>erin</b>
+R:besuchen;der Besuch<b>er</b>;die Besuch<b>erin</b>
+E:Mein Vater ist Busfahrer.|Otam avtobus haydovchisi.|Мой папа водитель автобуса.|My father is a bus driver.
+E:Viele Wanderer kommen im Herbst in die Berge.|Kuzda ko'p sayohatchilar tog'ga keladi.|Осенью в горы приезжает много туристов.|Many hikers come to the mountains in autumn.
+#Fe'l + <i>-ung</i>: ishning nomi|Глагол + <i>-ung</i>: название действия|Verb + <i>-ung</i>: the name of the action
+uz:Fe'lning <b>-en</b> i o'rniga <b>-ung</b> qo'ysangiz, harakat yoki natijaning nomi chiqadi: <i>beraten → die Berat<b>ung</b></i> (maslahat), <i>übernachten → die Übernacht<b>ung</b></i> (tunash).<br>• <b>-ung</b> li so'zlar doim <b>die</b>. Istisno yo'q!<br>• ko'pligi doim <b>-en</b>: <i>die Wanderung, die Wanderung<b>en</b></i>.
+ru:Если вместо <b>-en</b> поставить <b>-ung</b>, получится название действия или результата: <i>beraten → die Berat<b>ung</b></i> (консультация), <i>übernachten → die Übernacht<b>ung</b></i> (ночёвка).<br>• слова на <b>-ung</b> всегда <b>die</b>. Исключений нет!<br>• множественное число всегда <b>-en</b>: <i>die Wanderung, die Wanderung<b>en</b></i>.
+en:Replace <b>-en</b> with <b>-ung</b> and you get the name of the action or its result: <i>beraten → die Berat<b>ung</b></i> (advice), <i>übernachten → die Übernacht<b>ung</b></i> (overnight stay).<br>• nouns in <b>-ung</b> are always <b>die</b>. No exceptions!<br>• the plural is always <b>-en</b>: <i>die Wanderung, die Wanderung<b>en</b></i>.
+T:Verb;Nomen
+R:sich erholen;die Erhol<b>ung</b>
+R:wohnen;die Wohn<b>ung</b>
+R:sich anmelden;die Anmeld<b>ung</b>
+E:Die Anmeldung für den Kurs ist online.|Kursga yozilish onlayn.|Запись на курс онлайн.|Registration for the course is online.
+E:Ich brauche dringend Erholung.|Menga zudlik bilan dam olish kerak.|Мне срочно нужен отдых.|I urgently need some rest.
+#Yoqtirish: <i>gern, lieber, am liebsten</i>|Предпочтения: <i>gern, lieber, am liebsten</i>|Preferences: <i>gern, lieber, am liebsten</i>
+uz:Nimani ko'proq yoqtirishingizni aytish uchun:<br>• <b>gern</b> — yoqtiraman: <i>Ich wandere <b>gern</b>.</i><br>• <b>lieber</b> — ko'proq yoqtiraman: <i>Ich schwimme <b>lieber</b>.</i><br>• <b>am liebsten</b> — eng yoqtirganim: <i>Ich fahre <b>am liebsten</b> Rad.</i><br>Istak bo'lsa <b>würde</b> bilan: <i>Ich <b>würde</b> am liebsten ans Meer fahren.</i>
+ru:Чтобы сказать, что нравится больше:<br>• <b>gern</b> — люблю: <i>Ich wandere <b>gern</b>.</i><br>• <b>lieber</b> — больше люблю, лучше: <i>Ich schwimme <b>lieber</b>.</i><br>• <b>am liebsten</b> — больше всего: <i>Ich fahre <b>am liebsten</b> Rad.</i><br>Желание выражаем с <b>würde</b>: <i>Ich <b>würde</b> am liebsten ans Meer fahren.</i>
+en:To say what you prefer:<br>• <b>gern</b> — I like: <i>Ich wandere <b>gern</b>.</i><br>• <b>lieber</b> — I prefer: <i>Ich schwimme <b>lieber</b>.</i><br>• <b>am liebsten</b> — I like best: <i>Ich fahre <b>am liebsten</b> Rad.</i><br>For a wish use <b>würde</b>: <i>Ich <b>würde</b> am liebsten ans Meer fahren.</i>
+E:Fährst du gern in die Berge? – Ja, aber noch lieber ans Meer.|Tog'ga borishni yoqtirasanmi? – Ha, lekin dengizga undan ham ko'proq.|Ты любишь ездить в горы? – Да, но на море ещё больше.|Do you like going to the mountains? – Yes, but I prefer the seaside.
+E:Welche Reise würden Sie am liebsten buchen?|Qaysi sayohatni band qilgan bo'lardingiz?|Какую поездку вы бы охотнее всего забронировали?|Which trip would you most like to book?
+M:Er wandert gern. Er ist ein begeisterter ___.::Wanderer / Wandern / Wanderung / Wandert
+M:Sie vermietet Fahrräder. Sie ist ___.::Vermieterin / Vermietung / Vermieter / Vermieten
+M:Wer surft, ist ein ___.::Surfer / Surfung / Surfen / Surft
+M:___ Erholung ist wichtig.::Die / Der / Das / Den
+M:Wir brauchen eine gute ___ für die Berge.::Ausrüstung / Ausrüster / Ausrüsten / Ausgerüstet
+M:Die ___ im Reisebüro war sehr freundlich.::Beratung / Berater / Beraten / Beratet
+M:Im Kurs sind zehn ___. (Plural)::Anfänger / Anfängers / Anfängern / Anfangen
+M:Eine ___ kostet hier 40 Euro pro Person.::Übernachtung / Übernachter / Übernachten / Übernachtet
+M:Im Museum waren viele ___.::Besucher / Besuch / Besuchers / Besuchung
+M:Zwei ___ spielen auf der Bühne. (Frauen)::Musikerinnen / Musikerin / Musiker / Musikerins
+M:Ich trinke gern Tee, aber noch ___ Kaffee.::lieber / gern / am liebsten / besser
+M:Was isst du am ___?::liebsten / lieber / liebste / gern
+M:Ich ___ am liebsten ans Meer fahren.::würde / werde / möchte gern / wäre
+M:Magst du Berge? – Ja, aber das Meer gefällt mir ___.::besser / lieber / gern / guter
+M:Welches Angebot gefällt Ihnen am ___?::besten / besser / gut / liebsten gern
+M:Die ___ beginnt um neun Uhr und dauert vier Stunden.::Wanderung / Wanderer / Wandern / gewandert
+M:Der ___ hat das Haus gekauft.::Käufer / Kaufer / Kauf / Käufung
+M:Mein Chef spricht oft über seine ___ in Japan.::Erfahrungen / Erfahrer / Erfahren / Erfahrunge
+M:Das gefällt mir ___ nicht!::überhaupt / am liebsten / lieber / gern
+M:Viele ___ machen hier Urlaub.::Radfahrer / Radfahrers / Radfahrung / Radfährt
+F:Wer fährt, ist der ___.::Fahrer
+F:Wer etwas mietet, ist der ___.::Mieter
+F:Eine Frau verkauft Karten. Sie ist ___.::Verkäuferin
+F:sich entspannen → die ___::Entspannung
+F:sich anstrengen → die ___::Anstrengung
+F:ordnen → die ___::Ordnung
+F:lösen → die ___::Lösung
+F:einladen → die ___::Einladung
+F:___ Wohnung ist hell. (der / das / die)::Die
+F:Wir haben zwei ___ gemacht. (Wanderung)::Wanderungen
+F:Ich lese ___ als fernsehen. (gern, Komparativ)::lieber
+F:Am ___ bin ich in der Natur. (gern, Superlativ)::liebsten
+F:Ich ___ gern ein Haus am See mieten. (Wunsch)::würde
+F:Diese Idee gefällt mir am ___. (gut, Superlativ)::besten
+F:Wer tanzt, ist ein ___.::Tänzer
+F:Wer im Kurs lernt und weiblich ist: die ___ (Teilnehmer)::Teilnehmerin
+F:Die ___ für den Skikurs ist heute. (sich anmelden)::Anmeldung
+F:Danke für die ___! (beraten)::Beratung
+F:Was machst du ___: wandern oder schwimmen? (gern, Komparativ)::lieber
+F:Die Natur? Ja, ich gehe ___ in den Wald. (Das macht mir Spaß.)::gern|gerne
+@4|Adjektivdeklination nach ein / kein / mein
+#<i>ein, kein, mein</i> dan keyin sifat|Прилагательное после <i>ein, kein, mein</i>|Adjectives after <i>ein, kein, mein</i>
+uz:Ot oldidagi sifat qo'shimcha oladi. <b>ein</b> jinsni ko'rsatmaydi, shuning uchun uni <b>sifat ko'rsatadi</b>:<br>• der Käse → <i>ein mild<b>er</b> Käse</i> (de<b>r</b> → -e<b>r</b>)<br>• das Brot → <i>ein hell<b>es</b> Brot</i> (da<b>s</b> → -e<b>s</b>)<br>• die Paprika → <i>eine rot<b>e</b> Paprika</i><br><b>Akkusativ</b> da faqat erkak jins o'zgaradi: <i>Ich möchte ein<b>en</b> mild<b>en</b> Käse.</i>
+ru:Прилагательное перед существительным получает окончание. <b>ein</b> не показывает род, поэтому его <b>показывает прилагательное</b>:<br>• der Käse → <i>ein mild<b>er</b> Käse</i> (de<b>r</b> → -e<b>r</b>)<br>• das Brot → <i>ein hell<b>es</b> Brot</i> (da<b>s</b> → -e<b>s</b>)<br>• die Paprika → <i>eine rot<b>e</b> Paprika</i><br>В <b>Akkusativ</b> меняется только мужской род: <i>Ich möchte ein<b>en</b> mild<b>en</b> Käse.</i>
+en:An adjective in front of a noun takes an ending. <b>ein</b> does not show the gender, so <b>the adjective shows it</b>:<br>• der Käse → <i>ein mild<b>er</b> Käse</i> (de<b>r</b> → -e<b>r</b>)<br>• das Brot → <i>ein hell<b>es</b> Brot</i> (da<b>s</b> → -e<b>s</b>)<br>• die Paprika → <i>eine rot<b>e</b> Paprika</i><br>In the <b>accusative</b> only the masculine changes: <i>Ich möchte ein<b>en</b> mild<b>en</b> Käse.</i>
+T:;Nominativ;Akkusativ;Dativ (mit …)
+R:der Käse;ein mild<b>er</b> Käse;ein<b>en</b> mild<b>en</b> Käse;ein<b>em</b> mild<b>en</b> Käse
+R:das Brot;ein hell<b>es</b> Brot;ein hell<b>es</b> Brot;ein<b>em</b> hell<b>en</b> Brot
+R:die Birne;eine süß<b>e</b> Birne;eine süß<b>e</b> Birne;ein<b>er</b> süß<b>en</b> Birne
+R:die Eier;frisch<b>e</b> Eier;frisch<b>e</b> Eier;frisch<b>en</b> Eiern
+E:Ich hätte gern ein frisches Brot und einen weichen Käse.|Menga yangi non va yumshoq pishloq bering.|Мне, пожалуйста, свежий хлеб и мягкий сыр.|I'd like a fresh loaf and a soft cheese, please.
+E:Das ist eine gute Idee!|Bu yaxshi fikr!|Это хорошая идея!|That's a good idea!
+#Dativ va ko'plik: deyarli doim <i>-en</i>|Dativ и множественное число: почти всегда <i>-en</i>|Dative and plural: almost always <i>-en</i>
+uz:Ikki oson qoida:<br>• <b>Dativ</b> da (mit, bei, von, aus …) sifat doim <b>-en</b> oladi: <i>mit ein<b>em</b> klein<b>en</b> Salat, mit ein<b>er</b> groß<b>en</b> Tasse</i><br>• Ko'plikda artikl bo'lmasa <b>-e</b>: <i>grün<b>e</b> Bohnen</i>. Lekin <b>keine / meine</b> dan keyin <b>-en</b>: <i>keine grün<b>en</b> Bohnen, meine neu<b>en</b> Schuhe</i>.
+ru:Два простых правила:<br>• в <b>Dativ</b> (mit, bei, von, aus …) всегда <b>-en</b>: <i>mit ein<b>em</b> klein<b>en</b> Salat, mit ein<b>er</b> groß<b>en</b> Tasse</i><br>• во множественном числе без артикля <b>-e</b>: <i>grün<b>e</b> Bohnen</i>. Но после <b>keine / meine</b> будет <b>-en</b>: <i>keine grün<b>en</b> Bohnen, meine neu<b>en</b> Schuhe</i>.
+en:Two easy rules:<br>• in the <b>dative</b> (mit, bei, von, aus …) the adjective always takes <b>-en</b>: <i>mit ein<b>em</b> klein<b>en</b> Salat, mit ein<b>er</b> groß<b>en</b> Tasse</i><br>• in the plural without an article use <b>-e</b>: <i>grün<b>e</b> Bohnen</i>. But after <b>keine / meine</b> use <b>-en</b>: <i>keine grün<b>en</b> Bohnen, meine neu<b>en</b> Schuhe</i>.
+E:Wir frühstücken in einem kleinen Café.|Biz kichkina kafeda nonushta qilamiz.|Мы завтракаем в маленьком кафе.|We have breakfast in a small café.
+E:Haben Sie keine reifen Bananen?|Sizda pishgan banan yo'qmi?|У вас нет спелых бананов?|Don't you have any ripe bananas?
+uz!:Sifat fe'ldan keyin yolg'iz kelsa, qo'shimcha yo'q: <i>Der Käse ist <b>mild</b>.</i> Lekin: <i>ein <b>milder</b> Käse</i>.
+ru!:Если прилагательное стоит после глагола, окончания нет: <i>Der Käse ist <b>mild</b>.</i> Но: <i>ein <b>milder</b> Käse</i>.
+en!:After the verb there is no ending: <i>Der Käse ist <b>mild</b>.</i> But: <i>ein <b>milder</b> Käse</i>.
+M:Das ist ein ___ Apfel.::süßer / süßes / süße / süßen
+M:Ich möchte einen ___ Apfel.::süßen / süßer / süßes / süße
+M:Das ist ein ___ Brot.::dunkles / dunkler / dunkle / dunklen
+M:Ich nehme ein ___ Brot.::dunkles / dunklen / dunkler / dunkel
+M:Das ist eine ___ Salami.::gute / guter / gutes / guten
+M:Haben Sie eine ___ Paprika?::rote / roten / roter / rotes
+M:Ich esse Brot mit einem ___ Käse.::weichen / weicher / weiches / weichem
+M:Er trinkt Tee aus einer ___ Tasse.::großen / große / großer / großes
+M:Wir kaufen ___ Tomaten.::frische / frischen / frischer / frisch
+M:Hier gibt es keine ___ Tomaten.::frischen / frische / frischer / frisches
+M:Der Schinken ist sehr ___.::mager / magerer / magere / mageren
+M:Ich hätte gern einen ___ Schinken.::mageren / magerer / mageres / mager
+M:Das war ein ___ Frühstück!::leckeres / leckerer / leckeren / leckere
+M:Meine ___ Mitbewohner kochen nie.::neuen / neue / neuer / neues
+M:Trinkst du ein ___ Glas Milch?::kaltes / kalten / kalter / kalt
+M:Sie kommt mit einem ___ Korb nach Hause.::vollen / voller / volles / vollem
+M:Ist das ein ___ Supermarkt?::neuer / neues / neuen / neue
+M:Ich brauche eine ___ Dose Thunfisch.::kleine / kleinen / kleiner / kleines
+M:Er hat ___ Birnen gekauft.::harte / harten / harter / hartes
+M:Das ist kein ___ Angebot.::gutes / guter / guten / gute
+F:Das ist ein ___ Saft. (frisch, der)::frischer
+F:Ich trinke einen ___ Saft. (frisch)::frischen
+F:Das ist ein ___ Ei. (weich, das)::weiches
+F:Ich möchte ein ___ Ei. (weich)::weiches
+F:Das ist eine ___ Banane. (gelb)::gelbe
+F:Wir suchen eine ___ Marmelade. (gut)::gute
+F:Ich frühstücke mit einer ___ Freundin. (alt)::alten
+F:Er isst Brot mit einem ___ Stück Käse. (groß)::großen
+F:Ich kaufe ___ Brötchen. (hell, Plural)::helle
+F:Wir haben keine ___ Brötchen. (hell, Plural)::hellen
+F:Meine ___ Äpfel sind weg! (schön, Plural)::schönen
+F:Haben Sie einen ___ Käse? (mild)::milden
+F:Ein ___ Tee im Winter ist schön. (heiß, der)::heißer
+F:Sie kauft in einem ___ Laden ein. (klein)::kleinen
+F:Das Fleisch ist noch ___. (roh)::roh
+F:Ich mag kein ___ Fleisch. (roh, das)::rohes
+F:Das war ein ___ Einkauf! (teuer, der)::teurer
+F:Mein ___ Kollege heißt Otto. (neu)::neuer
+F:Ich habe eine ___ Packung Nudeln. (halb)::halbe
+F:Wir kochen heute nach einem ___ Rezept. (neu)::neuen
+@5|Adjektivdeklination nach der / das / die
+#<i>der, das, die</i> dan keyin sifat: <i>-e</i> yoki <i>-en</i>|После <i>der, das, die</i>: <i>-e</i> или <i>-en</i>|After <i>der, das, die</i>: <i>-e</i> or <i>-en</i>
+uz:Artikl jinsni o'zi ko'rsatgani uchun sifatga ishi oz qoladi: faqat <b>-e</b> yoki <b>-en</b>.<br>• <b>-e</b>: Nominativ birlikda (<i>der alt<b>e</b> Dom, das bunt<b>e</b> Fenster, die neu<b>e</b> Kamera</i>) va Akkusativ da das / die bilan<br>• <b>-en</b>: qolgan hamma joyda: <b>den</b>, <b>dem</b>, <b>der</b> (Dativ) va <b>ko'plik</b>.<br>Qisqasi: artikl lug'atdagi shaklida (der/das/die birlik) tursa <b>-e</b>, o'zgargan bo'lsa yoki ko'plik bo'lsa <b>-en</b>.
+ru:Артикль сам показывает род, поэтому прилагательному остаётся мало работы: только <b>-e</b> или <b>-en</b>.<br>• <b>-e</b>: в Nominativ ед. числа (<i>der alt<b>e</b> Dom, das bunt<b>e</b> Fenster, die neu<b>e</b> Kamera</i>) и в Akkusativ с das / die<br>• <b>-en</b>: везде в остальных случаях: <b>den</b>, <b>dem</b>, <b>der</b> (Dativ) и <b>множественное число</b>.<br>Коротко: артикль «как в словаре» (der/das/die, ед. число) → <b>-e</b>; артикль изменился или множественное число → <b>-en</b>.
+en:The article already shows the gender, so the adjective has little to do: only <b>-e</b> or <b>-en</b>.<br>• <b>-e</b>: nominative singular (<i>der alt<b>e</b> Dom, das bunt<b>e</b> Fenster, die neu<b>e</b> Kamera</i>) and accusative with das / die<br>• <b>-en</b>: everywhere else: <b>den</b>, <b>dem</b>, <b>der</b> (dative) and the <b>plural</b>.<br>In short: article in its dictionary form (der/das/die singular) → <b>-e</b>; article changed or plural → <b>-en</b>.
+T:;Nominativ;Akkusativ;Dativ (mit …)
+R:der Dom;der alt<b>e</b> Dom;den alt<b>en</b> Dom;dem alt<b>en</b> Dom
+R:das Fenster;das bunt<b>e</b> Fenster;das bunt<b>e</b> Fenster;dem bunt<b>en</b> Fenster
+R:die Kamera;die neu<b>e</b> Kamera;die neu<b>e</b> Kamera;der neu<b>en</b> Kamera
+R:die Leute;die nett<b>en</b> Leute;die nett<b>en</b> Leute;den nett<b>en</b> Leuten
+E:Der alte Turm ist 80 Meter hoch.|Eski minora 80 metr baland.|Старая башня высотой 80 метров.|The old tower is 80 metres high.
+E:Wir haben den berühmten Registan besichtigt.|Biz mashhur Registonni tomosha qildik.|Мы осмотрели знаменитый Регистан.|We visited the famous Registan.
+E:Die Leute in der kleinen Stadt sind sehr nett.|Kichkina shahardagi odamlar juda yaxshi.|Люди в маленьком городе очень приятные.|The people in the small town are very nice.
+#Solishtiring: <i>ein alter Dom – der alte Dom</i>|Сравните: <i>ein alter Dom – der alte Dom</i>|Compare: <i>ein alter Dom – der alte Dom</i>
+uz:Jinsni kimdir bitta so'z ko'rsatishi kerak: <b>artikl</b> yoki <b>sifat</b>.<br>• <i>ein alt<b>er</b> Dom</i>: ein ko'rsatmaydi → sifat ko'rsatadi<br>• <i>d<b>er</b> alte Dom</i>: artikl ko'rsatdi → sifatga <b>-e</b> yetadi<br>Dativ va ko'plikda (artikl bilan) ikkalasida ham <b>-en</b>: <i>mit einem alt<b>en</b> / dem alt<b>en</b> Dom</i>.
+ru:Род должно показать одно слово: <b>артикль</b> или <b>прилагательное</b>.<br>• <i>ein alt<b>er</b> Dom</i>: ein не показывает → показывает прилагательное<br>• <i>d<b>er</b> alte Dom</i>: артикль показал → прилагательному хватит <b>-e</b><br>В Dativ и во множественном числе с артиклем в обоих случаях <b>-en</b>: <i>mit einem alt<b>en</b> / dem alt<b>en</b> Dom</i>.
+en:One word has to show the gender: the <b>article</b> or the <b>adjective</b>.<br>• <i>ein alt<b>er</b> Dom</i>: ein doesn't show it → the adjective does<br>• <i>d<b>er</b> alte Dom</i>: the article shows it → <b>-e</b> is enough<br>In the dative and in the plural with an article both use <b>-en</b>: <i>mit einem alt<b>en</b> / dem alt<b>en</b> Dom</i>.
+T:ein …;der / das / die …
+R:ein schön<b>er</b> Park;der schön<b>e</b> Park
+R:ein groß<b>es</b> Schiff;das groß<b>e</b> Schiff
+R:eine lang<b>e</b> Reise;die lang<b>e</b> Reise
+E:Das ist ein schönes Hotel. Das schöne Hotel liegt am Rhein.|Bu chiroyli mehmonxona. Chiroyli mehmonxona Reyn bo'yida.|Это красивый отель. Красивый отель стоит на Рейне.|This is a nice hotel. The nice hotel is on the Rhine.
+E:Mir gefällt das bunte Fenster.|Menga rang-barang deraza yoqadi.|Мне нравится разноцветное окно.|I like the colourful window.
+uz!:<b>dieser, jeder, welcher</b> dan keyin ham xuddi <b>der</b> dagidek: <i>dieser alt<b>e</b> Dom, jeden neu<b>en</b> Tag</i>.
+ru!:После <b>dieser, jeder, welcher</b> всё как после <b>der</b>: <i>dieser alt<b>e</b> Dom, jeden neu<b>en</b> Tag</i>.
+en!:After <b>dieser, jeder, welcher</b> it works as after <b>der</b>: <i>dieser alt<b>e</b> Dom, jeden neu<b>en</b> Tag</i>.
+M:Der ___ Dom ist sehr hoch.::berühmte / berühmter / berühmten / berühmtes
+M:Wir besichtigen den ___ Dom.::berühmten / berühmte / berühmter / berühmtes
+M:Das ___ Museum ist heute geschlossen.::neue / neues / neuen / neuer
+M:Ich finde das ___ Museum toll.::neue / neuen / neues / neuer
+M:Die ___ Stadt gefällt uns.::kleine / kleinen / kleiner / kleines
+M:Wir wohnen in der ___ Altstadt.::schönen / schöne / schöner / schönes
+M:Die ___ Touristen machen viele Fotos.::jungen / junge / junger / junges
+M:Mit dem ___ Reiseführer hatten wir viel Spaß.::netten / nette / netter / nettem
+M:Siehst du die ___ Kirche dort?::weiße / weißen / weißer / weißes
+M:Das ist ein ___ Turm.::hoher / hohe / hohes / hohen
+M:Der ___ Turm steht am Fluss.::hohe / hoher / hohen / hohes
+M:Ich habe die ___ Prospekte mitgenommen.::bunten / bunte / bunter / buntes
+M:Wir treffen uns vor dem ___ Rathaus.::alten / alte / altes / altem
+M:Kennst du den ___ Film über Köln?::neuen / neue / neuer / neues
+M:Die ___ Kamera war teuer.::digitale / digitalen / digitaler / digitales
+M:Er schreibt mit der ___ Hand.::linken / linke / linker / linkes
+M:Das ___ Wetter ist perfekt für einen Rundgang.::sonnige / sonniges / sonnigen / sonniger
+M:In den ___ Straßen gibt es viele Cafés.::engen / enge / enger / enges
+M:Ich nehme das ___ Zimmer.::ruhige / ruhiges / ruhigen / ruhiger
+M:Dieser ___ Platz ist sehr beliebt.::große / großer / großen / großes
+F:Der ___ Bahnhof ist im Zentrum. (groß)::große
+F:Ich suche den ___ Bahnhof. (alt)::alten
+F:Das ___ Schloss steht im Park. (weiß)::weiße
+F:Wir besuchen das ___ Schloss. (weiß)::weiße
+F:Die ___ Brücke ist 200 Jahre alt. (alt)::alte
+F:Ich gehe über die ___ Brücke. (neu)::neue
+F:Die ___ Häuser sind aus Holz. (klein, Plural)::kleinen
+F:Wir fahren mit dem ___ Schiff. (groß)::großen
+F:Sie fotografiert mit der ___ Kamera. (neu)::neuen
+F:Das ist der ___ Tag im Urlaub! (schön, Superlativ: schönst-)::schönste
+F:Mir gefallen die ___ Blumen. (rot)::roten
+F:Wo ist das ___ Restaurant? (italienisch)::italienische
+F:Ich mag den ___ Kaffee hier. (stark)::starken
+F:Im ___ Park spielen viele Kinder. (grün)::grünen
+F:Die ___ Frau dort ist unsere Reiseführerin. (freundlich)::freundliche
+F:Ein ___ Hotel ist oft teuer. (gut, das)::gutes
+F:Das ___ Hotel ist leider voll. (gut)::gute
+F:Hast du den ___ Brief gelesen? (lang)::langen
+F:Nach dem ___ Essen gehen wir spazieren. (gut)::guten
+F:Den ___ Leuten hat die Führung gefallen. (jung)::jungen
+@6|Temporale Präpositionen: von … an, von … bis, seit, über
+#Qachondan, qachongacha? <i>von … an, von … bis, ab</i>|С какого времени и до какого? <i>von … an, von … bis, ab</i>|From when, until when? <i>von … an, von … bis, ab</i>
+uz:Vaqt oralig'ini aytamiz (hammasi <b>Dativ</b>):<br>• <b>von … an</b> / <b>ab</b>: boshlanishi bor, oxiri muhim emas: <i><b>Von</b> morgen <b>an</b> lerne ich jeden Tag.</i> (Ertadan boshlab.)<br>• <b>von … bis</b>: boshi va oxiri bor: <i>Das Festival dauert <b>vom</b> 8. <b>bis zum</b> 10. Juli.</i><br>Sanalarda: von dem = <b>vom</b>, bis zu dem = <b>bis zum</b>, va tartib son <b>-en</b> oladi: <i>vom erst<b>en</b> Januar an</i>.
+ru:Говорим о промежутке времени (везде <b>Dativ</b>):<br>• <b>von … an</b> / <b>ab</b>: есть начало, конец неважен: <i><b>Von</b> morgen <b>an</b> lerne ich jeden Tag.</i> (Начиная с завтрашнего дня.)<br>• <b>von … bis</b>: есть начало и конец: <i>Das Festival dauert <b>vom</b> 8. <b>bis zum</b> 10. Juli.</i><br>В датах: von dem = <b>vom</b>, bis zu dem = <b>bis zum</b>, а порядковое числительное получает <b>-en</b>: <i>vom erst<b>en</b> Januar an</i>.
+en:Talking about a period of time (all with the <b>dative</b>):<br>• <b>von … an</b> / <b>ab</b>: there is a start, the end doesn't matter: <i><b>Von</b> morgen <b>an</b> lerne ich jeden Tag.</i> (From tomorrow on.)<br>• <b>von … bis</b>: there is a start and an end: <i>Das Festival dauert <b>vom</b> 8. <b>bis zum</b> 10. Juli.</i><br>With dates: von dem = <b>vom</b>, bis zu dem = <b>bis zum</b>, and the ordinal takes <b>-en</b>: <i>vom erst<b>en</b> Januar an</i>.
+T:Savol;Javob
+R:Ab wann?;<b>von</b> morgen <b>an</b> · <b>vom</b> 1. Mai <b>an</b>
+R:Von wann bis wann?;<b>von</b> Montag <b>bis</b> Freitag · <b>vom</b> 3. <b>bis zum</b> 9. März
+E:Von Montag an mache ich Sport.|Dushanbadan boshlab sport qilaman.|С понедельника начну заниматься спортом.|From Monday on I'm going to do sport.
+E:Die Ausstellung ist vom 1. bis zum 20. Juni geöffnet.|Ko'rgazma 1-iyundan 20-iyungacha ochiq.|Выставка открыта с 1 по 20 июня.|The exhibition is open from 1 to 20 June.
+#Qachondan beri? <i>seit</i> + Dativ|С каких пор? <i>seit</i> + Dativ|Since when? <i>seit</i> + dative
+uz:<b>seit</b>: ish o'tmishda boshlangan va <b>hozir ham davom etyapti</b>. Shuning uchun fe'l <b>hozirgi zamonda</b> turadi: <i>Ich <b>lerne seit</b> einem Jahr Deutsch.</i> (Bir yildan beri o'rganaman.)<br>• der Monat → seit ein<b>em</b> Monat<br>• das Jahr → seit ein<b>em</b> Jahr<br>• die Woche → seit ein<b>er</b> Woche<br>• ko'plik → seit zwei Jahr<b>en</b>
+ru:<b>seit</b>: действие началось в прошлом и <b>продолжается сейчас</b>. Поэтому глагол в <b>настоящем времени</b>: <i>Ich <b>lerne seit</b> einem Jahr Deutsch.</i> (Учу уже год.)<br>• der Monat → seit ein<b>em</b> Monat<br>• das Jahr → seit ein<b>em</b> Jahr<br>• die Woche → seit ein<b>er</b> Woche<br>• множественное → seit zwei Jahr<b>en</b>
+en:<b>seit</b>: it started in the past and <b>is still going on</b>. That is why German uses the <b>present tense</b>: <i>Ich <b>lerne seit</b> einem Jahr Deutsch.</i> (I have been learning German for a year.)<br>• der Monat → seit ein<b>em</b> Monat<br>• das Jahr → seit ein<b>em</b> Jahr<br>• die Woche → seit ein<b>er</b> Woche<br>• plural → seit zwei Jahr<b>en</b>
+T:;seit + Dativ;über + Akkusativ
+R:der Monat;seit ein<b>em</b> Monat;über ein<b>en</b> Monat
+R:das Jahr;seit ein<b>em</b> Jahr;über ein Jahr
+R:die Stunde;seit ein<b>er</b> Stunde;über ein<b>e</b> Stunde
+R:die Jahre;seit zwei Jahr<b>en</b>;über zwei Jahr<b>e</b>
+E:Seit wann wohnst du hier? – Seit drei Monaten.|Qachondan beri bu yerda yashaysan? – Uch oydan beri.|С каких пор ты здесь живёшь? – Уже три месяца.|How long have you been living here? – For three months.
+E:Das Festival gibt es seit 1985.|Bu festival 1985-yildan beri bor.|Фестиваль существует с 1985 года.|The festival has existed since 1985.
+#Ko'proq: <i>über</i> + Akkusativ|Больше: <i>über</i> + Akkusativ|More than: <i>über</i> + accusative
+uz:<b>über</b> vaqt bilan «…dan ko'proq» degani va <b>Akkusativ</b> oladi: <i>Der Film dauert <b>über</b> ein<b>e</b> Stunde.</i> = mehr als eine Stunde.
+ru:<b>über</b> со временем значит «больше чем» и требует <b>Akkusativ</b>: <i>Der Film dauert <b>über</b> ein<b>e</b> Stunde.</i> = mehr als eine Stunde.
+en:With time expressions <b>über</b> means “more than” and takes the <b>accusative</b>: <i>Der Film dauert <b>über</b> ein<b>e</b> Stunde.</i> = mehr als eine Stunde.
+E:Wir haben über einen Monat auf die Karten gewartet.|Chiptalarni bir oydan ortiq kutdik.|Мы ждали билеты больше месяца.|We waited for the tickets for over a month.
+E:Das Theater ist über hundert Jahre alt.|Teatrga yuz yildan oshgan.|Театру больше ста лет.|The theatre is over a hundred years old.
+M:___ morgen an lerne ich jeden Tag 20 Wörter.::Von / Seit / Über / Bis
+M:Das Festival dauert ___ 8. bis zum 10. Juli.::vom / von / seit / ab dem
+M:Ich lerne ___ einem Jahr Deutsch.::seit / vor / über / ab
+M:Wir wohnen seit ___ Monat in Bonn.::einem / einen / einer / ein
+M:Seit ___ Woche ist das Kino geschlossen.::einer / eine / einem / einen
+M:Der Vortrag dauert über ___ Stunde.::eine / einer / einem / einen
+M:Sie ist über ___ Monat in Wien geblieben.::einen / einem / einer / ein
+M:Ich spiele seit drei ___ Klavier.::Jahren / Jahre / Jahr / Jahres
+M:Die Ausstellung ist von Montag ___ Freitag geöffnet.::bis / an / zu / seit
+M:Vom 1. Mai ___ gibt es Karten.::an / bis / seit / ab
+M:Ich ___ ihn seit zehn Jahren.::kenne / habe gekannt / kannte / kenn
+M:Das Konzert dauert von 20 ___ 22 Uhr.::bis / an / zum / seit
+M:___ wann wohnst du hier? – Seit März.::Seit / Ab / Bis / Von
+M:___ wann kann man Karten kaufen? – Ab morgen.::Ab / Seit / Vor / Über
+M:Vom 3. bis ___ 9. August haben wir Urlaub.::zum / zu / an / den
+M:Das Fest gibt es ___ über hundert Jahren.::seit / vom / ab / bis
+M:Ich warte schon seit ___ Stunden!::zwei / zweien / zweite / zweiten
+M:Er ist ___ 80 Jahre alt, vielleicht 83.::über / seit / von / ab
+M:Hast du am Samstag Zeit? – Nein, das ___ mir leider nicht.::passt / macht / kann / findet
+M:Das Theaterfest findet jedes Jahr im Sommer ___.::statt / an / ab / mit
+F:___ Montag an mache ich jeden Tag Sport.::Von
+F:Der Kurs geht ___ 1. bis zum 30. Juni. (von + dem)::vom
+F:Wir haben vom 5. bis ___ 12. Mai geschlossen. (zu + dem)::zum
+F:Ich arbeite seit ___ Jahr hier. (ein-, das)::einem
+F:Seit ___ Stunde regnet es. (ein-, die)::einer
+F:Das Museum gibt es seit ___ Monat. (ein-, der)::einem
+F:Der Film dauert über ___ Stunde. (ein-, die)::eine
+F:Wir waren über ___ Monat in Rom. (ein-, der)::einen
+F:Seit zwei ___ lerne ich Tanzen. (Monat, Plural)::Monaten
+F:Ab ___ kann man Tickets kaufen? – Ab Freitag.::wann
+F:Seit ___ spielst du Gitarre? – Seit 2020.::wann
+F:Das Fest ___ am 5. Juli statt. (finden)::findet
+F:Ich ___ seit einer Woche krank. (sein, Präsens!)::bin
+F:Das Café ist ___ 9 bis 18 Uhr offen.::von
+F:Seit drei ___ habe ich ein Auto. (Jahr, Plural)::Jahren
+F:Von heute ___ esse ich keine Schokolade mehr.::an
+F:Das Schloss ist ___ 300 Jahre alt. (= mehr als)::über
+F:Was ___ du davon? – Das ist eine gute Idee! (halten)::hältst
+F:___ wäre es mit Kino?::Wie
+F:Lass ___ doch ins Konzert gehen! (wir)::uns

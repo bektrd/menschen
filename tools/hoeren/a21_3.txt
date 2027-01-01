@@ -1,0 +1,188 @@
+@h3-3-01
+F: Oma, erzähl mal! Wie hast du Opa kennengelernt?
+M: Das kann ich auch erzählen. Ich war Bäcker und sie ist jeden Morgen in den Laden gekommen.
+F: Aber du hast nie mit mir gesprochen!
+M: Ich war zu nervös. Nach drei Monaten habe ich ihr eine Brezel in Herzform geschenkt.
+F: Und die habe ich nie gegessen. Sie liegt noch heute in meinem Schrank.
+? Bobosi kim bo'lib ishlagan? | Кем работал дедушка? | What was the grandfather's job? || Kellner / *Bäcker / Verkäufer / Lehrer
+? U nima sovg'a qilgan? | Что он подарил? | What did he give her? || Blumen / *eine Brezel / ein Buch / einen Ring
+_ Nach drei ___ habe ich ihr eine Brezel in Herzform geschenkt. = Monaten
+@h3-3-02
+M: Unsere neue Wohnung ist schön, aber wohin mit den Möbeln?
+F: Das Sofa stellen wir vor das Fenster.
+M: Nein, da steht doch die Heizung. Lieber an die Wand.
+F: Gut. Und der Schreibtisch kommt in die Ecke neben die Tür.
+M: Einverstanden. Und die Bilder von deiner Tante verstecken wir im Keller!
+? Divan qayerga qo'yiladi? | Куда поставят диван? | Where does the sofa go? || vor das Fenster / *an die Wand / in die Ecke / neben die Tür
+? Erkakka nima yoqmaydi? | Что не нравится мужчине? | What doesn't the man like? || das Sofa / *die Bilder / der Schreibtisch / die Wohnung
+_ Und der Schreibtisch kommt in die ___ neben die Tür. = Ecke
+@h3-3-03
+F: Reisebüro Sonnenschein, guten Tag!
+M: Guten Tag. Ich suche eine Reise für meine Familie. Wir haben zwei Kinder.
+F: Möchten Sie lieber ans Meer oder in die Berge?
+M: Die Kinder lieben Tiere. Am liebsten aufs Land.
+F: Da habe ich ein schönes Angebot: ein Bauernhof mit See, eine Woche für sechshundert Euro.
+? Bolalar nimani yaxshi ko'radi? | Что любят дети? | What do the children love? || das Meer / *Tiere / Sport / Museen
+? Bir haftasi qancha? | Сколько стоит неделя? | How much is one week? || 160 € / *600 € / 700 € / 1600 €
+_ Ich suche eine ___ für meine Familie. = Reise
+@h3-3-04
+M: Guten Morgen! Was darf es sein?
+F: Ich hätte gern zweihundert Gramm Salami und einen milden Käse.
+M: Der Gouda ist heute im Angebot, nur neunzig Cent für hundert Gramm.
+F: Dann nehme ich dreihundert Gramm. Haben Sie auch frischen Quark?
+M: Leider nicht mehr. Erst morgen wieder.
+? U qancha pishloq oladi? | Сколько сыра она берёт? | How much cheese does she take? || 100 g / 200 g / *300 g / 900 g
+? Nima qolmagan? | Чего нет? | What isn't available? || Salami / Käse / *Quark / Milch
+_ Der Gouda ist heute im ___, nur neunzig Cent für hundert Gramm. = Angebot
+@h3-3-05
+F: Herzlich willkommen zu unserer Führung durch die Altstadt!
+F: Wir beginnen hier am Rathaus. Dann besichtigen wir den alten Dom und gehen über die Brücke zum Schloss.
+M: Entschuldigung, wie lange dauert die Führung?
+F: Ungefähr zwei Stunden. Im Dom dürfen Sie leider keine Fotos machen.
+M: Und gibt es eine Pause?
+F: Ja, nach dem Dom trinken wir einen Kaffee.
+? Ekskursiya qayerdan boshlanadi? | Где начинается экскурсия? | Where does the tour start? || am Dom / *am Rathaus / am Schloss / auf der Brücke
+? Qayerda suratga olish mumkin emas? | Где нельзя фотографировать? | Where are photos not allowed? || im Schloss / im Rathaus / *im Dom / im Café
+_ Ungefähr zwei ___. = Stunden
+@h3-3-06
+M: Hallo Nina! Hast du am Wochenende schon etwas vor?
+F: Am Samstag nicht. Warum?
+M: Im Park findet das Sommerfest statt. Wie wäre es mit Musik und gutem Essen?
+F: Das klingt gut. Ab wann geht es los?
+M: Ab vier Uhr. Wollen wir uns um fünf am Eingang treffen?
+F: Ja, das passt. Ich bringe meine Schwester mit.
+? Ular qachon uchrashadi? | Когда они встречаются? | What time are they meeting? || um vier / *um fünf / um sechs / um halb fünf
+? Nina kimni olib keladi? | Кого приведёт Нина? | Who is Nina bringing? || ihren Bruder / *ihre Schwester / eine Freundin / niemanden
+_ Im Park findet das ___ statt. = Sommerfest
+@h3-3-07
+F: Guten Tag, Herr Aliyev. Was kann ich für Sie tun?
+M: Ich möchte fitter werden. Ich sitze den ganzen Tag im Büro.
+F: Wie oft haben Sie Zeit für Sport?
+M: Montags und mittwochs, aber nur abends.
+F: Dann könnten Sie montags schwimmen und mittwochs in unsere Gymnastikgruppe kommen.
+F: Und Sie sollten abends weniger Kohlenhydrate essen.
+? U qachon sport bilan shug'ullana oladi? | Когда он может заниматься? | When can he do sport? || montags und freitags / *montags und mittwochs / dienstags und donnerstags / am Wochenende
+? Chorshanba kuni nima qilishi kerak? | Что делать в среду? | What should he do on Wednesdays? || schwimmen / joggen / *Gymnastik / Yoga
+_ Ich sitze den ganzen Tag im ___. = Büro
+@h3-3-08
+M: Praxis Doktor Wolf, guten Tag.
+F: Guten Tag, hier ist Karin Maier. Mein Sohn ist vom Baum gefallen. Sein Arm tut sehr weh.
+M: Blutet er?
+F: Nein, aber er kann den Arm nicht bewegen.
+M: Dann fahren Sie bitte sofort in die Notaufnahme. Wir haben hier kein Röntgengerät.
+? Bolaga nima bo'ldi? | Что случилось с ребёнком? | What happened to the child? || Er hat Fieber. / *Er ist vom Baum gefallen. / Er hatte einen Autounfall. / Er hat sich geschnitten.
+? Ular qayerga borishi kerak? | Куда им надо ехать? | Where should they go? || in die Praxis / in die Apotheke / *in die Notaufnahme / nach Hause
+_ Sein ___ tut sehr weh. = Arm
+@h3-3-09
+F: Erzählen Sie doch mal, Herr Kurt. Wie war die Arbeit früher?
+M: Sehr anstrengend. Ich habe am Fließband gearbeitet, neun Stunden am Tag.
+F: Und heute?
+M: Heute machen Maschinen die schwere Arbeit. Ich kontrolliere nur noch.
+F: Was gefällt Ihnen besser?
+M: Die Arbeit ist jetzt leichter. Aber früher hatten wir mehr Spaß zusammen.
+? Ilgari u kuniga necha soat ishlagan? | Сколько часов он работал раньше? | How many hours did he work in the past? || acht / *neun / zehn / sieben
+? Ilgari nima yaxshiroq edi? | Что раньше было лучше? | What was better in the past? || der Lohn / die Maschinen / *die Stimmung mit den Kollegen / die Arbeitszeit
+_ Heute machen ___ die schwere Arbeit. = Maschinen
+@h3-3-10
+M: Guten Abend, haben Sie schon gewählt?
+F: Ja, ich hätte gern den Fisch, aber nicht mit Reis, sondern mit Kartoffeln.
+M: Gern. Und was möchten Sie trinken?
+F: Ein Mineralwasser, bitte. Ach, und könnten Sie uns noch eine Gabel bringen? Hier fehlt eine.
+M: Oh, das tut mir leid. Ich komme gleich.
+? Ayol baliqni nima bilan xohlaydi? | С чем она хочет рыбу? | What does she want with the fish? || mit Reis / *mit Kartoffeln / mit Salat / mit Pommes
+? Stolda nima yetishmaydi? | Чего не хватает на столе? | What is missing on the table? || ein Löffel / ein Messer / *eine Gabel / ein Glas
+_ Ein ___, bitte. = Mineralwasser
+@h3-3-11
+F: Herzlichen Glückwunsch zum zehnten Jubiläum, Herr Sommer! Wie fühlen Sie sich?
+M: Danke, sehr gut! Ich freue mich, dass so viele Gäste gekommen sind.
+F: Erinnern Sie sich noch an den Anfang?
+M: Natürlich. Wir waren drei Leute in einem kleinen Keller. Heute sind wir fünfunddreißig.
+F: Und was wünschen Sie sich für die Zukunft?
+M: Dass wir weiter so gut zusammenarbeiten.
+? Bugun firmada necha kishi ishlaydi? | Сколько человек работает сегодня? | How many people work there today? || 3 / 10 / *35 / 53
+? Boshida ular qayerda ishlagan? | Где они работали вначале? | Where did they work at first? || in einem Laden / *in einem Keller / in einer Halle / zu Hause
+_ Ich freue mich, dass so viele ___ gekommen sind. = Gäste
+@h3-3-12
+M: Wir machen eine Umfrage. Darf ich fragen, was Sie normalerweise frühstücken?
+F: Unter der Woche nur einen Kaffee. Ich habe keine Zeit.
+M: Und am Wochenende?
+F: Wenn meine Kinder da sind, frühstücken wir lange: mit Brot, Käse, Eiern und Obst.
+M: Essen Sie viel Fleisch?
+F: Nein, kaum. Vielleicht einmal in der Woche.
+? Ish kunlari u nima nonushta qiladi? | Что она ест на завтрак в будни? | What does she have for breakfast during the week? || Brot und Käse / *nur Kaffee / Obst / Eier
+? U qanchalik tez-tez go'sht yeydi? | Как часто она ест мясо? | How often does she eat meat? || jeden Tag / nie / *ungefähr einmal pro Woche / einmal im Monat
+_ Wenn meine ___ da sind, frühstücken wir lange: mit Brot, Käse, Eiern und Obst. = Kinder
+@h3-3-13
+F: Guten Tag, ich habe gestern diese Jacke gekauft, aber sie ist zu klein.
+M: Haben Sie den Kassenzettel noch?
+F: Ja, hier bitte.
+M: Möchten Sie eine größere Jacke oder Ihr Geld zurück?
+F: Ich nehme lieber eine größere. Haben Sie sie auch in Blau?
+M: Ja, einen Moment bitte.
+? Kurtka bilan nima muammo? | Что не так с курткой? | What's wrong with the jacket? || Sie ist kaputt. / *Sie ist zu klein. / Sie ist zu teuer. / Sie ist schmutzig.
+? Ayol nima xohlaydi? | Чего хочет женщина? | What does the woman want? || ihr Geld zurück / *eine andere Jacke / eine Hose / einen Gutschein
+_ Haben Sie den ___ noch? = Kassenzettel
+@h3-3-14
+M: Hier ist der Wetterbericht für das Wochenende.
+M: Am Samstag scheint im Süden die Sonne, bis zu vierundzwanzig Grad.
+M: Im Norden ist es bewölkt, und am Nachmittag kann es regnen.
+M: Am Sonntag wird es überall kühler. Nehmen Sie eine Jacke mit!
+? Shanba kuni janubda havo qanday? | Какая погода на юге в субботу? | What's the weather like in the south on Saturday? || bewölkt / *sonnig / Regen / kühl
+? Yakshanba kuni nima bo'ladi? | Что будет в воскресенье? | What happens on Sunday? || Es wird wärmer. / *Es wird kühler. / Es schneit. / Es bleibt heiß.
+_ Am Samstag scheint im ___ die Sonne, bis zu vierundzwanzig Grad. = Süden
+@h3-3-15
+F: Du, Ali, weißt du, wo mein Schlüssel ist?
+M: Hast du schon in deiner Jacke gesucht?
+F: Ja, und auch in der Tasche und unter dem Sofa.
+M: Warte mal … Gestern hast du Blumen gegossen. Vielleicht liegt er auf dem Balkon.
+F: Tatsächlich! Hier liegt er, neben den Blumen. Danke!
+? Kalit qayerda edi? | Где был ключ? | Where was the key? || in der Jacke / in der Tasche / unter dem Sofa / *auf dem Balkon
+? U kecha nima qilgan? | Что она делала вчера? | What did she do yesterday? || Sie war einkaufen. / *Sie hat Blumen gegossen. / Sie hat geputzt. / Sie hat gekocht.
+_ Hast du schon in deiner ___ gesucht? = Jacke
+@h3-3-16
+M: Liebe Gäste, unser Supermarkt schließt heute schon um achtzehn Uhr.
+M: Bitte gehen Sie jetzt mit Ihrem Einkauf zur Kasse.
+M: Noch ein Tipp: Ab morgen ist das Obst im Angebot, zum Beispiel ein Kilo Pfirsiche für einen Euro neunundneunzig.
+M: Wir wünschen Ihnen einen schönen Abend!
+? Do'kon bugun soat nechada yopiladi? | Во сколько закрывается магазин? | What time does the shop close today? || um 16 Uhr / *um 18 Uhr / um 19 Uhr / um 20 Uhr
+? Ertadan nima arzon bo'ladi? | Что будет дешевле с завтрашнего дня? | What is on offer from tomorrow? || Gemüse / *Obst / Fleisch / Brot
+_ Bitte gehen Sie jetzt mit Ihrem Einkauf zur ___. = Kasse
+@h3-3-17
+F: Hallo Papa! Ich habe die Stelle bekommen!
+M: Das ist ja toll! Wann fängst du an?
+F: Am ersten Oktober. Ich arbeite vier Tage pro Woche, und die Kollegen sind sehr nett.
+M: Und wie ist der Lohn?
+F: Nicht so hoch, aber ich kann mit dem Fahrrad zur Arbeit fahren.
+M: Ich bin stolz auf dich!
+? U qachon ish boshlaydi? | Когда она начинает работать? | When does she start? || am 1. August / am 4. Oktober / *am 1. Oktober / am 10. Oktober
+? U ishga nimada boradi? | На чём она будет ездить на работу? | How will she get to work? || mit dem Auto / mit dem Bus / *mit dem Fahrrad / zu Fuß
+_ Ich arbeite vier ___ pro Woche, und die Kollegen sind sehr nett. = Tage
+@h3-3-18
+M: Du, ich habe Karten für das Theater, am Freitag um acht.
+F: Ach, Theater finde ich langweilig.
+M: Aber das Stück ist sehr lustig! Alle sprechen darüber.
+F: Hm. Was kosten die Karten?
+M: Nichts! Mein Bruder arbeitet dort.
+F: Na gut, dann komme ich mit. Aber danach gehen wir etwas essen!
+? Nega chiptalar tekin? | Почему билеты бесплатные? | Why are the tickets free? || Er hat sie gewonnen. / *Sein Bruder arbeitet im Theater. / Es ist ein Geschenk. / Sie sind Studenten.
+? Ular teatrdan keyin nima qiladi? | Что они сделают после театра? | What will they do after the theatre? || tanzen gehen / nach Hause fahren / *essen gehen / ins Kino gehen
+_ Aber das Stück ist sehr ___! = lustig
+@h3-3-19
+F: Guten Tag, ich rufe wegen der Wohnung an. Ist sie noch frei?
+M: Ja. Sie hat drei Zimmer, eine große Küche und einen Balkon.
+F: Wie hoch ist die Miete?
+M: Achthundertfünfzig Euro, mit Heizung.
+F: Und sind Haustiere erlaubt? Ich habe eine Katze.
+M: Katzen sind kein Problem, aber Hunde leider nicht.
+? Ijara qancha? | Сколько стоит аренда? | How much is the rent? || 580 € / 805 € / *850 € / 950 €
+? Qaysi hayvon mumkin emas? | Какие животные запрещены? | Which animals are not allowed? || Katzen / *Hunde / Vögel / Fische
+_ Sie hat drei Zimmer, eine große Küche und einen ___. = Balkon
+@h3-3-20
+M: Weißt du noch, unser Urlaub in Österreich?
+F: Oh ja! Du bist in den See gefallen!
+M: Ja, weil das Boot so klein war. Und danach war ich eine Woche krank.
+F: Aber die Landschaft war wunderschön. Ich würde gern noch einmal hinfahren.
+M: Ich auch. Aber diesmal ohne Boot!
+? Erkakka nima bo'lgan? | Что случилось с мужчиной? | What happened to the man? || Er hat sein Geld verloren. / *Er ist ins Wasser gefallen. / Er hat den Zug verpasst. / Er hat sich verletzt.
+? Ayol nimani xohlaydi? | Чего хочет женщина? | What does the woman want? || ein Boot kaufen / nie wieder fahren / *noch einmal nach Österreich / ans Meer fahren
+_ Und danach war ich eine ___ krank. = Woche

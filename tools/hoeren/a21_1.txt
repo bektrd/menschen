@@ -1,0 +1,60 @@
+@h3-1-01
+F: Mein Opa war Bäcker und mein Vater ist auch Bäcker.
+? Otasining kasbi nima? | Кто отец по профессии? | What is the father's job? || Arzt / *Bäcker / Lehrer / Koch
+@h3-1-02
+M: Als Kind bin ich gern auf Bäume geklettert.
+_ Als Kind bin ich gern auf Bäume ___. = geklettert
+@h3-1-03
+F: Stell die Lampe bitte neben das Sofa.
+? Chiroqni qayerga qo'yish kerak? | Куда поставить лампу? | Where should the lamp go? || auf den Tisch / *neben das Sofa / hinter das Sofa / unter das Fenster
+@h3-1-04
+M: Das Bild hängt über dem Schreibtisch.
+_ Das Bild hängt über dem ___. = Schreibtisch
+@h3-1-05
+F: Am liebsten würde ich eine Reise in die Berge buchen.
+? U qayerga bormoqchi? | Куда она хочет поехать? | Where would she like to go? || ans Meer / *in die Berge / auf eine Insel / in die Stadt
+@h3-1-06
+M: Der Campingplatz liegt direkt am Ufer.
+_ Der Campingplatz liegt direkt am ___. = Ufer
+@h3-1-07
+F: Ich hätte gern zweihundert Gramm milden Käse.
+? U qancha pishloq so'rayapti? | Сколько сыра она просит? | How much cheese does she want? || 100 g / *200 g / 250 g / 300 g
+@h3-1-08
+M: Haben Sie auch eine Dose Thunfisch?
+_ Haben Sie auch eine ___ Thunfisch? = Dose
+@h3-1-09
+F: Das Museum ist montags geschlossen.
+? Muzey qachon yopiq? | Когда закрыт музей? | When is the museum closed? || sonntags / *montags / mittwochs / freitags
+@h3-1-10
+M: Der alte Dom ist wirklich sehenswert.
+_ Der alte Dom ist wirklich ___. = sehenswert
+@h3-1-11
+F: Das Festival dauert vom achten bis zum zehnten Juli.
+? Festival necha kun davom etadi? | Сколько дней длится фестиваль? | How many days does the festival last? || zwei / *drei / acht / zehn
+@h3-1-12
+M: Ich lerne seit einem Jahr Deutsch.
+_ Ich lerne ___ einem Jahr Deutsch. = seit
+@h3-1-13
+F: Du solltest regelmäßig trainieren.
+? Ayol nima qilyapti? | Что делает женщина? | What is the woman doing? || Sie lädt ein. / *Sie gibt einen Rat. / Sie dankt. / Sie lehnt ab.
+@h3-1-14
+M: Ich gehe dienstags und donnerstags joggen.
+? U haftasiga necha marta yuguradi? | Сколько раз в неделю он бегает? | How often a week does he go jogging? || einmal / *zweimal / dreimal / jeden Tag
+@h3-1-15
+F: Ich kann nicht kommen, weil ich Fieber habe.
+? Nega u kelolmaydi? | Почему она не может прийти? | Why can't she come? || Sie muss arbeiten. / *Sie ist krank. / Sie hat Besuch. / Sie hat keine Lust.
+@h3-1-16
+M: Mein Bruder hatte einen Unfall. Deshalb ist er im Krankenhaus.
+_ Mein Bruder hatte einen ___. = Unfall
+@h3-1-17
+F: Wir suchen freundliche Mitarbeiter für unser Lager.
+? Xodimlar qayerga kerak? | Куда нужны сотрудники? | Where are staff needed? || für die Küche / *für das Lager / für den Verkauf / für das Büro
+@h3-1-18
+M: Entschuldigung, die Suppe ist leider kalt.
+? Sho'rva bilan nima bo'lgan? | Что не так с супом? | What's wrong with the soup? || zu salzig / *kalt / zu teuer / zu scharf
+@h3-1-19
+F: Ich freue mich sehr über das Geschenk.
+_ Ich ___ mich sehr über das Geschenk. = freue
+@h3-1-20
+M: Wenn es warm ist, essen wir meistens Salat.
+? Ular qachon salat yeyishadi? | Когда они едят салат? | When do they eat salad? || im Winter / *bei warmem Wetter / am Morgen / bei Regen

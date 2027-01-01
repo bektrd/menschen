@@ -1,7 +1,7 @@
 {
   "name": "diePerspektive — nemis tili",
   "short_name": "diePerspektive",
-  "description": "Nemis tili A1: kunlik dars, so'zlar, grammatika, imtihon variantlari va do'stlar bilan jonli o'yin.",
+  "description": "Nemis tili A1 va A2: kunlik dars, so'zlar, grammatika, imtihon variantlari va do'stlar bilan jonli o'yin.",
   "id": "/menschen/",
   "start_url": "./#/",
   "scope": "./",

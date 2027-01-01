@@ -1,8 +1,8 @@
 """Hören: matnlarni o'qiydi, tekshiradi, mp3 yasaydi (Piper), nutqni tanish bilan solishtiradi va hoeren.js yozadi.
 Ishga tushirish: HF_HUB_DISABLE_XET=1 python3 build_h.py [--audio] [--asr] [--only id1,id2]"""
-import re, sys, json, glob, os, wave, io, subprocess, difflib
+import re, sys, json, glob, os, wave, io, subprocess, difflib, random
 import numpy as np
-SRC = sorted(glob.glob('/home/claude/work/h/a1*_*.txt'))
+SRC = sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'a[12][12]_[123].txt')))   # a11, a12 — A1; a21, a22 — A2
 OUT_JS = '/home/claude/menschen/hoeren.js'
 AUD = '/home/claude/menschen/audio/h'
 VOICES = {'M': '/home/claude/voices/de_DE-thorsten-high.onnx', 'F': '/home/claude/voices/de_DE-kerstin-medium.onnx'}
@@ -11,7 +11,7 @@ SPEED = {1: 1.30, 2: 1.05, 3: 0.97}
 def parse():
     items, errs = [], []
     for f in SRC:
-        lv = 'a1.1' if '/a11_' in f else 'a1.2'; d = int(re.search(r'_(\d)\.txt', f).group(1))
+        lv = 'a%s.%s' % re.search(r'/a(\d)(\d)_', f).groups(); d = int(re.search(r'_(\d)\.txt', f).group(1))
         cur = None
         for ln in open(f, encoding='utf-8'):
             ln = ln.rstrip('\n').strip()
@@ -25,7 +25,10 @@ def parse():
                 if len(o) != 4 or len(a) != 1: errs.append(f"{cur['id']}: options {o}")
                 o = [x.lstrip('*') for x in o]
                 if len(set(o)) != 4: errs.append(f"{cur['id']}: duplicate option")
-                cur['q'].append({'t': 'mc', 'q': {'uz': uz, 'ru': ru, 'en': en}, 'o': o, 'a': a[0] if a else 0}); continue
+                k = a[0] if a else 0
+                if cur['lv'][1] == '2' and len(o) == 4:   # A2: to'g'ri javob o'rni id bo'yicha aralashtiriladi (ilova variantlarni aralashtirmaydi)
+                    w = o[k]; rnd = random.Random(f"{cur['id']}-{len(cur['q'])}"); rnd.shuffle(o); k = o.index(w)
+                cur['q'].append({'t': 'mc', 'q': {'uz': uz, 'ru': ru, 'en': en}, 'o': o, 'a': k}); continue
             if ln.startswith('_'):
                 s, ans = ln[1:].split(' = '); s = s.strip(); ans = [x.strip() for x in ans.split('|')]
                 if '___' not in s: errs.append(f"{cur['id']}: fill without ___")
@@ -38,7 +41,7 @@ def parse():
     for it in items:
         want = {1: 1, 2: 2, 3: 3}[it['d']]
         if len(it['q']) != want: errs.append(f"{it['id']}: {len(it['q'])} questions, want {want}")
-        if not re.match(r'^h[12]-[123]-\d\d$', it['id']) or it['id'][1] != ('1' if it['lv'] == 'a1.1' else '2') or int(it['id'][3]) != it['d']: errs.append(f"{it['id']}: bad id for {it['lv']} d{it['d']}")
+        if not re.match(r'^h[1-4]-[123]-\d\d$', it['id']) or it['id'][1] != {'a1.1': '1', 'a1.2': '2', 'a2.1': '3', 'a2.2': '4'}[it['lv']] or int(it['id'][3]) != it['d']: errs.append(f"{it['id']}: bad id for {it['lv']} d{it['d']}")
     return items, errs
 
 _V = {}

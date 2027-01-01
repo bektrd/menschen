@@ -1,0 +1,200 @@
+@h4-3-01
+M: Heute sprechen wir mit Frau Petrova. Sie spricht sechs Sprachen! Wie lernen Sie so schnell?
+F: Als ich zehn war, sind wir nach Portugal gezogen. Da musste ich einfach sprechen.
+M: Und heute?
+F: Ich lerne jeden Morgen zwanzig Minuten, nicht mehr. Und ich singe Lieder in der neuen Sprache.
+M: Haben Sie keine Angst vor Fehlern?
+F: Nein, ohne Fehler lernt man nichts.
+? U necha til biladi? | Сколько языков она знает? | How many languages does she speak? || vier / fünf / *sechs / zehn
+? U kuniga qancha o'rganadi? | Сколько она учит в день? | How long does she study a day? || 10 Minuten / *20 Minuten / 1 Stunde / 2 Stunden
+_ Nein, ohne ___ lernt man nichts. = Fehler
+@h4-3-02
+F: Guten Tag, ich möchte ein Paket abholen. Ich habe diese Karte im Briefkasten gefunden.
+M: Haben Sie Ihren Ausweis dabei?
+F: Ja, hier. Aber das Paket ist für meinen Mann.
+M: Dann brauche ich eine Unterschrift von ihm. Hier auf der Karte.
+F: Oh nein! Er kommt erst am Freitag nach Hause.
+M: Kein Problem. Das Paket bleibt sieben Tage bei uns.
+? Posilka kimniki? | Кому посылка? | Who is the parcel for? || für die Frau / *für ihren Mann / für den Sohn / für die Nachbarin
+? Xodimga nima kerak? | Что нужно сотруднику? | What does the man need? || Geld / *eine Unterschrift / ein Foto / den Absender
+_ Das Paket bleibt sieben ___ bei uns. = Tage
+@h4-3-03
+M: Was machen wir heute Abend? Im Fernsehen kommt ein neuer Krimi.
+F: Schon wieder ein Krimi? Ich möchte lieber den Liebesfilm auf dem anderen Sender sehen.
+M: Den kannst du doch morgen in der Mediathek ansehen.
+F: Dann sieh du doch den Krimi morgen in der Mediathek!
+M: Na gut. Aber ich nehme die Fernbedienung!
+? Ayol nimani ko'rmoqchi? | Что хочет смотреть женщина? | What does the woman want to watch? || einen Krimi / *einen Liebesfilm / Nachrichten / Sport
+? Bugun ular nimani ko'radi? | Что они посмотрят сегодня? | What will they watch tonight? || den Krimi / *den Liebesfilm / nichts / eine Serie
+_ Im Fernsehen kommt ein neuer ___. = Krimi
+@h4-3-04
+F: Hotel Bergblick, guten Tag.
+M: Guten Tag, ich möchte gern wissen, ob Sie vom zehnten bis zum dreizehnten März ein Zimmer frei haben.
+F: Für wie viele Personen?
+M: Für zwei Erwachsene und ein Kind.
+F: Ja, ein Doppelzimmer mit Kinderbett. Das kostet hundertzwanzig Euro pro Nacht, mit Frühstück.
+M: Und können Sie mir sagen, ob es einen Parkplatz gibt?
+F: Natürlich, direkt hinter dem Hotel.
+? Ular necha kecha qoladi? | На сколько ночей они останутся? | How many nights are they staying? || zwei / *drei / zehn / dreizehn
+? Avtoturargoh qayerda? | Где парковка? | Where is the car park? || vor dem Hotel / *hinter dem Hotel / gegenüber / im Keller
+_ Für zwei ___ und ein Kind. = Erwachsene
+@h4-3-05
+M: Radio Mobil, der Verkehrsbericht.
+M: Auf der Autobahn A acht zwischen Ulm und Stuttgart gibt es nach einem Unfall zwölf Kilometer Stau.
+M: Bitte fahren Sie vorsichtig und bilden Sie eine Gasse für die Feuerwehr.
+M: Die Fähre nach Friedrichshafen fährt heute nicht, weil es am Bodensee zu stürmisch ist.
+M: Gute Fahrt!
+? Nega tirbandlik bor? | Почему пробка? | Why is there a traffic jam? || wegen Schnee / *wegen eines Unfalls / wegen einer Baustelle / wegen eines Festes
+? Nega parom yurmaydi? | Почему паром не ходит? | Why isn't the ferry running? || Sie ist kaputt. / *Der Wind ist zu stark. / Es ist Feiertag. / Es gibt zu viele Autos.
+_ Bitte fahren Sie ___ und bilden Sie eine Gasse für die Feuerwehr. = vorsichtig
+@h4-3-06
+F: Wo waren Sie dieses Jahr im Urlaub, Herr Brandt?
+M: In der Wüste! Wir sind auf Kamelen geritten und haben im Zelt geschlafen.
+F: War es nicht zu heiß?
+M: Am Tag schon, aber in der Nacht waren es nur fünf Grad.
+F: Und was hat Ihnen am besten gefallen?
+M: Die Sterne. So viele Sterne habe ich noch nie gesehen!
+? U qayerda uxlagan? | Где он спал? | Where did he sleep? || im Hotel / *im Zelt / im Auto / auf einem Schiff
+? Unga nima eng ko'p yoqqan? | Что понравилось больше всего? | What did he like best? || die Kamele / das Essen / *die Sterne / die Hitze
+_ Am Tag schon, aber in der Nacht waren es nur fünf ___. = Grad
+@h4-3-07
+M: Entschuldigung, wir machen Interviews zum Thema Wetter. Worauf freuen Sie sich im Winter?
+F: Auf den Schnee! Ich interessiere mich sehr für Wintersport.
+M: Und worüber ärgern Sie sich?
+F: Über die Dunkelheit. Um vier Uhr nachmittags ist es schon Nacht.
+M: Und was machen Sie dagegen?
+F: Ich trinke heißen Tee und träume vom nächsten Sommer.
+? U nimaga qiziqadi? | Чем она интересуется? | What is she interested in? || Politik / *Wintersport / Musik / Kochen
+? Nima uning jahlini chiqaradi? | Что её раздражает? | What annoys her? || die Kälte / der Schnee / *die Dunkelheit / der Regen
+_ Ich trinke heißen ___ und träume vom nächsten Sommer. = Tee
+@h4-3-08
+F: Hallo Jan! Ich gehe heute Abend ins Puppentheater. Kommst du mit?
+M: Ins Puppentheater? Das ist doch für Kinder!
+F: Nein, das ist mal etwas anderes. Das Stück ist für Erwachsene und sehr witzig.
+M: Hm, ich weiß nicht. Ich komme gerade vom Training und bin müde.
+F: Es beginnt erst um halb neun. Du kannst dich noch eine Stunde ausruhen.
+M: Na gut, du hast mich überzeugt.
+? Tomosha soat nechada boshlanadi? | Во сколько начало? | What time does it start? || um 8:00 / *um 8:30 / um 9:00 / um 9:30
+? Jan qayerdan kelyapti? | Откуда идёт Ян? | Where is Jan coming from? || von der Arbeit / *vom Training / aus der Schule / vom Arzt
+_ Na gut, du hast mich ___. = überzeugt
+@h4-3-09
+M: Was haben Sie als Kind gern gelesen, Frau Sommer?
+F: Märchen! Meine Oma musste mir jeden Abend eins vorlesen.
+M: Und konnten Sie schon vor der Schule lesen?
+F: Nein, aber ich wollte es unbedingt lernen. Mit sechs konnte ich endlich selbst lesen.
+M: Und was lesen Sie heute?
+F: Heute höre ich lieber Hörbücher, wenn ich im Zug sitze.
+? Unga kim kitob o'qib bergan? | Кто ей читал? | Who read to her? || ihre Mutter / *ihre Oma / ihr Vater / ihre Lehrerin
+? Bugun u nimani afzal ko'radi? | Что она предпочитает сегодня? | What does she prefer today? || Krimis / Comics / *Hörbücher / Zeitungen
+_ Mit sechs konnte ich endlich ___ lesen. = selbst
+@h4-3-10
+F: Polizei Köln, guten Tag.
+M: Guten Tag. Jemand hat mein Fahrrad gestohlen!
+F: Wo ist das passiert?
+M: Vor der Bibliothek. Ich war nur zwanzig Minuten drin.
+F: Können Sie das Fahrrad beschreiben?
+M: Es ist ein rotes Herrenrad mit einem schwarzen Korb.
+F: Haben Sie es abgeschlossen?
+M: Ja, natürlich. Das Schloss liegt noch hier. Es ist kaputt.
+? Nima o'g'irlangan? | Что украли? | What was stolen? || ein Auto / *ein Fahrrad / eine Tasche / ein Handy
+? U qanday rangda? | Какого он цвета? | What colour is it? || schwarz / blau / *rot / grün
+_ Ich war nur zwanzig ___ drin. = Minuten
+@h4-3-11
+M: Kannst du mir helfen? Ich möchte ein Auto über Carsharing mieten.
+F: Klar, das ist ganz einfach. Hast du dich schon angemeldet?
+M: Ja, aber ich habe mein Passwort vergessen.
+F: Dann klick hier auf „Passwort vergessen“. Du bekommst eine E-Mail.
+M: Ah, da ist sie schon. Und jetzt?
+F: Jetzt gibst du ein neues Passwort ein und wählst ein Auto in deiner Nähe.
+? Muammo nimada? | В чём проблема? | What is the problem? || Er hat keinen Führerschein. / *Er hat sein Passwort vergessen. / Das Internet geht nicht. / Es gibt kein Auto.
+? Elektron xatdan keyin nima qilish kerak? | Что делать после письма? | What must he do after the e-mail? || anrufen / *ein neues Passwort eingeben / bezahlen / warten
+_ Ich möchte ein Auto über Carsharing ___. = mieten
+@h4-3-12
+F: Und was machst du nach der Schule, Jasur?
+M: Zuerst wollte ich studieren. Aber jetzt mache ich eine Ausbildung als Koch.
+F: Warum hast du deine Meinung geändert?
+M: Ich habe im Sommer in einem Restaurant gearbeitet. Das war die beste Zeit!
+F: Und was sagen deine Eltern?
+M: Mein Vater war zuerst dagegen. Aber dann habe ich für ihn gekocht.
+? Jasur nima bo'lmoqchi? | Кем хочет стать Жасур? | What does Jasur want to become? || Arzt / Kellner / *Koch / Lehrer
+? Yozda u nima qilgan? | Что он делал летом? | What did he do in the summer? || Er hat Urlaub gemacht. / *Er hat in einem Restaurant gearbeitet. / Er hat studiert. / Er hat seinem Vater geholfen.
+_ Warum hast du deine ___ geändert? = Meinung
+@h4-3-13
+M: Willkommen zurück, Katrin! Wie war deine Zeit in Südafrika?
+F: Wunderbar! Ich kam im Januar an und kannte niemanden. Nach einer Woche hatte ich schon zehn Freunde.
+M: Was hast du dort gemacht?
+F: Ich habe in einer Schule Englisch und Sport unterrichtet.
+M: Und was hast du vermisst?
+F: Dunkles Brot! Und meine Familie natürlich.
+? U Janubiy Afrikada nima qilgan? | Что она делала в Южной Африке? | What did she do in South Africa? || Sie war Ärztin. / *Sie hat unterrichtet. / Sie hat studiert. / Sie war Touristin.
+? U oilasidan tashqari nimani sog'ingan? | По чему она скучала, кроме семьи? | What did she miss besides her family? || Käse / *Brot / Schnee / Kaffee
+_ Ich kam im ___ an und kannte niemanden. = Januar
+@h4-3-14
+F: Guten Tag, ich habe ein Problem mit dem Zimmer. Es ist sehr schmutzig, und die Heizung funktioniert nicht.
+M: Oh, das tut mir sehr leid. Welche Zimmernummer haben Sie?
+F: Zweihundertvierzehn.
+M: Ich gebe Ihnen ein anderes Zimmer im vierten Stock, mit Blick auf den See.
+F: Kostet das mehr?
+M: Nein, natürlich nicht. Und heute Abend laden wir Sie zum Essen ein.
+? Nima ishlamayapti? | Что не работает? | What isn't working? || der Fernseher / die Dusche / *die Heizung / das Licht
+? Yangi xona qayerda? | Где новый номер? | Where is the new room? || im zweiten Stock / *im vierten Stock / im Erdgeschoss / im dritten Stock
+_ Und heute Abend laden wir Sie zum ___ ein. = Essen
+@h4-3-15
+M: Hast du gehört? Frau Schneider geht in Rente.
+F: Wirklich? Seit wann weißt du das?
+M: Seit gestern. Wir möchten ihr etwas schenken. Hast du eine Idee?
+F: Sie liebt doch ihren Garten. Wir könnten ihr einen Baum kaufen!
+M: Super Idee! Den kann sie dann selbst pflanzen.
+F: Und wir schreiben ihr alle eine Karte.
+? Frau Schneiderga nima sovg'a qilishadi? | Что подарят фрау Шнайдер? | What will they give Frau Schneider? || Blumen / ein Buch / *einen Baum / eine Reise
+? Nega? | Почему? | Why? || Sie hat Geburtstag. / Sie heiratet. / *Sie hört auf zu arbeiten. / Sie zieht um.
+_ Sie liebt doch ihren ___. = Garten
+@h4-3-16
+F: Liebe Fahrgäste, unser Zug nach Dresden hat leider vierzig Minuten Verspätung.
+F: Der Grund ist eine Reparatur an der Strecke.
+F: Fahrgäste nach Prag erreichen ihren Anschluss in Dresden nicht mehr.
+F: Bitte nehmen Sie den nächsten Zug um siebzehn Uhr fünfzehn.
+F: Im Bordrestaurant bekommen Sie kostenlos Kaffee und Tee.
+? Poyezd qancha kechikyapti? | На сколько опаздывает поезд? | How late is the train? || 14 Minuten / *40 Minuten / 50 Minuten / 1 Stunde
+? Nima tekin? | Что бесплатно? | What is free? || das Essen / *Kaffee und Tee / das Internet / die Fahrkarte
+_ Der Grund ist eine ___ an der Strecke. = Reparatur
+@h4-3-17
+M: Du lernst schon wieder? Es ist Samstag!
+F: Ich habe am Dienstag eine Prüfung, mündlich und schriftlich.
+M: Bist du nervös?
+F: Vor der schriftlichen nicht. Aber ich spreche nicht gern vor vielen Leuten.
+M: Komm, wir üben zusammen. Ich stelle dir Fragen, und du antwortest.
+F: Du bist ein Schatz!
+? U nimadan qo'rqadi? | Чего она боится? | What is she afraid of? || vor der schriftlichen Prüfung / *vor der mündlichen Prüfung / vor dem Lehrer / vor schlechten Noten
+? Imtihon qachon? | Когда экзамен? | When is the exam? || am Samstag / am Montag / *am Dienstag / am Donnerstag
+_ Ich stelle dir ___, und du antwortest. = Fragen
+@h4-3-18
+F: Guten Tag, ich möchte ein Visum für China beantragen.
+M: Haben Sie das Formular schon ausgefüllt?
+F: Ja, und zwei Fotos habe ich auch dabei.
+M: Ihr Pass ist nur noch drei Monate gültig. Das ist leider zu kurz. Sie müssen ihn zuerst verlängern lassen.
+F: Oh nein! Ich fliege schon im April.
+M: Dann sollten Sie gleich heute zum Amt gehen.
+? Muammo nimada? | В чём проблема? | What is the problem? || Die Fotos sind zu alt. / *Der Pass ist nicht lange genug gültig. / Das Formular fehlt. / Der Flug ist ausgebucht.
+? U qachon uchadi? | Когда она летит? | When is she flying? || im März / *im April / im Mai / im August
+_ Haben Sie das ___ schon ausgefüllt? = Formular
+@h4-3-19
+M: Guten Morgen, liebe Hörer! Unser Thema heute: Leben ohne Handy. Bei mir ist Lena. Sie hat ihr Handy einen Monat ausgeschaltet.
+F: Ja, am Anfang war es schrecklich. Ich wusste nicht, was ich im Bus machen soll.
+M: Und dann?
+F: Dann habe ich wieder Bücher gelesen. Und ich habe besser geschlafen.
+M: Benutzt du es jetzt wieder?
+F: Ja, aber nach zwanzig Uhr bleibt es aus.
+? Lena telefonini qancha vaqt ishlatmagan? | Сколько Лена не пользовалась телефоном? | How long did Lena not use her phone? || einen Tag / eine Woche / *einen Monat / ein Jahr
+? Bugun u nima qiladi? | Что она делает сейчас? | What does she do now? || Sie benutzt es nie. / *Sie schaltet es abends aus. / Sie hat zwei Handys. / Sie liest nur online.
+_ Und ich habe besser ___. = geschlafen
+@h4-3-20
+F: Kennst du den Mann, der dort am Fenster sitzt?
+M: Den mit der Brille? Ja, das ist der Autor, den ich gestern im Fernsehen gesehen habe.
+F: Wirklich? Was schreibt er?
+M: Kinderbücher. Das neueste wird gerade verfilmt.
+F: Komm, wir fragen ihn, ob er uns ein Autogramm gibt!
+M: Gute Idee, meine Tochter wird sich freuen.
+? Odam nima ish qiladi? | Чем занимается мужчина? | What does the man do? || Er ist Schauspieler. / Er ist Regisseur. / *Er schreibt Bücher. / Er ist Lehrer.
+? Ular undan nima so'raydi? | О чём они его попросят? | What will they ask him for? || ein Foto / ein Buch / *ein Autogramm / ein Interview
+_ Ja, das ist der Autor, den ich gestern im ___ gesehen habe. = Fernsehen
