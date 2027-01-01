@@ -1803,15 +1803,16 @@ async function profile(name, goPw) {
   }
 }
 async function loadAdm() {
-  const [p, a] = await Promise.all([SB.from('profiles').select('*').order('created', { ascending: false }), SB.from('attempts').select('*').order('created', { ascending: false }).limit(5000)]);
+  const [p, a, g] = await Promise.all([SB.from('profiles').select('*').order('created', { ascending: false }), SB.from('attempts').select('*').order('created', { ascending: false }).limit(5000), ALV >= 3 ? SB.rpc('admin_tg_list') : null]);
   if (p.error || a.error) throw new Error((p.error || a.error).message);
   ADM = { profiles: p.data, attempts: (a.data || []).filter(x => x.mode != 'bonus' && x.mode != 'exam') };
+  if (g?.data) { ADM.tgN = g.data.subs.length; ADM.tg = new Map(g.data.subs.filter(x => x.uid).map(x => [x.uid, x])) }   // Telegram: faqat Bosh admin
 }
 const byUser = () => { const g = {}; ADM.attempts.forEach(a => (g[a.user_id] || (g[a.user_id] = [])).push(a)); return g };
 // Admin: foydalanuvchilar ro'yxati — qidiruv, saralash, filtr va betlar (har betda UL_N ta). Holat UL da saqlanadi:
 // foydalanuvchi sahifasidan orqaga qaytilganda o'sha bet ochiladi.
 const UL = { q: '', sort: 'act', f: 'all', pg: 0 }, UL_N = 20;
-const tgMark = id => { const x = ADM.tg.get(id); return x ? `<span class="tgm y" title="Telegram ulangan">${ic('ok')}${x.tg ? '@' + esc(x.tg) : 'ulangan'}</span>` : `<span class="tgm" title="Telegram ulanmagan">${ic('x')}yo'q</span>` };
+const tgMark = id => { const x = ADM.tg.get(id); return x ? `<span class="tgm y">${ic('ok')}ulangan${x.tg ? ` <small>@${esc(x.tg)}</small>` : ''}</span>` : `<span class="tgm n">${ic('x')}ulanmagan</span>` };
 function uList(rows) {
   const now = Date.now(), q = UL.q.trim().toLowerCase(), t0 = new Date(); t0.setHours(0, 0, 0, 0);
   let xs = rows.filter(r => (!q || r.p.username.includes(q)) && (UL.f == 'all' || UL.f == 'on' && now - new Date(r.p.last_active) < 180000 || UL.f == 'day' && new Date(r.p.last_active) >= t0 || UL.f == 'blk' && r.p.blocked || UL.f == 'adm' && lvlOf(r.p.role) > 0 || UL.f == 'tg' && ADM.tg?.has(r.p.id) || UL.f == 'notg' && ADM.tg && !ADM.tg.has(r.p.id)));
@@ -1823,8 +1824,8 @@ function uList(rows) {
   const nums = [...new Set([0, UL.pg - 2, UL.pg - 1, UL.pg, UL.pg + 1, UL.pg + 2, pages - 1])].filter(i => i >= 0 && i < pages).sort((a, b) => a - b);
   const pager = pages < 2 ? '' : `<nav class="pager" aria-label="Betlar">${UL.pg ? `<button type="button" class="pill sm" data-pg="${UL.pg - 1}" aria-label="Oldingi bet">‹</button>` : ''}${nums.map((i, k) => (k && i - nums[k - 1] > 1 ? '<span class="mute">…</span>' : '') + pb(i)).join('')}${UL.pg < pages - 1 ? `<button type="button" class="pill sm" data-pg="${UL.pg + 1}" aria-label="Keyingi bet">›</button>` : ''}</nav>`;
   $('#uList').innerHTML = `<p class="mute" style="font-size:.88rem;margin:8px 0">${xs.length ? `${from + 1}–${from + part.length} / ${xs.length} ta` : 'Hech kim topilmadi'}</p>
-  <div style="overflow-x:auto"><table id="ut"><tr><th>Login</th>${ADM.tg ? '<th>Telegram</th>' : ''}<th>Oxirgi faollik</th><th>Ro'yxatdan o'tgan</th><th>Test</th><th>Vaqt</th><th>Aniqlik</th><th>Xato</th><th></th></tr>
-  ${part.map(({ p, sm, sec }) => `<tr><td>${onDot(p.last_active)}<a href="#/admin/user/${p.id}" style="color:var(--ink)">${nameHtml(p)}</a>${p.blocked ? '<span class="tag" style="background:var(--bad-fill)">bloklangan</span>' : ''}</td>${ADM.tg ? `<td>${tgMark(p.id)}</td>` : ''}<td>${ago(p.last_active)}</td><td>${fmtD(p.created)}</td><td>${sm.tests}</td><td>${dur(sec)}</td><td>${sm.acc}%</td><td>${sm.mistakes}</td><td style="white-space:nowrap"><a href="#/u/${encodeURIComponent(p.username)}">Profil</a> · <a href="#/admin/user/${p.id}">Statistika</a></td></tr>`).join('')}</table></div>${pager}`;
+  <div style="overflow-x:auto"><table id="ut"><tr><th>Login</th>${ADM.tg ? '<th>Telegram</th>' : ''}<th>Oxirgi faollik</th><th>Ro'yxatdan o'tgan</th><th>Vaqt</th><th></th></tr>
+  ${part.map(({ p, sec }) => `<tr><td>${onDot(p.last_active)}<a href="#/admin/user/${p.id}" style="color:var(--ink)">${nameHtml(p)}</a>${p.blocked ? '<span class="tag" style="background:var(--bad-fill)">bloklangan</span>' : ''}</td>${ADM.tg ? `<td>${tgMark(p.id)}</td>` : ''}<td>${ago(p.last_active)}</td><td>${fmtD(p.created)}</td><td>${dur(sec)}</td><td style="white-space:nowrap"><a href="#/u/${encodeURIComponent(p.username)}">Profil</a> · <a href="#/admin/user/${p.id}">Statistika</a></td></tr>`).join('')}</table></div>${pager}`;
 }
 let REPC = 0;
 const REPR = { tr: 'Tarjima xato', two: "Ikkita to'g'ri javob", audio: 'Audio xato', other: 'Boshqa' };
@@ -1893,7 +1894,7 @@ async function admin() {
   <div class="card"><h2>👥 Jamoa</h2><div class="team">${team.map(p => `<a href="#/admin/user/${p.id}">${onDot(p.last_active)}${esc(p.username)}${roleTag(p.role)}</a>`).join('')}</div>
   <details style="margin-top:10px"><summary class="mute" style="cursor:pointer">Darajalar va huquqlar</summary>${rightsTable()}</details></div>
   ${ALV >= 2 ? '<div class="card" id="grow"><p class="mute">📈 …</p></div>' : ''}
-  <div class="card" id="uCard"><h2>Foydalanuvchilar</h2><div class="row ufl"><input type="text" id="q" placeholder="🔎 Login bo'yicha qidirish" value="${esc(UL.q)}">
+  <div class="card" id="uCard"><h2>Foydalanuvchilar</h2>${ADM.tg ? `<p class="tgs-lg tgs-top"><span class="y">${ic('ok')}Telegram ulangan: <b>${ADM.tg.size}</b></span><span class="n">${ic('x')}Ulanmagan: <b>${ADM.profiles.length - ADM.tg.size}</b></span><a href="#/admin/tg">Botdagi obunachilar (${ADM.tgN})</a></p>` : ''}<div class="row ufl"><input type="text" id="q" placeholder="🔎 Login bo'yicha qidirish" value="${esc(UL.q)}">
   <select id="uSort" aria-label="Saralash">${[['act', 'Oxirgi faollik'], ['new', "Yangi ro'yxatdan o'tganlar"], ['old', "Eski ro'yxatdan o'tganlar"], ['tests', "Eng ko'p test"], ['name', 'Login (A–Z)']].map(([k, l]) => `<option value="${k}"${UL.sort == k ? ' selected' : ''}>${l}</option>`).join('')}</select>
   <select id="uFlt" aria-label="Filtr">${[['all', 'Hammasi'], ['on', 'Hozir onlayn'], ['day', 'Bugun faol'], ['blk', 'Bloklanganlar'], ['adm', 'Adminlar'], ...(ALV >= 3 ? [['tg', 'Telegram ulangan'], ['notg', 'Telegram ulanmagan']] : [])].map(([k, l]) => `<option value="${k}"${UL.f == k ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
   <div id="uList"></div></div>
@@ -1911,7 +1912,7 @@ async function admin() {
   $('#uFlt').onchange = e => { UL.f = e.target.value; UL.pg = 0; draw() };
   $('#uList').onclick = e => { const b = e.target.closest('[data-pg]'); if (!b) return; UL.pg = +b.dataset.pg; draw(); $('#uCard').scrollIntoView({ block: 'start', behavior: 'smooth' }) };
   draw();
-  if (ALV >= 3) { bindBroadcast(); const A = ADM; SB.rpc('admin_tg_list').then(r => { if (r.error || !A) return; A.tg = new Map(r.data.subs.filter(x => x.uid).map(x => [x.uid, x])); if (ADM === A && $('#uList')) draw() }) }
+  if (ALV >= 3) bindBroadcast();
   if ($('#sSave')) $('#sSave').onclick = async () => {
     const fix = v => { v = v.trim(); return /^@?[A-Za-z0-9_]{5,32}$/.test(v) ? 'https://t.me/' + v.replace('@', '') : v };
     const a = fix($('#sTg').value), b = fix($('#sRp').value), m = $('#sMsg');

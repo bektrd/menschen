@@ -47,7 +47,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 | `rol.sql` | Admin belgisi faqat adminlarga ko'rinadi: `_role_vis()` va uni ishlatadigan `get_profile`, `leaderboard`, `leaderboard2`, `people`, `my_threads`. `levels.sql` dan keyin |
 | `mock.sql` | telc mock: `mocks`, `mock_codes`, `mock_parts`, `mock_tries` va hamma `mock_*` funksiyalar. `rol.sql` dan keyin |
 | `mock2.sql` | telc mock: AI navbati (`ai_n`, `ai_next`, `mock_rec`, cron `mock-ai-retry`), `mock_live_ok(p_id, p_teil)`, `mock_probe`, `mock_sp_err`. `mock.sql` dan keyin |
-| `supabase/functions/tg-bot` | Bot (`index.ts` + matnlar `texts.ts`; Supabase'da nomi **`quick-endpoint`**, webhook shu yerda): /start, /parol, /stop, /on, /help, admin tasdiqlash tugmalari, navbatni yuborish |
+| `supabase/functions/tg-bot` | Bot (`index.ts`, matnlar `texts.ts`, obunachilar ro'yxati `subs.ts`; Supabase'da nomi **`quick-endpoint`**, webhook shu yerda): /start, /parol, /stop, /on, /help, admin tasdiqlash tugmalari, navbatni yuborish |
 | `supabase/functions/mock-ai` | telc mock: Schreiben va Sprechen'ni baholash, jonli suhbat uchun vaqtinchalik kalit |
 | `supabase/functions/tg-site` | Saytdan chaqiriladi: Mini App initData tekshirib akkauntni ulash (`link`), kod bilan parolni yangilash (`reset`) |
 
@@ -220,7 +220,8 @@ Bekzodning qoidasi: **"less guess, more think"** — javob taxmin bilan emas, bi
 - /parol: Telegram shu loginga ulangan bo'lsa kod darhol; aks holda ulangan adminlarga tasdiqlash tugmasi boradi. Kod 24 soat, 5 ta xato urinish. Saytda `#/reset/<login>`.
 - Bildirishnomalar: shaxsiy xabar (saytda bo'lmasa, 10 daqiqada bittadan), yordam xabari, do'stlik so'rovi/qabul, Arena taklifi; kunlik eslatma 20:00 (bugun mashq qilmaganlarga). Bot tugmalari `?go=<yo'l>` bilan kerakli sahifani ochadi.
 
-- **Telegram obunachilar** (2027-01-02, `#/admin/tg`, `adminTg`, `tglist.sql`, faqat Bosh admin): botdagi kim qaysi akkauntga ulangan, kim ulanmagan, qaysi akkauntning Telegrami yo'q. Admin paneldagi foydalanuvchilar jadvalida «Telegram» ustuni va ikkita filtr (`ADM.tg`, `tgMark`). Odam botga /start bosib, bot ichida akkauntiga kirmasa — ulanmagan bo'lib turadi (xato emas). «Eslatma yuborish» navbatga `linkask` qo'yadi, bir odamga 14 kunda 1 marta. **Begona Telegram'ni akkauntga qo'lda ulaydigan tugma qo'shmang**: ulangan Telegram parolni tiklay oladi.
+- **Telegram obunachilar** (2027-01-02, `#/admin/tg`, `adminTg`, `tglist.sql`, faqat Bosh admin): botdagi kim qaysi akkauntga ulangan, kim ulanmagan, qaysi akkauntning Telegrami yo'q. Admin paneldagi foydalanuvchilar jadvalida «Telegram» ustuni (ulangan / ulanmagan) va ikkita filtr (`ADM.tg`, `tgMark`); test soni, aniqlik va xatolar jadvalda yo'q (Bekzodning qarori), ular «Statistika» sahifasida. Odam botga /start bosib, bot ichida akkauntiga kirmasa — ulanmagan bo'lib turadi (xato emas). «Eslatma yuborish» navbatga `linkask` qo'yadi, bir odamga 14 kunda 1 marta. **Begona Telegram'ni akkauntga qo'lda ulaydigan tugma qo'shmang**: ulangan Telegram parolni tiklay oladi.
+- **/obunachilarim** (`subs.ts`, `tg_subs(p_tg)`, 2027-01-02): Bosh adminga ulangan Telegram'dan yozilsa, hamma obunachi ro'yxati xabar bo'lib keladi (4096 belgidan oshsa bo'linadi). Boshqalarga «buyruqni tushunmadim» javobi boradi. Menyuda faqat unga ko'rinadi (`menu()`, `select _tg_task('menu')`): Bosh adminning Telegrami almashsa, qayta chaqiring.
 - `save({ id })` (403 bo'lganda) ism va username'ga tegmaydi: oldin ularni bo'sh qilib qo'yardi.
 
 ## Yangi bo'limlar (2026-12-14)

@@ -4,8 +4,10 @@
 //   • /parol — parolni tiklash: login so'raydi. Telegram shu akkauntga ulangan bo'lsa kod darhol keladi,
 //     aks holda adminlarga "Tasdiqlash / Rad etish" tugmali so'rov boradi;
 //   • /stop — bildirishnomalarni o'chirish, /on — yoqish, /help — yordam;
+//   • /obunachilarim — faqat Bosh admin: botdagi hamma odam va kim akkauntga ulangani (subs.ts);
 //   • ichki chaqiruvlar (x-notify-secret): "flush" — navbatdagi bildirishnomalarni yuborish,
-//     "remind" — kunlik eslatma (20:00), "word" — kun so'zi (08:00, audio bilan), "setup" — buyruqlar ro'yxati va webhook sozlamasi.
+//     "remind" — kunlik eslatma (20:00), "word" — kun so'zi (08:00, audio bilan), "setup" — buyruqlar ro'yxati va webhook sozlamasi,
+//     "menu" — Bosh adminning buyruqlar menyusi.
 // Maxfiy sozlamalar (Edge Functions → Secrets): TG_BOT_TOKEN, TG_WEBHOOK_SECRET.
 // Ichki chaqiruv kaliti Vault'da (notify_secret) turadi, bot uni bazadan tekshiradi (tg_notify_ok).
 // SUPABASE_URL va SUPABASE_SERVICE_ROLE_KEY ni Supabase o'zi beradi. Tokenlarni hech qachon kodga yozmang.
@@ -19,6 +21,7 @@ const TG_API = Deno.env.get('TG_API') ?? 'https://api.telegram.org';
 const REST = Deno.env.get('SB_REST') ?? `${SB_URL}/rest/v1`;
 
 import { TX, type L } from './texts.ts';
+import { subsText } from './subs.ts';
 const lang = (c?: string | null): L => (c?.startsWith('ru') ? 'ru' : c?.startsWith('en') ? 'en' : 'uz');
 const esc = (s: unknown) => String(s ?? '').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]!));
 const fill = (s: string, o: Record<string, unknown>) => s.replace(/\{(\w+)\}/g, (_, k) => esc(o[k]));
@@ -121,6 +124,12 @@ async function onMessage(m: any) {
     if (c === 'stop') { await rpc('tg_set_notify_bot', { p_tg: from.id, p_on: false }); return send(chat, tx('stop', l)) }
     if (c === 'on') { await rpc('tg_set_notify_bot', { p_tg: from.id, p_on: true }); return send(chat, tx('on', l)) }
     if (c === 'help') return send(chat, tx('help', l), openBtn(l));
+    if (c === 'obunachilarim' || c === 'obunachilar') {   // Bosh admin bo'lmasa baza null qaytaradi: begona odamga buyruq yo'qdek ko'rinadi
+      const d = await rpc('tg_subs', { p_tg: from.id }); if (!d) return send(chat, tx('unknown', l), openBtn(l));
+      const xs = subsText(d);
+      for (let i = 0; i < xs.length; i++) await send(chat, xs[i], i === xs.length - 1 ? [[{ text: '👥 Saytda ochish', web_app: { url: go('admin/tg') } }]] : undefined);
+      return;
+    }
     return send(chat, tx('unknown', l));
   }
   if (u?.state === 'parol' && text.trim()) return pwLogin(chat, l, from, text);
@@ -228,15 +237,22 @@ async function word() {
   }
   return sent;
 }
+const CMDS: Record<L, { command: string; description: string }[]> = {
+  uz: [{ command: 'start', description: 'Boshlash va saytni ochish' }, { command: 'parol', description: 'Parolni tiklash' }, { command: 'stop', description: "Bildirishnomalarni o'chirish" }, { command: 'on', description: 'Bildirishnomalarni yoqish' }, { command: 'help', description: 'Yordam' }],
+  ru: [{ command: 'start', description: 'Начать и открыть сайт' }, { command: 'parol', description: 'Восстановить пароль' }, { command: 'stop', description: 'Выключить уведомления' }, { command: 'on', description: 'Включить уведомления' }, { command: 'help', description: 'Помощь' }],
+  en: [{ command: 'start', description: 'Start and open the site' }, { command: 'parol', description: 'Reset password' }, { command: 'stop', description: 'Turn notifications off' }, { command: 'on', description: 'Turn notifications on' }, { command: 'help', description: 'Help' }],
+};
+// Bosh adminning menyusida bitta ortiqcha buyruq turadi, boshqalarga ko'rinmaydi
+async function menu() {
+  const ids: number[] = (await rpc('tg_owner_chats')) ?? [];
+  for (const id of ids) await tg('setMyCommands', { commands: [{ command: 'obunachilarim', description: 'Obunachilar: kim ulangan, kim ulanmagan' }, ...CMDS.uz], scope: { type: 'chat', chat_id: id } });
+  return { admins: ids.length };
+}
 async function setup() {
-  const cmds: Record<L, { command: string; description: string }[]> = {
-    uz: [{ command: 'start', description: 'Boshlash va saytni ochish' }, { command: 'parol', description: 'Parolni tiklash' }, { command: 'stop', description: "Bildirishnomalarni o'chirish" }, { command: 'on', description: 'Bildirishnomalarni yoqish' }, { command: 'help', description: 'Yordam' }],
-    ru: [{ command: 'start', description: 'Начать и открыть сайт' }, { command: 'parol', description: 'Восстановить пароль' }, { command: 'stop', description: 'Выключить уведомления' }, { command: 'on', description: 'Включить уведомления' }, { command: 'help', description: 'Помощь' }],
-    en: [{ command: 'start', description: 'Start and open the site' }, { command: 'parol', description: 'Reset password' }, { command: 'stop', description: 'Turn notifications off' }, { command: 'on', description: 'Turn notifications on' }, { command: 'help', description: 'Help' }],
-  };
-  await tg('setMyCommands', { commands: cmds.uz });
-  await tg('setMyCommands', { commands: cmds.ru, language_code: 'ru' });
-  await tg('setMyCommands', { commands: cmds.en, language_code: 'en' });
+  await tg('setMyCommands', { commands: CMDS.uz });
+  await tg('setMyCommands', { commands: CMDS.ru, language_code: 'ru' });
+  await tg('setMyCommands', { commands: CMDS.en, language_code: 'en' });
+  await menu();
   const info = await tg('getWebhookInfo', {});
   const url = info.j?.result?.url;
   if (url) await tg('setWebhook', { url, secret_token: SECRET, allowed_updates: ['message', 'callback_query', 'my_chat_member'] });
@@ -256,6 +272,7 @@ Deno.serve(async (req) => {
       else if (b.task === 'word') return Response.json({ sent: await word() });
       else if (b.task === 'weekly') return Response.json({ sent: await weekly() });
       else if (b.task === 'setup') return Response.json(await setup());
+      else if (b.task === 'menu') return Response.json(await menu());
     } catch (e) { console.error(e) }
     return new Response('ok');
   }
