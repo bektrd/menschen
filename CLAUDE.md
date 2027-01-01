@@ -12,11 +12,12 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 ## Fayllar
 | Fayl | Vazifasi |
 |---|---|
-| `index.html` | Faqat ulanishlar: meta/OG, iPhone splash, shrift preload, mavzuni darhol qo'yadigan skript, yuklanish oynasi (`#loader`, uslubi ham shu yerda), `style.css` (`body` boshida: logo CSS kelmasdan oldin chiqadi). Skriptlar tartibi muhim: `ui, bg, config, vocab, grammar, grammar-m, saetze, saetze2, exam, learn, hoeren, lesen, supabase-js (aniq versiya), kurs, mashq, mock, app` |
+| `index.html` | Faqat ulanishlar: meta/OG, iPhone splash, shrift preload, mavzuni darhol qo'yadigan skript, yuklanish oynasi (`#loader`, uslubi ham shu yerda), `style.css` (`body` boshida: logo CSS kelmasdan oldin chiqadi). Skriptlar tartibi muhim: `ui, bg, config, vocab, grammar, grammar-m, saetze, saetze2, exam, learn, hoeren, lesen, supabase-js (aniq versiya), kurs, mashq, marker, mock, app` |
 | `style.css` | **Butun CSS (Dizayn 3.0).** Boshida tokenlar (`:root`, `[data-theme=dark]`), keyin `/* ---- */` izohli bo'limlar. Ranglarni faqat tokenlar orqali bering |
 | `app.js` | Asosiy ilova: hash-router `route()`, tepa menyu va pastki tablar, bosh sahifa, testlar, natijalar, reyting, profil, do'stlar, xabarlar, Arena, imtihon, admin, Telegram |
 | `kurs.js` | Kunlik dars, boshlash savollari, yo'l xaritasi, dars sahifasi, qidiruv, ilova sahifasi, sahifa animatsiyalari. `app.js` dan **oldin** ulanadi: yuklanishda faqat `window.*` ga tegadi. Matnlari `window.T2` da |
 | `mashq.js` | Gaplar (yozish mashqi), Der·Die·Das, har bo'limning o'z «Xatolar ustida ishlash»i, imtihon xatolari (pastda «Yozish mashqlari va xatolar»). `kurs.js` dan keyin, `app.js` dan **oldin** ulanadi. Matnlari ham `window.T2` da |
+| `marker.js` | Rangli marker va kalit so'zlarni bo'yash (pastda «Rangli marker»). `mashq.js` dan keyin, `mock.js` dan **oldin** ulanadi |
 | `mock.js` | telc B1 mock: kod, qoidalar, variant, 4 qism, natija, kodlar paneli, Sprechen'dagi jonli suhbat (pastda «telc mock»). `mashq.js` dan keyin, `app.js` dan **oldin** ulanadi, matnlari `window.T2` da. **Test matni bu faylda yo'q va bo'lmasin** |
 | `ui.js` | Avtomatik yasaladi (`tools/ui/build_ui.py`): `window.ICONS` — Lucide ikonkalari, `window.PHC` — rasmli kartochka ranglari |
 | `bg.js` | Kun/tun mavzusi va mavsumiy zarrachalar (qishda qor) canvasi `#fxFront`; `window.BG`. Sinash: `?season=spring\|summer\|autumn\|winter` |
@@ -284,12 +285,24 @@ Bekzodning qoidalari: kodni **faqat Bosh va Maxsus admin** yaratadi; 1 kod = 1 o
 | AI limiti | — | Bepul kalitda kuniga taxminan 20 ta kuchli model so'rovi (`ai-check` bilan umumiy), band bo'lsa (503) navbatdagisi. Jonli suhbat alohida hisoblanadi |
 | AI sinovi | `select public._mock_ai_test('{"a":"write"\|"speak"\|"live"\|"token", …}')` | Natija `net._http_response` da. `live` — haqiqiy suhbatni o'zi sinaydi (`say`: nomzod gaplari) |
 | Yozuvni qaytarish | «Mock kodlari» → ↶ yoki natija sahifasidagi «Qayta topshirishga ruxsat» | Mikrofon yoki internet aybi bilan yo'qolgan Schreiben/Sprechen imkoniyatini qaytaradi (`mock_reset`) |
+| Kalit so'zlar | `answers.kw`, `mkView`, `MARK.kw` | Bekzodning qarori: **faqat topshirgandan keyin** (natija sahifasida, `mock_open` bilan keladi), ishlayotganda hech qachon. Shakli: `kw.lesen.h` — 10 ta sarlavha, `kw.<qism>.q[raqam] = [savoldagi iboralar, matndagi dalil]`. Iboralar matndagi bilan harfma-harf bir xil bo'lishi shart. Hören'da dalil bo'sh bo'lsa, «audioda gapirilmagan» deb chiqadi. Natijada «Kalit so'zlar / Belgilarim / Belgisiz» tugmalari (`mz_mkvw`) |
+| Sprechen kartochkalari | `content.sprechen`, `answers.sprechen` | 10 tasini ham Claude yozgan (Bekzodning talabi: B1, o'rta qiyinlik, hammasida teng): matn 50–70 so'z, `qs` — 4 ta tayanch savol, `sit` da bitta aniq shart. O'quvchi ko'rmaydigan qism: `partner`, `own`, `ask` (Elenaning 3 savoli), `twist` (rejadagi 2 to'siq), `more` (1-qismdagi qo'shimcha mavzu) |
 **Yangi variant qo'shish** (Bekzod PDF + mp3 beradi):
 1. Repodan tashqaridagi papkada `content.json` va `key.json` tuzing (namuna: `select content, answers from mocks where id = 1`). Avval audio shu PDF'niki ekanini tekshiring (Whisper bilan yozib oling, uchala Teil mavzusi mos kelsin): 2-variantga birinchi yuborilgan audio boshqa testniki edi. PDF bilan so'zma-so'z solishtiring (`pdftotext -layout` bilan avtomatik), faqat terish xatolarini tuzating. **PDF'dagi kalitga ishonmang**: har javobni matn va audio bilan tekshiring, xatosi bo'lsa tuzatib, Bekzodga ayting. PDF'da to'g'ri javob qalin yoki kursiv bo'lishi mumkin, saytda oddiy yozing. `key.script` — Hören matni: `[boshlanish soniyasi, matn, tugash soniyasi]` (tugashi ixtiyoriy). Sprechen PDF'da bo'lmasa, kartochkalarni o'zingiz yozing (mavzu oldingi variantlarda bo'lmagan bo'lsin, `key.sprechen` Elena haqidagi `PARTNER` matniga mos kelsin) va Bekzodga ayting.
 2. `python3 tools/mock/pack.py <papka> <raqam> <audio.mp3> [soniya]` — tekshiradi, juda baland audioni 1-variant balandligiga tushiradi, shifrlab `audio/m/` ga qo'yadi, `seed/` ni tayyorlaydi. Keyin to'rt qismni lokal bazada brauzerda sinang.
-3. `seed/index.ts` va `seed.ts` ni vaqtincha `mock-ai` nomi bilan deploy qiling, `select public._mock_ai_test('{}')` — javob `201` bo'lsa, **darhol haqiqiy `mock-ai` ni qayta deploy qiling**. `md5(content::text)` ni lokal nusxa bilan solishtiring. Bir nechta variant bo'lsa: `python3 tools/mock/seed.py <chiqish> <papka>:<raqam> …` — bitta deployga 2 ta variant sig'adi.
+3. `seed/index.ts` va `seed.ts` ni vaqtincha `mock-ai` nomi bilan deploy qiling, `select public._mock_ai_test('{}')` — javob `201` bo'lsa, **darhol haqiqiy `mock-ai` ni qayta deploy qiling**. `md5(content::text)` ni lokal nusxa bilan solishtiring. Bir nechta variant bo'lsa: `python3 tools/mock/seed.py <chiqish> <papka>:<raqam> …` — bitta deployga 2 ta variant sig'adi. Faqat bir qismini yangilash: `seed.py --faqat content.sprechen,answers.sprechen,answers.kw <chiqish> …` (5 tagacha).
 4. Audio faylni **2–3-qadamdan oldin** push qiling: variant bazaga yozilgan zahoti ro'yxatda o'zi ochiladi (`active`). `mock-ai` almashtirilayotganda `mock_parts` da `run` yoki `pending` qator bo'lmasin (suhbat yoki baholash uzilib qoladi).
 5. Matn belgilari: Lesen 2 da `#` bilan boshlangan abzas — kichik sarlavha, Lesen 1 da `\n` — yangi qator; e'londa `#` — katta sarlavha, `*` — qalin. Yozuvda «30 Sekunden Zeit» deyilib, kamroq jimlik qoldirilgan bo'lsa, jimlikni 30 soniyaga to'ldiring (`script` va `marks` vaqtlari ham suriladi).
+
+## Rangli marker (marker.js, 2027-01-01)
+Namuna: Bekzod yuborgan skrinshotlar. Mock (Lesen, Hören), Lesen bo'limi matnlari va universitet imtihonida so'zlarni o'zi uchun bo'yash.
+| Nima | Qayerda | Qisqacha |
+|---|---|---|
+| Ulash | `data-hl="<nomi>"`, `MARK.page('<hujjat>', { ro })` | Sahifa chizilgandan **keyin** chaqiriladi, har qayta chizishda ham. `ro: 1` — faqat ko'rsatish (natija). `route()` boshida `MARK.off()` |
+| Hujjat nomi | `mk<bo'lim id>`, `ls-<kitob>-<dars>`, `ex<variant>-<t0>` → `exr<attempt id>` | Mock'da har urinishda toza varaq; imtihon topshirilganda `MARK.move` |
+| Saqlash | `localStorage.mz_hl_<login>` | Faqat shu qurilmada, oxirgi 40 ta hujjat. So'z tartib raqami bilan: blok matni o'zgarsa belgilar suriladi |
+| Barmoq | `touch-action: pan-y` | Bosish — bitta so'z, yonga surish — oraliq, tepaga-pastga surish sahifani aylantiradi. Tugma va ro'yxatlar (`CTRL`) marker yoqiq paytda ham ishlaydi |
+- Sinf nomlari faqat `mkr-` bilan (`.kw` — kun so'zi kartochkasi, band).
 
 ## Internet sekin yoki uzilganda (2026-12-26)
 GitHub Pages yangilanish paytida bir lahza 503 berishi, telefon interneti uzilishi mumkin. Himoya 4 joyda, biri o'zgarsa qolganini ham ko'ring:
@@ -416,6 +429,7 @@ Yengil qobiq (≈0,2 MB, kutubxonasiz, bitta `MainActivity.java`): saytni WebVie
 - `position: fixed` element `contain: paint` yoki `transform` li ota ichida ishlamaydi — `body` ga qo'shing (`modal`, `#plBar`, `#umMenu` shunday).
 - Bosish maydoni ≥ 40–44px, shrift ≥ 12px, fokus halqasi `--ring`. Bir qatorli `//` izohni kod qatori o'rtasiga qo'ymang (bir marta `scrollTo` ni o'chirib qo'ygan).
 - Qisqa klass nomlaridan (`.tx`, `.tw`, `.rv`, `.ok`) umumiy qoida yozmang, ota klassi bilan cheklang: 29-dekabrda `.tx` va `.tw` yozish mashqidan chiqib, pastki menyu va jadvallarni buzgan edi; `.rv` esa animatsiya klassi (boshida ko'rinmaydi).
+- **`data-go` faqat kunlik dars tugmalari uchun** (`kurs.js` da butun hujjatga ulangan). Universitet imtihonida `data-eg`: 26-dekabrdan 1-yanvargacha ikkalasi bir xil bo'lib, savol almashtirgan odam imtihondan chiqib ketardi.
 - Kartochka aylanishi (`.cd-in.fl`): yashirin tomon `visibility: hidden` bilan ham o'chiriladi — faqat `backface-visibility` ga ishonmang.
 - iPhone (Safari) uchun WebKit'da sinash: Linux'da `apt install gir1.2-webkit2-4.1 python3-gi`, python3.12 + Gtk.OffscreenWindow (390×844). Chrome'da ko'rinmaydigan farqlar shu yerda chiqadi.
 - Skrinshotlar (`assets/shots`, `app-shot.webp`, `og.jpg`) dizayn o'zgarsa qayta olinadi.

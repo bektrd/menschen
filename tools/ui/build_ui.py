@@ -12,7 +12,7 @@ ICONS = dict(home='house', learn='graduation-cap', review='repeat-2', users='use
  shield='shield', mail='mail', snow='snowflake', spark='sparkles', globe='globe', timer='timer', crown='crown', gem='gem', video='video', vol='volume-2', castle='castle', expand='maximize', shrink='minimize', cards='layers', ok='circle-check',
  send='send', heart='heart', zap='zap', add='plus', copy='copy', ext='external-link', lock='lock', tree='tree-pine', info='info', eye='eye', school='school', plane='plane', party='party-popper', alert='triangle-alert', help='life-buoy',
  route='route', target='target', book='book', again='rotate-cw', pen='pen-line', award='award', menu='menu',
- mic='mic', ticket='ticket', hour='hourglass', undo='undo-2', ban='ban')
+ mic='mic', ticket='ticket', hour='hourglass', undo='undo-2', ban='ban', mark='highlighter', erase='eraser', trash='trash-2')
 def ic(n):
     s = open(f'{L}/{n}.svg').read(); s = re.sub(r'<!--.*?-->', '', s, flags=re.S)
     return re.sub(r'\s*\n\s*', '', re.search(r'<svg[^>]*>(.*)</svg>', s, re.S).group(1)).replace(' />', '/>')

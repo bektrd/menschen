@@ -1404,7 +1404,7 @@ function lesenLesson(b, u) {
     cloze.push({ q: s.trim().replace(new RegExp(`(^|[^A-Za-zÄÖÜäöüß])${ans}(?![A-Za-zÄÖÜäöüß])`), `$1___`), a: ans, o: shuffle([ans, ...wrong]), w }) }
   app.innerHTML = `${lsHead('l' + u, `<span lang="de">Lektion ${l.u}</span>`, esc(l.title), `${esc(lbName(b))} · Lesen`)}
   <div class="card ltext"><div class="row" style="justify-content:space-between;gap:8px;align-items:center"><h2 style="margin:0">📖 ${t('lText')}</h2><span class="row" style="gap:6px"><button type="button" class="pill sm" id="lSay">🔊 ${t('lListen')}</button><button type="button" class="pill sm" id="lFs" title="A+">A⁺</button><button type="button" class="pill sm" id="lHl" aria-pressed="true">🖍</button></span></div>
-  <p class="mute" style="font-size:.86rem;margin:6px 0 4px">${t('lTapHint')}</p><div class="lbody" lang="de" id="lBody">${lTextHtml(l.text, ws)}</div></div>
+  <p class="mute" style="font-size:.86rem;margin:6px 0 4px">${t('lTapHint')}</p><div class="lbody" lang="de" id="lBody" data-hl="t">${lTextHtml(l.text, ws)}</div></div>
   <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">📚 ${t('lWords')} <span class="mute" style="font-weight:500">(${ws.length})</span></h2><span class="row" style="gap:6px">${LANGS.map(x => `<button type="button" class="pill sm${x == LANG ? ' on' : ''}" data-wl="${x}">${x.toUpperCase()}</button>`).join('')}</span></div>
   <div class="lwl" id="lWl">${ws.map(w => `<div class="lwr"><b lang="de">${esc(w.de)}</b><span data-tr>${esc(w[LANG])}</span><button type="button" class="linkish" data-say="${esc(w.de.split(',')[0])}" aria-label="${t('lListen')}">🔊</button></div>`).join('')}</div></div>
   <h2 class="gsec">${t('gExercises')}</h2>
@@ -1416,6 +1416,7 @@ function lesenLesson(b, u) {
   ${cloze.length ? `<div class="card" id="lCz"><h2>B · ${t('lCloze')}</h2><p class="mute" style="margin-top:-6px;font-size:.9rem">${t('lClozeSub')}</p>${cloze.map((c, k) => `<div class="gq" data-k="${k}"><p lang="de"><span class="gn">${k + 1}.</span> ${esc(c.q).replace('___', '<span class="gap">___</span>')}</p><div class="row">${c.o.map(o => `<button type="button" class="pill" data-o="${esc(o)}" lang="de">${esc(o)}</button>`).join('')}</div></div>`).join('')}
   <p class="row" style="justify-content:space-between;margin-top:14px"><b id="czScore"></b><button type="button" class="alt" id="czReset">${t('gReset')}</button></p></div>` : ''}
   <p class="row" style="justify-content:space-between">${i > 0 ? `<a class="btn alt" href="#/lesen/${b}/${ls[i - 1].u}">${t('gPrev', { n: ls[i - 1].u })}</a>` : '<span></span>'}${i < ls.length - 1 ? `<a class="btn alt" href="#/lesen/${b}/${ls[i + 1].u}">${t('gNext', { n: ls[i + 1].u })}</a>` : ''}</p>`;
+  MARK.page(`ls-${b}-${u}`);
   // so'zni bosganda tarjima
   const pop = () => { let p = $('#lwPop'); if (!p) { p = document.createElement('div'); p.id = 'lwPop'; p.setAttribute('role', 'tooltip'); document.body.appendChild(p) } return p };
   const show = el => { const w = LWMAP[el.dataset.w]; if (!w) return; const p = pop(), r = el.getBoundingClientRect();
@@ -2570,7 +2571,7 @@ function examRun() {
   const R = exGet(); if (!R) return location.hash = '#/exam';
   if (Date.now() >= R.end) return exFinish(true);
   const v = EXV(R.n), N = v.q.length, cur = Math.min(Math.max(R.cur | 0, 0), N);
-  const navB = (i, lbl, on, cls) => `<button type="button" class="exn${i == cur ? ' cur' : ''}${on ? ' on' : ''}${cls || ''}" data-go="${i}">${lbl}</button>`;
+  const navB = (i, lbl, on, cls) => `<button type="button" class="exn${i == cur ? ' cur' : ''}${on ? ' on' : ''}${cls || ''}" data-eg="${i}">${lbl}</button>`;
   const nav = v.q.map((id, i) => { const it = EX.it[id], a = R.ans[id]; return navB(i, i + 1, exDone(it, a), exPart(it, a) && !exDone(it, a) ? ' half' : '') }).join('') + navB(N, '✍', exWords(R.w) >= 50, exWords(R.w) && exWords(R.w) < 50 ? ' half' : '');
   let main;
   if (cur < N) { const id = v.q[cur], it = EX.it[id];
@@ -2584,10 +2585,11 @@ function examRun() {
       <p class="row" style="justify-content:space-between"><span id="exWc"></span><button type="button" id="exFin2">🏁 ${t('exFin')}</button></p></div>` }
   app.innerHTML = `<div class="ex-top"><span><b>${exName(R.n)}</b></span><span class="row" style="gap:8px"><span class="chip ex-time">⏱ <b id="exT">--:--</b></span><button type="button" class="alt sm" id="exFin">🏁 ${t('exFin')}</button></span></div>
   <div class="exnav">${nav}</div>${main}
-  <p class="row" style="justify-content:space-between"><button type="button" class="alt" data-go="${cur - 1}"${cur == 0 ? ' disabled' : ''}>← ${t('exPrev')}</button>${cur < N ? `<button type="button" data-go="${cur + 1}">${t('exNext')} →</button>` : ''}</p>`;
+  <p class="row" style="justify-content:space-between"><button type="button" class="alt" data-eg="${cur - 1}"${cur == 0 ? ' disabled' : ''}>← ${t('exPrev')}</button>${cur < N ? `<button type="button" data-eg="${cur + 1}">${t('exNext')} →</button>` : ''}</p>`;
+  cur < N ? MARK.page(`ex${R.n}-${R.t0}`) : MARK.off();
   const wc = () => { const n = exWords(R.w), el = $('#exWc'); if (el) el.innerHTML = `<b class="${n >= 50 ? 'ok' : 'bad'}">${t('exWords', { n })}</b> <small class="mute">· ${t('exWmin')}</small>` };
   if (cur == N) { wc(); let tm; $('#exW').oninput = e => { R.w = e.target.value; wc(); clearTimeout(tm); tm = setTimeout(exPut, 400) }; $('#exFin2').onclick = () => exAskFin() }
-  app.onclick = e => { const g = e.target.closest('[data-go]'); if (g && !g.disabled) { R.cur = +g.dataset.go; exPut(); examRun(); scrollTo(0, 0); return }
+  app.onclick = e => { const g = e.target.closest('[data-eg]'); if (g && !g.disabled) { R.cur = +g.dataset.eg; exPut(); examRun(); scrollTo(0, 0); return }
     const o = e.target.closest('[data-mc]'); if (o) { R.ans[o.dataset.id] = +o.dataset.mc; exPut(); examRun(); return }
     const rf = e.target.closest('[data-rf]'); if (rf) { const id = rf.dataset.id, a = R.ans[id] || []; a[+rf.dataset.i] = +rf.dataset.rf; R.ans[id] = a; exPut(); examRun(); return } };
   app.onchange = e => { const s = e.target.closest('select[data-sel]'); if (!s) return; const id = s.dataset.id, a = R.ans[id] || [], it = EX.it[id];
@@ -2597,15 +2599,15 @@ function examRun() {
 }
 const exOpt = (i, txt) => `${String.fromCharCode(97 + i)}) ${txt}`;
 function exItem(it, a, id) {
-  if (it.k == 'mc') return `<p class="exq-q" lang="de">${esc(it.q).replace(/_{2,}/g, '<span class="gap">___</span>')}</p><div class="exopts">${it.o.map((o, i) => `<button type="button" class="exo${a === i ? ' on' : ''}" data-mc="${i}" data-id="${id}" lang="de"><span class="rad"></span>${esc(exOpt(i, o))}</button>`).join('')}</div>`;
+  if (it.k == 'mc') return `<p class="exq-q" lang="de" data-hl="${id}">${esc(it.q).replace(/_{2,}/g, '<span class="gap">___</span>')}</p><div class="exopts">${it.o.map((o, i) => `<button type="button" class="exo${a === i ? ' on' : ''}" data-mc="${i}" data-id="${id}" lang="de"><span class="rad"></span>${esc(exOpt(i, o))}</button>`).join('')}</div>`;
   if (it.k == 'gap') { const bank = it.b.slice().sort((x, y) => x.localeCompare(y, 'de'));
     return `${it.h ? `<h3 lang="de">${esc(it.h)}</h3>` : ''}<div class="exbank">${bank.map(w => `<span class="exw${(a || []).includes(w) ? ' used' : ''}" lang="de">${esc(w)}</span>`).join('')}</div>
-      <p class="extext" lang="de">${esc(it.x).replace(/\{(\d+)\}/g, (_, k) => { const i = +k - 1, s = (a || [])[i];
+      <p class="extext" lang="de" data-hl="${id}">${esc(it.x).replace(/\{(\d+)\}/g, (_, k) => { const i = +k - 1, s = (a || [])[i];
         return `<select data-sel="${i}" data-id="${id}" aria-label="${i + 1}"><option value="">${i + 1}. …</option>${bank.map(w => `<option value="${esc(w)}"${s === w ? ' selected' : ''}>${esc(w)}</option>`).join('')}</select>` })}</p>` }
-  if (it.k == 'read') return `${it.h ? `<h3 lang="de">${esc(it.h)}</h3>` : ''}<p class="extext" lang="de">${esc(it.x)}</p>${it.q.map((q, i) => { const s = (a || [])[i];
-    return `<div class="exrq" lang="de"><b>${esc(q[0])}</b><select data-sel="${i}" data-id="${id}"><option value="">${t('exPick')}</option>${q[1].map((o, j) => `<option value="${j}"${s === j ? ' selected' : ''}>${esc(exOpt(j, o))}</option>`).join('')}</select></div>` }).join('')}`;
-  if (it.k == 'rf') return `${it.h ? `<h3 lang="de">${esc(it.h)}</h3>` : ''}<p class="extext" lang="de">${esc(it.x)}</p><div class="tw"><table class="exrf"><tr><th></th><th>Richtig</th><th>Falsch</th></tr>${it.s.map((s, i) => { const v = (a || [])[i];
-    return `<tr><td lang="de">${esc(s[0])}</td>${[1, 0].map(x => `<td><button type="button" class="exo rb${v === x ? ' on' : ''}" data-rf="${x}" data-i="${i}" data-id="${id}" aria-label="${x ? 'Richtig' : 'Falsch'}"><span class="rad"></span></button></td>`).join('')}</tr>` }).join('')}</table></div>`;
+  if (it.k == 'read') return `${it.h ? `<h3 lang="de">${esc(it.h)}</h3>` : ''}<p class="extext" lang="de" data-hl="${id}">${esc(it.x)}</p>${it.q.map((q, i) => { const s = (a || [])[i];
+    return `<div class="exrq" lang="de"><b data-hl="${id}-${i}">${esc(q[0])}</b><select data-sel="${i}" data-id="${id}"><option value="">${t('exPick')}</option>${q[1].map((o, j) => `<option value="${j}"${s === j ? ' selected' : ''}>${esc(exOpt(j, o))}</option>`).join('')}</select></div>` }).join('')}`;
+  if (it.k == 'rf') return `${it.h ? `<h3 lang="de">${esc(it.h)}</h3>` : ''}<p class="extext" lang="de" data-hl="${id}">${esc(it.x)}</p><div class="tw"><table class="exrf"><tr><th></th><th>Richtig</th><th>Falsch</th></tr>${it.s.map((s, i) => { const v = (a || [])[i];
+    return `<tr><td lang="de" data-hl="${id}-${i}">${esc(s[0])}</td>${[1, 0].map(x => `<td><button type="button" class="exo rb${v === x ? ' on' : ''}" data-rf="${x}" data-i="${i}" data-id="${id}" aria-label="${x ? 'Richtig' : 'Falsch'}"><span class="rad"></span></button></td>`).join('')}</tr>` }).join('')}</table></div>`;
   return '';
 }
 async function exAskFin() {
@@ -2624,7 +2626,7 @@ async function exFinish(auto) {
     if (!ME) { const w = EX.w[v.w] || {}; row = { ...a, id: 'g' + Date.now(), created: new Date().toISOString(), guest: 1, w: R.w, wt: `${w.t}\n${w.de}` }; guestPut('ex', row) }
     else if (SB) { const r = await SB.from('attempts').insert(a).select().single(); if (r.error) throw r.error; row = r.data }
     else { row = { ...a, id: Date.now(), created: new Date().toISOString() } }
-    EXATT.unshift(row); LBT = 0;
+    EXATT.unshift(row); LBT = 0; MARK.move(`ex${R.n}-${R.t0}`, 'exr' + row.id);
     let wid = null;
     if (SB && ME && R.w.trim()) { const w = EX.w[v.w] || {}, r = await SB.rpc('writing_save', { p_kind: 'exam', p_ref: 'v' + R.n, p_topic: `${w.t}\n${w.de}`, p_body: R.w, p_attempt: row.id }); if (r.error) throw r.error; wid = r.data; WRS = null }
     EXR = null; exPut(); busy(0);
@@ -2643,7 +2645,7 @@ async function examResult(id) {
   <div class="card"><h2>✍ Schreiben</h2><p class="mute" lang="de" style="white-space:pre-wrap">${esc(EX.w[v.w]?.t || '')}</p><div id="exWr"><p class="mute">…</p></div></div>
   <h2>${t('exReview')}</h2>${v.q.map((qid, i) => exRev(EX.it[qid], G[qid], i)).join('')}
   <p class="row" style="gap:8px"><a class="btn" href="#/exam/v/${n}">🔁 ${t('exAgain')}</a><a class="btn alt" href="${ME ? '#/exam' : '#/try'}">${t('exAll')}</a></p>`;
-  exResSum();
+  exResSum(); MARK.page('exr' + a.id, { ro: 1 });
   if (a.guest) { $('#exWr').innerHTML = (a.w || '').trim() ? `<div class="wr-body" lang="de">${esc(a.w)}</div><p class="mute">${t('exWords', { n: exWords(a.w) })}</p><div class="try-cta card" style="margin:0"><b>🤖 ${t('gstAiT')}</b><p>${t('gstAiSub')}</p><p class="row" style="gap:8px;margin-bottom:0"><a class="btn" href="#/register">${t('regNow')} →</a><a class="btn alt" href="#/login">${t('login')}</a></p></div>` : `<p class="bad">${t('exNoW')}</p>`; return }
   await Promise.all([exWrs(true), exAIq()]).catch(() => { });
   if (!location.hash.startsWith('#/exam/r/' + id)) return;
@@ -2670,13 +2672,13 @@ function exResSum() {
 function exRev(it, x, i) {
   if (!it) return ''; const g = x ? x.g : null, sc = x ? +x.sc : 0, cls = sc >= 1 ? 'ok' : sc > 0 ? '' : 'bad';
   let body = '';
-  if (it.k == 'mc') body = `<p lang="de">${esc(it.q).replace(/_{2,}/g, '<span class="gap">___</span>')}</p><div class="exopts">${it.o.map((o, j) => `<div class="exo rv${j === it.a ? ' good' : ''}${j === g && j !== it.a ? ' wrong' : ''}" lang="de">${esc(exOpt(j, o))}${j === it.a ? ' ✓' : j === g ? ' ✗' : ''}</div>`).join('')}</div>`;
-  else if (it.k == 'gap') body = `<p class="extext" lang="de">${esc(it.x).replace(/\{(\d+)\}/g, (_, k) => { const j = +k - 1, u = (g || [])[j], ok = u === it.a[j];
+  if (it.k == 'mc') body = `<p lang="de" data-hl="${x?.id}">${esc(it.q).replace(/_{2,}/g, '<span class="gap">___</span>')}</p><div class="exopts">${it.o.map((o, j) => `<div class="exo rv${j === it.a ? ' good' : ''}${j === g && j !== it.a ? ' wrong' : ''}" lang="de">${esc(exOpt(j, o))}${j === it.a ? ' ✓' : j === g ? ' ✗' : ''}</div>`).join('')}</div>`;
+  else if (it.k == 'gap') body = `<p class="extext" lang="de" data-hl="${x?.id}">${esc(it.x).replace(/\{(\d+)\}/g, (_, k) => { const j = +k - 1, u = (g || [])[j], ok = u === it.a[j];
     return `<span class="exfill ${ok ? 'ok' : 'bad'}">${ok ? esc(u) : `${u ? `<s>${esc(u)}</s> ` : ''}${esc(it.a[j])}`}</span>` })}</p>`;
-  else if (it.k == 'read') body = `<details><summary class="mute">${t('exText')}</summary><p class="extext" lang="de">${esc(it.x)}</p></details>${it.q.map((q, j) => { const u = (g || [])[j], ok = u === q[2];
-    return `<div class="exrq" lang="de"><b>${esc(q[0])}</b><span class="${ok ? 'ok' : 'bad'}">${ok ? '✓ ' + esc(q[1][q[2]]) : `${u != null ? `<s>${esc(q[1][u])}</s> → ` : ''}${esc(q[1][q[2]])}`}</span></div>` }).join('')}`;
-  else if (it.k == 'rf') body = `<details><summary class="mute">${t('exText')}</summary><p class="extext" lang="de">${esc(it.x)}</p></details><div class="tw"><table class="exrf">${it.s.map((s, j) => { const u = (g || [])[j], ok = u === s[1];
-    return `<tr><td lang="de">${esc(s[0])}</td><td class="${ok ? 'ok' : 'bad'}">${s[1] ? 'Richtig' : 'Falsch'}${ok ? ' ✓' : u == null ? '' : ' ✗'}</td></tr>` }).join('')}</table></div>`;
+  else if (it.k == 'read') body = `<details><summary class="mute">${t('exText')}</summary><p class="extext" lang="de" data-hl="${x?.id}">${esc(it.x)}</p></details>${it.q.map((q, j) => { const u = (g || [])[j], ok = u === q[2];
+    return `<div class="exrq" lang="de"><b data-hl="${x?.id}-${j}">${esc(q[0])}</b><span class="${ok ? 'ok' : 'bad'}">${ok ? '✓ ' + esc(q[1][q[2]]) : `${u != null ? `<s>${esc(q[1][u])}</s> → ` : ''}${esc(q[1][q[2]])}`}</span></div>` }).join('')}`;
+  else if (it.k == 'rf') body = `<details><summary class="mute">${t('exText')}</summary><p class="extext" lang="de" data-hl="${x?.id}">${esc(it.x)}</p></details><div class="tw"><table class="exrf">${it.s.map((s, j) => { const u = (g || [])[j], ok = u === s[1];
+    return `<tr><td lang="de" data-hl="${x?.id}-${j}">${esc(s[0])}</td><td class="${ok ? 'ok' : 'bad'}">${s[1] ? 'Richtig' : 'Falsch'}${ok ? ' ✓' : u == null ? '' : ' ✗'}</td></tr>` }).join('')}</table></div>`;
   return `<div class="card exq rvw"><div class="exq-h"><b>${t('exQ')} ${i + 1}</b><span class="chip ${cls}">${sc}/1</span></div>${body}</div>`;
 }
 
@@ -2784,7 +2786,7 @@ document.addEventListener('click', e => { if (e.target.closest?.('#nybX')) { try
 
 function route() {
   const [, r, p, q, q2] = (location.hash || '#/').split('/');
-  SRCLOSE?.(); SRCLOSE = null; $('#plBar')?.remove(); if (r != 'grammar' && r != 'learn') PLRUN = null;
+  SRCLOSE?.(); SRCLOSE = null; MARK.off(); $('#plBar')?.remove(); if (r != 'grammar' && r != 'learn') PLRUN = null;
   document.body.classList.toggle('focus', r == 'quiz' || r == 'cards' || (r == 'exam' && (p == 'run' || p == 'x')) || (['artikel', 'saetze', 'hoeren'].includes(r) && p == 'play') || (r == 'live' && !!p) || (r == 'mock' && p == 'run'));   document.body.classList.toggle('mkrun', r == 'mock' && p == 'run' && !!ME);   // test paytida qor to'xtaydi, pastki menyu yashirinadi
   document.body.classList.remove('igo'); document.body.classList.toggle('nofab', ['', 'start', 'day', 'app', 'login', 'register', 'reset'].includes(r || '') || (r == 'mock' && p != 'r')); app.classList.remove('pg'); void app.offsetWidth; app.classList.add('pg'); app.onclick = null; app.onchange = null; if (r != 'exam') clearInterval(EXTM); clearInterval(MSGT); if (HRA && r != 'hoeren') { HRA.pause(); HRA = null } mqLeave(r, p); mkLeave(r, p); document.body.classList.toggle('typing', ['artikel', 'saetze'].includes(r) && p == 'play'); closeModal(); if (r != 'start') OB = null; $('#main').className = ME && (['quiz', 'cards', 'result', 'msg', 'try'].includes(r) || p == 'play' || (r == 'exam' && p == 'x') || ((r == 'grammar' || r == 'lesen' || r == 'exam') && q)  || (r == 'exam' && p == 'run')) ? '' : 'wide'; nav(); window.scrollTo(0, 0);
   invListen(); if (r == 'reset') { tgBack(); return resetPage(p) } if (!ME && (r == 'try' || (r == 'quiz' && QZ?.o.guest) || (r == 'exam' && ((p == 'v' && q == '1') || p == 'run' || (p == 'r' && String(q).startsWith('g')))))) {

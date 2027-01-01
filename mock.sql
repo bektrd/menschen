@@ -128,7 +128,7 @@ $$;
 create or replace function public._mock_result(p_id bigint) returns jsonb
 language sql stable security definer set search_path = public as $$
   select public._mock_row(p) || jsonb_build_object('answers', p.answers, 'content', m.content->p.part, 'level', m.level, 'detail', p.detail,
-    'key', m.answers->p.part, 'script', case when p.part = 'hoeren' then m.answers->'script' end)
+    'key', m.answers->p.part, 'script', case when p.part = 'hoeren' then m.answers->'script' end, 'kw', m.answers->'kw'->p.part)
   from mock_parts p join mocks m on m.id = p.mock_id where p.id = p_id
 $$;
 revoke all on function public._mock_ok(uuid, int), public._mock_max(text), public._mock_score(int, text, jsonb), public._mock_clean(text, jsonb), public._mock_row(public.mock_parts),
