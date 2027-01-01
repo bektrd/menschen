@@ -25,9 +25,10 @@ for f, b in (('v21.txt', 'a2.1'), ('v22.txt', 'a2.2')):
         if re.search(r'[А-Яа-яЁё]', uz + en + de) or not re.search(r'[А-Яа-яЁё]', ru): err.append(f'{at} til: {l}')
         if re.match(r'(der|die|das) ', de) and not re.search(r', |\(Sg\.\)|\(Pl\.\)|Tafel|/|\(auf dem', de): err.append(f'{at} ko\'plik: {de}')
         if "’" in uz or '‘' in uz: err.append(f'{at} apostrof: {uz}')
+        d = re.search(r'(?:^|\s)([a-zäöüß]+)\.(?=[a-zäöüß])', de); sp = d[1] if d else ''; de = re.sub(r'([a-zäöüß])\.(?=[a-zäöüß])', r'\1', de)   # mit.singen → mitsingen, sp: mit (ajraladigan fe'l)
         if k in seen: err.append(f'{at} takror: {de} ({seen[k]})')
         elif k in have: warn.append(f'L{u} {de} [{have[k]}]')
-        seen[k] = at; w = {'id': old.get((b, de)), 'u': u, 'b': b, 'de': de, 'uz': uz, 'e': e, 'ru': ru, 'en': en, 'c': c}
+        seen[k] = at; w = {'id': old.get((b, de)), 'u': u, 'b': b, 'de': de, **({'sp': sp} if sp else {}), 'uz': uz, 'e': e, 'ru': ru, 'en': en, 'c': c}
         if len(p) == 7: w['g'] = p[6]
         out.append(w)
 for w in out:

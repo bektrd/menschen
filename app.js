@@ -331,7 +331,7 @@ Object.assign(T, {
   srsBoxes: "So'zlaringiz qutilarda|Ваши слова по коробкам|Your words by box", srsD: " kun| дн.|d", srsHow: "To'g'ri javob — so'z keyingi qutiga o'tadi va kechroq qaytadi. Xato — 1-qutiga qaytadi.|Верно — слово переходит в следующую коробку и вернётся позже. Ошибка — обратно в 1-ю.|Correct moves a word to the next box (it comes back later). A mistake sends it back to box 1.",
   srsClear: "Bugungi takrorlash tugadi!|На сегодня всё повторено!|You're all caught up!", srsNext: "Keyingi so'zlar: {d}|Следующие слова: {d}|Next words: {d}", srsEmpty: "O'rgangan so'zlaringiz shu yerga tushadi va unutishingizdan oldin qaytadi. Birinchi so'zlarni kunlik darsdan oling.|Сюда попадут выученные слова и вернутся до того, как вы их забудете. Первые слова — в уроке на сегодня.|Words you learn land here and come back before you forget them. Get your first words from today's lesson.",
   cdT: "Kartochkalar|Карточки|Flashcards", cdKnow: "Bilaman|Знаю|Know it", cdDont: "Bilmayman|Не знаю|Don't know", cdTap: "Bosing — tarjimasi|Нажмите — перевод|Tap to see translation", cdFlip: "Kartochkani aylantirish|Перевернуть|Flip card",
-  cdHint: "O'ngga suring — bilaman, chapga — bilmayman. Kompyuterda: ← → va Probel.|Вправо — знаю, влево — не знаю. На компьютере: ← → и пробел.|Swipe right — know, left — don't know. Keyboard: ← → and Space.", cdDone: "Kartochkalar tugadi|Карточки закончились|Deck finished",
+  sepV: "Ajraladigan fe'l:|Отделяемая приставка:|Separable verb:", cdHint: "O'ngga suring — bilaman, chapga — bilmayman. Kompyuterda: ← → va Probel.|Вправо — знаю, влево — не знаю. На компьютере: ← → и пробел.|Swipe right — know, left — don't know. Keyboard: ← → and Space.", cdDone: "Kartochkalar tugadi|Карточки закончились|Deck finished",
   cdAgain: "Bilmaganlarimni qaytadan ({n})|Повторить незнакомые ({n})|Repeat unknown ({n})", cdTest: "Ularni test qilish|Проверить их тестом|Test them",
   qzPrev: "← Oldingi|← Назад|← Previous", qzReview: "ko'rish|просмотр|review",
   kwT: "Kun so'zi|Слово дня|Word of the day", kwEx: "Misol|Пример|Example",
@@ -903,7 +903,7 @@ function cardsPage() {
   <div class="bar"><i style="width:${C.i / C.ws.length * 100}%"></i></div>
   <div class="cd-stage"><div class="cd" id="cd" tabindex="0" role="button" aria-label="${t('cdFlip')}"><div class="cd-in${C.flip ? ' fl' : ''}">
     <div class="cd-f cd-front"><div class="cd-e">${w.e || ''}</div><div class="cd-w" lang="de">${artHtml(w.de)}</div><button type="button" class="say" data-wid="${w.id}" data-sayw="${esc(w.de.split(/,| \/ /)[0])}" aria-label="🔊">🔊</button><small class="mute">${t('cdTap')}</small></div>
-    <div class="cd-f cd-back"><div class="cd-e">${w.e || ''}</div><div class="cd-tr">${esc(w[L] || w.uz)}</div><div class="mute" lang="de">${esc(w.de)}</div><small class="mute">${bookName(bookOf(w))} · L${w.u}</small></div>
+    <div class="cd-f cd-back"><div class="cd-e">${w.e || ''}</div><div class="cd-tr">${esc(w[L] || w.uz)}</div><div class="mute" lang="de">${esc(w.de)}${sepOf(w) ? ` (${esc(sepOf(w))})` : ''}</div><small class="mute">${bookName(bookOf(w))} · L${w.u}</small></div>
   </div><div class="cd-stamp k">${t('cdKnow')}</div><div class="cd-stamp d">${t('cdDont')}</div></div></div>
   <div class="cd-btns"><button type="button" class="alt cd-no" id="cdNo">🤔 ${t('cdDont')}</button><button type="button" class="alt" id="cdFl">↻</button><button type="button" class="cd-yes" id="cdYes">✅ ${t('cdKnow')}</button></div>
   <p class="mute" style="text-align:center;font-size:.82rem">${t('cdHint')}</p>`;
@@ -1205,7 +1205,10 @@ function qzPicked(q, g) {
   return x && x[L] ? `<span class="fb-x">${t(q.opts ? 'qzPick' : 'qzWrote')} <b lang="de">${artHtml(x.de)}</b> = ${esc(x[L])}</span>` : '';
 }
 // javobdan keyingi matn. Nemischadan tarjimada rasm (emoji) faqat shu yerda chiqadi: savolda tursa, so'zni bilmasdan ham topsa bo'ladi
-const qzFb = (q, ok, g) => (q.emoji && q.dir.startsWith('de-') ? em(q.emoji) + ' ' : '') + (ok ? esc(t('right')) + (q.full && q.full != q.a ? ` <b lang="de">${artHtml(q.full)}</b>` : '') : esc(t('wrongA')) + (q.dir.endsWith('-de') ? `<b lang="de">${artHtml(q.full || q.a)}</b>` : esc(q.full || q.a)) + (ok ? '' : qzPicked(q, g)));
+// ajraladigan fe'l (vocab.js: sp): javobdan keyin "mit + singen" chiqadi, so'zning o'zida belgi yo'q
+const sepOf = w => { const x = w?.sp && optDe(w.de).split(' ').find(y => y.startsWith(w.sp)); return x ? `${w.sp} + ${x.slice(w.sp.length)}` : '' };
+const qzSep = q => { const s = sepOf(WMAP[q.id]); return s ? `<span class="fb-x">${t('sepV')} <b lang="de">${esc(s)}</b></span>` : '' };
+const qzFb = (q, ok, g) => (q.emoji && q.dir.startsWith('de-') ? em(q.emoji) + ' ' : '') + (ok ? esc(t('right')) + (q.full && q.full != q.a ? ` <b lang="de">${artHtml(q.full)}</b>` : '') : esc(t('wrongA')) + (q.dir.endsWith('-de') ? `<b lang="de">${artHtml(q.full || q.a)}</b>` : esc(q.full || q.a)) + (ok ? '' : qzPicked(q, g))) + qzSep(q);
 const qzRun = () => { let n = 0; for (let i = (QZ?.res || []).length - 1; i >= 0 && QZ.res[i].ok; i--) n++; return n };
 function artFb(q, g) {
   const gm = norm(g).match(/^(der|die|das|den|dem|des) (.+)$/), gn = gm ? gm[2] : norm(g);

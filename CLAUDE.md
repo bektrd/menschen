@@ -170,11 +170,14 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Arena havolasi: `config.js` da `window.TG_APP_URL = "https://t.me/<bot>/<app>"` bo'lsa, ulashish havolasi `...?startapp=<kod>`; Telegram'da ochilganda `start_param` orqali xonaga olib boradi. Bo'lmasa sayt havolasi `#/live/<kod>`.
 - Kirish talab qiladigan sahifaga kirilmagan holda kelinsa, manzil `sessionStorage.mz_next` ga saqlanadi va kirgandan keyin o'sha yerga qaytariladi.
 
+## Ajraladigan fe'llar (`sp`, 2027-01-02)
+`vocab.js` da so'z **nuqtasiz** yoziladi: `"de": "mitsingen", "sp": "mit"` (129 ta so'z). Oldin `mit.singen` edi, foydalanuvchiga xatodek ko'rinardi. Javobdan keyin «Ajraladigan fe'l: mit + singen» chiqadi (`sepOf`, `qzSep`), kartochkaning orqasida ham. Manba fayllarda (`tools/menschen/v21.txt`, `v22.txt`, `lesen.txt`) nuqta qoladi: `build_v.py` undan `sp` ni oladi, natijaga nuqta yozmaydi. Yangi ajraladigan fe'lga ham `sp` yozing.
+
 ## Test variantlari (app.js: CATS, pickWrong, mkOpts) — 2026-12-28 qayta yozildi
 Bekzodning qoidasi: **"less guess, more think"** — javob taxmin bilan emas, bilib topilsin.
 | Qoida | Qayerda |
 |---|---|
-| Hamma nemischa variant bir xil ko'rinishda: ko'plik, (Sg.), qavs, juftining ikkinchisi, `ab.holen` dagi nuqta yozilmaydi. To'liq shakl (`das Gleis, -e`) javobdan keyin chiqadi | `optDe`, `optTx`, `q.full`, `qzFb` |
+| Hamma nemischa variant bir xil ko'rinishda: ko'plik, (Sg.), qavs, juftining ikkinchisi yozilmaydi. To'liq shakl (`das Gleis, -e`) javobdan keyin chiqadi | `optDe`, `optTx`, `q.full`, `qzFb` |
 | Variantlar **o'zaro ham** solishtiriladi: bir so'z ikki kitobda ikki xil yozilgan bo'lsa yoki sinonim bo'lsa, birga chiqmaydi | `clash` (`wHeads`, `wMean`, `g`) |
 | Variantlar o'quvchining o'z kitobidan (A1.2 da mavzusi bir xil A1.1 so'zlari ham). Boshqa kitob — faqat yetmay qolsa | `pickWrong` |
 | So'z turkumi (`posW`) va jins belgisi (`mkOf`) bir xil. Ustunlik: bir mavzu, shu dars, o'tilgan darslar, yozilishi o'xshash so'z (`alike`), uzunligi va shakli yaqin | `pickWrong` → `score` |
@@ -269,6 +272,7 @@ Bekzodning qarori: Gaplar'da kitob, dars va eski topshiriq turlari yo'q, faqat *
 |---|---|---|
 | **Gaplar** | `tyHome`, `tyStart(xs, {r, lang, lv, part, les, url, mist})`, `#/saetze`, `#/saetze/play` | «So'zlar» — butun lug'at takrorsiz (`tyVocab`, 1560 ta), «Gaplar» — A1.1, A1.2 (`saetze.js`), A2.1, A2.2 (`saetze2.js`), har birida 300 ta. Tarjima tili uz/ru/en alohida tanlanadi (`mz_ty`) |
 | 3 bosqich | `tyStep`, `tyInput`, `tyDone` | 1) xira matn ustidan yozish, 2) eshitib yozish, 3) tarjima. 3-bosqich keyingi gapdan **keyin** chiqadi (yodda qolgani tekshirilsin). Natijaga faqat 3-bosqichning birinchi urinishi yoziladi, xato bo'lgani oxirida yana bir marta chiqadi |
+| Keyingi so'zga o'tish | `tyInput`, `tyTail` | So'z to'liq yozilishi bilan kursor **o'zi** keyingi so'zga o'tadi, probel shart emas (bosilsa ham bo'ladi). Maydondagi matn o'zgartirilmaydi, ortiqcha harflar keyingi so'zga beriladi. Faqat «Mein» o'rniga «Meine» yozilsa, `e` shu so'zning xato qo'shimchasi bo'lib qoladi |
 | Nima xato emas | `tyMatch`, `tyFails`, `KBN` | Kichik harf, tinish belgisi, `ae/oe/ue/ss`, qo'shni tugma bosilib ketgani, birinchi so'zda boshqa to'g'ri so'z tartibi. Yordam (lampochka) olinsa — xato hisoblanadi. m/n qo'shni bo'lsa ham dem/den xatosi hisoblanadi |
 | Tarjimasi bir xil so'zlar | `tyAmb` | Birinchi harf ko'rsatib qo'yiladi (Frühling / Frühjahr — farqi ko'ringuncha) |
 | Navbat | `tyQueue`, `artQueue` | Avval ishlanmaganlar; ishlangan so'z yoki gap ro'yxat tugaguncha qayta chiqmaydi |

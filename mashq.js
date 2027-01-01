@@ -20,7 +20,7 @@ Object.assign(window.T2, {
   tyH1: "Keyingi harf ko'rindi. Yana bossangiz, so'z to'liq chiqadi.|Показана следующая буква. Нажмите ещё раз, и появится всё слово.|Next letter shown. Press again for the whole word.",
   tyH2: "So'z ko'rindi, ustidan yozing.|Слово показано, пишите поверх.|Word shown. Type over it.", tyH3: "Javob ko'rindi, ustidan yozing.|Ответ показан, пишите поверх.|Answer shown. Type over it.",
   tyOk: "To'g'ri!|Верно!|Correct!", tyBad: "Xato shu yerda edi:|Ошибка была здесь:|The mistake was here:", tyHinted: "Yordam bilan yozildi.|Написано с подсказкой.|Written with help.", tyBack: "Oxirida yana bir marta chiqadi.|В конце спросим ещё раз.|It comes back once more at the end.",
-  tyUm: "Umlaut kerak: ä, ö yoki ü. Tugmasi pastda.|Нужен умлаут: ä, ö или ü. Кнопки внизу.|It needs an umlaut: ä, ö or ü. The keys are below.", tySp: "Bu so'z tugadi, endi probel bosing.|Слово закончено, нажмите пробел.|That word is finished. Press space.", tySh: "So'z hali tugamadi.|Слово ещё не закончено.|The word isn't finished yet.",
+  tyUm: "Umlaut kerak: ä, ö yoki ü. Tugmasi pastda.|Нужен умлаут: ä, ö или ü. Кнопки внизу.|It needs an umlaut: ä, ö or ü. The keys are below.", tySh: "So'z hali tugamadi.|Слово ещё не закончено.|The word isn't finished yet.",
   tyArtW: "Artikl yoki qo'shimcha boshqa.|Другой артикль или окончание.|Different article or ending.", tyOrd: "Bu so'z gapda bor, lekin o'rni boshqa.|Такое слово есть, но стоит в другом месте.|That word is in the sentence, but not here.",
   tyNo: "Harf mos kelmadi, o'chirib qayta yozing.|Буква не подходит, сотрите и исправьте.|That letter doesn't fit. Delete it and try again.", tyCyr: "Klaviaturani lotin harflariga o'tkazing.|Переключите клавиатуру на латиницу.|Switch your keyboard to Latin letters.",
   // Der · Die · Das
@@ -220,8 +220,11 @@ function tyDraw() {
 function tyInput(e) {
   const Z = TY, I = $('#tyI'); if (!Z || Z.done) { I.value = ''; return }
   const raw = I.value.normalize('NFC').replace(/^\s+/, ''); if (/[\u0400-\u04FF]/.test(raw)) { I.value = raw.replace(/[\u0400-\u04FF]+/g, ''); return tyMsg(t('tyCyr'), 1) }
-  const P = raw.split(/\s+/), st = []; let k = 0, short = false, s;
-  for (; ; k++) { const w = Z.W[k], tok = tyClean(P[k]); s = tyMatch(w, tok); s.tok = tok; s.full = s.n == w.l.length && !s.bad && !s.half; st[k] = s; if (k == Z.W.length - 1 || k >= P.length - 1) break; if (!s.full) { if (P[k + 1]) { P.splice(k, 2, P[k] + P[k + 1]); k--; continue } short = true; break } }
+  // so'z to'liq yozilsa, probelsiz ham keyingisiga o'tiladi: qo'shimcha harflar keyingi so'zniki. Probel bosilsa ham bo'ladi. Maydondagi matnga tegilmaydi (o'chirish va telefon klaviaturasi buzilmasin)
+  const P = raw.split(/\s+/).filter((x, i, a) => !x || i == a.length - 1 || tyClean(x)), st = []; let k = 0, short = false, s;
+  for (; ; k++) { const w = Z.W[k], last = k == Z.W.length - 1; let tok = tyClean(P[k]); s = tyMatch(w, tok);
+    if (!last && s.n == w.l.length && !s.half && !(s.bad && tyTail(w, Z.W[k + 1], s.bad))) { if (s.bad) { const r = s.bad; tok = tok.slice(0, -r.length); P.splice(k, 1, tok, r); s = tyMatch(w, tok) } else if (k == P.length - 1) P.push('') }
+    s.tok = tok; s.full = s.n == w.l.length && !s.bad && !s.half; st[k] = s; if (k == Z.W.length - 1 || k >= P.length - 1) break; if (!s.full) { if (P[k + 1]) { P.splice(k, 2, P[k] + P[k + 1]); k--; continue } short = true; break } }
   const w = Z.W[k]; Z.st = st; Z.cur = k;
   if (short) {   // probel bosildi, lekin so'z tugamagan yoki xato: keyingi so'zga o'tilmaydi
     const v = I.value, cut0 = () => { if (I.value == v) I.value = P.slice(0, k + 1).join(' ') }; e.isComposing ? setTimeout(cut0, 0) : cut0(); if (!s.bad && Z.sh != k + s.tok) { Z.sh = k + s.tok; Z.errs.push({ k, tok: s.tok, slip: s.tok.length < 2 || w.l.length - s.n > 3 }) } tyShake(); tyMsg(s.bad ? tyWhy(k, s) : t('tySh'), 1);
@@ -232,10 +235,12 @@ function tyInput(e) {
   } else { Z.bad = -1; if (!short) tyMsg('') }
   if (s.full && k == Z.W.length - 1) return tyDone(); tyDraw();
 }
+// "Mein" o'rniga "Meine": ortiqcha e keyingi so'zga to'g'ri kelmasa — bu shu so'zning xato qo'shimchasi
+const tyTail = (w, nx, r) => { const c = nx.ch[nx.sl[0]].toLowerCase(); return r[0] == 'e' && c != 'e' && (/^((k|m|d|s)?ein|ihr|unser|euer)$/.test(tyClean(w.ch.join(''))) || !(KBN[c] || '').includes('e')) };
 const tyShake = () => { const b = $('#tyBox'); b.classList.remove('sh'); void b.offsetWidth; b.classList.add('sh') };
 function tyWhy(k, s) {   // xatoning sababi: umlaut, artikl/qo'shimcha, so'z tartibi, ortiqcha harf
   const Z = TY, w = Z.W[k], exp = w.ch[w.sl[s.n]]?.toLowerCase(), all = tyClean(w.ch.join(''));
-  if (exp && ({ ä: 'a', ö: 'o', ü: 'u' })[exp] == s.bad[0]) return t('tyUm'); const ar = /^(der|die|das|den|dem|des|k?ein(e[nmrs]?)?|(mein|dein|sein|ihr|unser|euer)(e[nmrs]?)?)$/.test(all); if (!exp && s.bad.length == 1 && !ar) return t('tySp');
+  if (exp && ({ ä: 'a', ö: 'o', ü: 'u' })[exp] == s.bad[0]) return t('tyUm'); const ar = /^(der|die|das|den|dem|des|k?ein(e[nmrs]?)?|(mein|dein|sein|ihr|unser|euer)(e[nmrs]?)?)$/.test(all); if (!exp) return t('tyArtW');
   if (s.tok.length > 1 && Z.W.some((x, j) => j > k && !tyMatch(x, s.tok).bad)) return t('tyOrd');
   if (ar || (s.n >= 2 && w.l.length - s.n <= 2)) return t('tyArtW'); return t('tyNo');
 }
