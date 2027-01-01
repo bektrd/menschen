@@ -321,6 +321,16 @@ img.mav{object-fit:cover;padding:0}.fr-acts{display:flex;gap:6px;flex-wrap:wrap;
 @media (max-width:560px){.ln-wl .mute{margin-left:0}}
 @media(max-width:760px){}
 /* --- admin: foydalanuvchilar ro'yxati --- */
+/* ---- admin: Telegram obunachilar ---- */
+.tgs-h{margin:0 0 14px}.tgs-n{margin:0 0 12px;font-size:1.25rem;font-weight:700;color:var(--mute)}.tgs-n b{font-size:2.3rem;line-height:1;letter-spacing:-.04em;color:var(--ok)}.tgs-n span{margin-left:10px;font-size:.98rem;font-weight:600}
+.tgs-bar{height:12px;border-radius:999px;background:var(--line);overflow:hidden}.tgs-bar i{display:block;height:100%;border-radius:999px;background:var(--ok-fill)}
+.tgs-lg{display:flex;flex-wrap:wrap;gap:6px 20px;margin:12px 0 0;color:var(--mute);font-size:.95rem}.tgs-lg .ic{margin-right:6px}.tgs-lg .y{color:var(--ok)}.tgs-lg .n{color:var(--bad)}
+.tgs-f{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}.tgs-t{display:flex;flex-wrap:wrap;gap:6px}.tgs-t .pill{margin:0}.tgs-t small{opacity:.75}.tgs-f input{flex:1 1 220px;max-width:340px;margin:0}
+.tgs-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;align-items:start}.tgs-g .card{margin:0;min-width:0}.tgs-g h2{margin:0 0 6px}.tgs-p{margin:0 0 10px;font-size:.9rem}
+.tgs-u{list-style:none;margin:0;padding:0}.tgs-r{display:flex;align-items:center;gap:12px;min-height:56px;padding:7px 0;border-top:1px solid var(--line)}.tgs-r:first-child{border-top:0}
+.tgs-i{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%}.tgs-i .ic{width:17px;height:17px;stroke-width:2.6}.tgs-r.y .tgs-i{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}.tgs-r.n .tgs-i{background:color-mix(in srgb,var(--bad) 13%,transparent);color:var(--bad)}
+.tgs-b{flex:1 1 auto;min-width:0}.tgs-b b,.tgs-b>a{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}.tgs-b small{display:block;color:var(--mute);font-size:.84rem;overflow-wrap:anywhere}.tgs-e{flex:none;max-width:46%;text-align:right;overflow-wrap:anywhere;font-size:.93rem}.tgs-e a{font-weight:700}.tgs-e small{display:block;font-size:.8rem}
+#tgAsk{display:inline-flex;align-items:center;gap:9px}.tgm{display:inline-flex;align-items:center;gap:5px;color:var(--mute);font-size:.88rem;white-space:nowrap}.tgm.y{color:var(--ok);font-weight:700}.tgm .ic{width:16px;height:16px}
 .ufl{gap:8px;flex-wrap:wrap}.ufl input{flex:1 1 220px;max-width:320px;margin:0}.ufl select{width:auto;margin:0}
 #uCard{scroll-margin-top:90px}#ut td,#ut th{white-space:nowrap}#ut td:first-child{max-width:220px;overflow:hidden;text-overflow:ellipsis}
 .pager{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin-top:12px}.pager .pill{min-width:38px;justify-content:center}

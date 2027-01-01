@@ -43,6 +43,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 | `tgbot.sql` | Telegram: akkaunt ulash (`tg_link_start`, `my_tg`), parol tiklash (`pw_resets`, `tg_pw_*`), bildirishnoma navbati (`tg_outbox` + triggerlar), kunlik eslatma (pg_cron 15:00 UTC). `friends.sql` dan keyin |
 | `a2.sql` | Menschen A2 so'zlarining dars raqami (25–48), `build_v.py` yasaydi. `momente.sql` dan keyin |
 | `plan.sql` | `profiles.plan` va `set_my_plan(p)`, seriya qoidasi (`_activity`), `admin_plan_stats()`. `levels.sql` dan keyin |
+| `tglist.sql` | Telegram obunachilar ro'yxati (faqat Bosh admin): `admin_tg_list()`, ulanmaganlarga eslatma `admin_tg_ask()`. `levels.sql` va `tgbot.sql` dan keyin |
 | `rol.sql` | Admin belgisi faqat adminlarga ko'rinadi: `_role_vis()` va uni ishlatadigan `get_profile`, `leaderboard`, `leaderboard2`, `people`, `my_threads`. `levels.sql` dan keyin |
 | `mock.sql` | telc mock: `mocks`, `mock_codes`, `mock_parts`, `mock_tries` va hamma `mock_*` funksiyalar. `rol.sql` dan keyin |
 | `mock2.sql` | telc mock: AI navbati (`ai_n`, `ai_next`, `mock_rec`, cron `mock-ai-retry`), `mock_live_ok(p_id, p_teil)`, `mock_probe`, `mock_sp_err`. `mock.sql` dan keyin |
@@ -219,6 +220,9 @@ Bekzodning qoidasi: **"less guess, more think"** — javob taxmin bilan emas, bi
 - /parol: Telegram shu loginga ulangan bo'lsa kod darhol; aks holda ulangan adminlarga tasdiqlash tugmasi boradi. Kod 24 soat, 5 ta xato urinish. Saytda `#/reset/<login>`.
 - Bildirishnomalar: shaxsiy xabar (saytda bo'lmasa, 10 daqiqada bittadan), yordam xabari, do'stlik so'rovi/qabul, Arena taklifi; kunlik eslatma 20:00 (bugun mashq qilmaganlarga). Bot tugmalari `?go=<yo'l>` bilan kerakli sahifani ochadi.
 
+- **Telegram obunachilar** (2027-01-02, `#/admin/tg`, `adminTg`, `tglist.sql`, faqat Bosh admin): botdagi kim qaysi akkauntga ulangan, kim ulanmagan, qaysi akkauntning Telegrami yo'q. Admin paneldagi foydalanuvchilar jadvalida «Telegram» ustuni va ikkita filtr (`ADM.tg`, `tgMark`). Odam botga /start bosib, bot ichida akkauntiga kirmasa — ulanmagan bo'lib turadi (xato emas). «Eslatma yuborish» navbatga `linkask` qo'yadi, bir odamga 14 kunda 1 marta. **Begona Telegram'ni akkauntga qo'lda ulaydigan tugma qo'shmang**: ulangan Telegram parolni tiklay oladi.
+- `save({ id })` (403 bo'lganda) ism va username'ga tegmaydi: oldin ularni bo'sh qilib qo'yardi.
+
 ## Yangi bo'limlar (2026-12-14)
 | Bo'lim | Fayl / yo'l | Qisqacha |
 |---|---|---|
@@ -391,7 +395,7 @@ Rollar: `user` · `admin` (🛡️ Admin, 1) · `super` (💎 Maxsus admin, 2) �
 | telc mock: kod yaratish, kimning natijasi qanday, qayta topshirishga ruxsat | — | ✅ | ✅ |
 | Admin tayinlash/olish (`admin_set_role`) | — | ✅ | ✅ |
 | Maxsus admin tayinlash/olish | — | — | ✅ |
-| Telegram: bot orqali xabar (`tg_targets`, `tg_stats`, `tg_mark_blocked`), eslatma (`admin_nudge_inactive`); bot orqali parol tasdiqlash | — | — | ✅ (parol tasdiqlash: Maxsus ham) |
+| Telegram: obunachilar ro'yxati (`admin_tg_list`, `admin_tg_ask`), bot orqali xabar (`tg_targets`, `tg_stats`, `tg_mark_blocked`), eslatma (`admin_nudge_inactive`); bot orqali parol tasdiqlash | — | — | ✅ (parol tasdiqlash: Maxsus ham) |
 - SQL: `_lvl(uid)`, `admin_level()`, `is_admin()` (= daraja ≥ 1), `_adm_over(uid)` (chaqiruvchi maqsaddan yuqorimi). Hech kim o'ziga teng yoki yuqori darajaga tegolmaydi.
 - Rolni faqat `admin_set_role` o'zgartiradi: `profiles_role_guard` triggeri to'g'ridan-to'g'ri jadval orqali rol o'zgarishini taqiqlaydi. `admin_update_profile` endi rolga tegmaydi.
 - **Admin belgisini oddiy foydalanuvchi ko'rmaydi** (2026-12-30, Bekzodning qarori): boshqa odamning roli bazadan `'user'` bo'lib keladi (`_role_vis`), adminlar bir-birini ko'radi. Rol qaytaradigan yangi funksiya yozsangiz, uni ham shundan o'tkazing.

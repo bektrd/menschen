@@ -1811,9 +1811,10 @@ const byUser = () => { const g = {}; ADM.attempts.forEach(a => (g[a.user_id] || 
 // Admin: foydalanuvchilar ro'yxati — qidiruv, saralash, filtr va betlar (har betda UL_N ta). Holat UL da saqlanadi:
 // foydalanuvchi sahifasidan orqaga qaytilganda o'sha bet ochiladi.
 const UL = { q: '', sort: 'act', f: 'all', pg: 0 }, UL_N = 20;
+const tgMark = id => { const x = ADM.tg.get(id); return x ? `<span class="tgm y" title="Telegram ulangan">${ic('ok')}${x.tg ? '@' + esc(x.tg) : 'ulangan'}</span>` : `<span class="tgm" title="Telegram ulanmagan">${ic('x')}yo'q</span>` };
 function uList(rows) {
   const now = Date.now(), q = UL.q.trim().toLowerCase(), t0 = new Date(); t0.setHours(0, 0, 0, 0);
-  let xs = rows.filter(r => (!q || r.p.username.includes(q)) && (UL.f == 'all' || UL.f == 'on' && now - new Date(r.p.last_active) < 180000 || UL.f == 'day' && new Date(r.p.last_active) >= t0 || UL.f == 'blk' && r.p.blocked || UL.f == 'adm' && lvlOf(r.p.role) > 0));
+  let xs = rows.filter(r => (!q || r.p.username.includes(q)) && (UL.f == 'all' || UL.f == 'on' && now - new Date(r.p.last_active) < 180000 || UL.f == 'day' && new Date(r.p.last_active) >= t0 || UL.f == 'blk' && r.p.blocked || UL.f == 'adm' && lvlOf(r.p.role) > 0 || UL.f == 'tg' && ADM.tg?.has(r.p.id) || UL.f == 'notg' && ADM.tg && !ADM.tg.has(r.p.id)));
   const T = x => new Date(x || 0).getTime();
   xs.sort(UL.sort == 'new' ? (a, b) => T(b.p.created) - T(a.p.created) : UL.sort == 'old' ? (a, b) => T(a.p.created) - T(b.p.created) : UL.sort == 'tests' ? (a, b) => b.sm.tests - a.sm.tests || T(b.p.last_active) - T(a.p.last_active) : UL.sort == 'name' ? (a, b) => a.p.username.localeCompare(b.p.username) : (a, b) => T(b.p.last_active) - T(a.p.last_active));
   const pages = Math.max(1, Math.ceil(xs.length / UL_N)); UL.pg = Math.min(Math.max(0, UL.pg), pages - 1);
@@ -1822,8 +1823,8 @@ function uList(rows) {
   const nums = [...new Set([0, UL.pg - 2, UL.pg - 1, UL.pg, UL.pg + 1, UL.pg + 2, pages - 1])].filter(i => i >= 0 && i < pages).sort((a, b) => a - b);
   const pager = pages < 2 ? '' : `<nav class="pager" aria-label="Betlar">${UL.pg ? `<button type="button" class="pill sm" data-pg="${UL.pg - 1}" aria-label="Oldingi bet">‹</button>` : ''}${nums.map((i, k) => (k && i - nums[k - 1] > 1 ? '<span class="mute">…</span>' : '') + pb(i)).join('')}${UL.pg < pages - 1 ? `<button type="button" class="pill sm" data-pg="${UL.pg + 1}" aria-label="Keyingi bet">›</button>` : ''}</nav>`;
   $('#uList').innerHTML = `<p class="mute" style="font-size:.88rem;margin:8px 0">${xs.length ? `${from + 1}–${from + part.length} / ${xs.length} ta` : 'Hech kim topilmadi'}</p>
-  <div style="overflow-x:auto"><table id="ut"><tr><th>Login</th><th>Oxirgi faollik</th><th>Ro'yxatdan o'tgan</th><th>Test</th><th>Vaqt</th><th>Aniqlik</th><th>Xato</th><th></th></tr>
-  ${part.map(({ p, sm, sec }) => `<tr><td>${onDot(p.last_active)}<a href="#/admin/user/${p.id}" style="color:var(--ink)">${nameHtml(p)}</a>${p.blocked ? '<span class="tag" style="background:var(--bad-fill)">bloklangan</span>' : ''}</td><td>${ago(p.last_active)}</td><td>${fmtD(p.created)}</td><td>${sm.tests}</td><td>${dur(sec)}</td><td>${sm.acc}%</td><td>${sm.mistakes}</td><td style="white-space:nowrap"><a href="#/u/${encodeURIComponent(p.username)}">Profil</a> · <a href="#/admin/user/${p.id}">Statistika</a></td></tr>`).join('')}</table></div>${pager}`;
+  <div style="overflow-x:auto"><table id="ut"><tr><th>Login</th>${ADM.tg ? '<th>Telegram</th>' : ''}<th>Oxirgi faollik</th><th>Ro'yxatdan o'tgan</th><th>Test</th><th>Vaqt</th><th>Aniqlik</th><th>Xato</th><th></th></tr>
+  ${part.map(({ p, sm, sec }) => `<tr><td>${onDot(p.last_active)}<a href="#/admin/user/${p.id}" style="color:var(--ink)">${nameHtml(p)}</a>${p.blocked ? '<span class="tag" style="background:var(--bad-fill)">bloklangan</span>' : ''}</td>${ADM.tg ? `<td>${tgMark(p.id)}</td>` : ''}<td>${ago(p.last_active)}</td><td>${fmtD(p.created)}</td><td>${sm.tests}</td><td>${dur(sec)}</td><td>${sm.acc}%</td><td>${sm.mistakes}</td><td style="white-space:nowrap"><a href="#/u/${encodeURIComponent(p.username)}">Profil</a> · <a href="#/admin/user/${p.id}">Statistika</a></td></tr>`).join('')}</table></div>${pager}`;
 }
 let REPC = 0;
 const REPR = { tr: 'Tarjima xato', two: "Ikkita to'g'ri javob", audio: 'Audio xato', other: 'Boshqa' };
@@ -1848,6 +1849,34 @@ async function adminReports(done) {
     ${done ? '' : `<p style="margin:8px 0 0"><button type="button" class="alt sm" data-res="${r.id}">✓ Hal qilindi</button></p>`}</div>` }).join('');
   $('#repL').onclick = async e => { const b = e.target.closest('[data-res]'); if (!b) return; b.disabled = true; const { error } = await SB.rpc('admin_resolve_report', { p_id: +b.dataset.res, p_all: true }); if (error) { b.disabled = false; return toast(esc(error.message)) } b.closest('.rep-card').remove(); toast('✓', 'ok') };
 }
+// Telegram obunachilar (faqat Bosh admin, tglist.sql): botdagi kim qaysi akkauntga ulangan, kim ulanmagan, qaysi akkauntning Telegrami yo'q
+const TGL = { f: 'all', q: '', d: null }, TGL_N = 100;
+async function adminTg() {
+  if (ALV < 3) return location.hash = ADMIN ? '#/admin' : '#/';
+  app.innerHTML = '<h1>Telegram obunachilar</h1><div id="tgP"><p class="mute">…</p></div>';
+  const { data, error } = await withBusy(SB.rpc('admin_tg_list')); if (!$('#tgP')) return;
+  if (error) return $('#tgP').innerHTML = `<div class="card bad">Xato: ${esc(error.message)}</div>`;
+  const D = TGL.d = data, on = D.subs.filter(x => x.uid), no = D.subs.filter(x => !x.uid), n = D.subs.length, pc = n ? Math.round(100 * on.length / n) : 0, blk = D.subs.filter(x => x.blk).length;
+  $('#tgP').innerHTML = `<div class="card tgs-h"><p class="tgs-n"><b>${on.length}</b> / ${n}<span>obunachining Telegrami akkauntga ulangan</span></p>
+  <div class="tgs-bar" role="img" aria-label="${pc}% ulangan"><i style="width:${pc}%"></i></div>
+  <p class="tgs-lg"><span class="y">${ic('ok')}Ulangan: <b>${on.length}</b></span><span class="n">${ic('x')}Ulanmagan: <b>${no.length}</b></span>${blk ? `<span>${ic('ban')}Botni bloklagan: <b>${blk}</b></span>` : ''}</p></div>
+  <div class="tgs-f"><div class="tgs-t" id="tgF">${[['all', 'Hammasi', n + D.off.length], ['on', 'Ulangan', on.length], ['no', 'Ulanmagan', no.length], ['off', 'Telegramsiz akkauntlar', D.off.length]].map(([k, l, c]) => `<button type="button" class="pill${TGL.f == k ? ' on' : ''}" data-f="${k}" aria-pressed="${TGL.f == k}">${l} <small>${c}</small></button>`).join('')}</div>
+  <input type="text" id="tgQ" placeholder="Ism, @username yoki login" aria-label="Qidirish" value="${esc(TGL.q)}"></div><div class="tgs-g" id="tgL"></div>`;
+  const row = (x, y) => `<li class="tgs-r ${y ? 'y' : 'n'}"><span class="tgs-i">${ic(y ? 'ok' : 'x')}</span><span class="tgs-b"><b>${esc(/[\p{L}\p{N}]/u.test(x.n || '') ? x.n : x.tg ? '@' + x.tg : 'Ismsiz')}</b><small>${x.tg ? `<a href="https://t.me/${encodeURIComponent(x.tg)}" target="_blank" rel="noopener">@${esc(x.tg)}</a>` : 'username yo\'q'}${x.blk ? ' · <span class="bad">botni bloklagan</span>' : x.ntf ? '' : ' · xabarlarni o\'chirgan'}</small></span>
+    <span class="tgs-e">${y ? `<a href="#/admin/user/${x.uid}">${esc(x.login)}</a>` : `<span class="mute">ulanmagan</span>${x.ask ? `<small class="mute">eslatildi ${fmtD(x.ask)}</small>` : ''}`}</span></li>`;
+  const draw = () => {
+    const q = TGL.q.trim().toLowerCase().replace(/^@/, ''), hit = x => !q || [x.n, x.tg, x.login].some(v => String(v || '').toLowerCase().includes(q)), f = TGL.f;
+    const sec = (k, cls, h, xs, li, top = '') => f != 'all' && f != k ? '' : `<section class="card ${cls}"><h2>${h} <span class="mute">${xs.length}</span></h2>${top}${xs.length ? `<ul class="tgs-u">${xs.slice(0, TGL_N).map(li).join('')}</ul>${xs.length > TGL_N ? `<p class="mute">Yana ${xs.length - TGL_N} ta. Qidiruvdan foydalaning.</p>` : ''}` : '<p class="mute">Hech kim yo\'q.</p>'}</section>`;
+    $('#tgL').innerHTML = sec('on', 'tgs-on', 'Ulangan', on.filter(hit), x => row(x, 1)) + sec('no', 'tgs-no', 'Ulanmagan', no.filter(hit), x => row(x, 0),
+      `<p class="mute tgs-p">Botga /start bosgan, lekin bot ichida akkauntiga kirmagan. Kirsa, Telegram o'zi ulanadi.</p>${D.ask ? `<p><button type="button" class="alt" id="tgAsk">${ic('send')}Eslatma yuborish (${D.ask})</button></p>` : no.length ? '<p class="mute tgs-p">Hammasiga eslatma yuborilgan. Bir odamga 14 kunda bir marta boradi.</p>' : ''}`)
+      + sec('off', 'tgs-off', 'Telegramsiz akkauntlar', D.off.filter(hit), x => `<li class="tgs-r n"><span class="tgs-i">${ic('x')}</span><span class="tgs-b"><a href="#/admin/user/${x.uid}">${esc(x.login)}</a><small>${x.tests} ta test</small></span><span class="tgs-e"><small class="mute">${ago(x.la)}</small></span></li>`, '<p class="mute tgs-p">Saytda akkaunti bor, Telegrami ulanmagan.</p>');
+  };
+  $('#tgF').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; TGL.f = b.dataset.f; $('#tgF').querySelectorAll('.pill').forEach(x => { const o = x == b; x.classList.toggle('on', o); x.setAttribute('aria-pressed', o) }); draw() };
+  $('#tgQ').oninput = e => { TGL.q = e.target.value; draw() };
+  $('#tgL').onclick = async e => { const b = e.target.closest('#tgAsk'); if (!b || b.disabled) return; if (!(await ask(`Ulanmagan ${D.ask} kishiga bot orqali «Akkauntingizga kiring» eslatmasi yuborilsinmi?`))) return;
+    b.disabled = true; const r = await withBusy(SB.rpc('admin_tg_ask')); if (r.error) { b.disabled = false; return toast(esc(r.error.message)) } toast(`${r.data} kishiga yuborildi`, 'ok'); adminTg() };
+  draw();
+}
 async function admin() {
   if (!ADMIN) return location.hash = '#/';
   if (ALV >= 2) setTimeout(() => adminGrowth().catch(() => { }), 0);
@@ -1860,13 +1889,13 @@ async function admin() {
   const st0 = await withBusy(SB.from('site_settings').select('key,value').in('key', ['support_telegram', 'report_telegram'])), stv = Object.fromEntries((st0.data || []).map(x => [x.key, x.value]));
   const ur = await SB.rpc('unread_count'), un = ur.error ? 0 : +ur.data;
   const team = ADM.profiles.filter(p => lvlOf(p.role)).sort((a, b) => lvlOf(b.role) - lvlOf(a.role) || a.username.localeCompare(b.username));
-  app.innerHTML = `<h1>Admin panel ${roleTag(PROF?.role)}</h1><p class="row" style="gap:8px"><a class="btn" href="#/msg">🛟 Yordam so'rovlari${un ? ` <span class="nbadge">${un}</span>` : ''}</a>${ALV >= 2 ? '<a class="btn alt" href="#/admin/msgs">💬 Barcha xabarlar</a><a class="btn alt" href="#/mock/codes">🎓 Mock kodlari</a>' : ''}<a class="btn alt" href="#/admin/reports">🚩 Savollardagi xatolar <span class="nbadge" id="repCnt"${REPC ? '' : ' hidden'}>${REPC || ''}</span></a></p><div class="tiles">${tile(ADM.profiles.length, 'foydalanuvchi')}${tile(on, 'hozir onlayn')}${tile(all.tests, 'test')}${tile(dur(totalSec(ADM.attempts)), "umumiy vaqt")}${tile(all.acc + '%', "o'rtacha aniqlik")}${tile(ADM.profiles.filter(p => p.blocked).length, 'bloklangan')}</div>
+  app.innerHTML = `<h1>Admin panel ${roleTag(PROF?.role)}</h1><p class="row" style="gap:8px"><a class="btn" href="#/msg">🛟 Yordam so'rovlari${un ? ` <span class="nbadge">${un}</span>` : ''}</a>${ALV >= 2 ? '<a class="btn alt" href="#/admin/msgs">💬 Barcha xabarlar</a><a class="btn alt" href="#/mock/codes">🎓 Mock kodlari</a>' : ''}${ALV >= 3 ? `<a class="btn alt" href="#/admin/tg">${ic('send')}Telegram obunachilar</a>` : ''}<a class="btn alt" href="#/admin/reports">🚩 Savollardagi xatolar <span class="nbadge" id="repCnt"${REPC ? '' : ' hidden'}>${REPC || ''}</span></a></p><div class="tiles">${tile(ADM.profiles.length, 'foydalanuvchi')}${tile(on, 'hozir onlayn')}${tile(all.tests, 'test')}${tile(dur(totalSec(ADM.attempts)), "umumiy vaqt")}${tile(all.acc + '%', "o'rtacha aniqlik")}${tile(ADM.profiles.filter(p => p.blocked).length, 'bloklangan')}</div>
   <div class="card"><h2>👥 Jamoa</h2><div class="team">${team.map(p => `<a href="#/admin/user/${p.id}">${onDot(p.last_active)}${esc(p.username)}${roleTag(p.role)}</a>`).join('')}</div>
   <details style="margin-top:10px"><summary class="mute" style="cursor:pointer">Darajalar va huquqlar</summary>${rightsTable()}</details></div>
   ${ALV >= 2 ? '<div class="card" id="grow"><p class="mute">📈 …</p></div>' : ''}
   <div class="card" id="uCard"><h2>Foydalanuvchilar</h2><div class="row ufl"><input type="text" id="q" placeholder="🔎 Login bo'yicha qidirish" value="${esc(UL.q)}">
   <select id="uSort" aria-label="Saralash">${[['act', 'Oxirgi faollik'], ['new', "Yangi ro'yxatdan o'tganlar"], ['old', "Eski ro'yxatdan o'tganlar"], ['tests', "Eng ko'p test"], ['name', 'Login (A–Z)']].map(([k, l]) => `<option value="${k}"${UL.sort == k ? ' selected' : ''}>${l}</option>`).join('')}</select>
-  <select id="uFlt" aria-label="Filtr">${[['all', 'Hammasi'], ['on', 'Hozir onlayn'], ['day', 'Bugun faol'], ['blk', 'Bloklanganlar'], ['adm', 'Adminlar']].map(([k, l]) => `<option value="${k}"${UL.f == k ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
+  <select id="uFlt" aria-label="Filtr">${[['all', 'Hammasi'], ['on', 'Hozir onlayn'], ['day', 'Bugun faol'], ['blk', 'Bloklanganlar'], ['adm', 'Adminlar'], ...(ALV >= 3 ? [['tg', 'Telegram ulangan'], ['notg', 'Telegram ulanmagan']] : [])].map(([k, l]) => `<option value="${k}"${UL.f == k ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
   <div id="uList"></div></div>
   ${ALV >= 2 ? `<div class="card"><h2>Sozlamalar</h2><label>"Parolni unutdingizmi?" tugmasi uchun Telegram manzili<input type="text" id="sTg" placeholder="https://t.me/username yoki @username" value="${esc(stv.support_telegram || '')}"></label>
   <label>"🐞 Xatolik haqida xabar" uchun Telegram manzili <small class="mute">(bo'sh qolsa, yuqoridagisi ishlatiladi)</small><input type="text" id="sRp" placeholder="https://t.me/username yoki @username" value="${esc(stv.report_telegram || '')}"></label>
@@ -1882,7 +1911,7 @@ async function admin() {
   $('#uFlt').onchange = e => { UL.f = e.target.value; UL.pg = 0; draw() };
   $('#uList').onclick = e => { const b = e.target.closest('[data-pg]'); if (!b) return; UL.pg = +b.dataset.pg; draw(); $('#uCard').scrollIntoView({ block: 'start', behavior: 'smooth' }) };
   draw();
-  if (ALV >= 3) bindBroadcast();
+  if (ALV >= 3) { bindBroadcast(); const A = ADM; SB.rpc('admin_tg_list').then(r => { if (r.error || !A) return; A.tg = new Map(r.data.subs.filter(x => x.uid).map(x => [x.uid, x])); if (ADM === A && $('#uList')) draw() }) }
   if ($('#sSave')) $('#sSave').onclick = async () => {
     const fix = v => { v = v.trim(); return /^@?[A-Za-z0-9_]{5,32}$/.test(v) ? 'https://t.me/' + v.replace('@', '') : v };
     const a = fix($('#sTg').value), b = fix($('#sRp').value), m = $('#sMsg');
@@ -1893,7 +1922,7 @@ async function admin() {
 // Darajalar va huquqlar (levels.sql bilan bir xil bo'lishi kerak)
 const RIGHTS = [["Foydalanuvchilar, profil va natijalarni ko'rish", 1], ["Yordam xabarlariga javob, «Xato bormi?» xabarlari", 1], ['Oddiy foydalanuvchini bloklash', 1],
   ["Barcha suhbatlarni ko'rish, xabar o'chirish", 2], ["Parol tiklash, login o'zgartirish, natija va akkaunt o'chirish", 2], ['Prefiks, belgi, premium; sayt sozlamalari; O\'sish voronkasi', 2], ['telc mock: kod yaratish, natijalarni ko\'rish', 2],
-  ['Admin tayinlash va olish', 2], ['Maxsus admin tayinlash va olish', 3], ['Telegram: bot orqali xabar, eslatma', 3]];
+  ['Admin tayinlash va olish', 2], ['Maxsus admin tayinlash va olish', 3], ['Telegram: obunachilar ro\'yxati, bot orqali xabar, eslatma', 3]];
 const rightsTable = () => `<div style="overflow-x:auto"><table><tr><th></th>${[1, 2, 3].map(l => `<th>${roleTag(Object.keys(ROLES)[l - 1])}</th>`).join('')}</tr>${RIGHTS.map(([n, l]) => `<tr><td>${n}</td>${[1, 2, 3].map(x => `<td style="text-align:center">${x >= l ? '✅' : '—'}</td>`).join('')}</tr>`).join('')}</table></div>`;
 function unitBars(att, book) {
   const s = stats(att);
@@ -1944,7 +1973,7 @@ async function adminUser(id) {
   const mist = mistakeIds(va).map(i => WMAP[i]).filter(Boolean);
   const gl = BOOKS.flatMap(b => gLessons(b.id).map(l => ({ b: b.id, u: l.u, best: gBestOf(ga, b.id, l.u) }))).filter(x => x.best != null);
   app.innerHTML = `<div class="card"><h1 style="margin:0">${nameHtml(p)}${p.blocked ? '<span class="tag" style="background:var(--bad-fill)">bloklangan</span>' : ''}</h1>
-  <p class="mute" style="margin:.3em 0 0">Ro'yxatdan o'tgan: ${fmt(p.created)} · Oxirgi faollik: ${ago(p.last_active)}${p.telegram ? ` · <a href="${esc(p.telegram)}" target="_blank" rel="noopener">Telegram</a>` : ''}</p>
+  <p class="mute" style="margin:.3em 0 0">Ro'yxatdan o'tgan: ${fmt(p.created)} · Oxirgi faollik: ${ago(p.last_active)}${p.telegram ? ` · <a href="${esc(p.telegram)}" target="_blank" rel="noopener">Telegram</a>` : ''}${ADM.tg ? ` · Telegram: ${tgMark(p.id)}` : ''}</p>
   <div class="acts">${!own && over ? `<button type="button" class="${p.blocked ? 'alt' : 'danger'}" id="xBlk">${p.blocked ? '🔓 Blokdan chiqarish' : '🚫 Bloklash'}</button>` : ''}
   ${own ? '' : `<a class="btn alt" href="#/msg/u/${encodeURIComponent(p.username)}">✉ Xabar yozish</a>${ALV >= 2 ? `<a class="btn alt" href="#/admin/msgs/${encodeURIComponent(p.username)}">💬 Suhbatlari</a>` : ''}`}${pow ? '<button type="button" class="alt" id="xPw">🔑 Parolni tiklash</button>' : ''}<a class="btn alt" href="#/u/${encodeURIComponent(p.username)}">👤 ${ALV >= 2 && (own || over) ? 'Profilni tahrirlash' : 'Profil'}</a>${ALV >= 2 && (own || over) ? '<button type="button" class="alt" id="xRst">🧹 Natijalarni o\'chirish</button>' : ''}${!own && pow ? '<button type="button" class="danger" id="xDel">🗑 O\'chirish</button>' : ''}</div>
   ${roles.length ? `<div style="margin-top:12px"><b>Daraja:</b> ${roleTag(p.role) || roleName('user')}<div class="rolepick">${roles.map(r => `<button type="button" class="alt sm${r == p.role ? ' on' : ''}" data-role="${r}"${r == p.role ? ' disabled' : ''}>${ROLEI[lvlOf(r)] || '👤'} ${roleName(r)}</button>`).join('')}</div></div>` : !own && tl ? `<p class="mute" style="margin:10px 0 0;font-size:.88rem">${ALV > tl ? '' : 'Bu foydalanuvchining darajasi sizniki bilan teng yoki yuqori: uni boshqara olmaysiz.'}</p>` : ''}
@@ -2812,7 +2841,7 @@ function route() {
   const par = { vocab: p ? '#/vocab' : '#/', words: '#/vocab/' + (p || S.book), grammar: q ? '#/grammar/' + p : p ? '#/grammar' : '#/',
     lesen: q ? '#/lesen/' + p : p ? '#/lesen' : '#/', live: p ? '#/live' : '#/',
     exam: p ? (p == 'brief' && q ? '#/exam/brief' : '#/exam') : '#/', mock: p && /^\d+$/.test(p) && q ? '#/mock/' + p : p && p != 'k' ? '#/mock' : '#/', try: '#/', learn: p ? '#/learn' : '#/', app: '#/', day: '#/', start: '#/', review: '#/', cards: CD?.o.from == 'review' ? '#/review' : CD?.o.from == 'plan' ? '#/' : CD?.o.url || '#/words/' + S.book,
-    quiz: QZ?.o.plan ? '#/' : QZ?.o.url ? QZ.o.url : QZ?.o.kind == 'review' ? '#/review' : QZ?.o.kind == 'grammar' ? `#/grammar/${QZ.o.book}/${QZ.o.u}` : QZ?.o.kind == 'lesen' ? `#/lesen/${QZ.o.book}/${QZ.o.u}` : '#/vocab/' + S.book, result: '#/results', results: '#/', me: '#/', u: '#/', msg: p ? '#/msg' : '#/', friends: '#/', artikel: p ? '#/artikel' : '#/', saetze: p ? TY?.o.url || '#/saetze' : '#/', hoeren: p ? '#/hoeren' : '#/', admin: p == 'user' || p == 'msgs' ? '#/admin' : p == 'chat' ? '#/admin/msgs' : '#/' };
+    quiz: QZ?.o.plan ? '#/' : QZ?.o.url ? QZ.o.url : QZ?.o.kind == 'review' ? '#/review' : QZ?.o.kind == 'grammar' ? `#/grammar/${QZ.o.book}/${QZ.o.u}` : QZ?.o.kind == 'lesen' ? `#/lesen/${QZ.o.book}/${QZ.o.u}` : '#/vocab/' + S.book, result: '#/results', results: '#/', me: '#/', u: '#/', msg: p ? '#/msg' : '#/', friends: '#/', artikel: p ? '#/artikel' : '#/', saetze: p ? TY?.o.url || '#/saetze' : '#/', hoeren: p ? '#/hoeren' : '#/', admin: p == 'chat' ? '#/admin/msgs' : p ? '#/admin' : '#/' };
   crumb(par[r] || null, (r == 'learn' && !p) || (r == 'review') || r == 'friends' || (r == 'me' && !p) || r == 'start' || r == 'day' || (r == 'exam' && !p));
   const pickBook = id => { if (!BMAP[id] || BMAP[id].soon) return false; if (S.book != id) { S.book = id; S.units = new Set([unitsOf(id)[0]]) } return true };
   if (r == 'quiz') quiz(); else if (r == 'vocab') { if (p && pickBook(p)) setup(); else books() }
@@ -2824,7 +2853,7 @@ function route() {
   else if (r == 'learn') learnRoute(p); else if (r == 'start') startPage(); else if (r == 'day') dayPage(); else if (r == 'app') appPage(p); else if (r == 'review') reviewPage(); else if (r == 'cards') cardsPage(); else if (r == 'exam') examRoute(p, q); else if (r == 'mock') mockRoute(p, q); else if (r == 'try') tryPage(p);
   else if (r == 'hoeren') (p == 'play' ? hrPlay() : hoerenHome());
   else if (r == 'grammar') { const ok = p && BMAP[p] && !BMAP[p].soon && gLessons(p).length; if (ok && q) grammarLesson(p, +q); else if (ok) grammarLessons(p); else grammarBooks() }
-  else if (r == 'admin') (p == 'user' ? adminUser(q) : p == 'msgs' ? adminMsgs(q) : p == 'chat' ? adminChat(q, q2) : p == 'reports' ? adminReports(q == 'done') : admin());
+  else if (r == 'admin') (p == 'user' ? adminUser(q) : p == 'msgs' ? adminMsgs(q) : p == 'chat' ? adminChat(q, q2) : p == 'reports' ? adminReports(q == 'done') : p == 'tg' ? adminTg() : admin());
   else if (r == 'msg') (p == 's' ? msgThread('support') : p == 'u' && q ? msgThread('dm', q) : p == 'a' && q && ADMIN ? msgThread('inbox', q) : msgInbox()); else if (r == 'u') profile(p); else if (r == 'friends') friendsPage(); else if (r == 'me') profile(ME, p == 'pw'); else home();
 }
 // orqaga qaytilganda sahifa o'sha joyida ochiladi (masalan, bosh sahifadagi kartochkalar)

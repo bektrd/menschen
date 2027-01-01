@@ -46,7 +46,7 @@ async function rpc(fn: string, args: Record<string, unknown> = {}) {
 async function save(u: { id: number; username?: string; first_name?: string; language_code?: string }, extra: Record<string, unknown>) {
   const r = await fetch(`${REST}/tg_users?on_conflict=tg_id`, {
     method: 'POST', headers: { ...H, prefer: 'resolution=merge-duplicates,return=minimal' },
-    body: JSON.stringify({ tg_id: u.id, username: (u.username ?? '').slice(0, 64), first_name: (u.first_name ?? '').slice(0, 64), updated_at: new Date().toISOString(), ...extra }),
+    body: JSON.stringify({ tg_id: u.id, ...(u.first_name === undefined ? {} : { username: (u.username ?? '').slice(0, 64), first_name: u.first_name.slice(0, 64) }), updated_at: new Date().toISOString(), ...extra }),   // faqat id ma'lum bo'lsa (403), ism va username'ga tegilmaydi
   });
   if (!r.ok) console.error('save', r.status, await r.text());
 }
