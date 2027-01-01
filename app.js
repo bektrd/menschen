@@ -1812,7 +1812,7 @@ const byUser = () => { const g = {}; ADM.attempts.forEach(a => (g[a.user_id] || 
 // Admin: foydalanuvchilar ro'yxati — qidiruv, saralash, filtr va betlar (har betda UL_N ta). Holat UL da saqlanadi:
 // foydalanuvchi sahifasidan orqaga qaytilganda o'sha bet ochiladi.
 const UL = { q: '', sort: 'act', f: 'all', pg: 0 }, UL_N = 20;
-const tgMark = id => { const x = ADM.tg.get(id); return x ? `<span class="tgm y">${ic('ok')}ulangan${x.tg ? ` <small>@${esc(x.tg)}</small>` : ''}</span>` : `<span class="tgm n">${ic('x')}ulanmagan</span>` };
+const tgMark = id => { const x = ADM.tg.get(id); return x ? `<span class="tgm y">${ic('ok')}<span class="tgm-b">ulangan<small>${[/[\p{L}\p{N}]/u.test(x.n || '') ? esc(x.n) : '', x.tg ? `<a href="https://t.me/${encodeURIComponent(x.tg)}" target="_blank" rel="noopener">@${esc(x.tg)}</a>` : 'username yo\'q'].filter(Boolean).join(' · ')}</small></span></span>` : `<span class="tgm n">${ic('x')}ulanmagan</span>` };
 function uList(rows) {
   const now = Date.now(), q = UL.q.trim().toLowerCase(), t0 = new Date(); t0.setHours(0, 0, 0, 0);
   let xs = rows.filter(r => (!q || r.p.username.includes(q)) && (UL.f == 'all' || UL.f == 'on' && now - new Date(r.p.last_active) < 180000 || UL.f == 'day' && new Date(r.p.last_active) >= t0 || UL.f == 'blk' && r.p.blocked || UL.f == 'adm' && lvlOf(r.p.role) > 0 || UL.f == 'tg' && ADM.tg?.has(r.p.id) || UL.f == 'notg' && ADM.tg && !ADM.tg.has(r.p.id)));
