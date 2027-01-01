@@ -71,9 +71,9 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - **Parol tiklash**: email yo'q, shuning uchun "Parolni unutdingizmi?" admin Telegram'iga yo'naltiradi (`site_settings.support_telegram`). Admin `admin_set_password` bilan yangi parol qo'yadi (≥6 belgi); eski parolni hech kim ko'ra olmaydi.
 
 ## Holat va keyingi ishlar
-- Tayyor: telc B1 mock (1 va 2-variant, kod bilan); Menschen A1.1 (357 so'z) va A1.2 (452), Momente A1 (1365), grammatika (Menschen 24 dars, Momente 24 dars), 1200 gap (A1.1–A2.2), 120 audio, 25 imtihon varianti, 12 video dars, kunlik dars va yo'l xaritasi, Arena, bot, admin panel.
+- Tayyor: telc B1 mock (1–10-variantlar, kod bilan); Menschen A1.1 (357 so'z) va A1.2 (452), Momente A1 (1365), grammatika (Menschen 24 dars, Momente 24 dars), 1200 gap (A1.1–A2.2), 120 audio, 25 imtihon varianti, 12 video dars, kunlik dars va yo'l xaritasi, Arena, bot, admin panel.
 - Tarjimalar Claude tomonidan yozilgan, to'liq tekshirilmagan.
-- Keyingi: mock 3–10-variantlar (Bekzod material beradi); Google Play (Android ilovasi tayyor, hisob kerak); A1.2 (13–24) uchun video darslar; premium nimani ochishini hal qilish; admin panelini 3 tilga o'tkazish.
+- Keyingi: Google Play (Android ilovasi tayyor, hisob kerak); A1.2 (13–24) uchun video darslar; premium nimani ochishini hal qilish; admin panelini 3 tilga o'tkazish.
 
 ## Darsliklar (Wortschatz bo'limlari)
 - **Yangi so'z qo'shish tartibi:** `vocab.js` oxiriga (id, u, b, de, uz, e, ru, en, `c` — mavzu, kerak bo'lsa `g` — sinonim guruhi) → `vocab_units` ga (Supabase va `.sql` fayl) → `python3 tools/build_w.py <id…>` (ovoz) → `node tools/optcheck.js app.js new` → `index.html` dagi so'z soni va versiya.
@@ -265,7 +265,7 @@ Bekzodning qarori: Gaplar'da kitob, dars va eski topshiriq turlari yo'q, faqat *
 - `mode 'saetze'` dagi eski javob turlari (`tde/fde/ord/gap`) eski natijalarda bor, `SNT(id)` ularni ham topadi.
 
 ## telc mock (mock.js, mock.sql, mock-ai — 2026-12-30)
-Bekzodning qoidalari: kodni **faqat Bosh va Maxsus admin** yaratadi; 1 kod = 1 odam = **o'zi tanlagan 1 ta variant** (jami 10 ta bo'ladi, `site_settings.mock_total`); variantni istagancha qayta ishlaydi; Schreiben va Sprechen **1 marta** baholanadi; kod kiritilgach qoidalar oynasi **10 soniya** ushlab turadi; mockdan chiqsa ham vaqt ketadi, qaytib davom ettiradi.
+Bekzodning qoidalari: kodni **faqat Bosh va Maxsus admin** yaratadi; 1 kod = 1 odam = **o'zi tanlagan 1 ta variant** (jami 10 ta bo'ladi, `site_settings.mock_total`); variantni istagancha qayta ishlaydi; 10 tasi ham bazada (2027-01-01); Schreiben va Sprechen **1 marta** baholanadi; kod kiritilgach qoidalar oynasi **10 soniya** ushlab turadi; mockdan chiqsa ham vaqt ketadi, qaytib davom ettiradi.
 **Test matni, javoblar, audio va uning kaliti hech qachon repoga qo'yilmaydi** (repo ochiq, testni Bekzod sotib olgan): hammasi `mocks` jadvalida, RLS yopiq, faqat RPC orqali varianti ochiq odamga boradi. Javoblar kaliti bo'lim topshirilgandan keyingina keladi.
 | Nima | Qayerda | Qisqacha |
 |---|---|---|
@@ -287,8 +287,9 @@ Bekzodning qoidalari: kodni **faqat Bosh va Maxsus admin** yaratadi; 1 kod = 1 o
 **Yangi variant qo'shish** (Bekzod PDF + mp3 beradi):
 1. Repodan tashqaridagi papkada `content.json` va `key.json` tuzing (namuna: `select content, answers from mocks where id = 1`). Avval audio shu PDF'niki ekanini tekshiring (Whisper bilan yozib oling, uchala Teil mavzusi mos kelsin): 2-variantga birinchi yuborilgan audio boshqa testniki edi. PDF bilan so'zma-so'z solishtiring (`pdftotext -layout` bilan avtomatik), faqat terish xatolarini tuzating. **PDF'dagi kalitga ishonmang**: har javobni matn va audio bilan tekshiring, xatosi bo'lsa tuzatib, Bekzodga ayting. PDF'da to'g'ri javob qalin yoki kursiv bo'lishi mumkin, saytda oddiy yozing. `key.script` — Hören matni: `[boshlanish soniyasi, matn, tugash soniyasi]` (tugashi ixtiyoriy). Sprechen PDF'da bo'lmasa, kartochkalarni o'zingiz yozing (mavzu oldingi variantlarda bo'lmagan bo'lsin, `key.sprechen` Elena haqidagi `PARTNER` matniga mos kelsin) va Bekzodga ayting.
 2. `python3 tools/mock/pack.py <papka> <raqam> <audio.mp3> [soniya]` — tekshiradi, juda baland audioni 1-variant balandligiga tushiradi, shifrlab `audio/m/` ga qo'yadi, `seed/` ni tayyorlaydi. Keyin to'rt qismni lokal bazada brauzerda sinang.
-3. `seed/index.ts` va `seed.ts` ni vaqtincha `mock-ai` nomi bilan deploy qiling, `select public._mock_ai_test('{}')` — javob `201` bo'lsa, **darhol haqiqiy `mock-ai` ni qayta deploy qiling**. `md5(content::text)` ni lokal nusxa bilan solishtiring.
+3. `seed/index.ts` va `seed.ts` ni vaqtincha `mock-ai` nomi bilan deploy qiling, `select public._mock_ai_test('{}')` — javob `201` bo'lsa, **darhol haqiqiy `mock-ai` ni qayta deploy qiling**. `md5(content::text)` ni lokal nusxa bilan solishtiring. Bir nechta variant bo'lsa: `python3 tools/mock/seed.py <chiqish> <papka>:<raqam> …` — bitta deployga 4 tagacha variant sig'adi.
 4. Audio faylni **2–3-qadamdan oldin** push qiling: variant bazaga yozilgan zahoti ro'yxatda o'zi ochiladi (`active`). `mock-ai` almashtirilayotganda `mock_parts` da `run` yoki `pending` qator bo'lmasin (suhbat yoki baholash uzilib qoladi).
+5. Matn belgilari: Lesen 2 da `#` bilan boshlangan abzas — kichik sarlavha, Lesen 1 da `\n` — yangi qator; e'londa `#` — katta sarlavha, `*` — qalin. Yozuvda «30 Sekunden Zeit» deyilib, kamroq jimlik qoldirilgan bo'lsa, jimlikni 30 soniyaga to'ldiring (`script` va `marks` vaqtlari ham suriladi).
 
 ## Internet sekin yoki uzilganda (2026-12-26)
 GitHub Pages yangilanish paytida bir lahza 503 berishi, telefon interneti uzilishi mumkin. Himoya 4 joyda, biri o'zgarsa qolganini ham ko'ring:
