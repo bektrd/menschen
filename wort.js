@@ -75,7 +75,7 @@ function wortPage() {
   const done = wtDone(s); document.body.classList.toggle('focus', !done);
   const row = i => { const g = s.g[i], m = g ? wtMark(g, s.a) : null; return `<div class="wt-r" role="img" aria-label="${g ? wtAria(g, m) : ''}">${[0, 1, 2, 3, 4].map(j => `<i class="${m ? 's' + m[j] : ''}">${g ? wtUp(g[j]) : ''}</i>`).join('')}</div>` };
   app.innerHTML = `<section class="wt${done ? ' dn' : ''}"><header class="wt-h"><div><p class="de" lang="de">Das geheime Wort</p><h1>${t('wtT')} <small>#${wtNo(s.d) + 1}</small></h1></div><button type="button" class="wt-q" id="wtQ" aria-label="${t('wtRul')}">?</button></header>
-  <div class="wt-g" id="wtG">${[0, 1, 2, 3, 4, 5].map(row).join('')}</div><p class="vh" id="wtL" aria-live="polite"></p>${done ? `<div id="wtE">${wtEnd(s)}</div>` : `<div class="wt-hb" id="wtH">${wtHintHtml(s)}</div>${wtKb(s)}`}</section>`;
+  <div class="wt-g" id="wtG">${[0, 1, 2, 3, 4, 5].slice(0, done ? s.g.length : 6).map(row).join('')}</div><p class="vh" id="wtL" aria-live="polite"></p>${done ? `<div id="wtE">${wtEnd(s)}</div>` : `<div class="wt-hb" id="wtH">${wtHintHtml(s)}</div>${wtKb(s)}`}</section>`;
   $('#wtQ').onclick = wtRules; if (done) { wtEndBind(s); wtPeople() } else { wtCur(); $('#wtH').onclick = e => { if (e.target.closest('button:not([disabled])')) { s.h = Math.min(2, s.h + 1); wtSave(); hap('tap'); $('#wtH').innerHTML = wtHintHtml(s) } };
     wtKbBind($('#wtK'));
     if (!LS('mz_wtr', 0) && !s.g.length) (ME ? wtSync() : Promise.resolve()).then(() => { if (location.hash == '#/wort' && WT === s && !s.g.length && !s.cur && !LS('mz_wtr', 0)) wtRules() }) }
@@ -104,7 +104,7 @@ function wtPress(k) {
   setTimeout(() => { WTB = 0; if (WT !== s || !$('#wtG')) return; r.setAttribute('aria-label', wtAria(g, m)); $('#wtL').textContent = wtAria(g, m); const done = wtDone(s);
     if (!done) { $('#wtK').outerHTML = wtKb(s); wtKbBind($('#wtK')); $('#wtH').innerHTML = wtHintHtml(s); if (WTQ) { WTQ = 0; wtPress('Enter') } return }
     hap(wtWon(s) ? 'ok' : 'bad'); if (wtWon(s)) { r.classList.add('win'); confetti(s.g.length < 4 ? 110 : 70) }
-    setTimeout(() => { if (WT !== s || location.hash != '#/wort') return; wortPage(); wtSay(s); $('#wtE')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) }, wtWon(s) ? 1100 : 700) }, fast ? 60 : 4 * 230 + 420);
+    setTimeout(() => { if (WT !== s || location.hash != '#/wort') return; wortPage(); window.scrollTo(0, 0); wtSay(s) }, wtWon(s) ? 1100 : 700) }, fast ? 60 : 4 * 230 + 420);
 }
 // pointerdown: tez yozganda bosish yo'qolmasin; click (detail 0) — ekran o'quvchi yoki klaviatura bilan bosilganda
 function wtKbBind(K) { K.onpointerdown = e => { const b = e.target.closest('button'); if (b) { e.preventDefault(); wtPress(b.dataset.k); b.classList.add('pr'); setTimeout(() => b.classList.remove('pr'), 110) } }; K.onclick = e => { const b = e.target.closest('button'); if (b && e.detail == 0) wtPress(b.dataset.k) } }
