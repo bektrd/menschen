@@ -1,0 +1,46 @@
+@10|lernen|B1
+# Kritisches Denken
+## Was ist das und wie kannst du es lernen?
+
+p: Kritisch denken heißt: Man glaubt nicht sofort alles, was man hört, liest oder sieht. Man denkt nach und {1|prüft} die Informationen. Man fragt sich sogar bei Dingen, die man „sicher weiß“: Stimmt das wirklich? Das Ziel ist immer die {2|Wahrheit}.
+p: Heute gibt es überall Informationen: im Internet, im Handy, im Fernsehen und in Gesprächen. Ein Teil davon ist {3|unvollständig} oder falsch. Manchmal ist das nur ein Fehler, manchmal verbreitet jemand {4|absichtlich} Lügen. Wenn du das vergisst, kommst du zu falschen {5|Schlüssen}. Wenn du kritisch denkst, triffst du bessere Entscheidungen und verstehst dich und die Welt besser.
+h: 1. Glaub nicht alles sofort
+p: Stell dir bei jeder neuen Information diese Fragen:
+l: Kennt sich die Person, die das schreibt, gut mit dem Thema aus?
+l: Ist die Information neu oder {6|veraltet}?
+l: Ist das eine {7|Tatsache} oder nur eine Meinung?
+l: Ist das {8|Werbung} oder Propaganda?
+l: Warum verbreitet der Autor diese Information?
+l: Ist das die ganze Wahrheit oder nur eine Seite?
+p: Sei besonders vorsichtig bei Nachrichten, die „zu schön sind, um wahr zu sein“. Bei Versprechen wie „In einer Woche 10 Kilo abnehmen“ oder „In einem Monat reich werden“ frag nach {9|Beweisen}. Denk daran: Im Internet kann jeder alles schreiben, und auch Lügen können {10|überzeugend} wirken. Bevor du eine Nachricht weiterschickst, frag dich kurz: „Stimmt das?“
+h: 2. Vergleiche mehrere Quellen
+p: Lies nicht nur eine {11|Quelle}. Lies verschiedene Texte zum gleichen Thema und vergleiche die Fakten. Wenn mehrere Quellen das Gleiche sagen, ist es {12|zuverlässiger}. Wenn sie sich widersprechen, musst du weiter prüfen.
+h: 3. Sei offen für andere Meinungen
+p: Hör auch Menschen zu, die anders denken als du – auch wenn es dir nicht gefällt. So verstehst du schwierige Themen besser. Wenn dich jemand {13|kritisiert}, sei nicht sofort beleidigt: Hör zu und überleg, ob die Person recht hat. Erzähl anderen von deinen Ideen und frag nach ihrer Meinung. Wenn möglich, such dir einen {14|Mentor}.
+h: 4. Teil Probleme in kleine Teile
+p: Ein großes Problem sieht schwer aus. In kleinen Teilen ist es leichter zu lösen.
+p: **Beispiel:** „Mein Gehalt reicht nicht bis zum Monatsende.“ Das ist ein großes, unklares Problem. Jetzt teilen wir es in kleine Teile: Wie viel verdiene ich im Monat? Wofür gebe ich mein Geld aus? Welche Ausgaben sind wichtig, welche nicht? Wenn du einen Monat lang alle Ausgaben aufschreibst, siehst du vielleicht: Café und Taxi kosten ein Viertel deines Gehalts. Das ist die echte {15|Ursache}! Die Lösung ist jetzt einfach: nur einmal pro Woche ins Café gehen und kurze Wege zu Fuß gehen.
+p: Siehst du? Statt dir Sorgen zu machen, hast du Fakten gesammelt und den Grund gefunden. Entscheide nach Fakten, nicht nach Gefühlen.
+h: 5. Denk über dein Denken nach
+p: Stopp ab und zu und schau dir an, wie du entscheidest. Schreib ein Tagebuch und denk jede Woche an deine Entscheidungen: Was war gut, was war schlecht? Erfolge und Fehler sind die besten Lehrer.
+p: Das Wichtigste: Hab keine Eile. Kritisches Denken lernt man nicht an einem Tag – aber mit ein bisschen Übung jeden Tag wird es zur Gewohnheit.
+
+= prüfen|tekshirmoq|проверять|to check :: pflegen; planen; pressen :: Bitte ___ Sie Ihre Rechnung noch einmal, bevor Sie bezahlen.
+= die Wahrheit, -en|haqiqat|правда|truth :: Weisheit; Krankheit; Mehrheit :: Lüg mich nicht an! Sag mir bitte die ___.
+= unvollständig|to'liq bo'lmagan, chala|неполный|incomplete :: unverständlich; ungewöhnlich; unabhängig :: Im Formular fehlt Ihre Adresse. Es ist leider ___.
+= absichtlich|ataylab|намеренно|on purpose :: offensichtlich; wahrscheinlich; ausführlich :: Entschuldigung, ich habe dich nicht ___ gestoßen!
+= der Schluss, ¨-e|xulosa|вывод, заключение|conclusion :: Schutz; Schritt; Verschluss :: Nach langer Diskussion kamen wir zu dem ___, dass wir bleiben.
+= veraltet|eskirgan|устаревший|outdated :: verwaltet; verspätet; verheiratet :: Diese Karte ist von 1985. Sie ist völlig ___.
+= die Tatsache, -n|fakt, dalil|факт|fact :: Ursache; Nebensache; Hauptsache :: Dass die Erde rund ist, ist keine Meinung, sondern eine ___.
+= die Werbung|reklama|реклама|advertising :: Bewerbung; Wirkung; Währung :: Mitten im Film kommt immer ___ für Autos und Schokolade.
+= der Beweis, -e|dalil, isbot|доказательство|proof :: Kreis; Ausweis; Verweis :: Auf dem Video sieht man den Dieb genau. Das ist ein klarer ___.
+= überzeugend|ishonarli|убедительный|convincing :: überflüssig; überrascht; übertrieben :: Seine Argumente waren so ___, dass am Ende alle für ihn stimmten.
+= die Quelle, -n|manba|источник|source :: Qual; Qualle; Stelle :: Woher weißt du das? Nenn mir bitte deine ___.
+= zuverlässig|ishonchli|надёжный|reliable :: zufällig; nachlässig; zulässig :: Auf ihn kann man sich immer verlassen. Er ist sehr ___.
+= kritisieren|tanqid qilmoq|критиковать|to criticise :: gratulieren; reparieren; informieren :: Er findet an meiner Arbeit nie etwas gut. Immer muss er mich ___!
+= der Mentor, -en|ustoz, maslahatchi|наставник|mentor :: Motor; Monitor; Direktor :: Ein erfahrener Kollege hilft mir im ersten Jahr. Er ist mein ___.
+= die Ursache, -n|sabab|причина|cause :: Tatsache; Hauptsache; Absicht :: Das Feuer ist gelöscht. Jetzt sucht die Polizei nach der ___.
+
+? Was ist das Ziel des kritischen Denkens? :: Die Wahrheit zu finden. / Andere zu kritisieren. / Schneller zu entscheiden. / Mehr Nachrichten zu lesen.
+? Was soll man tun, wenn sich zwei Quellen widersprechen? :: Man soll noch genauer prüfen. / Man soll der neueren glauben. / Man soll beide vergessen. / Man soll die längere lesen.
+? Was zeigt das Beispiel mit dem Gehalt? :: Kleine Fragen führen zur echten Ursache. / Wer viel verdient, hat keine Probleme. / Im Café sollte man nie Geld ausgeben. / Am Monatsende fehlt jedem das Geld.

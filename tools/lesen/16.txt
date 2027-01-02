@@ -1,0 +1,61 @@
+@16|geld|B1
+# 17 Fehler von Menschen ohne Finanzplan
+
+p: Den wahren Wert einer Sache erkennt man nicht nur, wenn man nach ihren Vorteilen fragt. Man sollte auch fragen: „Welche Probleme habe ich ohne sie?“ Das gilt auch für einen Finanzplan.
+p: Ohne Finanzplan weißt du nicht, wo du auf dem Weg zur finanziellen {1|Unabhängigkeit} stehst. Bist du schon am Ziel, auf halbem Weg oder hast du dich völlig verlaufen? Wenn du das nicht weißt, weißt du auch nicht, was du tun sollst. So macht man schnell Fehler und {2|verschwendet} Geld. Hier sind 17 typische Fehler.
+h: 1. Zu wenig sparen
+p: Ohne Finanzplan weißt du nicht, wie viel Geld du für deine Ziele brauchst. Viele glauben, sie können fast ihr ganzes {3|Einkommen} ausgeben. Wenn dann unerwartete {4|Ausgaben} kommen – eine Krankheit, eine Reparatur oder Arbeitslosigkeit –, müssen sie Schulden machen. Eine einfache Regel: Leg jeden Monat mindestens 10 Prozent deines Einkommens zur Seite.
+h: 2. Zu viel sparen
+p: Manche Menschen sparen sehr viel und geben fast nichts aus. Sie denken, dass es ihnen dann finanziell besser geht. Das ist aber nur halb richtig. Wir sparen für konkrete Ziele, nicht nur um zu sparen. Auch an Gesundheit, Erholung und Bildung sollte man nicht sparen. Mit einem Finanzplan findest du heraus, wie hoch deine {5|Ersparnisse} sein sollten.
+h: 3. Zu wenig oder zu viel versichern
+p: Jeder Mensch braucht einen anderen Schutz. Ohne klaren Überblick über deine Finanzen ist es schwer zu sagen, wie viel {6|Versicherung} du brauchst. Vorsichtige Menschen zahlen oft für unnötige Versicherungen. Risikofreudige Menschen haben dagegen oft zu wenig Schutz und verlieren im Notfall viel Geld.
+h: 4. Ein zu großes Haus kaufen
+p: Die meisten Menschen prüfen nur, ob sie die {7|Anzahlung} und die monatlichen Raten für den {8|Kredit} bezahlen können. Aber wie beeinflusst der Kauf deine anderen Ziele? Wenn zum Beispiel die Hälfte des Gehalts für den Kredit draufgeht, bleibt kaum Geld für die Ausbildung der Kinder oder für Urlaub. Ein Finanzplan zeigt dir den echten Preis des Hauses – also, worauf du dafür verzichten musst. So kannst du auch die Ausbildung der Kinder und dein Rentenalter besser planen.
+h: 5. Zu viel oder zu wenig für die Ausbildung der Kinder
+p: Ohne Plan siehst du nicht, wie die Studienkosten deiner Kinder deine anderen Ziele beeinflussen. Es ist nicht gut, für ein Kind sehr viel auszugeben und dann kein Geld mehr für die anderen Kinder oder die eigene {9|Rente} zu haben. Andererseits willst du später nicht {10|bereuen}, dass du zu wenig in ihre Bildung investiert hast. Am besten spart man schon früh kleine Beträge.
+h: 6. In ungeeignete Produkte investieren
+p: Ohne Finanzplan weißt du nicht, welcher {11|Gewinn} dich wirklich zu deinem Ziel bringt. So investierst du vielleicht in sehr riskante Produkte, die schnellen Reichtum versprechen. Denk daran: Je höher der versprochene Gewinn, desto größer das Risiko. Hinter „garantierten“ hohen Gewinnen steckt oft {12|Betrug}.
+h: 7. Zu viel in Immobilien investieren
+p: Ein Finanzplan hilft dir, dein Geld klug zu {13|verteilen}. Ohne Plan steckst du vielleicht alles in Immobilien. Das ist nicht schlecht, aber man sollte nicht alles auf eine Karte setzen. Wenn die Preise fallen, verlierst du viel Geld. Und mehrere Kredite gleichzeitig sind jeden Monat eine schwere Last.
+h: 8. Das eigene Unternehmen zu billig verkaufen
+p: Wenn du dein Unternehmen zu einem guten Preis verkaufst, kann dir das finanzielle Freiheit und einen sorgenfreien {14|Ruhestand} bringen. Ohne Plan verkaufst du es vielleicht zu schnell und zu billig.
+h: 9. Zu früh oder zu spät in Rente gehen
+p: Wer zu früh aufhört zu arbeiten, hat später vielleicht nicht genug Geld zum Leben. Wer zu spät aufhört, hat kaum noch Zeit, das Leben zu genießen. Ein Plan hilft dir, den richtigen Zeitpunkt zu finden.
+h: 10. Zu spät planen und handeln
+p: Ohne Finanzplan weißt du nicht, was es kostet, Dinge {15|aufzuschieben} – beim Sparen, Investieren oder Versichern. Wer mit 25 anfängt, jeden Monat einen kleinen Betrag zu sparen, hat später viel mehr als jemand, der erst mit 35 beginnt. Denn Zeit lässt Geld wachsen.
+h: 11. Ohne Notgroschen leben
+p: Viele haben kein Geld für Notfälle. Wenn sie ihren Job verlieren oder krank werden, müssen sie sofort Schulden machen. Leg Geld für 3 bis 6 Monate zur Seite und benutze es nur im Notfall.
+h: 12. Das Einkommen nicht aufteilen
+p: Wenn man nicht plant, wofür man das Gehalt ausgibt, ist es plötzlich weg. Hilfreich ist die 50/30/20-Regel: 50 Prozent für feste Kosten (Miete, Essen, Nebenkosten), 30 Prozent für Wünsche (Café, Kleidung, Freizeit) und 20 Prozent zum Sparen oder für Schulden.
+h: 13. Erst am Monatsende sparen
+p: Viele denken: „Was am Monatsende übrig bleibt, spare ich.“ Aber am Monatsende bleibt fast nie etwas übrig. Besser: Bezahl zuerst dich selbst. Überweise am Zahltag sofort einen Teil des Gehalts auf ein Sparkonto und gib nur den Rest aus.
+h: 14. Zu viele Ratenkäufe
+p: Ein neues Handy, Kleidung oder Technik auf Raten zu kaufen, scheint einfach, ist am Ende aber teuer. Wenn sich mehrere Raten sammeln, geht jeden Monat ein großer Teil des Gehalts dafür weg. Nimm Schulden nur für Dinge auf, die du wirklich brauchst.
+h: 15. Die Ausgaben nicht kontrollieren
+p: Viele wissen nicht, wohin ihr Geld geht. Notiere einen Monat lang jede Ausgabe. Du wirst sehen: Kleine Beträge – Kaffee, Taxi, Lieferdienst – werden am Monatsende zu einer großen Summe.
+h: 16. Geld zu Hause aufbewahren
+p: Wegen der Inflation verliert Bargeld „unter dem Kopfkissen“ jedes Jahr an Wert: Was du heute für einen bestimmten Betrag kaufen kannst, bekommst du in ein paar Jahren dafür nicht mehr. Bring dein Erspartes lieber zu einer sicheren Bank.
+h: 17. Nicht in sich selbst investieren
+p: Geld für Kurse oder Bücher halten viele für unnötig. Dabei sind Sprachen und Weiterbildung die beste Investition. Neues Wissen erhöht dein Einkommen, und niemand kann es dir wegnehmen.
+h: Fazit
+p: Wir sollten also kein Geld verschwenden und schon heute den besten Weg zur finanziellen Freiheit planen. Der erste Schritt ist ganz einfach: Schreib deine Einnahmen und Ausgaben auf und notiere deine drei wichtigsten Ziele.
+
+= die Unabhängigkeit|mustaqillik|независимость|independence :: Gleichgültigkeit; Unhöflichkeit; Ungerechtigkeit :: Usbekistan feiert am 1. September seine ___.
+= verschwenden|isrof qilmoq|тратить впустую|to waste :: verschwinden; verwenden; versenden :: Mach das Licht aus! Wir dürfen keinen Strom ___.
+= das Einkommen, -|daromad|доход|income :: Abkommen; Auskommen; Eigentum :: Sie arbeitet jetzt nur halbtags und hat deshalb ein kleineres ___.
+= die Ausgabe, -n|xarajat|расход|expense :: Aufgabe; Einnahme; Aussage :: Die Miete ist jeden Monat meine größte ___.
+= die Ersparnisse (Pl.)|jamg'arma|сбережения|savings :: Erlebnisse; Kenntnisse; Verhältnisse :: Sie hat zehn Jahre Geld zurückgelegt und kauft nun von ihren ___ ein Auto.
+= die Versicherung, -en|sug'urta|страховка|insurance :: Versammlung; Verabredung; Unterschrift :: Nach dem Unfall bezahlte die ___ die Reparatur.
+= die Anzahlung, -en|boshlang'ich to'lov|первоначальный взнос|down payment :: Anmeldung; Überzahlung; Anzeige :: Beim Autokauf gibt man sofort eine ___ und zahlt den Rest in Raten.
+= der Kredit, -e|kredit, qarz|кредит|loan :: Rabatt; Profit; Vertrag :: Für die Wohnung mussten wir bei der Bank einen ___ aufnehmen.
+= die Rente, -n|nafaqa|пенсия|pension :: Rate; Ernte; Runde :: Mein Opa arbeitet nicht mehr. Er lebt von seiner ___.
+= bereuen|afsuslanmoq|сожалеть|to regret :: bereiten; berühren; betreuen :: Kauf das teure Kleid nicht, du wirst es morgen ___.
+= der Gewinn, -e|foyda|прибыль|profit :: Verlust; Betrag; Umsatz :: Er hat ein Rad für 80 Euro gekauft und für 120 verkauft. 40 Euro sind sein ___.
+= der Betrug|firibgarlik|мошенничество|fraud :: Betrag; Betrieb; Beitrag :: Die Firma gab es gar nicht, und das Geld ist weg. Das war ___.
+= verteilen|taqsimlamoq|распределять|to distribute :: verdienen; verlieren; verkaufen :: Leg nicht alles auf ein Konto. Du solltest das Geld auf mehrere ___.
+= der Ruhestand|nafaqa davri, qarilik|пенсионный возраст, отставка|retirement :: Widerstand; Zustand; Gegenstand :: Mit 65 hört er auf zu arbeiten und geht in den ___.
+= aufschieben|keyinga qoldirmoq|откладывать|to postpone :: aufschreiben; aufwachsen; aufpassen :: Den Besuch beim Zahnarzt möchte ich am liebsten ___, aber der Zahn tut weh.
+
+? Was ist beim Kauf eines großen Hauses oft das Problem? :: Für andere Ziele bleibt kaum Geld. / Die Anzahlung bekommt man nie zurück. / Die Kinder wollen später ausziehen. / Die Bank verkauft das Haus zu billig.
+? Was steckt oft hinter „garantierten“ hohen Gewinnen? :: Betrug. / Eine gute Bank. / Viel Erfahrung. / Eine Versicherung.
+? Warum ist es besser, mit 25 zu sparen als mit 35? :: Das Geld hat mehr Zeit zu wachsen. / Man verdient in diesem Alter mehr. / Man bekommt leichter einen Kredit. / Die Preise sind dann noch niedriger.

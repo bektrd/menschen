@@ -1,0 +1,39 @@
+@15|psyche|B1
+# Wie du innerlich reifer wirst
+
+p: Innere {1|Reife} hat nichts mit dem Alter zu tun. Manche Menschen sind mit 40 noch wegen Kleinigkeiten beleidigt, andere reagieren schon mit 20 sehr klug. Hier sind drei wichtige Wahrheiten, die dir helfen, innerlich zu wachsen.
+h: Akzeptiere, dass manche Menschen dich ohne Grund nicht mögen
+p: Für Menschen, die es allen recht machen wollen, ist das sehr schwer zu {2|akzeptieren}. Die Frage „Ich habe niemandem etwas getan – warum mag man mich nicht?“ lässt sie nicht los.
+p: Aber eines Tages verstehst du: Es geht nicht um dich. Die meisten Menschen denken vor allem an sich selbst. Etwas an dir weckt bei ihnen nur ein unangenehmes Gefühl. Zum Beispiel hast du bessere Noten, bekommst bei der Arbeit mehr {3|Lob}, oder andere lachen über deine Witze. Ein {4|unsicherer} Mensch kann das nicht ertragen und lässt seinen Ärger an dir aus: Er redet hinter deinem Rücken oder ist ohne Grund kalt zu dir.
+p: Wenn du so etwas {5|erlebst}, hast du zwei Möglichkeiten: Du {6|ignorierst} es, oder du streitest und {7|verschwendest} deine Zeit. Ein reifer Mensch versteht: Die inneren Probleme anderer sind nicht dein Problem. Ihre Meinung ändern nicht deine Worte, sondern nur ihre eigene Arbeit an sich selbst. Versuch also nicht, dich zu beweisen. Lass sie in Ruhe und geh deinen eigenen Weg. Die beste Antwort sind deine {8|Erfolge}.
+t: Das nennt man den „Spotlight-Effekt“. In einem Experiment mussten Studenten ein T-Shirt mit einem peinlichen Bild tragen und in einen vollen Raum gehen. Sie dachten, die Hälfte der Leute hätte es bemerkt. In Wirklichkeit war es nur etwa ein Viertel. Andere achten also viel weniger auf uns, als wir denken – sie sind mit sich selbst beschäftigt.
+p: Und noch etwas: Man kann nicht allen gefallen. Sogar die nettesten und bekanntesten Menschen mag nicht jeder. Wer allen gefallen will, verliert am Ende sich selbst.
+h: Verstehe, dass niemand kommt, um dich zu retten
+p: Das klingt hart, aber es ist wichtig. Jeder hat seine eigenen Probleme, und die meisten sind vor allem mit sich selbst {9|beschäftigt}. Wenn du ein gutes Leben führen willst, musst du verstehen: {10|Ausreden} bringen dich nicht weiter. Sie sind wie Krücken – sie helfen kurz, aber langfristig schaden sie dir.
+p: Stell dir vor: Eine Firma sucht einen neuen Mitarbeiter. Ein {11|Bewerber} ist gut vorbereitet und hat Erfahrung. Der andere sagt: „Mein Leben war schwer, deshalb konnte ich nicht lernen.“ Der Chef hat vielleicht Mitleid mit ihm, aber meistens nimmt er den ersten. Denn auch er hat eigene Ziele und {12|Verantwortung}. Im Leben zählen meistens nicht unsere Ausreden, sondern unsere {13|Ergebnisse}.
+p: Überlege also, welche Ausrede dich von deinem Traum {14|abhält}, und mach einen Plan dagegen. Hast du seelische Probleme? Such dir professionelle Hilfe. Ist das Lernen schwer? Lern in einer Gruppe oder frag nach dem Unterricht deine Lehrkraft. Fehlt dir Energie? Geh jeden Tag 30 Minuten spazieren – das wirkt Wunder. Kleine Schritte bringen mit der Zeit große {15|Fortschritte}.
+p: Das ist der einzige Weg. Wenn du ein besonderes Leben willst, musst du bereit sein, gegen Schwierigkeiten zu kämpfen. Wenn du nicht kämpfen willst, musst du dich an deine jetzige Situation gewöhnen – denn sie ändert sich nicht von allein.
+t: Julian Rotter hat Menschen in zwei Gruppen geteilt. Die einen denken: „Mein Leben hängt von mir ab.“ Die anderen denken: „Alles hängt vom Glück und von anderen ab.“ Studien zeigen: Die erste Gruppe ist meistens erfolgreicher und kommt besser mit Stress zurecht.
+h: Steuere nicht die Situation, sondern deine Reaktion
+p: Vieles im Leben können wir nicht kontrollieren: das Wetter, den Stau, die Meinung anderer. Aber wie wir darauf reagieren, liegt immer bei uns. Der griechische Philosoph Epiktet hat schon vor fast 2000 Jahren gesagt: Nicht die Dinge selbst beunruhigen die Menschen, sondern ihre Gedanken über die Dinge.
+p: Wenn du zum Beispiel im Stau stehst, kannst du dich ärgern – oder dein Lieblingshörbuch hören. Die Situation ist gleich, aber deine Stimmung hängt von deiner Reaktion ab. Ein reifer Mensch verschwendet keine Kraft für Dinge, die er nicht ändern kann. Er konzentriert sich auf das, was er ändern kann.
+
+= die Reife|yetuklik|зрелость|maturity :: Reihe; Ruhe; Reise :: Mit 15 allein im Ausland leben? Dafür braucht man eine gewisse ___.
+= akzeptieren|qabul qilmoq|принимать|to accept :: aktivieren; addieren; existieren :: Er sagt Nein, und das musst du ___.
+= das Lob|maqtov|похвала|praise :: Tadel; Laub; Lohn :: „Das hast du toll gemacht!“ So ein ___ tut gut.
+= unsicher|o'ziga ishonchi yo'q|неуверенный|insecure, unsure :: unklar; unehrlich; unhöflich :: Bei fremden Leuten spricht sie leise und wird rot. Sie ist noch sehr ___.
+= erleben|boshdan kechirmoq|переживать, испытывать|to experience :: erlauben; erledigen; beleben :: In Afrika konnte ich wilde Löwen aus der Nähe ___.
+= ignorieren|e'tiborsiz qoldirmoq|игнорировать|to ignore :: integrieren; gratulieren; interessieren :: Auf böse Kommentare antworte ich nicht. Ich will sie einfach ___.
+= verschwenden|behuda sarflamoq|тратить впустую|to waste :: verschwinden; verwenden; versenden :: Mach das Licht aus! Wir dürfen keinen Strom ___.
+= der Erfolg, -e|yutuq|успех|success :: Erlass; Verfolger; Anfang :: Alle Karten sind verkauft, das Konzert war ein großer ___.
+= beschäftigt sein (mit + D)|band bo'lmoq|быть занятым|to be busy :: beschädigt sein; befreundet sein; bestätigt sein :: Ruf lieber am Abend an. Am Vormittag wird sie mit der Arbeit sehr ___.
+= die Ausrede, -n|bahona|отговорка|excuse :: Ausnahme; Aussage; Ausgabe :: „Mein Hund hat die Hausaufgaben gefressen.“ – Das ist doch nur eine ___!
+= der Bewerber, -|nomzod (ishga)|соискатель|applicant :: Besucher; Bewohner; Betrüger :: Für die Stelle gab es nur einen ___, und er bekam sie sofort.
+= die Verantwortung|mas'uliyat|ответственность|responsibility :: Antwort; Verabredung; Verbesserung :: Wer ein Tier hat, trägt ___ dafür.
+= das Ergebnis, -se|natija|результат|result :: Ereignis; Verzeichnis; Bedürfnis :: Das ___ der Prüfung bekommen wir erst nächste Woche.
+= abhalten (von)|to'sqinlik qilmoq|удерживать (от)|to keep (sb. from) :: aushalten; anhalten; unterhalten :: Der Regen kann mich nicht vom Joggen ___.
+= der Fortschritt, -e|o'sish, taraqqiyot|прогресс|progress :: Rückschritt; Abschnitt; Schnitt :: Vor einem Jahr konnte sie kein Wort Deutsch, jetzt liest sie Bücher. Was für ein ___!
+
+? Was zeigt der „Spotlight-Effekt“? :: Andere achten weniger auf uns, als wir denken. / Andere lachen gern über peinliche Kleidung. / Die Hälfte der Menschen bemerkt jeden Fehler. / Studenten sind besonders unsichere Menschen.
+? Wofür stehen im Text die „Krücken“? :: Für Ausreden, die nur kurz helfen. / Für Freunde, die immer da sind. / Für Ärzte, die man bezahlen muss. / Für Pläne, die nicht funktionieren.
+? Was sagte Epiktet über die Dinge? :: Unsere Gedanken darüber machen uns unruhig. / Wir können alle Dinge im Leben ändern. / Die Dinge selbst sind schuld an unserem Stress. / Man soll über nichts lange nachdenken.

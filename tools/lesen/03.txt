@@ -1,0 +1,58 @@
+@3|psyche|B2
+# Wie das Leben online unser Gehirn verändert hat
+## Homeoffice, Treffen per Zoom und kaum persönliche Kontakte – in der Corona-Pandemie mussten wir uns alle daran gewöhnen. Expertinnen und Experten erklären, wie der Lockdown unser Gehirn beeinflusst hat – und was wir heute daraus lernen können
+
+p: Wir mögen zwar erwachsen sein, doch unser Gehirn hört nie auf, sich als Reaktion auf unsere Erfahrungen zu verändern und weiterzuentwickeln. Es war also unvermeidlich, dass das Leben in einer Pandemie – mit all seinen emotionalen, sozialen und praktischen Folgen – Spuren in unserem Gehirn {1|hinterlassen} hat.
+p: Wie Fachleute für Neuropsychologie erklären, ist das Gehirn ein äußerst {2|anpassungsfähiges} Organ. Ständig entstehen neue Verbindungen, während alte abgebaut werden. Genau so bilden sich unsere Erinnerungen.
+p: Obwohl wir 2020 viel weniger unternommen haben als sonst, hat sich unser Gehirn also weiterhin an unser Verhalten angepasst. Selbst die Tatsache, dass ein Großteil unserer Kommunikation über Apps wie Zoom lief, hat es verändert.
+p: Jede Erfahrung verändert unser Gehirn ein wenig. Es enthält Millionen von Verbindungen, die sich je nach Erlebtem verändern. Die Pandemie war – je nach Person – eine Zeit mit wenig oder viel Stress.
+p: Stress erhöht bestimmte chemische Stoffe im Körper, und diese können das Gehirn {3|beeinflussen}.
+p: Einer dieser Stoffe ist Cortisol, das sogenannte {4|Stresshormon}.
+p: Wer ständig besorgt ist, hat vermutlich einen höheren Cortisolspiegel als sonst. Für die Bildung von Erinnerungen brauchen wir zwar Cortisol – ist der Spiegel aber zu niedrig oder zu hoch, schadet das dem Gedächtnis und auch der Stimmung.
+q: Eine Pandemie zu erleben, ist an unserem Gehirn nicht spurlos vorbeigegangen
+h: Wie Erinnerungen entstehen
+p: Falls es Ihnen in der Pandemie schwerfiel, motiviert und konzentriert zu bleiben, oder falls die Tage ineinander zu {5|verschwimmen} schienen, lag das daran, dass unsere Erinnerungen nicht wie gewohnt entstanden. Der Lockdown beeinträchtigte die Fähigkeit des Gehirns, Erinnerungen zu bilden und zu speichern – einfach, weil wir lange Zeit nichts Neues erlebten.
+p: Normalerweise haben wir zwar von Montag bis Freitag eine feste {6|Routine}, aber unsere Woche ist voller kleiner Ereignisse: Treffen mit Freunden, der Besuch im Fitnessstudio oder ein anderer Weg zur Arbeit. Jeder Tag ist ein bisschen anders, und genau diese vielfältigen Eindrücke helfen uns, uns besser zu erinnern. Woche für Woche in denselben vier Wänden verloren wir diesen Reichtum – deshalb schienen die Tage miteinander zu verschmelzen.
+x: Das kann auch heute passieren: Wer jeden Tag denselben Weg zur Arbeit nimmt und abends nur aufs Handy schaut, für den „fliegt“ die Woche einfach vorbei. Kleine Neuheiten – ein neuer Weg, ein neues Gericht, ein neuer Ort – machen Tage unvergesslich.
+q: Während der Pandemie entstanden unsere Erinnerungen nicht wie gewohnt
+h: Kein Smalltalk – große Wirkung
+p: Da viele von uns im Homeoffice arbeiteten und Kontakte vor allem über Bildschirme pflegten, veränderte sich unsere Art zu kommunizieren. Wir mussten uns mehr anstrengen, um online eine Verbindung herzustellen und die Reaktionen anderer zu deuten. Es fehlten die Gespräche von Angesicht zu Angesicht – das Plaudern am Schultor oder in der Kaffeeküche. Das mag {7|unbedeutend} klingen, ist aber ein wichtiger Baustein der Kommunikation. Weniger Gelegenheiten für persönliche Höflichkeiten könnten unser Selbstvertrauen und unsere Konzentration beeinträchtigt haben.
+p: Psychologinnen und Psychologen betonen, dass die Online-Kommunikation sehr „funktional“ wurde: E-Mails wurden knapper und schroffer, Gespräche drehten sich nur noch um Ziele und Aufgaben. Die kleinen, verbindenden Momente des Alltags – ein Plausch an der Kaffeemaschine oder eine lustige Geschichte beim Mittagessen – fielen weg. Das kann dazu führen, dass Menschen weniger selbstbewusst und ängstlicher sind, was sich wiederum auf Konzentration, {8|Einfühlungsvermögen} und Selbstwertgefühl auswirkt.
+p: Als Online-Kontakte zur Normalität wurden, spürten viele von uns, wie anstrengend die stundenlange Bildschirmzeit für das Gehirn war. Unser Gehirn ist ein hochkomplexes System, das jede Minute Tausende Reize aufnimmt. Online fallen jedoch viele Signale weg, die wir sonst wahrnehmen – Mimik, Tonfall, Gesten –, sodass das Gehirn härter arbeiten muss. Deshalb fühlen sich viele nach einer weiteren Online-Besprechung so erschöpft und unzufrieden.
+q: Vielen von uns fehlte die verbindende Kraft des Smalltalks
+h: Wenn die Worte fehlen
+p: Viele von uns waren im Smalltalk plötzlich „aus der Übung“ und suchten manchmal vergeblich nach dem richtigen Wort. Fachleute vermuten, dass der {15|Lockdown} unsere {12|Konzentration} beeinträchtigt hat: Obwohl in unserem Leben weniger passierte, schwirrten uns unzählige Gedanken durch den Kopf.
+p: Unser soziales Leben wurde kleiner, unsere Sorgen dagegen größer: Homeoffice, lange Stunden vor dem Bildschirm, Geldsorgen, Homeschooling der Kinder, Angst um ältere Angehörige, Unruhe bei jeder neuen Nachricht … Unser Gehirn beschäftigte sich ununterbrochen mit mehreren belastenden Situationen gleichzeitig. Ärztinnen und Ärzte betonen, dass all das zu chronischem Stress führen kann, der das {13|Kurzzeitgedächtnis} beeinträchtigt. Die Tage glichen sich, und man konnte sie kaum noch auseinanderhalten.
+p: Um die Aufmerksamkeit zu verbessern, wurden einfache Achtsamkeitsübungen und Meditation empfohlen. Auch Gedächtnisspiele mit der Familie können helfen, den Wortschatz wieder zu aktivieren.
+h: Bildschirm gegen Schlaf
+p: Viele Menschen haben Probleme mit dem Schlaf – manche ab und zu, andere dauerhaft. Fachleute erinnern daran, wie wichtig Schlaf für die Gesundheit des Gehirns ist. Im Schlaf erledigt das Gehirn Aufgaben, die nur dann möglich sind. Gestörter Schlaf beeinflusst, wie wir mit Stress umgehen, unseren Appetit, unser Gedächtnis und sogar das Alzheimer-Risiko. Fehlt uns Schlaf, sinkt auch der Spiegel des Glückshormons Dopamin, und die Angst nimmt zu.
+p: Seit der Pandemie ist es normal geworden, stundenlang am Bildschirm zu arbeiten, danach per Videoanruf mit Freunden zu sprechen und sich abends mit einem Film zu entspannen. Kein Wunder, dass das Einschlafen dann schwerfällt: Das blaue Licht der Bildschirme {9|hemmt} die Bildung von Melatonin – dem Hormon, das uns beim Einschlafen hilft. Fachleute empfehlen deshalb, abends auf Bildschirme zu verzichten und tagsüber ausreichend Tageslicht zu tanken – so bleibt unsere innere Uhr im Takt.
+h: Seien Sie freundlich
+p: Es mag wie eine Plattitüde klingen, doch Freundlichkeit wirkt sich direkt auf die Gesundheit unseres Gehirns aus. Unser Gehirn besitzt sogenannte {10|Spiegelneuronen}, die das Verhalten und die Gefühle, die wir beobachten, „spiegeln“. Freundlichkeit wahrzunehmen und selbst freundlich zu sein, tut daher unserem Gehirn und unserer Seele gut.
+p: In der Pandemie wurden für viele von uns kleine Dinge zu großen Freuden: die Ankunft eines Pakets, ein Winken aus der Ferne oder ein freundliches Gesicht in der Nachbarschaft. Diese Erfahrung hat uns gelehrt, uns über einfache Dinge zu freuen – eine {11|Erkenntnis}, die wir auch heute nicht vergessen sollten.
+h: Zurück in den Alltag
+p: Wenn unser Gehirn während der Pandemie langsamer {14|Erinnerungen} bildete und unsere Konzentration nachließ – wie ging es uns dann, als die Welt wieder öffnete? Für manche war es wie ein Fest, für andere eher schwierig. Jeder Mensch passt sich anders an. Viele waren anfangs vorsichtig, doch nach und nach kehrten die alten Fähigkeiten zurück.
+p: Was wir heute noch daraus lernen können:
+l: Führen Sie mindestens ein persönliches Gespräch am Tag.
+l: Begrenzen Sie die Bildschirmzeit und gehen Sie öfter nach draußen.
+l: Bauen Sie kleine Neuheiten in Ihre Woche ein.
+
+= hinterlassen|qoldirmoq|оставлять после себя|to leave behind :: verlassen; entlassen; zulassen :: Wer durch den Schnee geht, wird Spuren ___.
+= anpassungsfähig|moslashuvchan|способный приспосабливаться|adaptable :: leistungsfähig; unfähig; überflüssig :: Katzen leben in der Wüste und in der Stadt. Sie sind sehr ___.
+= beeinflussen|ta'sir qilmoq|влиять|to influence :: beobachten; beantragen; beschreiben :: Kinder sehen viel Werbung. Das kann ihre Wünsche stark ___.
+= das Stresshormon, -e|stress gormoni|гормон стресса|stress hormone :: Schlafhormon; Glückshormon; Vitamin :: Vor der Prüfung klopft das Herz, weil der Körper viel Cortisol bildet. Das ist ein ___.
+= verschwimmen|qorishib ketmoq, xiralashmoq|расплываться|to blur :: verschwinden; verschwenden; verschweigen :: Ohne Brille sehe ich nur Flecken, alle Buchstaben ___.
+= die Routine, -n|kundalik tartib|рутина, распорядок|routine :: Ruine; Rente; Runde :: Aufstehen, duschen, Kaffee, Bus: Das ist meine ___ am Morgen.
+= unbedeutend|arzimas, ahamiyatsiz|незначительный|insignificant :: unbezahlbar; unbekannt; ungeduldig :: Mach dir wegen des kleinen Fehlers keine Sorgen, er ist völlig ___.
+= das Einfühlungsvermögen|hamdardlik qobiliyati|эмпатия, чуткость|empathy :: Selbstvertrauen; Durchhaltevermögen; Erinnerungsvermögen :: Eine gute Ärztin spürt, wie es den Patienten geht. Sie hat viel ___.
+= hemmen|to'sqinlik qilmoq, kamaytirmoq|тормозить, подавлять|to inhibit :: fördern; heben; heilen :: Angst kann das Lernen ___. Man kommt nicht weiter.
+= das Spiegelneuron, -en|ko'zgu neyron|зеркальный нейрон|mirror neuron :: Stresshormon; Blutkörperchen; Spiegelbild :: Du gähnst, und ich gähne auch. Dahinter steckt vielleicht ein ___ im Gehirn.
+= die Erkenntnis, -se|saboq, anglash|осознание, вывод|insight :: Erlaubnis; Erkältung; Erscheinung :: Nach langem Nachdenken kam er zu der ___, dass er sich geirrt hatte.
+= die Konzentration|diqqat|концентрация, внимание|concentration :: Kommunikation; Konsequenz; Organisation :: Bei diesem Lärm kann ich nicht lernen, mir fehlt die ___.
+= das Kurzzeitgedächtnis|qisqa muddatli xotira|кратковременная память|short-term memory :: Langzeitgedächtnis; Einfühlungsvermögen; Selbstbewusstsein :: Eine Telefonnummer behält man nur ein paar Sekunden im ___.
+= die Erinnerung, -en|xotira, esdalik|воспоминание|memory :: Erfahrung; Erklärung; Erwartung :: Das Foto ist eine schöne ___ an unseren Urlaub vor fünf Jahren.
+= der Lockdown, -s|karantin|локдаун, карантин|lockdown :: Streik; Alltag; Ausflug :: 2020 mussten wegen Corona alle zu Hause bleiben. Das war der ___.
+
+? Warum schienen die Tage in der Pandemie ineinander zu verschwimmen? :: Es passierte fast nichts Neues. / Die Menschen schliefen zu lange. / Der Cortisolspiegel war zu niedrig. / Man traf zu viele Leute online.
+? Warum ist eine Online-Besprechung so anstrengend? :: Dem Gehirn fehlen viele Signale. / Das Gehirn bekommt zu viele Gesten. / Man muss dabei die ganze Zeit reden. / Die Gespräche sind immer zu lang.
+? Warum soll man abends auf Bildschirme verzichten? :: Ihr Licht stört das Hormon für den Schlaf. / Ihr Licht schwächt die Spiegelneuronen. / Sie machen den Appetit am Abend größer. / Sie erhöhen das Glückshormon Dopamin.

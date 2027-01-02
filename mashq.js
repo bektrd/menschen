@@ -54,9 +54,9 @@ const MIST = {
   grammar: { t: 'mxQ', cap: 10, url: b => '#/grammar' + (b ? '/' + b : ''), row: q => [esc(q.q).replace('___', `<u>${esc(q.a)}</u>`), 'L' + q.u],
     list: b => mxWrong(mxMap(a => a.mode == 'grammar')).map(gQ).filter(q => q && (!b || q.b == b)),
     go(xs, b) { mxQuiz(xs.map(q => ({ id: q.id, dir: 'g', q: q.q, a: q.a, acc: q.acc, emoji: '', ...(q.o ? { opts: shuffle(q.o.slice()) } : {}) })), { kind: 'grammar', book: xs[0].b, url: this.url(b) }) } },
-  lesen: { t: 'mxW', cap: 20, url: b => '#/lesen' + (b ? '/' + b : ''), row: w => [esc(w.de), esc(w[LANG] || w.uz)],
-    list: b => mxWrong(mxMap(a => a.mode == 'lesen')).map(i => LWMAP[i]).filter(w => w && (!b || w.id.startsWith(`L${b}:`))),
-    go(xs, b) { const L = LANG, all = allLesenWords(); mxQuiz(xs.map((w, i) => mxAsk(w, i % 2 ? L + '-de' : 'de-' + L, { pools: [lWords(w.id.slice(1).split(':')[0], w.u), all, WORDS], n: 5 })), { kind: 'lesen', mode: 'choice', lang: L, dir: 'mix', book: xs[0].id.slice(1).split(':')[0], url: this.url(b) }) } },
+  lesen: { t: 'mxW', cap: 20, url: () => '#/lesen', row: w => [artHtml(w.de), esc(w[LANG] || w.uz)],
+    list: () => mxWrong(mxMap(a => a.mode == 'lesen')).map(i => LWMAP[i]).filter(Boolean),   // gazeta so'zlari (zeitung.js); o'chirilgan eski matnlarniki chiqmaydi
+    go(xs) { mxQuiz(xs.map((w, i) => zAsk(w, ['g', 'd', 'g', 'r'][i % 4])), { kind: 'lesen', mode: 'choice', lang: LANG, dir: 'mix', book: 'z', url: this.url() }) } },
   hoeren: { t: 'mxA', cap: 8, url: () => '#/hoeren', row: h => [esc(cut(h.lines.map(x => x[1]).join(' '), 90)), `${BMAP[h.lv]?.level || ''} ${'★'.repeat(h.d)}`],
     list: () => [...new Set(mxWrong(mxMap(a => a.mode == 'hoeren')).map(i => String(i).split('q')[0]))].map(i => HRM[i]).filter(Boolean),
     go(xs) { hrStart(xs, { ...hrOpt(), types: ['mc', 'fill'], cnt: 0, mist: true }) } },

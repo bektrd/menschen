@@ -1,0 +1,50 @@
+@4|psyche|B1
+# Zeichen von Reife
+## Wirklich erwachsen zu sein, hängt nicht vom Alter ab, sondern von unserem Verhalten
+
+p: **E**ines Tages schrieben die Eltern von zwei Söhnen im Teenageralter an eine Zeitung. Sie baten darum, einen Text über „Reife“, der Jahre zuvor erschienen war, noch einmal zu {1|veröffentlichen}. Ihre Söhne waren gute Schüler, höflich und sportlich – aber wie alle Eltern hatten auch sie mit den Herausforderungen der Pubertät zu kämpfen.
+p: Das Alter im Pass macht uns älter, aber nicht automatisch reif. Manchmal ist ein 40-Jähriger wegen einer Kleinigkeit beleidigt und redet nicht mehr, während ein 17-Jähriger in einer schwierigen Situation klug wie ein Erwachsener handelt. Was ist Reife also? Die Antwort der Zeitung wird seit Jahrzehnten gern gelesen. Hier ist sie:
+p: **Reife** ist die Fähigkeit, die eigene Wut zu kontrollieren und {2|Meinungsverschiedenheiten} ohne Gewalt zu lösen. Wut ist ein natürliches Gefühl – sie zu spüren, ist kein Fehler. Wichtig ist: Nicht die Wut kontrolliert dich, sondern du die Wut.
+x: Zum Beispiel: Bei einem Streit nicht schreien oder die Tür zuknallen, sondern sagen: „Ich bin gerade wütend, lass uns später in Ruhe reden.“
+p: **Reife** ist {3|Geduld}. Sie bedeutet, auf ein schnelles Vergnügen zu verzichten, um später einen größeren Vorteil zu haben. Kinder wollen alles sofort – reife Menschen können warten.
+x: Zum Beispiel: Ein neues Handy nicht auf Raten kaufen, sondern ein paar Monate sparen.
+p: **Reife** ist {4|Ausdauer}: die Fähigkeit, ein Projekt oder eine Situation trotz starkem {5|Widerstand} und entmutigenden Rückschlägen bis zum Ende durchzustehen.
+x: Zum Beispiel: Nach einer nicht bestandenen Prüfung nicht denken „Ich bin unfähig“, sondern die Fehler analysieren und sich neu vorbereiten.
+p: **Reife** ist die Fähigkeit, Unangenehmes, Enttäuschungen und {6|Niederlagen} zu ertragen, ohne sich zu beklagen oder zusammenzubrechen. Das Leben ist nicht immer gerecht – ein reifer Mensch akzeptiert das und geht weiter.
+x: Zum Beispiel: Kritik bei der Arbeit nicht persönlich nehmen, sondern sich fragen: „Was kann ich daraus lernen?“
+p: **Reife** bedeutet, groß genug zu sein, um zu sagen: „Ich habe mich {7|geirrt}.“ Und wenn man recht hat, muss ein reifer Mensch nicht sagen: „Ich hab’s dir ja gesagt.“ Fehler zuzugeben, ist keine Schwäche, sondern echte Stärke.
+x: Zum Beispiel: Nach einem Streit mit den Eltern oder Geschwistern als Erster sagen: „Entschuldigung, das war nicht richtig von mir.“
+p: **Reife** ist die Fähigkeit, eine Entscheidung zu treffen und dazu zu {8|stehen}. Unreife Menschen verbringen ihr Leben damit, endlose Möglichkeiten zu prüfen – und tun am Ende nichts.
+x: Zum Beispiel: Nicht ein Jahr lang überlegen, welchen Kurs man besuchen soll, sondern einen wählen, anfangen und durchhalten.
+p: **Reife** bedeutet {9|Zuverlässigkeit}: sein Wort zu halten und in einer Krise für andere da zu sein. Unreife Menschen sind Meister der {10|Ausreden}. Ihr Leben ist ein Labyrinth aus gebrochenen {11|Versprechen}, verlorenen Freunden, unerledigten Aufgaben und guten Absichten, die nie Wirklichkeit werden.
+x: Zum Beispiel: Wenn du einem Freund versprochen hast, beim Umzug zu helfen, gehst du hin – auch wenn es regnet.
+p: **Reife** heißt, die eigenen Gefühle zu verstehen und andere nicht dafür verantwortlich zu machen. Ein reifer Mensch sagt nicht „Er hat mich wütend gemacht“, sondern „Ich habe gemerkt, dass ich wütend bin“.
+x: Zum Beispiel: Wenn du müde nach Hause kommst, lass deinen Ärger nicht an der Familie aus, sondern sag: „Ich bin heute müde, ich brauche kurz Ruhe.“
+p: **Reife** heißt, zuhören zu können. Ein reifer Mensch wartet im Gespräch nicht nur darauf, selbst zu sprechen, sondern versucht, den anderen zu verstehen.
+x: Zum Beispiel: Wenn ein Freund von seinem Problem erzählt, ihn nicht unterbrechen und nicht sofort Ratschläge geben, sondern bis zum Ende zuhören.
+p: **Reife** bedeutet {12|Dankbarkeit}: das zu schätzen, was man hat, und das Gute zu sehen. Statt sich über fehlende Dinge zu beklagen, freut sich ein reifer Mensch über das, was da ist.
+x: Zum Beispiel: Jeden Abend an drei Dinge denken, die dich an diesem Tag glücklich gemacht haben.
+p: **Reife** ist die Kunst, in Frieden mit dem zu leben, was wir nicht ändern können, den {13|Mut} zu haben, zu ändern, was geändert werden muss, und die {14|Weisheit}, das eine vom anderen zu unterscheiden.
+x: Zum Beispiel: Das Wetter können wir nicht ändern – aber ob wir einen Regenschirm mitnehmen, entscheiden wir selbst.
+t: Übrigens: Reife hat nichts mit dem Alter zu tun. Ein 18-Jähriger kann sehr reif sein und ein 50-Jähriger noch kindisch handeln. Reife ist kein Ziel, das man an einem Tag erreicht, sondern eine Fähigkeit, die man jeden Tag lernt. Niemand hat alle Zeichen auf einmal – wichtig ist, weiter zu wachsen.
+t: **Frag dich selbst: Welche dieser** {15|**Eigenschaften} hast du schon – und welche möchtest du noch entwickeln?**
+
+= veröffentlichen|nashr etmoq|публиковать|to publish :: verheimlichen; verbessern; verlängern :: Die Zeitung will seinen Artikel am Montag ___.
+= die Meinungsverschiedenheit, -en|kelishmovchilik|разногласие|disagreement :: Gemeinsamkeit; Gleichgültigkeit; Meinungsumfrage :: Sie will ans Meer, er in die Berge. Das ist eine kleine ___.
+= die Geduld|sabr|терпение|patience :: Gewalt; Gefahr; Geburt :: Kinder fragen hundertmal dasselbe. Da braucht man viel ___.
+= die Ausdauer|qat'iyat, chidam|выносливость, упорство|perseverance :: Ausrede; Ausnahme; Auswahl :: Für einen Marathon braucht man vor allem ___.
+= der Widerstand, ¨-e|qarshilik|сопротивление|resistance :: Abstand; Zustand; Verstand :: Die Bürger wollten die Fabrik nicht. Ihr ___ war groß.
+= die Niederlage, -n|mag'lubiyat|поражение|defeat :: Grundlage; Anlage; Unterlage :: 0 : 4! Das war die höchste ___ der Mannschaft in diesem Jahr.
+= sich irren|xato qilmoq|ошибаться|to be mistaken :: sich ärgern; sich wundern; sich erinnern :: Ich glaube, der Zug fährt um acht. Aber ich kann mich auch ___.
+= zu etw. stehen|biror narsaga sodiq qolmoq|стоять на своём, придерживаться|to stand by sth. :: aus etw. bestehen; auf etw. warten; von etw. abhängen :: Er hat Ja gesagt, und er muss zu seinem Wort ___. :: stehen; bestehen; warten; abhängen
+= die Zuverlässigkeit|ishonchlilik|надёжность|reliability :: Nachlässigkeit; Höflichkeit; Schwierigkeit :: Sie kommt nie zu spät und vergisst nichts. Alle schätzen ihre ___.
+= die Ausrede, -n|bahona|отговорка|excuse :: Ausnahme; Aussage; Ausgabe :: „Mein Hund hat die Hausaufgaben gefressen.“ – Das ist doch nur eine ___!
+= das Versprechen, -|va'da|обещание|promise :: Verbrechen; Gespräch; Vergnügen :: Er hat gesagt, dass er kommt, und er ist gekommen. Er hält sein ___.
+= die Dankbarkeit|minnatdorlik|благодарность|gratitude :: Eifersucht; Sauberkeit; Einsamkeit :: Sie hat mir das Leben gerettet. Meine ___ kann ich kaum in Worte fassen.
+= der Mut|jasorat|смелость|courage :: Wut; Neid; Hunger :: Vor allen Leuten die Wahrheit zu sagen, dazu gehört ___.
+= die Weisheit|donolik|мудрость|wisdom :: Wahrheit; Dummheit; Freiheit :: Mein Großvater wusste in jeder Lage einen guten Rat. Ich bewundere seine ___.
+= die Eigenschaft, -en|xislat, xususiyat|свойство, черта характера|quality, trait :: Freundschaft; Gemeinschaft; Landschaft :: Ehrlichkeit ist für mich die wichtigste ___ eines Freundes.
+
+? Was sagt der Text über Wut? :: Man darf sie fühlen, aber sie soll uns nicht steuern. / Reife Menschen kennen dieses Gefühl überhaupt nicht mehr. / Man soll sie am besten vor allen verstecken. / Sie zeigt, dass ein Mensch ehrlich ist.
+? Was machen unreife Menschen mit Entscheidungen? :: Sie prüfen alles und tun am Ende nichts. / Sie entscheiden schnell und bereuen es. / Sie lassen immer die Eltern entscheiden. / Sie stehen zu dem, was sie gewählt haben.
+? Was hat Reife mit dem Alter zu tun? :: Eigentlich nichts, man lernt sie jeden Tag. / Sie kommt von allein mit 18 Jahren. / Sie ist mit 50 Jahren endlich fertig. / Je älter ein Mensch ist, desto reifer ist er.

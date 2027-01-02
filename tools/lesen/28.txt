@@ -1,0 +1,34 @@
+@28|leben|B1
+# Die Kunst der Unterhaltung
+
+p: Kennen Sie das? Sie sind auf einer Party und möchten mit jemandem {1|ins Gespräch kommen} – aber nach ein paar Minuten ist das Gespräch schon zu Ende. Das passiert fast jedem. Die gute Nachricht: Ein Gespräch am Laufen zu halten ist eine {2|Fähigkeit}, die man lernen kann.
+h: Das Eis brechen
+p: Es ist ganz normal, mit {3|Smalltalk} anzufangen. So kann man {4|das Eis brechen}. Aber bleiben Sie nicht zu lange dabei. Wenn Sie nur über das Wetter oder die Arbeit sprechen, wird das Gespräch schnell langweilig. Versuchen Sie, bald zu interessanteren Themen {5|überzugehen}.
+h: Fragen statt erzählen
+p: Wenn das Gespräch {6|in Fluss bleiben} soll, sollten Sie nicht die ganze Zeit selbst reden. Stellen Sie lieber offene Fragen. So {7|regen} Sie Ihr {8|Gegenüber} an, von seinen Gedanken und Erfahrungen zu erzählen. Fragen mit Wie, Warum oder Was bringen meist längere und spannendere Antworten als Ja-/Nein-Fragen.
+h: Aufmerksam zuhören
+p: Ein gutes Gespräch besteht nicht nur aus Reden. Hören Sie gut zu und {9|greifen} Sie etwas {9|auf}, das interessant oder überraschend klingt. Stellen Sie dann noch eine Frage, um mehr zu erfahren. So {10|zeigen Sie Interesse}, und Ihr Gegenüber fühlt sich gehört.
+h: Interesse wachhalten
+p: Damit die andere Person {11|bei der Sache bleibt}, reagieren Sie natürlich, suchen Sie {12|Blickkontakt}, lächeln Sie und zeigen Sie {13|Begeisterung}. Menschen reden gern mit jemandem, der sich wirklich für ihre Worte interessiert. Wenn sie sich wohlfühlen, wird das Gespräch für beide viel leichter und angenehmer.
+h: Wissen, wann Schluss ist
+p: Nicht jedes Gespräch wird ein Erfolg, und das ist völlig normal. Wenn Sie es versucht haben, aber Ihr Gegenüber zeigt kein Interesse, {14|nehmen Sie es nicht persönlich}. Lächeln Sie, beenden Sie das Gespräch höflich und suchen Sie eine andere {15|Gelegenheit}, mit jemandem ins Gespräch zu kommen.
+
+= ins Gespräch kommen|suhbatga kirishmoq, gap boshlamoq|завязать разговор|to get into conversation :: ins Krankenhaus kommen; auf die Welt kommen; zu spät kommen :: Im Zug sitzt eine nette Frau neben mir. Wie kann ich mit ihr ___?
+= die Fähigkeit, -en|qobiliyat, ko'nikma|способность, умение|ability :: Tätigkeit; Flüssigkeit; Häufigkeit :: Die ___, anderen zuzuhören, kann man lernen.
+= der Smalltalk|yengil, oddiy suhbat|светская беседа|small talk :: Smartphone; Vortrag; Interview :: „Schönes Wetter heute, nicht wahr?“ So beginnt oft ein ___.
+= das Eis brechen|muzni eritmoq (notanishlik noqulayligini yo'qotmoq)|растопить лёд|to break the ice :: das Gesetz brechen; den Rekord brechen; das Wort brechen :: Zuerst waren alle still und fremd. Mit einem Witz konnte sie ___.
+= übergehen (zu)|(...ga) o'tmoq|переходить (к)|to move on (to) :: überziehen; übergeben; überwachen :: Genug über das Wetter gesprochen! Wir wollen jetzt zu einem wichtigeren Thema ___.
+= in Fluss bleiben|uzilmay, oqib turmoq|не прерываться, течь|to keep flowing :: in Form bleiben; im Bett bleiben; in Kontakt bleiben :: Ohne neue Fragen wird es still. Nur mit Fragen kann das Gespräch ___.
+= anregen (zu)|undamoq, rag'batlantirmoq|побуждать, стимулировать|to encourage, to stimulate :: aufregen; anlegen; ansehen :: Das Buch soll die Leser zum Nachdenken ___.
+= das Gegenüber|suhbatdosh, qarshingizdagi odam|собеседник|the person opposite :: Gegenteil; Gegenstand; Gegentor :: Beim Gespräch schaue ich meinem ___ in die Augen.
+= aufgreifen|gapni ilib olib davom ettirmoq|подхватывать (тему)|to pick up (a topic) :: angreifen; eingreifen; begreifen :: Du hast vorhin Japan erwähnt. Diesen Punkt möchte ich noch einmal ___.
+= Interesse zeigen|qiziqish ko'rsatmoq|проявлять интерес|to show interest :: Angst zeigen; den Weg zeigen; den Ausweis zeigen :: Stell Fragen und hör gut zu. So kannst du an deinem Gesprächspartner ___.
+= bei der Sache bleiben|diqqatini jalb qilib turmoq|не отвлекаться|to stay focused :: zu Hause bleiben; in der Nähe bleiben; am Leben bleiben :: Der Vortrag ist lang, und viele schauen aufs Handy. Es ist schwer, ___. :: bei der Sache zu bleiben; zu Hause zu bleiben; in der Nähe zu bleiben; am Leben zu bleiben
+= der Blickkontakt|ko'zga qarash, ko'z bilan aloqa|зрительный контакт|eye contact :: Augenblick; Überblick; Rückblick :: Schau nicht auf den Boden, halte beim Sprechen ___!
+= die Begeisterung|ishtiyoq, hayajon|восторг, воодушевление|enthusiasm :: Besichtigung; Beschreibung; Befürchtung :: Das Publikum klatschte zehn Minuten lang voller ___.
+= etwas persönlich nehmen|biror gapni o'ziga olmoq|принимать на свой счёт|to take sth. personally :: etwas ernst nehmen; etwas leicht nehmen; etwas in Kauf nehmen :: Der Chef war heute zu allen unfreundlich. Das darfst du nicht ___. :: persönlich nehmen; ernst nehmen; leicht nehmen; in Kauf nehmen
+= die Gelegenheit, -en|imkoniyat, qulay fursat|возможность, случай|opportunity :: Gewohnheit; Angelegenheit; Gemeinheit :: Nächste Woche ist sie in der Stadt. Das ist eine gute ___, sie zu treffen.
+
+? Warum soll man nicht zu lange über das Wetter reden? :: Das Gespräch wird dann schnell langweilig. / Das Gegenüber nimmt dieses Thema oft persönlich. / Über das Wetter streitet man leicht. / Man kann dazu keine Fragen stellen.
+? Welche Fragen sind für ein Gespräch am besten? :: Fragen mit Wie, Warum oder Was. / Fragen, auf die man Ja oder Nein sagt. / Fragen nach dem Alter und dem Gehalt. / Fragen, die man selbst beantwortet.
+? Was soll man tun, wenn der andere kein Interesse zeigt? :: Das Gespräch höflich beenden. / Noch mehr von sich erzählen. / Ihn nach dem Grund fragen. / Ein lustiges Thema suchen.

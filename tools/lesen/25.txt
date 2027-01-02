@@ -1,0 +1,38 @@
+@25|gesund|B1
+# Darum ist Gehen so gesund
+
+h: Besseres Immunsystem
+p: Wer jeden Tag 30 Minuten geht, tut seinem {1|Immunsystem} viel Gutes. Je stärker dein Immunsystem ist, desto besser bist du vor Krankheiten geschützt.
+h: Gesündere Knochen
+p: Beim Gehen wirkt dein Körpergewicht auf {2|Knochen} und {3|Gelenke}. Das macht sie stärker und schützt sie vor Osteoporose. Diese Krankheit kommt bei älteren Menschen häufiger vor: Die Knochen werden schwach und brechen leicht. Aber es ist nie zu spät – und nie zu früh –, etwas für starke Knochen zu tun.
+h: Besserer Stoffwechsel und bessere Verdauung
+p: Gehen verbessert auch die {4|Durchblutung} und macht den {5|Stoffwechsel} schneller. So verbrennst du nicht nur mehr Kalorien, sondern dein Körper kann auch die Nährstoffe aus dem Essen besser {6|aufnehmen}. Außerdem trinkst du dadurch meistens mehr Wasser. Mehr Bewegung hilft der {7|Verdauung}, reinigt den Körper, macht ihn leistungsfähiger und sorgt für eine strahlende Haut.
+h: Besserer Schlaf
+p: Laut einer Studie aus dem Jahr 2019 in der Zeitschrift „Sleep Health“ braucht man nicht immer intensiven Sport, um besser zu schlafen. Schlafqualität und {8|Schlafdauer} werden besser, wenn man mehr Schritte macht und länger aktiv ist. An Tagen, an denen die {9|Teilnehmer} mehr gegangen sind als sonst, haben sie besser und länger geschlafen. Laut der Studie kann man an der Zahl der Schritte die Schlafqualität und manchmal auch die Schlafdauer {10|vorhersagen}. Bei Frauen ist dieser Zusammenhang stärker. Die Studie empfiehlt deshalb, jeden Tag mehr Schritte zu machen.
+h: Bessere psychische Gesundheit
+p: Nicht nur Herz und Muskeln profitieren vom Gehen. Forscher der New Mexico Highlands University haben herausgefunden: Wenn der Fuß beim Gehen auf den Boden trifft, entstehen Druckwellen in den {11|Arterien}. Dadurch fließt mehr Blut ins Gehirn, und das Gehirn arbeitet besser. Regelmäßige Bewegung hilft nachweislich, Stress abzubauen. Beim Sport bildet der Körper Endorphine. Sie heben die {12|Stimmung} und bauen Stresshormone wie Cortisol ab. Gehen kann Stress {13|lindern}, die Kreativität fördern und das Denken verbessern. Jeder Schritt kann ein Weg zu innerer Ruhe sein.
+h: 8.000 Schritte zu einem langen Leben
+p: Eine internationale Studie unter der Leitung der Universität Granada hat zum ersten Mal herausgefunden, bei wie vielen Schritten die meisten Menschen am meisten profitieren. Die Studie zeigt auch, dass das {14|Tempo} beim Gehen zusätzliche Vorteile bringt.
+p: Die Idee, dass man 10.000 Schritte am Tag gehen sollte, kommt aus Japan aus den 1960er-Jahren – aber sie hatte keine wissenschaftliche Grundlage.
+p: Jetzt haben Forscher zum ersten Mal wissenschaftlich gezeigt, wie viele Schritte man pro Tag braucht, um das Risiko eines {15|vorzeitigen} Todes deutlich zu senken: 8.000.
+p: Ein Schritt ist im Durchschnitt 76 Zentimeter (Männer) bzw. 67 Zentimeter (Frauen) lang. 8.000 Schritte sind also etwa 6,4 Kilometer am Tag. Die Forscher zeigen außerdem: Schnell gehen ist besser als langsam gehen. Beim Risiko, an Herz-Kreislauf-Erkrankungen zu sterben, sieht man den größten Nutzen schon ab etwa 7.000 Schritten.
+
+= das Immunsystem|immunitet tizimi|иммунная система|immune system :: Verkehrssystem; Nervensystem; Betriebssystem :: Ich bin nie erkältet. Ich habe wohl ein starkes ___.
+= der Knochen, -|suyak|кость|bone :: Kuchen; Knopf; Knoten :: Beim Sturz hat er sich einen ___ im Arm gebrochen.
+= das Gelenk, -e|bo'g'im|сустав|joint :: Geschenk; Gelände; Getränk :: Das Knie ist ein ___, es verbindet Ober- und Unterschenkel.
+= die Durchblutung|qon aylanishi|кровообращение|blood circulation :: Durchsage; Überflutung; Durchführung :: Meine Hände sind immer kalt. Massage ist gut für die ___.
+= der Stoffwechsel|modda almashinuvi|обмен веществ|metabolism :: Briefwechsel; Geldwechsel; Stofftier :: Er isst viel und wird nicht dick. Er hat einen schnellen ___.
+= aufnehmen|o'zlashtirmoq, qabul qilmoq|усваивать, принимать|to absorb :: aufmachen; aufräumen; aufwachen :: Pflanzen können das Wasser mit ihren Wurzeln ___.
+= die Verdauung|ovqat hazm qilish|пищеварение|digestion :: Verspätung; Verpackung; Verletzung :: Nach einem schweren Essen ist ein Spaziergang gut für die ___.
+= die Schlafdauer|uyqu davomiyligi|продолжительность сна|length of sleep :: Schlafzimmer; Mauer; Ausdauer :: Von elf bis sieben Uhr, das ist eine ___ von acht Stunden.
+= der Teilnehmer, -|ishtirokchi|участник|participant :: Unternehmer; Arbeitgeber; Teilzeit :: Im Deutschkurs sitzen zehn Frauen und nur ein männlicher ___.
+= vorhersagen|oldindan aytmoq|предсказывать|to predict :: vorstellen; vorlesen; vorbereiten :: Ob es im Juli regnet, kann heute noch niemand ___.
+= die Arterie, -n|arteriya (qon tomiri)|артерия|artery :: Arterhaltung; Batterie; Lotterie :: Durch diese ___ fließt das Blut vom Herzen in den Arm.
+= die Stimmung|kayfiyat|настроение|mood :: Stimme; Bestimmung; Störung :: Alle haben gelacht und getanzt. Die ___ war super.
+= lindern|yengillashtirmoq|облегчать, смягчать|to ease :: ändern; hindern; plündern :: Die Tablette heilt nicht, aber sie kann die Schmerzen ___.
+= das Tempo|tezlik, sur'at|темп, скорость|speed :: Tempel; Termin; Thema :: Nicht so schnell! Bei diesem ___ komme ich nicht mit.
+= vorzeitig|muddatidan oldin, erta|преждевременный|premature, early :: gleichzeitig; vorsichtig; rechtzeitig :: Er war krank und musste die Reise zwei Tage früher, also ___ beenden.
+
+? Warum macht Gehen die Knochen stärker? :: Das Körpergewicht wirkt auf sie. / Man trinkt dabei mehr Wasser. / Das Blut fließt langsamer. / Man verbrennt mehr Kalorien.
+? Was hat die Studie über Schlaf gezeigt? :: An Tagen mit mehr Schritten schläft man besser. / Nur intensiver Sport hilft gegen schlechten Schlaf. / Wer abends geht, kann schlechter einschlafen. / Männer schlafen nach dem Gehen länger als Frauen.
+? Woher kommt die Idee mit den 10.000 Schritten? :: Aus Japan, aber ohne wissenschaftliche Grundlage. / Aus Granada, nach einer langen internationalen Studie. / Aus den USA, von einer Universität in New Mexico. / Aus der Zeitschrift „Sleep Health“ von 2019.

@@ -1,0 +1,46 @@
+@13|wissen|B1
+# Rettet unseren Planeten
+
+p: Seit Jahrzehnten warnen Forscher vor der {14|Gefahr} durch Plastik. Trotzdem ist das Problem bis heute nicht gelöst. Weil viele Menschen {1|unvorsichtig} sind, sterben Meerestiere und Vögel. Diese {13|Tragödie} ist schon außer Kontrolle.
+h: Wohin kommt das Plastik?
+p: Jedes Jahr landen etwa 11 Millionen Tonnen {2|Plastikmüll} im Meer. Das ist so, als würde jede Minute ein Lastwagen voll Plastik ins Meer gekippt! Das Schlimmste: Plastik verschwindet in der Natur fast nie. Eine Plastikflasche braucht etwa 450 Jahre, bis sie sich {3|zersetzt}. Eine Flasche, die du heute wegwirfst, schwimmt also noch in der Zeit deiner Urenkel im Meer.
+h: Wie leiden die Tiere?
+p: Meeresschildkröten halten Plastiktüten im Wasser für Quallen, ihr Lieblingsessen, und {4|verschlucken} sie. Albatrosse halten bunte Plastikstücke auf dem Wasser für Futter und füttern damit ihre {5|Küken}. Auf Inseln im Pazifik findet man viele tote Küken mit Mägen voller Plastik.
+h: Die Schildkröte Peanut
+p: In den USA gibt es eine Schildkröte namens Peanut. Als sie klein war, blieb ein Plastikring – so einer, der Getränkedosen zusammenhält – um ihren Körper hängen. Als Peanut wuchs, drückte der Ring auf ihren {6|Panzer}, und der Panzer wuchs in der Form einer „8“. Menschen haben sie gefunden und {7|gerettet}. Peanut hat überlebt, aber ihr krummer Panzer zeigt ihr Leben lang, wie gefährlich Plastik ist. Heute ist sie ein Symbol im Kampf gegen Plastik.
+h: Strände werden zu Müllhalden
+p: Strände waren früher beliebte {8|Urlaubsziele}. Heute sind viele davon voller Müll. Schau dir das Foto oben an: Das ist ein echter Strand. Plastik findet man jetzt sogar an Orten, wo nie ein Mensch war: am tiefsten Punkt des Ozeans und im Eis der Arktis.
+h: Wir haben doch kein Meer?
+p: Viele denken: „Wir haben kein Meer, also ist das nicht unser Problem.“ Aber das stimmt nicht. Eine Tüte auf der Straße fliegt mit dem Wind in Kanäle und Flüsse, und die Flüsse fließen weiter. Plastik schadet nicht nur dem Meer, sondern auch dem Ort, wo wir leben:
+l: Kühe und Schafe fressen Tüten auf Feldern und Straßen. Winzige Plastikteilchen bleiben im Körper der Tiere und kommen über Fleisch und Milch auch auf unseren Tisch.
+l: Plastik liegt hunderte Jahre im Boden und macht die Erde schmutzig.
+l: Viele verbrennen ihren Müll. Der giftige Rauch von brennendem Plastik ist sehr gefährlich für die Lunge.
+l: Mit der Zeit wird Plastik zu winzigen Teilchen – Mikroplastik. Forscher haben es im Trinkwasser, im Salz und sogar im Blut von Menschen gefunden.
+h: Was können wir tun?
+p: Viele denken: „Was kann ich allein schon tun?“ Aber du kannst viel machen:
+l: Geh mit deiner eigenen Tasche einkaufen und nimm keine {9|Einwegtüten}.
+l: Kauf nicht jeden Tag Wasser, sondern nimm eine {10|wiederverwendbare} Flasche mit.
+l: {15|Verzichte} auf Einwegbecher, Plastiklöffel und Strohhalme.
+l: Wenn du Müll auf der Straße oder in der Natur siehst, {11|heb} ihn auf und wirf ihn in den Mülleimer.
+l: Sammle Plastik getrennt und bring es zum {12|Recycling}.
+p: Wenn jeder von uns jeden Tag auf eine Tüte verzichtet, landen in einem Jahr Millionen Tüten weniger in der Natur. Das Wasser, das wir trinken, das Essen, das wir essen, und die Luft, die wir atmen – alles kommt aus der Natur. Wenn wir sie schützen, schützen wir unsere Gesundheit und die Zukunft unserer Kinder. Die Zeit zu handeln ist jetzt!
+
+= unvorsichtig|beparvo|неосторожный|careless :: unvorstellbar; ungeduldig; unsichtbar :: Er ist ohne Licht gefahren. Das war sehr ___.
+= der Plastikmüll|plastik chiqindi|пластиковый мусор|plastic waste :: Papiermüll; Kunststoff; Mülleimer :: Flaschen, Tüten, Becher: Am Strand liegt überall ___.
+= sich zersetzen|chirimoq, parchalanmoq|разлагаться|to decompose :: sich durchsetzen; sich hinsetzen; sich einsetzen :: Ein Apfel braucht im Wald nur Wochen, um sich zu ___.
+= verschlucken|yutib yubormoq|проглатывать|to swallow :: verschließen; verschicken; verschreiben :: Kleine Kinder können diese Kugeln leicht ___. Das ist gefährlich!
+= das Küken, -|jo'ja, qush bolasi|птенец, цыплёнок|chick :: Kissen; Kaninchen; Kätzchen :: Die Henne hat Eier gelegt, und heute ist das erste ___ da.
+= der Panzer, -|(toshbaqa) kosasi|панцирь|shell (of a turtle) :: Pelz; Schwanz; Flügel :: Bei Gefahr zieht die Schildkröte den Kopf in ihren ___.
+= retten (gerettet)|qutqarmoq|спасать|to save, to rescue :: raten; reiten; reizen :: Das Kind fiel ins Wasser, aber ein Mann konnte es ___.
+= das Urlaubsziel, -e|dam olish maskani|место отдыха|holiday destination :: Reisebüro; Lernziel; Urlaubsgeld :: Antalya ist bei vielen Familien ein beliebtes ___.
+= die Einwegtüte, -n|bir martalik paket|одноразовый пакет|disposable bag :: Einbahnstraße; Stofftasche; Mehrwegflasche :: Diese ___ benutzt man einmal, dann landet sie im Müll.
+= wiederverwendbar|qayta ishlatiladigan|многоразовый|reusable :: unverkäuflich; zerbrechlich; wiedererkennbar :: Den Becher kannst du hundertmal benutzen, er ist ___.
+= aufheben|yerdan olmoq|поднимать с земли|to pick up :: aufgeben; aufhören; aufstehen :: Da liegt dein Schal auf dem Boden. Kannst du ihn bitte ___?
+= das Recycling|qayta ishlash|переработка|recycling :: Training; Camping; Marketing :: Aus alten Flaschen werden neue. Das nennt man ___.
+= die Tragödie, -n|fojia|трагедия|tragedy :: Komödie; Melodie; Strategie :: Bei dem Unfall starben zwölf Menschen. Es war eine ___.
+= die Gefahr, -en|xavf|опасность|danger :: Gebühr; Geduld; Gegend :: Achtung, dünnes Eis! Hier besteht ___.
+= verzichten (auf + A)|voz kechmoq|отказываться (от)|to do without :: verstecken; verteidigen; vernichten :: Der Arzt sagt, ich soll auf Zucker ___.
+
+? Warum fressen Meeresschildkröten Plastiktüten? :: Sie halten die Tüten für Quallen. / Sie finden im Meer kein Futter mehr. / Die Tüten riechen nach Fisch. / Die Tüten sind besonders bunt.
+? Warum wuchs Peanuts Panzer in Form einer „8“? :: Ein Plastikring drückte auf ihren Körper. / Sie hatte als Baby zu wenig Nahrung. / Sie war in einem Netz aus Seilen gefangen. / Ihr Panzer war von Geburt an krank.
+? Was ist beim Verbrennen von Plastik gefährlich? :: Der Rauch schadet der Lunge. / Die Hitze zerstört den Boden. / Die Tiere bekommen Angst. / Das Wasser wird zu warm.

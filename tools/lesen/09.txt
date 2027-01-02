@@ -1,0 +1,50 @@
+@9|wissen|B2
+# Der ökologische Preis der künstlichen Intelligenz
+## Sie ist bequem, leicht zugänglich und unglaublich effizient – aber ist sie ihre Folgen für das Klima wirklich wert?
+
+p: Künstliche Intelligenz (KI) ist längst keine ferne Vision aus Science-Fiction-Romanen mehr. Dank Programmen wie ChatGPT hat heute jeder, der ein Smartphone mit Internetzugang besitzt, {1|Zugang} zu diesem modernen Wunder. Ob man eine wichtige E-Mail verfassen, ein Rezept finden oder eine Hausaufgabe verstehen möchte – KI bietet unzählige Möglichkeiten, die das Leben einfacher, unterhaltsamer und effizienter machen.
+p: Doch bei allen Vorteilen hat die rasante Entwicklung und massenhafte Verbreitung von KI erhebliche {2|Auswirkungen} auf die {15|Umwelt}.
+h: Wo liegt das Problem?
+p: Laut dem Umweltprogramm der Vereinten Nationen (UNEP) gibt es vier Hauptsorgen, wenn es um den Einfluss von KI auf die Umwelt geht.
+l: **Strom.** Große KI-Systeme laufen in {3|Rechenzentren} – riesigen Gebäuden, in denen Tausende Computer rund um die Uhr arbeiten. Nach Angaben der Internationalen Energieagentur (IEA) verbrauchten Rechenzentren 2024 rund 1,5 Prozent des weltweiten Stroms. Bis 2030 soll sich dieser {4|Verbrauch} mehr als verdoppeln und dann etwa so hoch sein wie der heutige Stromverbrauch ganz Japans.
+l: **Elektroschrott.** Die Computer in Rechenzentren veralten schnell und werden ersetzt. Dabei entsteht Abfall wie Leiterplatten und Batterien, die giftige Stoffe wie Blei und Chrom enthalten können.
+l: **Wasser.** Computer werden beim Arbeiten heiß und müssen mit viel Wasser {5|gekühlt} werden. Einer Berechnung zufolge würde, wenn jeder zehnte Amerikaner ein Jahr lang wöchentlich eine E-Mail mit ChatGPT schreiben ließe, mehr als 435 Millionen Liter Wasser verbraucht. Dieser „digitale Durst“ belastet die lokale Wasserversorgung und schadet Ökosystemen – und das, obwohl etwa ein Viertel der Weltbevölkerung immer noch keinen Zugang zu sauberem Trinkwasser hat.
+l: **Fossile Brennstoffe.** Ein großer Teil des Stroms für KI stammt noch immer aus Kohle und Gas. Dabei entstehen {6|Treibhausgase}, die den Klimawandel beschleunigen. In manchen Ländern ist der Anteil der Rechenzentren besonders hoch: In Irland verbrauchen sie zum Beispiel mehr als ein Fünftel des gesamten Stroms.
+t: **Neuere Daten:** Früher hieß es, eine KI-Anfrage verbrauche zehnmal so viel Strom wie eine normale Internetsuche. Neuere Zahlen zeigen jedoch, dass die Technik deutlich sparsamer geworden ist: Eine einfache Textanfrage benötigt etwa so viel Energie wie neun Sekunden Fernsehen. Da aber täglich Hunderte Millionen Menschen Milliarden von Anfragen stellen, ist der {7|Gesamtverbrauch} trotzdem enorm. Das Erstellen von Bildern und Videos benötigt noch deutlich mehr Energie.
+h: Positive Auswirkungen auf die Umwelt
+p: Was KI so attraktiv macht, ist ihre Fähigkeit, zeitaufwendige Aufgaben in Sekunden zu erledigen und riesige Datenmengen zu analysieren, um Menschen bei Entscheidungen zu helfen. Komplexe Berechnungen und das Erkennen von Mustern sind so zugänglich wie nie – und das hat auch Vorteile für die Umwelt.
+p: So wurde KI beispielsweise darauf trainiert, Veränderungen von Eisbergen 10.000-mal schneller zu messen als ein Mensch. Auf {8|Satellitenbildern} erkennt sie einen Eisberg in einer hundertstel Sekunde. Das hilft Forschenden zu verfolgen, wie viel Eis ins Meer schmilzt.
+p: In Afrika hilft ein UN-Projekt mithilfe von KI-Wettervorhersagen Gemeinschaften, die besonders unter dem Klimawandel leiden. Die UNEP hat außerdem eine Plattform mitgegründet, die Daten von mehr als 25.000 Messstationen in über 140 Ländern sammelt. KI zeigt auf dieser Grundlage in Echtzeit, wie sauber die Luft ist.
+p: In den Niederlanden nutzt die Organisation „The Ocean Cleanup“ KI, um Plastikmüll im Meer zu {9|erkennen} und genaue Karten davon zu erstellen. So kann der Müll schneller und effizienter eingesammelt werden.
+q: Komplexe Berechnungen und das Erkennen von Mustern sind so zugänglich wie nie – und das hat auch Vorteile für die Umwelt
+h: Was kann man tun?
+p: Trotzdem sind sich Fachleute einig: KI benötigt enorme Mengen an Energie, die bisher zum großen Teil aus fossilen Quellen stammt. Deshalb fordern viele, dass Technologiekonzerne {10|Verantwortung} übernehmen – und es gibt bereits erste Fortschritte.
+p: Google erklärt in seinem Umweltbericht, man wolle KI verantwortungsvoll entwickeln, die Systeme effizienter machen und {11|Emissionen} senken. Nach Angaben des Unternehmens ist der Energieverbrauch pro Anfrage innerhalb eines Jahres um das 33-Fache gesunken. Microsoft wiederum gibt an, dass seine neuen Rechenzentren für die Kühlung überhaupt kein Wasser mehr verbrauchen sollen.
+p: Experten zufolge könnte der Umstieg auf {12|erneuerbare} Energien wie Sonne und Wind sowie ein sparsamer Umgang mit Energie die Umweltfolgen von KI verringern. Ohne klare Gesetze und Kontrolle fehlt den größten Verursachern jedoch der Anreiz, etwas zu ändern.
+h: Was können wir selbst tun?
+p: Jeder von uns kann KI bewusster nutzen. Überlege dir, wie du KI im Alltag einsetzt und ob sie für die jeweilige Aufgabe wirklich nötig ist.
+l: Für das Wetter, den Wechselkurs oder eine Adresse reicht eine normale Suche völlig aus.
+l: {13|Verzichte} darauf, nur aus Spaß Dutzende Bilder oder Videos zu erstellen – sie verbrauchen die meiste Energie.
+l: Formuliere deine Frage klar und vollständig, damit du nicht mehrmals nachfragen musst.
+l: Bücher, der Rat von Fachleuten oder einfache Apps sind oft genauso hilfreich.
+p: Wenn wir bewusst entscheiden, wann und wie wir KI nutzen, können wir ihren ökologischen {14|Fußabdruck} verringern und zu einem nachhaltigeren Umgang mit Technologie beitragen.
+
+= der Zugang, ¨-e|kirish imkoniyati|доступ|access :: Umgang; Ausgang; Vorgang :: In manchen Dörfern haben die Menschen keinen ___ zu sauberem Wasser.
+= die Auswirkung, -en|ta'sir, oqibat|последствие, влияние|impact :: Ausstellung; Auszeichnung; Ausrüstung :: Der Regen fehlt seit Monaten. Die ___ auf die Ernte ist schlimm.
+= das Rechenzentrum, -zentren|ma'lumotlar markazi|дата-центр|data centre :: Einkaufszentrum; Kraftwerk; Stadtzentrum :: Alle Fotos aus der Cloud liegen auf Computern in einem ___.
+= der Verbrauch|iste'mol, sarf|потребление|consumption :: Verkauf; Besuch; Versuch :: Das neue Auto ist sparsam. Sein ___ liegt bei vier Litern auf 100 Kilometer.
+= kühlen|sovutmoq|охлаждать|to cool :: kochen; kehren; kündigen :: Dein Knie ist dick. Du solltest es mit Eis ___.
+= das Treibhausgas, -e|issiqxona gazi|парниковый газ|greenhouse gas :: Gewächshaus; Trinkwasser; Erdgas :: CO₂ macht die Erde wärmer. Es ist ein ___.
+= der Gesamtverbrauch|umumiy sarf|общее потребление|total consumption :: Energieverbrauch; Gesamtpreis; Stromausfall :: Küche 30, Bad 20, Zimmer 50 Liter: Der ___ liegt bei 100 Litern.
+= das Satellitenbild, -er|sun'iy yo'ldosh tasviri|спутниковый снимок|satellite image :: Spiegelbild; Passfoto; Gemälde :: Auf dem ___ sieht man aus dem All, wie groß der Waldbrand ist.
+= erkennen|aniqlamoq, tanimoq|распознавать, узнавать|to recognise :: erklären; erlauben; erziehen :: Mit dieser Brille und dem Bart konnte ich dich kaum ___.
+= die Verantwortung|mas'uliyat|ответственность|responsibility :: Antwort; Verabredung; Verbesserung :: Wer ein Tier hat, trägt ___ dafür.
+= die Emission, -en|zararli chiqindi (gaz)|выброс (газов)|emission :: Mission; Kommission; Diskussion :: Elektroautos fahren ohne direkte ___ von Abgasen.
+= erneuerbar|qayta tiklanadigan|возобновляемый|renewable :: erreichbar; essbar; kostbar :: Wind und Sonne gehen nie zu Ende. Diese Energie ist ___.
+= verzichten (auf + A)|voz kechmoq|отказываться (от)|to do without :: verstecken; verteidigen; vernichten :: Der Arzt sagt, ich soll auf Zucker ___.
+= der ökologische Fußabdruck|ekologik iz|экологический след|ecological footprint :: frischer Fingerabdruck; erster Eindruck; guter Ausdruck :: Wer oft fliegt und viel Fleisch isst, hat einen großen ___. :: ökologischen Fußabdruck; frischen Fingerabdruck; ersten Eindruck; guten Ausdruck
+= die Umwelt|atrof-muhit|окружающая среда|environment :: Umleitung; Unterwelt; Umfrage :: Mit dem Rad statt mit dem Auto: Das ist gut für die ___.
+
+? Wofür brauchen Rechenzentren so viel Wasser? :: Um die heißen Computer zu kühlen. / Um Strom für die KI zu erzeugen. / Um giftige Stoffe wegzuspülen. / Um die Gebäude sauber zu halten.
+? Warum ist der Gesamtverbrauch hoch, obwohl eine Anfrage wenig Energie braucht? :: Es gibt jeden Tag Milliarden von Anfragen. / Eine Anfrage dauert so lange wie ein Film. / Die Technik ist in den letzten Jahren schlechter geworden. / Normale Suchen verbrauchen zehnmal so viel Strom.
+? Wie hilft KI der Organisation „The Ocean Cleanup“? :: Sie zeigt, wo im Meer Plastik schwimmt. / Sie misst, wie schnell das Eis schmilzt. / Sie sagt das Wetter in Afrika voraus. / Sie prüft in Städten, wie sauber die Luft ist.

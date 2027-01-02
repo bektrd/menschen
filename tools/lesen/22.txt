@@ -1,0 +1,71 @@
+@22|wissen|B1
+# Planetenporträt: Saturn
+## Saturn ist für seine Ringe bekannt – aber er hat noch viel mehr zu bieten
+
+p: Der Ringplanet ist bei Astronomen sehr beliebt. Man kann ihn nachts gut sehen, und er ist ganz besonders.
+p: Zusammen mit Jupiter, Uranus und Neptun gehört Saturn zu den {1|Gasriesen}. Diese Planeten liegen weit außen im Sonnensystem. Interessant ist: Die zwei größten Planeten, Jupiter und Saturn, helfen uns, Sterne wie unsere Sonne zu verstehen. Sie sind zwar Planeten, aber sie sind der Sonne ähnlicher als der Erde.
+p: Saturn ist eines der hellsten Objekte am Nachthimmel. Wie hell er ist, hängt von der {2|Entfernung} zwischen Saturn, Erde und Sonne ab. Saturn ist neunmal weiter von der Sonne entfernt als die Erde. Sein {3|Durchmesser} ist neunmal größer als der der Erde. Er ist der zweitgrößte Planet im Sonnensystem – 764 Erden würden in ihn hineinpassen!
+p: Weil Saturn so hell ist, kennen die Menschen ihn schon sehr lange. Deshalb weiß man nicht genau, wer ihn {4|entdeckt} hat. Der italienische Forscher Galileo Galilei hat ihn 1610 mit einem Fernrohr beobachtet. Zuerst dachte er, die Ringe seien Monde. Mit den Jahren änderten diese „Monde“ ihre Form und verschwanden manchmal ganz. Der Grund: Saturn ist im Vergleich zur Erde geneigt. Erst 45 Jahre später erkannte der Niederländer Christiaan Huygens mit einem besseren Fernrohr, dass es Ringe sind.
+p: Heute können {5|Raumsonden} den Planeten und seine Ringe viel genauer ansehen. Das bekannteste Beispiel ist die NASA-Sonde Cassini. Sie hat gezeigt: Die Ringe bestehen vor allem aus Eisstücken und ein paar Steinen. Sie sind so klein wie Sandkörner oder so groß wie Berge. Die Ringe reichen bis 282.000 Kilometer weit vom Planeten weg.
+p: Aber Saturn hat mehr als nur Ringe. Er hat sehr viele Monde – heute kennt man über 270. Am spannendsten sind Titan und Enceladus. Forscher fragen sich, ob es dort Leben geben könnte. Auf Titan gibt es Regen und Seen wie auf der Erde, aber nicht aus Wasser, sondern aus flüssigem Gas (Methan). Unter dem Eis von Enceladus gibt es einen {6|Ozean} aus Salzwasser. Seit Galilei und Huygens verstehen Forscher Saturn immer besser.
+p: Wie schon gesagt: Saturn ist der Sonne ähnlicher als der Erde. Er besteht zu 94 Prozent aus {7|Wasserstoff} und zu 6 Prozent aus Helium, dazu kommt etwas Methan und Ammoniak. Forscher können nicht in Saturn hineinschauen. Aber sie haben Computermodelle gemacht, die zeigen, wie der Planet vor 4,6 Milliarden Jahren entstanden ist. Je näher man der Mitte kommt, desto höher werden Temperatur und {8|Druck}. Dadurch wird der Wasserstoff zu flüssigem Metall. In der Mitte von Saturn liegt ein fester {13|Kern} aus Stein, Eisen und Nickel.
+q: Raumsonden konnten den Planeten und seine Ringe viel genauer ansehen
+h: Zusammensetzung
+l: 94 % Wasserstoff
+l: 6 % Helium
+l: + etwas Ammoniak und Methan
+h: Neues vom Saturn
+s: Wie hat Titan überlebt?
+p: Als Saturn jung war, zog er alles um sich herum an und wurde immer größer. Damals sind wahrscheinlich viele Monde, die nah um ihn kreisten, in den Planeten gestürzt. Aber Titan, der zweitgrößte Mond im Sonnensystem, hat {12|überlebt}.
+p: Die japanischen Forscher Yuri Fujii und Masahiro Ogihara erklären das so: Das warme Gas um Saturn hat eine Art {9|Schutzzone} gebildet. Dieses Gas hat den großen Mond von Saturn weggeschoben und ihn so gerettet.
+p: „Wir haben zum ersten Mal gezeigt, dass um einen großen Planeten nur ein großer Mond entstehen kann“, sagt Fujii. Das erklärt auch, warum Saturn nur einen riesigen Mond hat. Der zweitgrößte Mond, Rhea, ist dreimal kleiner als Titan.
+s: Woher kommen die Ringe?
+p: Seit man die Ringe kennt, streiten Forscher darüber, wann sie entstanden sind. Manche glauben, sie sind zusammen mit dem Planeten vor 4,6 Milliarden Jahren entstanden. Andere glauben, sie sind viel jünger – nur ein paar hundert Millionen Jahre alt.
+p: Der französische Forscher Aurélien Crida glaubt, dass die Ringe sehr alt sind. Er nutzt die letzten Daten von Cassini. Damals flog die Sonde mehrmals durch die Ringe und hat ihr {10|Gewicht} gemessen: etwa 15,4 Millionen Milliarden Tonnen. Das sind 40 Prozent des Gewichts von Saturns Mond Mimas, der 400 Kilometer breit ist.
+p: Manche Forscher sagen: Die Ringe bestehen zu über 95 Prozent aus sauberem Eis. Wenn sie sehr alt wären, müssten sie schmutziger sein. Aber Crida meint, dass die Theorie „Ringe so alt wie Saturn“ am besten zu den Beobachtungen passt.
+s: Was passiert mit Saturn, wenn die Sonne stirbt?
+p: In etwa 5 Milliarden Jahren wird die Sonne sehr groß und schluckt die Gesteinsplaneten, auch die Erde. Nach weiteren 3 Milliarden Jahren verliert sie ihre äußeren Schichten. Übrig bleibt ein kleiner, sehr dichter und heißer Stern: ein Weißer Zwerg.
+p: Der Forscher Matthias Schreiber aus Chile hat herausgefunden: Ein Weißer Zwerg kann Teile der Gasriesen um ihn herum anziehen.
+p: „Der Weiße Zwerg sammelt einen Teil dieses Materials, und davon bleiben Spuren. So könnten Forscher von anderen Planeten – wenn es sie gibt – später untersuchen, woraus Jupiter, Saturn, Neptun und Uranus bestanden“, sagt Schreiber.
+h: Die Erforschung des Saturns
+p: Seit Jahrhunderten erforschen Menschen den Saturn. Als Galilei Anfang des 17. Jahrhunderts durch sein Fernrohr sah, konnte man die Ringe erkennen. Heute kann jeder ein Teleskop kaufen und Saturn sehr klar sehen. Viele Observatorien auf der Erde und im All beobachten den Planeten regelmäßig.
+p: In den letzten Jahrzehnten sind mehrere Raumsonden zum Saturn geflogen. Die erste war die NASA-Sonde Pioneer 11. Sie kam am 1. September 1979 am Saturn vorbei. Danach flogen die zwei Voyager-Sonden der NASA. Sie schickten historische Bilder, fanden neue Monde und zeigten Dinge, die vorher niemand gesehen hatte. Voyager 1 flog am 12. November 1980 an Saturn vorbei, Voyager 2 am 26. August 1981.
+p: Die erfolgreichste {11|Mission} kam am 1. Juli 2004 am Saturn an: die Sonde Cassini, gebaut von den Raumfahrtagenturen der USA, Europas und Italiens. Sie kreiste 13 Jahre um Saturn. Ihre Landesonde Huygens landete am 14. Januar 2005 auf Titan.
+p: Mehr als zehn Jahre lang machte Cassini tolle Fotos, sammelte wichtige Daten und flog als erste Sonde durch die Ringe. In diesem „großen Finale“ sammelte sie neue Informationen über die große Lücke zwischen den Ringen A und B.
+p: Die Forscher untersuchen die Daten von Cassini immer noch. Deshalb gibt es wahrscheinlich bald keine neue Mission nur zum Saturn. Aber es gibt Pläne für seine Monde: Die NASA-Mission „Dragonfly“ soll 2028 eine Drohne zu Titan schicken.
+h: Die Reise von Cassini-Huygens
+l: **15. Oktober 1997:** Cassini-Huygens startet in den USA ins All.
+l: **30. Dezember 2000:** Die Sonde fliegt an Jupiter vorbei und wird durch seine Schwerkraft schneller.
+l: **1. Juli 2004:** Die Sonde kommt am Saturn an.
+l: **14. Januar 2005:** Die Sonde Huygens trennt sich und landet auf dem Mond Titan.
+l: **19. Juli 2013:** Cassini fotografiert die Erde vom Saturn aus: „Der Tag, an dem die Erde lächelte“.
+l: **29. November 2016:** Das „große Finale“ beginnt: Cassini fliegt durch die Ringe.
+l: **15. September 2017:** Cassini verglüht in der Atmosphäre des Saturns. Die Mission ist zu Ende.
+h: Fakten über Saturn
+l: Saturn hat sieben Ringe: A, B und C sind die Hauptringe, D, E, F und G sind {15|schwach}.
+l: Ein Tag auf Saturn dauert nur 10 Stunden und 40 Minuten. Ein Jahr dauert 29,5 Erdjahre.
+l: Saturn ist um 27 Grad geneigt. Deshalb gibt es dort {14|Jahreszeiten} wie auf der Erde (die Erde ist um 23,5 Grad geneigt).
+l: Der Planet hat seinen Namen vom römischen Gott der Landwirtschaft und des Reichtums. Er war der Vater von Jupiter, Neptun, Pluto und anderen Göttern.
+l: Das Magnetfeld von Saturn ist 578-mal stärker als das der Erde. Es entsteht durch den flüssigen metallischen Wasserstoff im Inneren.
+l: Am 15. September 2017 ist Cassini absichtlich in Saturns Atmosphäre geflogen. Die Forscher wollten nicht, dass die Sonde auf die Monde fällt und sie verschmutzt.
+l: Von der Erde aus „verschwinden“ die Ringe alle 29,5 Jahre zweimal: Wir sehen sie dann nur von der Seite.
+
+= der Gasriese, -n|gaz giganti (katta gazli sayyora)|газовый гигант|gas giant :: Gesteinsplanet; Zwergplanet; Fixstern :: Jupiter hat keinen festen Boden, auf dem man stehen kann. Er ist ein ___.
+= die Entfernung, -en|masofa|расстояние|distance :: Entwicklung; Entschuldigung; Erfahrung :: Die ___ zwischen den beiden Städten beträgt 300 Kilometer.
+= der Durchmesser, -|diametr|диаметр|diameter :: Durchschnitt; Durchgang; Umfang :: Die Pizza hat einen ___ von 30 Zentimetern.
+= entdecken|kashf etmoq|открывать, обнаруживать|to discover :: entscheiden; entstehen; entwickeln :: Kolumbus wollte nach Indien und hat 1492 Amerika ___. :: entdeckt; entschieden; entstanden; entwickelt
+= die Raumsonde, -n|kosmik apparat|космический зонд|space probe :: Raumfahrt; Rakete; Wanduhr :: Ohne Menschen an Bord fliegt die ___ jahrelang zum Saturn und schickt Bilder.
+= der Ozean, -e|okean|океан|ocean :: Orkan; Organ; Kontinent :: Zwischen Europa und Amerika liegt ein ___.
+= der Wasserstoff|vodorod|водород|hydrogen :: Sauerstoff; Stickstoff; Kohlenstoff :: H₂O besteht aus Sauerstoff und ___.
+= der Druck|bosim|давление|pressure :: Ausdruck; Eindruck; Duft :: In 3000 Metern Tiefe ist der ___ des Wassers riesig.
+= die Schutzzone, -n|xavfsiz hudud|защитная зона|protective zone :: Fußgängerzone; Zeitzone; Schulzeit :: In dieser ___ darf niemand fischen, hier sollen sich die Fische erholen.
+= das Gewicht, -e|og'irlik|вес|weight :: Gericht; Gesicht; Gedicht :: Das ___ des Koffers ist zu hoch: 28 statt 23 Kilo.
+= die Mission, -en|missiya, vazifa|миссия|mission :: Million; Emission; Pension :: Die Astronauten sind auf einer ___ zum Mond.
+= überleben|omon qolmoq|выживать|to survive :: überlegen; überreden; übersetzen :: Ohne Wasser kann ein Mensch nur wenige Tage ___.
+= der Kern, -e|yadro|ядро|core :: Korn; Stern; Kerl :: In der Mitte der Erde liegt ein heißer ___ aus Eisen.
+= die Jahreszeit, -en|fasl|время года|season :: Jahrhundert; Uhrzeit; Mahlzeit :: Der Herbst ist meine liebste ___, weil die Bäume so bunt sind.
+= schwach|kuchsiz, xira|слабый|weak :: stark; schlau; schräg :: Nach der Grippe war er noch so ___, dass er kaum gehen konnte.
+
+? Was dachte Galilei zuerst über die Ringe? :: Er hielt sie für Monde. / Er hielt sie für Wolken. / Er hielt sie für Sterne. / Er hielt sie für Berge.
+? Warum flog Cassini 2017 absichtlich in die Atmosphäre des Saturns? :: Die Sonde sollte die Monde nicht verschmutzen. / Die Sonde sollte den festen Kern fotografieren. / Die Sonde hatte den Weg zur Erde verloren. / Die Sonde sollte das Gewicht des Gases messen.
+? Warum glauben manche Forscher, dass die Ringe jung sind? :: Das Eis ist noch sehr sauber. / Die Steine sind noch sehr heiß. / Galilei hat sie nicht gesehen. / Sie sind leichter als der Mond Mimas.

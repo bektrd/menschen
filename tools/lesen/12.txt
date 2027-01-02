@@ -1,0 +1,42 @@
+@12|geld|B1
+# 7 Denkweisen von Frauen mit hohem Einkommen
+
+p: Frauen mit hohem {1|Einkommen} unterscheiden sich nicht nur durch Wissen oder Glück von anderen. Der wichtigste Unterschied ist ihre Denkweise. Hier sind 7 {2|Gewohnheiten}, die man bei ihnen oft findet.
+h: 1. Volle {3|Verantwortung} für das eigene Leben übernehmen
+p: Sie geben nicht ihrer Vergangenheit, ihren Eltern, alten Beziehungen oder der Wirtschaft die {4|Schuld} an ihrer Situation. Sie wissen: Wer die Verantwortung abgibt, gibt auch seine Kraft ab. Wenn etwas nicht klappt, sagen sie nicht „Ich hatte keine Chance“ oder „Niemand hat mir geholfen“. Stattdessen fragen sie: „Was mache ich beim nächsten Mal anders?“ – und machen weiter. Schuld geben kostet Zeit – Verantwortung öffnet Wege.
+h: 2. Langfristig denken, nicht emotional
+p: Sie suchen nicht nach schnellem Spaß, nach Lob von anderen oder nach {5|spontanen} Entscheidungen aus Wut. Sie laufen keinem Mann hinterher – sie wählen ihre innere Ruhe. Ein schlechter Tag zerstört nicht ihr Ziel. Sie geben kein Geld aus, um reich {6|auszusehen} – sie {7|investieren}, um reich zu werden. Wenn sich eine Freundin eine teure Tasche kauft, machen sie dafür keine Schulden. Sie stecken das Geld lieber in einen Kurs oder sparen es.
+p: Das zeigt auch der bekannte „Marshmallow-Test“: Kinder konnten einen Marshmallow sofort essen oder 15 Minuten warten und dann zwei bekommen. Kinder, die warten konnten, waren später in der Schule oft erfolgreicher.
+h: 3. Jeden Tag an der eigenen Denkweise arbeiten
+p: Sie achten auf ihre Gedanken, als ob ihr Leben davon abhängt – denn das tut es. Sie {8|erlauben} sich keine negativen Gedanken wie „Das schaffe ich nie“ oder „Ich habe immer Pech“. Ihr Denken ist trainiert, {9|diszipliniert} und bewusst. Wenn sie einen Fehler machen, sagen sie nicht „Ich bin dumm“, sondern fragen: „Was habe ich daraus gelernt?“ Sie sprechen mit sich selbst so freundlich wie mit ihrer besten Freundin. Den Tag beginnen sie nicht mit Nachrichten auf dem Handy, sondern mit einem Blick auf ihren Plan.
+h: 4. Nicht hinterherlaufen, sondern sich entwickeln
+p: Sie laufen Beziehungen, Lob oder Erfolg nicht hinterher. Stattdessen werden sie zu Frauen, zu denen diese Dinge ganz natürlich kommen. Zum Beispiel suchen sie nicht verzweifelt nach einem guten Job – sie werden so gute {10|Fachleute}, dass der Job sie findet. Sie arbeiten auch nicht nur für Lob, sondern lernen, mit ihrer eigenen Arbeit zufrieden zu sein.
+h: 5. Zeit, Energie und Aufmerksamkeit schützen
+p: Sie wissen, dass nicht jeder einen Platz in ihrem Leben {11|verdient}. Sie verschwenden keine Zeit mit Streit, Klatsch, {12|Ablenkungen} oder Menschen, denen sie egal sind. Mit Menschen, die nicht zu ihren Werten passen, bleiben sie nicht in Kontakt. Das ist keine Härte – das ist Respekt vor sich selbst.
+p: Wenn jemand über ihre Träume lacht, ihr {13|Vertrauen} missbraucht oder sie immer nach unten zieht, gehen sie leise und ohne Streit auf Abstand. Denn man wird mit der Zeit wie die Menschen, mit denen man Zeit verbringt.
+p: Sie können freundlich „Nein“ sagen. Wenn jemand jeden Tag stundenlang anruft und sich nur beschwert, beenden sie das Gespräch höflich. Und wenn sie an etwas Wichtigem arbeiten, schalten sie die Benachrichtigungen aus – denn jede Nachricht stört die Konzentration.
+h: 6. Immer weiterlernen
+p: Für sie endet das Lernen nicht mit der Schule oder der Uni. Sie lesen Bücher, besuchen Kurse und fragen erfahrene Menschen um Rat. Nur 20 Minuten Lesen pro Tag bedeuten 15 bis 20 Bücher pro Jahr. Eine neue Fähigkeit, zum Beispiel eine Fremdsprache oder ein Computerprogramm, kann das Einkommen stark erhöhen. Sie wissen: Die beste {14|Investition} ist die in das eigene Wissen.
+h: 7. Geld planen und vermehren
+p: Sie wissen genau, wohin ihr Geld geht. Jeden Monat sparen sie mindestens 10 Prozent ihres Einkommens und lassen dieses Geld „arbeiten“: Sie investieren es oder bauen zusätzliche {15|Einnahmequellen} auf. Sie wissen: Ein einziges Einkommen ist wie ein Stuhl mit nur einem Bein – er fällt leicht um.
+p: Keine dieser Gewohnheiten ist angeboren. Jede Frau kann sie lernen – in jedem Alter. Fang mit einer an!
+
+= das Einkommen, -|daromad|доход|income :: Abkommen; Auskommen; Eigentum :: Sie arbeitet jetzt nur halbtags und hat deshalb ein kleineres ___.
+= die Gewohnheit, -en|odat|привычка|habit :: Gelegenheit; Gesundheit; Gemeinheit :: Jeden Morgen trinkt er zuerst ein Glas Wasser. Das ist so eine ___ von ihm.
+= die Verantwortung|mas'uliyat|ответственность|responsibility :: Antwort; Verabredung; Verbesserung :: Wer ein Tier hat, trägt ___ dafür.
+= die Schuld geben (+ D)|ayblamoq|обвинять|to blame :: die Hand geben; den Rat geben; die Erlaubnis geben :: Er hat selbst verschlafen, aber er will mir ___.
+= spontan|o'ylamasdan, birdaniga|спонтанно|spontaneous(ly) :: langfristig; regelmäßig; pünktlich :: Wir hatten nichts geplant und sind ganz ___ ans Meer gefahren.
+= aussehen|ko'rinmoq|выглядеть|to look (appear) :: ansehen; aussteigen; aufsehen :: Nach dem Friseur wird sie ganz anders ___.
+= investieren|sarmoya kiritmoq|инвестировать|to invest :: interessieren; informieren; installieren :: Die Firma will zwei Millionen in neue Maschinen ___.
+= sich (D) erlauben|o'ziga yo'l qo'ymoq|позволять себе|to allow oneself :: sich erholen; sich erkundigen; sich ernähren :: So kurz vor der Prüfung darfst du dir keine lange Pause ___.
+= diszipliniert|intizomli|дисциплинированный|disciplined :: interessiert; kompliziert; ruiniert :: Sie steht jeden Tag um fünf auf und trainiert. Sie ist wirklich ___.
+= die Fachleute (Pl.)|mutaxassislar|специалисты|experts :: Landsleute; Brautleute; Nachbarn :: Das können wir nicht selbst reparieren, dafür brauchen wir ___.
+= verdienen|loyiq bo'lmoq; pul topmoq|заслуживать; зарабатывать|to deserve; to earn :: verlieren; vermieten; verdünnen :: Als Arzt kann man in Deutschland gut ___.
+= die Ablenkung, -en|chalg'ituvchi narsa|отвлечение|distraction :: Ablehnung; Abbildung; Abteilung :: Beim Lernen liegt mein Handy im Flur. Ich will keine ___.
+= das Vertrauen|ishonch|доверие|trust :: Misstrauen; Verhalten; Verfahren :: Er hat mich einmal belogen. Seitdem habe ich kein ___ mehr zu ihm.
+= die Investition, -en|sarmoya, investitsiya|инвестиция|investment :: Inflation; Tradition; Position :: Ein guter Sprachkurs ist teuer, aber eine ___ in die Zukunft.
+= die Einnahmequelle, -n|daromad manbai|источник дохода|source of income :: Informationsquelle; Haltestelle; Ausgabe :: Die Touristen sind für das Dorf die wichtigste ___.
+
+? Was machen diese Frauen, wenn etwas nicht klappt? :: Sie fragen, was sie anders machen können. / Sie suchen jemanden, der schuld ist. / Sie warten auf eine bessere Chance. / Sie geben Geld aus, um sich zu trösten.
+? Was zeigt der „Marshmallow-Test“? :: Wer warten kann, hat oft mehr Erfolg. / Kinder sollten keine Süßigkeiten essen. / Kluge Kinder essen schneller als andere. / Erfolg hängt nur vom Geld der Eltern ab.
+? Warum ist ein einziges Einkommen laut Text gefährlich? :: Wenn es wegfällt, bleibt nichts anderes. / Man muss dafür zu viele Steuern zahlen. / Man kann damit nichts investieren. / Man verliert schnell das Interesse.

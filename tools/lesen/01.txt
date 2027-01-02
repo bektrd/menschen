@@ -1,0 +1,49 @@
+@1|geld|B1
+# Investieren für Anfänger
+## Die Grundlagen, um dein Vermögen aufzubauen
+
+p: Der erste Schritt zu finanzieller Bildung: die Grundlagen des Investierens lernen. Investieren bedeutet, Geld so {1|anzulegen}, dass man später einen {2|Gewinn} macht. Einfach gesagt: Dein Geld arbeitet für dich.
+h: Die wichtigsten Anlagearten
+l: **Aktien:** Eine {3|Aktie} ist ein kleiner Teil einer Firma. Wer Aktien kauft, wird {4|Miteigentümer} der Firma. Man verdient auf zwei Wegen: wenn der Preis der Aktie steigt und wenn die Firma einen Teil ihres Gewinns als {5|Dividende} auszahlt. Beispiel: Du kaufst eine Aktie für 100 Dollar, nach einem Jahr ist sie 120 Dollar wert – also 20 Dollar Gewinn. Der Preis kann aber auch fallen.
+l: **Anleihen:** Das sind Schuldpapiere. Du leihst einem Staat oder einer Firma Geld. Dafür bekommst du regelmäßig {6|Zinsen}, und am Ende bekommst du dein Geld zurück. Das {7|Risiko} ist kleiner als bei Aktien, aber der Gewinn meistens auch.
+l: **Investmentfonds:** Das Geld vieler Anleger wird gesammelt und von Fachleuten verwaltet. Es wird auf viele verschiedene Aktien, Anleihen und andere Werte {8|verteilt}. So legt man nicht alle Eier in einen Korb. Für Anfänger ist das oft eine gute Wahl.
+l: **Immobilien:** Man investiert in Häuser, Wohnungen, Büros oder Geschäfte. Der Gewinn kommt durch die {9|Miete} und durch steigende Preise. Man braucht aber viel Startkapital, und Immobilien kann man nicht schnell verkaufen.
+l: **Rohstoffe:** Gold, Öl oder Agrarprodukte wie Weizen. Sie werden an speziellen {10|Börsen} gehandelt. Gold gilt in Krisen oft als sicherer Hafen für das Geld.
+h: Das solltest du vor dem Start wissen
+s: 1. Risiko und Gewinn hängen zusammen
+p: Je höher der versprochene Gewinn, desto größer das Risiko. Wenn jemand „garantierte hohe Gewinne“ verspricht, sei vorsichtig – das ist oft {11|Betrug}.
+s: 2. Zuerst ein Notgroschen
+p: Investiere nur Geld, das du in nächster Zeit nicht brauchst. Spare vorher eine {12|Reserve} für 3 bis 6 Monate.
+s: 3. Verteile dein Geld
+p: Steck nicht alles an einen Ort. Wenn ein Wert fällt, können andere den {13|Verlust} ausgleichen.
+s: 4. Der Zinseszins-Effekt
+p: Auch dein Gewinn bringt Gewinn. Wenn du 1.000 Dollar mit 8 % pro Jahr anlegst, hast du nach 10 Jahren etwa 2.160 Dollar und nach 20 Jahren etwa 4.660 Dollar. Deshalb ist es wichtig, früh anzufangen.
+s: 5. Denk an die Inflation
+p: Bargeld zu Hause verliert jedes Jahr an Wert. Ein wichtiges Ziel beim Investieren ist, das Geld vor der {14|Inflation} zu schützen.
+s: 6. Sei geduldig
+p: Die Preise steigen und fallen. Viele machen den Fehler, bei kurzen Verlusten in Panik zu verkaufen. Wer {15|geduldig} bleibt, hat meistens bessere Chancen.
+s: 7. Investiere nur in das, was du verstehst
+p: Warte, bis du genau weißt, wohin dein Geld geht, woher der Gewinn kommt und welche Risiken es gibt.
+s: 8. Investiere in Wissen
+p: Lies Bücher, lerne aus seriösen Quellen und fang mit kleinen Beträgen an. Mit der Erfahrung kommt auch das Selbstvertrauen.
+x: Dieser Text ist keine Finanzberatung, sondern Grundwissen. Informiere dich gut, bevor du große Entscheidungen triffst.
+
+= Geld anlegen|pul joylashtirmoq (sarmoya qilmoq)|вкладывать деньги|to invest money :: Geld ausgeben; Geld leihen; Geld abheben :: Ich will mein ___, damit es in zehn Jahren mehr wird.
+= der Gewinn, -e|foyda|прибыль|profit :: Verlust; Betrag; Umsatz :: Er hat ein Rad für 80 Euro gekauft und für 120 verkauft. 40 Euro sind sein ___.
+= die Aktie, -n|aksiya|акция|share (stock) :: Anleihe; Rechnung; Münze :: Mit einer ___ gehört dir ein kleiner Teil einer Firma.
+= der Miteigentümer, -|hammulkdor, sherik egasi|совладелец|co-owner :: Mitarbeiter; Mieter; Kunde :: Das Haus gehört nicht nur mir. Mein Bruder ist ___.
+= die Dividende, -n|dividend (foydadan ulush)|дивиденд|dividend :: Gebühr; Inflation; Steuer :: Die Firma hatte ein gutes Jahr und zahlt ihren Aktionären eine ___.
+= die Zinsen (Pl.)|foizlar|проценты (банковские)|interest (bank) :: Gebühren; Schulden; Ausgaben :: Auf dem Sparkonto liegen 1000 Euro. Die Bank zahlt dafür jedes Jahr 20 Euro ___.
+= das Risiko, Risiken|xavf|риск|risk :: Vertrauen; Ergebnis; Gewicht :: Ohne Helm Motorrad fahren? Das ___ ist mir zu groß.
+= verteilen|taqsimlamoq|распределять|to distribute :: verdienen; verlieren; verkaufen :: Leg nicht alles auf ein Konto. Du solltest das Geld auf mehrere ___.
+= die Miete, -n|ijara haqi|арендная плата|rent :: Münze; Ware; Kasse :: Die Wohnung gehört mir nicht. Ich zahle jeden Monat 600 Euro ___.
+= die Börse, -n|birja|биржа|stock exchange :: Messe; Kasse; Behörde :: An der ___ kauft und verkauft man Aktien.
+= der Betrug|firibgarlik|мошенничество|fraud :: Betrag; Betrieb; Beitrag :: Die Firma gab es gar nicht, und das Geld ist weg. Das war ___.
+= die Reserve, -n|zaxira|запас, резерв|reserve :: Ausgabe; Quittung; Strafe :: Ich habe noch 200 Euro als ___, falls etwas kaputtgeht.
+= der Verlust, -e|zarar, yo'qotish|убыток, потеря|loss :: Gewinn; Vorteil; Erfolg :: Der Laden hat mehr ausgegeben als eingenommen. Das war ein Jahr mit ___.
+= die Inflation|inflyatsiya|инфляция|inflation :: Investition; Versicherung; Dividende :: Alle Preise steigen, und das Geld ist weniger wert. Das nennt man ___.
+= geduldig|sabrli|терпеливый|patient :: neugierig; gierig; mutig :: Der Bus kommt erst in einer Stunde. Da muss man ___ sein.
+
+? Warum gilt eine Anleihe als sicherer als eine Aktie? :: Das Risiko ist kleiner. / Der Gewinn ist immer höher. / Man wird Miteigentümer. / Der Preis steigt jeden Tag.
+? Was ist der Vorteil eines Investmentfonds? :: Das Geld wird auf viele Werte verteilt. / Man bekommt garantiert hohe Gewinne. / Man braucht dafür viel Startkapital. / Man verwaltet jede Aktie selbst.
+? Was soll man tun, bevor man investiert? :: Geld für einige Monate zurücklegen. / Bei der Bank einen Kredit aufnehmen. / Das ganze Bargeld in Gold tauschen. / Warten, bis die Preise fallen.

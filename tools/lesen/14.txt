@@ -1,0 +1,36 @@
+@14|lernen|B2
+# Die Kunst, gut zu sprechen
+
+p: Gut zu sprechen bedeutet nicht, andere mit komplizierten Fachbegriffen zu {1|beeindrucken}. Vielmehr geht es darum, seine Gedanken klar, selbstbewusst und so auszudrücken, dass andere gern zuhören. Ob in einem Vorstellungsgespräch oder bei einer lockeren Unterhaltung – die Art, wie wir sprechen, prägt das Bild, das andere von uns haben. Sie beeinflusst, ob man uns für nachdenklich, intelligent und {2|vertrauenswürdig} hält.
+h: Erst denken, dann sprechen
+p: Viele Menschen beginnen zu reden, bevor sie ihre Gedanken richtig geordnet haben. Dadurch schweifen sie leicht ab oder verwenden ständig {3|Füllwörter} wie „ähm“, „also“ oder „halt“. Solche Gewohnheiten lassen einen {4|unsicher} wirken, selbst wenn man sich mit dem Thema gut auskennt. Wer sich vor dem Sprechen einen kurzen Moment Zeit nimmt, kann seine Worte bewusster wählen und wirkt dadurch gelassener und überzeugender.
+h: Den Wortschatz erweitern
+p: Ein umfangreicher {5|Wortschatz} hilft dabei, Ideen präziser zu {15|formulieren}. Dennoch ist es wichtig, Wörter zu benutzen, die sich für einen selbst natürlich anfühlen. Gut zu sprechen heißt nicht, seltene oder komplizierte Begriffe zu verwenden, nur um klug zu wirken. Entscheidend ist, Worte zu wählen, die die eigene Meinung klar vermitteln und zum Publikum passen.
+p: Eine der besten Möglichkeiten, den Wortschatz auf natürliche Weise zu erweitern, ist regelmäßiges Lesen. Bücher, Essays und gut geschriebene Artikel zeigen neue Wege, sich {6|auszudrücken}, ohne dass es gezwungen oder künstlich klingt.
+h: Auf das Wie kommt es an
+p: Wie man etwas sagt, ist genauso wichtig wie das, was man sagt. Ein gleichmäßiges Tempo, eine deutliche Aussprache und ein ruhiger, sicherer Tonfall machen einen großen Unterschied. Wer zu schnell spricht oder {7|nuschelt}, macht es den Zuhörern schwer, den Gedanken zu folgen. Lautes Üben, eigene Aufnahmen oder Gelegenheiten, vor Publikum zu sprechen, helfen dabei, sich der eigenen {8|Sprechgewohnheiten} bewusst zu werden und sie mit der Zeit zu verbessern.
+h: Die Körpersprache spricht mit
+p: Eine aufrechte Haltung, {9|Blickkontakt} und natürliche Gesten unterstreichen die Botschaft und lassen einen selbstbewusster erscheinen. Wenn Stimme und {10|Körpersprache} zusammenpassen, hören die Menschen eher zu und nehmen das Gesagte ernst.
+h: Zuhören lernen
+p: Der vielleicht am häufigsten unterschätzte Teil guter Kommunikation ist das Zuhören. Wer anderen wirklich zuhört, kann überlegt antworten und bleibt mit seinen Gedanken im Gespräch. Gute Redner sind deshalb immer auch gute Zuhörer. Indem man {11|aufmerksam} verfolgt, was andere sagen, und mit durchdachten Fragen reagiert, zeigt man {12|Respekt} und baut Vertrauen auf.
+p: Letztlich ist gutes Sprechen eine {13|Fähigkeit}, die sich durch Übung und Selbstreflexion entwickelt. Es geht nicht um Perfektion, sondern darum, bewusst, klar und selbstbewusst zu sprechen. Wer daran arbeitet, klar zu denken, aufmerksam zuzuhören und sich überlegt auszudrücken, wird merken, dass andere seine Worte nicht nur hören, sondern ihn auch {14|respektieren}.
+
+= beeindrucken|hayratda qoldirmoq|впечатлять|to impress :: bedrucken; unterdrücken; beeinträchtigen :: Mit seinem perfekten Deutsch konnte er den Chef ___.
+= vertrauenswürdig|ishonchli|заслуживающий доверия|trustworthy :: liebenswürdig; merkwürdig; selbstbewusst :: Ihr kann ich meinen Schlüssel geben, sie ist absolut ___.
+= das Füllwort, ¨-er|ortiqcha so'z («ee», «xullas»)|слово-паразит|filler word :: Stichwort; Sprichwort; Schimpfwort :: „Ähm“ sagt nichts aus. Es ist nur ein ___.
+= unsicher|o'ziga ishonmaydigan|неуверенный|insecure, unsure :: unklar; unehrlich; unhöflich :: Bei fremden Leuten spricht sie leise und wird rot. Sie ist noch sehr ___.
+= der Wortschatz|so'z boyligi|словарный запас|vocabulary :: Wortlaut; Satzbau; Arbeitsplatz :: Wer viel liest, lernt neue Wörter und hat einen großen ___.
+= sich ausdrücken|fikrini ifoda etmoq|выражать свои мысли|to express oneself :: sich ausruhen; sich ausziehen; sich auskennen :: Auf Usbekisch kann ich mich viel besser ___ als auf Deutsch.
+= nuscheln|g'o'ldiramoq|бормотать|to mumble :: flüstern; kuscheln; rutschen :: Ich verstehe kein Wort! Mach den Mund auf und hör auf zu ___.
+= die Sprechgewohnheit, -en|gapirish odati|речевая привычка|speaking habit :: Sprechstunde; Essgewohnheit; Gelegenheit :: Sie sagt nach jedem Satz „genau“. Das ist so eine ___.
+= der Blickkontakt|ko'zga qarash|зрительный контакт|eye contact :: Augenblick; Überblick; Rückblick :: Schau nicht auf den Boden, halte beim Sprechen ___!
+= die Körpersprache|tana tili|язык тела|body language :: Fremdsprache; Körperpflege; Aussprache :: Arme verschränkt, Blick nach unten: Seine ___ sagt „Nein“.
+= aufmerksam|e'tiborli, diqqatli|внимательный|attentive :: gemeinsam; langsam; grausam :: Die Schüler hören der Lehrerin ___ zu, niemand redet.
+= der Respekt|hurmat|уважение|respect :: Rezept; Aspekt; Effekt :: Er hört alten Menschen zu und ist höflich zu ihnen. Er hat ___.
+= die Fähigkeit, -en|ko'nikma, qobiliyat|способность, умение|ability :: Tätigkeit; Flüssigkeit; Häufigkeit :: Die ___, anderen zuzuhören, kann man lernen.
+= respektieren|hurmat qilmoq|уважать|to respect :: reparieren; reservieren; reagieren :: Du musst meine Meinung nicht gut finden, aber du solltest sie ___.
+= formulieren|ifodalamoq, so'z bilan aytmoq|формулировать|to phrase :: fotografieren; funktionieren; informieren :: Die Frage ist zu kompliziert. Kannst du sie einfacher ___?
+
+? Was bedeutet gutes Sprechen laut Text? :: Gedanken klar und natürlich zu sagen. / Viele seltene Fachbegriffe zu benutzen. / Ohne Pausen und sehr schnell zu reden. / Das Publikum ständig zu überraschen.
+? Warum benutzen viele Menschen Füllwörter? :: Sie sprechen, bevor sie nachgedacht haben. / Sie kennen sich mit dem Thema nicht aus. / Sie wollen dadurch freundlicher wirken. / Sie haben zu wenige Bücher gelesen.
+? Welcher Teil der Kommunikation wird oft unterschätzt? :: Das Zuhören. / Die Lautstärke. / Der Wortschatz. / Das Lächeln.

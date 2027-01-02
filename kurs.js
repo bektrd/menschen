@@ -7,7 +7,6 @@ window.T2 = {
   tExam: "Imtihon|Экзамен|Exam", tExamS: "{n} variant, yozma ishni AI tekshiradi|{n} вариантов, письмо проверит AI|{n} versions, AI checks your writing",
   tVocabS: "{n} so'z, testlar va kartochkalar|{n} слов, тесты и карточки|{n} words, tests and flashcards",
   tGramS: "{n} mavzu: qoida va mashqlar|{n} тем: правила и упражнения|{n} topics: rules and practice",
-  tLesenS: "Matnlar: so'zni bosing, tarjimasi chiqadi|Тексты: нажмите слово — перевод|Texts: tap a word to translate",
   tSzS: "So'z va gaplarni nemischa yozing|Пишите слова и фразы по-немецки|Write words and sentences in German", tHrS: "{n} audio, 3 daraja|{n} аудио, 3 уровня|{n} audios, 3 levels",
   tArt: "Artikllar|Артикли|Articles", tArtS: "Yozish, blits, 3 jon va oddiy|Письмо, блиц, 3 жизни и обычный|Type it, blitz, 3 lives or calm", tArenaS: "Do'stlar bilan jonli bellashuv|Живая битва с друзьями|Live battle with friends",
   tRevS: "Bugun {n} ta so'z kutmoqda|Сегодня ждут: {n} сл.|{n} words waiting today", tRev0: "So'zlar esdan chiqmasin|Чтобы слова не забывались|So words don't fade",
@@ -396,14 +395,15 @@ function srIndex() {
   const secs = secList().map(x => ({ x, k: srNorm(x.join(' ') + ' ' + ['uz', 'ru', 'en'].map((l, i) => (T[x[4]] || '').split('|')[i]).join(' ')) }));
   const les = ['a', 'b', 'm'].flatMap(f => chainUnits(f)).map(x => ({ ...x, k: srNorm(['uz', 'ru', 'en'].map(l => (x.b == 'a1.1' ? (TT[l] || {})[x.u] : BMAP[x.b]?.topics?.[l]?.[x.u]) || '').join(' ') + ' ' + (lnG(x.b, x.u)?.name || '') + ' lektion ' + x.u + ' ' + stn(x.b, x.u)) }));
   const gr = BOOKS.map(b => b.id).flatMap(b => (window.GRAMMAR?.[b] || []).flatMap(l => l.points.map(p => ({ b, u: l.u, p, k: srNorm(['uz', 'ru', 'en'].map(x => p.t[x]).join(' ').replace(/<[^>]+>/g, '')) }))));
-  return SRX = { words, secs, les, gr };
+  const ar = ZN.map(a => ({ a, k: srNorm(a.t + ' ' + (a.s || '') + ' ' + ZDE[a.r] + ' ' + ['uz', 'ru', 'en'].map((_, i) => T['zr_' + a.r].split('|')[i]).join(' ')) }));
+  return SRX = { words, secs, les, gr, ar };
 }
 const secList = () => [['#/exam', 'exam', t('exT'), 'Prüfung', 'exT'], ['#/mock', 'exam', t('mkT'), 'Modelltest', 'mkT'], ['#/vocab', 'words', t('vocab'), 'Wortschatz', 'vocab'], ['#/grammar', 'gram', t('grammar'), 'Grammatik', 'grammar'], ['#/lesen', 'read', t('lesen'), 'Lesen', 'lesen'], ['#/saetze', 'sent', t('szT'), 'Sätze', 'szT'], ['#/hoeren', 'listen', t('hrT'), 'Hören', 'hrT'], ['#/artikel', 'art', t('tArt'), 'der die das', 'tArt'], ['#/live', 'arena', 'Arena', 'Live battle', 'liveT'], ['#/review', 'review', t('srsT'), 'Wiederholen', 'srsT'], ['#/learn', 'learn', t('navLearn'), 'Lernreise', 'navLearn'], ['#/results', 'chart', t('results'), 'Ergebnisse', 'results'], ['#/friends', 'users', t('fr'), 'Freunde', 'fr'], ['#/msg', 'mail', t('msgs'), 'Nachrichten', 'msgs'], ['#/app', 'phone', t('instT'), 'App', 'instT']];
 function srFind(q) {
   const X = srIndex(), n = srNorm(q); if (!n) return null; const nn = n.replace(/^(der|die|das) /, '') || n;
   const rank = x => x.k == nn ? 0 : x.k.startsWith(nn) ? 1 : (' ' + x.a).includes(' ' + nn) ? 2 : x.k.includes(nn) ? 3 : 4;
   const ws = X.words.filter(x => x.k.includes(nn) || (nn.length > 1 && x.a.includes(nn))).sort((a, b) => rank(a) - rank(b) || a.k.length - b.k.length).filter((x, i, A) => A.findIndex(y => headOf(y.w.de) == headOf(x.w.de)) == i).slice(0, 12);
-  return { ws, sec: X.secs.filter(x => x.k.includes(nn)).slice(0, 4), les: X.les.filter(x => x.k.includes(nn)).slice(0, 5), gr: nn.length > 1 ? X.gr.filter(x => x.k.includes(nn)).slice(0, 5) : [], se: nn.length > 2 ? [...SZL, ...SZ2L].filter(s => srNorm(s.de).includes(nn)).slice(0, 4) : [] };
+  return { ws, sec: X.secs.filter(x => x.k.includes(nn)).slice(0, 4), les: X.les.filter(x => x.k.includes(nn)).slice(0, 5), ar: nn.length > 2 ? X.ar.filter(x => x.k.includes(nn)).slice(0, 4) : [], gr: nn.length > 1 ? X.gr.filter(x => x.k.includes(nn)).slice(0, 5) : [], se: nn.length > 2 ? [...SZL, ...SZ2L].filter(s => srNorm(s.de).includes(nn)).slice(0, 4) : [] };
 }
 function srOpen(q0 = '') {
   if ($('#srch')) return; const el = document.createElement('div'); el.id = 'srch'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', t('navFind'));
@@ -415,7 +415,7 @@ function srOpen(q0 = '') {
     const q = I.value.trim(), r = srFind(q);
     if (!r) return R.innerHTML = `<p class="mute sr-ph">${t('srPh2')}</p>` + grp(t('srHot'), [secList().slice(0, 10).map(x => row(x[0], x[1], esc(x[2]), `<span lang="de">${x[3]}</span>`)).join('') + `<button type="button" class="sr-i" data-srtr>${ic('lang')}<span><b>${t('srTr')}</b><small>${t('srTrS')}</small></span></button>`]).replace('</h3>', '</h3><div class="sr-g">') + '</div>';
     const w = r.ws.map(({ w }) => `<div class="sr-i wd"><button type="button" class="ln-say" data-wid="${w.id}" data-sayw="${esc(w.de.split(/,| \/ /)[0])}" aria-label="${esc(w.de)}">${ic('vol')}</button><span><b lang="de">${artHtml(w.de)}</b><small>${esc(w[LANG] || w.uz)}</small></span><a href="${lnUrl(bookOf(w), w.u)}">L${w.u}</a></div>`);
-    const h = grp(t('srSec'), r.sec.map(({ x }) => row(x[0], x[1], esc(x[2]), `<span lang="de">${x[3]}</span>`))) + grp(t('srWords'), w) + grp(t('srLes'), r.les.map(x => row(lnUrl(x.b, x.u), 'train', `${esc(title(x.u, x.b))}`, `Lektion ${x.u} · ${esc(bookName(x.b))}`))) + grp(t('srGram'), r.gr.map(x => row(`#/grammar/${x.b}/${x.u}`, 'gram', lx(x.p.t), `Lektion ${x.u} · ${esc(bookName(x.b))}`))) + grp(t('srSent'), r.se.map(s => `<div class="sr-i wd">${lnBtn('', s.de)}<span><b lang="de">${esc(s.de)}</b><small>${esc(s[LANG] || s.uz)}</small></span></div>`));
+    const h = grp(t('srSec'), r.sec.map(({ x }) => row(x[0], x[1], esc(x[2]), `<span lang="de">${x[3]}</span>`))) + grp(t('srWords'), w) + grp(t('srLes'), r.les.map(x => row(lnUrl(x.b, x.u), 'train', `${esc(title(x.u, x.b))}`, `Lektion ${x.u} · ${esc(bookName(x.b))}`))) + grp(t('lesen'), r.ar.map(({ a }) => row('#/lesen/' + a.n, 'read', `<span lang="de">${esc(a.t)}</span>`, `${ZDE[a.r]} · ${a.lv}`))) + grp(t('srGram'), r.gr.map(x => row(`#/grammar/${x.b}/${x.u}`, 'gram', lx(x.p.t), `Lektion ${x.u} · ${esc(bookName(x.b))}`))) + grp(t('srSent'), r.se.map(s => `<div class="sr-i wd">${lnBtn('', s.de)}<span><b lang="de">${esc(s.de)}</b><small>${esc(s[LANG] || s.uz)}</small></span></div>`));
     R.innerHTML = h || `<p class="mute sr-ph">${t('srNone')}</p>`;
   };
   const key = e => { if (e.key == 'Escape') { e.stopPropagation(); close() } else if (e.key == 'Enter' && document.activeElement == I) { const a = R.querySelector('a.sr-i'); if (a && I.value.trim()) a.click() } };

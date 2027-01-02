@@ -1,0 +1,63 @@
+@6|lernen|B1
+# Wie man verständlich schreibt
+
+p: Wenn du Angst vor dem Schreiben hast – hab keine.
+p: Wenn du denkst, dass du viele große, komplizierte Wörter und schöne Sätze brauchst – vergiss es.
+p: Wenn du kein Dichter oder Schriftsteller werden willst, musst du deine Gedanken nur einfach und klar {1|ausdrücken}.
+p: Das ist nicht leicht. Aber es ist leichter, als du denkst.
+p: Es gibt nur drei wichtige Bedingungen:
+p: Erstens musst du klar schreiben wollen. Wenn du bis hierher gelesen hast, willst du das bestimmt.
+p: Zweitens musst du bereit sein, hart zu arbeiten. Denken ist Arbeit – und ohne Arbeit gelingt nichts.
+p: Drittens musst du ein paar Grundregeln kennen und {2|befolgen}.
+p: Wenn dir beim Schreiben ein schöner, dramatischer Satz einfällt – schreib ihn auf. Aber lies ihn später kritisch und frag dich: „Macht dieser Satz den Text klarer oder nicht?“ Wenn er {3|stört}, streich ihn ohne Mitleid.
+h: Die wichtigsten Regeln
+p: Es gibt keine komplette Liste für jedes Schreibproblem. Aber diese Regeln helfen bei den häufigsten Problemen.
+s: 1. Mach zuerst einen Plan
+p: Das klingt nach Schule. Aber du kannst nicht klar schreiben, wenn du nicht schon vor dem Start weißt, wo du enden willst. Auch eine {4|Gliederung} ist schwer – denn du musst das Ende kennen, bevor du anfängst.
+p: Probier deshalb diese Methode aus:
+l: Schreib jeden Gedanken auf eine kleine {5|Karteikarte} (etwa 8 × 13 cm) – einen Gedanken pro Karte.
+l: Sortiere die Karten in Gruppen: Ähnliche Gedanken kommen auf einen Stapel. Schreibst du zum Beispiel über ein Auto, kommen alle Punkte zum Benzinverbrauch auf einen Stapel und alle Punkte zur Sicherheit auf einen anderen.
+l: Bring die Stapel in eine Reihenfolge. Was ist am wichtigsten? Was musst du zuerst erklären, damit man den Rest versteht?
+l: Ordne jetzt auch die Gedanken in jedem Stapel logisch.
+p: Fertig ist dein Plan – jetzt fehlen nur noch {6|Einleitung} und Schluss. Die Methode ist praktisch und flexibel: Du kannst Punkte leicht ergänzen, löschen oder verschieben. Heute kannst du statt Karten auch Notizen auf dem Handy oder Computer benutzen.
+s: 2. Denk an deine Leser
+p: Wie viel wissen deine {14|Leser} über das Thema? Schreib nicht über ihrem Niveau. Aber vergiss den alten Rat „Schreib, als wäre dein Leser 12 Jahre alt“ – er ist falsch und {7|beleidigend}. Denk daran: Dein Ziel ist, etwas zu erklären – nicht zu zeigen, dass du klüger bist als deine Leser. Eine Nachricht an Eltern klingt zum Beispiel anders als ein Bericht für Lehrkräfte.
+s: 3. Vermeide Fachsprache
+p: Benutze keine Wörter, die nur {8|Fachleute} verstehen.
+p: Beispiel: Ein Wissenschaftler schrieb: „Die Biota zeigte eine hundertprozentige Mortalitätsreaktion.“ Er hätte einfach schreiben können: „Alle Fische sind gestorben.“ Oder statt „Finanzressourcen müssen optimiert werden“ sag einfach: „Wir müssen Geld sparen.“
+s: 4. Benutze bekannte Wortverbindungen
+p: Ein Redenschreiber von US-Präsident Franklin D. Roosevelt schrieb einmal: „Wir bemühen uns, eine inklusivere Gesellschaft zu schaffen.“ Roosevelt änderte den Satz in: „Wir wollen ein Land bauen, in dem niemand zurückgelassen wird.“ Der zweite Satz ist viel lebendiger, oder?
+p: ACHTUNG: Bekannte Wortverbindungen heißt nicht falsche Grammatik. Falsche Sätze sind {9|unklar}. Beispiel: „Paul sagt zu seinem Bruder, dass er morgen nicht kommen kann.“ (Wer kann nicht kommen – Paul oder sein Bruder?) Besser: „Paul sagt zu seinem Bruder: ‚Ich kann morgen nicht kommen.‘“
+s: 5. Wähle Wörter, die sofort ein Bild erzeugen
+p: Manche Wörter erzeugen sofort ein Bild im Kopf. Andere muss unser Gehirn zuerst in ein einfacheres Wort „übersetzen“. „Haus“ erzeugt sofort ein Bild, „Wohnobjekt“ nicht. „Er rannte“ ist klar, „er führte eine schnelle {10|Bewegung} aus“ ist schwer. Einfache Wörter sind immer stärker.
+s: 6. Bleib beim Thema
+p: Jeder Satz soll deinem Hauptziel dienen. Streich Gedanken, die nichts mit dem Thema zu tun haben – auch wenn sie interessant sind. Sie {11|lenken} den Leser nur ab.
+s: 7. Schreib so kurz wie möglich
+p: Kurze Sätze sind {15|verständlicher} als lange. Ein Satz – ein Gedanke. Zum Beispiel: „Das Treffen ist morgen um 10 Uhr. Bitte sei pünktlich.“ Das ist viel besser als: „Wir teilen mit, dass aufgrund des für morgen geplanten Treffens um 10:00 Uhr um Pünktlichkeit gebeten wird.“
+h: Noch ein paar Tipps
+l: Lies deinen Text laut vor. Wo du stolperst, mach den Satz einfacher.
+l: Ein {12|Absatz} – ein Hauptgedanke.
+l: Schreib, wer etwas tut: nicht „Der Brief wurde geschickt“, sondern „Ich habe den Brief geschickt“.
+l: Mach nach dem Schreiben eine Pause und lies den Text dann noch einmal mit frischen Augen.
+l: Gib deinen Text jemand anderem: Versteht er ihn beim ersten Lesen?
+p: Klares Schreiben beginnt mit klarem Denken. Mach dir zuerst selbst klar, was du sagen willst – und schreib es dann mit den {13|einfachsten} Wörtern auf.
+
+= ausdrücken|ifodalamoq|выражать|to express :: ausdrucken; ausrechnen; ausdenken :: Ich weiß, was ich fühle, aber ich kann es nicht mit Worten ___.
+= befolgen|amal qilmoq|соблюдать|to follow (rules) :: verfolgen; befehlen; bedrohen :: Alle Spieler müssen die Regeln ___.
+= stören|xalaqit bermoq|мешать|to disturb :: stärken; steuern; stoppen :: Papa arbeitet gerade. Wir dürfen ihn nicht ___.
+= die Gliederung, -en|reja, tuzilma|план, структура|outline :: Bewegung; Lieferung; Erinnerung :: Bevor ich den Aufsatz schreibe, mache ich eine ___ mit fünf Punkten.
+= die Karteikarte, -n|kartochka|карточка (для записей)|index card :: Fahrkarte; Landkarte; Speisekarte :: Ich schreibe jede neue Vokabel auf eine ___: vorne Deutsch, hinten Usbekisch.
+= die Einleitung, -en|kirish qismi|введение|introduction :: Einladung; Anleitung; Leitung :: Am Anfang des Aufsatzes steht die ___, danach kommt der Hauptteil.
+= beleidigend|haqoratli, kamsituvchi|оскорбительный|insulting :: beruhigend; beeindruckend; befriedigend :: Er hat mich „dumm“ genannt. Das war ___.
+= die Fachleute (Pl.)|mutaxassislar|специалисты|experts :: Landsleute; Brautleute; Nachbarn :: Das können wir nicht selbst reparieren, dafür brauchen wir ___.
+= unklar|noaniq|неясный|unclear :: unfähig; unnötig; unfreundlich :: Hier steht „um 7“. Morgens oder abends? Das ist ___.
+= die Bewegung, -en|harakat|движение|movement :: Bewerbung; Beziehung; Begegnung :: Wer den ganzen Tag sitzt, braucht am Abend ___.
+= ablenken|chalg'itmoq|отвлекать|to distract :: ablehnen; abholen; abgeben :: Mach den Fernseher aus, er wird dich beim Lernen nur ___.
+= der Absatz, ¨-e|xatboshi|абзац|paragraph :: Aufsatz; Satz; Umsatz :: Lies bitte nur den ersten ___ des Textes, also die ersten fünf Zeilen.
+= einfach|oddiy, sodda|простой|simple :: schwierig; vielfach; dreifach :: Die Aufgabe war ___. Ich war in einer Minute fertig.
+= der Leser, -|o'quvchi (kitobxon)|читатель|reader :: Lehrer; Zuschauer; Zuhörer :: Die Zeitung fragt jeden ___ nach seiner Meinung.
+= verständlich|tushunarli|понятный|comprehensible :: selbstverständlich; verschieden; verdächtig :: Der Professor spricht langsam und mit Beispielen. So ist alles ___.
+
+? Was macht man laut Text mit den Karteikarten? :: Man sortiert sie nach ähnlichen Gedanken. / Man lernt damit schwierige Fachwörter. / Man gibt sie den Lesern zum Ausfüllen. / Man schreibt auf jede den ganzen Plan.
+? Warum ist der Satz über Paul und seinen Bruder schlecht? :: Man weiß nicht, wer mit „er“ gemeint ist. / Man versteht das Fachwort darin nicht. / Er ist viel zu lang für einen Brief. / Er ist beleidigend für den Bruder.
+? Was ist das Ziel, wenn man für Leser schreibt? :: Ihnen etwas zu erklären. / Ihnen zu zeigen, wie klug man ist. / So zu schreiben wie für Kinder. / Sie mit schönen Sätzen zu überraschen.

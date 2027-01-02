@@ -1,0 +1,53 @@
+@19|leben|B1
+# So unterstützt du deinen Partner
+
+h: 1. Hör bis zum Ende zu
+p: Wenn dein Partner von seinen Sorgen erzählt, fang nicht an mit „Das hatte ich auch schon …“. Du meinst es gut, aber dein Partner denkt dann: „Niemand hört mir zu.“ Leg das Handy weg, schau ihm in die Augen und {1|unterbrich} nicht. Danach hilft oft schon ein Satz: „Ich verstehe dich, das war bestimmt schwer.“
+h: 2. Freu dich auch über kleine Erfolge
+p: Meistens feiern wir nur große Dinge – einen neuen Job, ein Diplom oder einen großen Kauf. Aber das Leben besteht aus kleinen {2|Erfolgen}. Wenn dein Partner heute Sport gemacht, eine schwere Aufgabe geschafft oder zum ersten Mal ein neues Gericht gekocht hat, dann sag: „Toll, das hast du super gemacht!“ Solche Worte geben Kraft.
+h: 3. Gib ihm sein Selbstvertrauen zurück
+p: Jeder hat Tage, an denen er denkt: „Ich kann nichts.“ Erinnere deinen Partner dann an alte Erfolge: „Weißt du noch? Die Prüfung fandest du auch schwer, und du hast sie {3|bestanden}. Das schaffst du auch.“ Du bist wie ein Spiegel – dein Partner sieht sich auch durch deine Augen.
+h: 4. Mach Träume nicht klein
+p: Dein Partner möchte ein Geschäft eröffnen, eine neue Sprache lernen oder den Beruf wechseln, aber es dauert länger als geplant? Dann sag nicht: „Das wird sowieso nichts.“ So ein Satz von dem wichtigsten Menschen tut sehr weh. Frag lieber: „Wie kann ich dich {4|unterstützen}?“
+h: 5. Frag in schweren Zeiten selbst nach
+p: Viele Menschen sagen nicht gern, dass sie müde sind oder Probleme haben. Warte in stressigen Zeiten – bei Prüfungen, viel Arbeit oder Sorgen in der Familie – nicht, bis dein Partner um Hilfe bittet. Ruf an oder schreib: „Wie geht es dir heute? Brauchst du Hilfe?“ Oft macht schon ein liebes Wort oder eine kleine Aufgabe, die du {5|übernimmst}, seinen Tag leichter.
+h: 6. Sag offen, was du möchtest
+p: Der Gedanke „Wenn er/sie mich liebt, versteht er/sie mich von allein“ ist einer der größten Fehler in Beziehungen. Niemand kann Gedanken lesen. Statt {6|Andeutungen} zu machen und dann beleidigt zu sein, sag es direkt: „Ich bin heute sehr müde. Kannst du mir im Haushalt helfen?“ oder „Ich würde mich freuen, wenn wir am Wochenende spazieren gehen.“
+h: 7. Vergiss das „Danke“ nicht
+p: Was dein Partner jeden Tag tut – kochen, aufräumen, sich um die Kinder kümmern, Geld verdienen – wird mit der Zeit „normal“. Deshalb bemerkt man es oft nicht mehr. Sieh diese Dinge und sei {7|dankbar}: „Das Essen heute war sehr lecker, danke!“ oder „Danke, dass du so viel für uns tust.“ Wer sich geschätzt fühlt, gibt noch mehr.
+h: 8. Sei auch in schweren Zeiten da
+p: Wenn alles gut läuft, ist es leicht, zusammen zu sein. Eine echte Beziehung zeigt sich aber in schweren Zeiten: bei Krankheit, ohne Arbeit, mit wenig Geld oder nach einem {8|Verlust}. Ein Sprichwort sagt: „Den wahren Freund erkennt man in der Not.“ Auch dein Partner lernt dich in solchen Momenten richtig kennen.
+q: Kleine Aufmerksamkeit – große Liebe
+h: 9. Kämpf gegen das Problem, nicht gegen deinen Partner
+p: Sätze wie „Du bist immer so!“ oder „Du änderst dich nie!“ lösen kein Problem, sie machen alles nur schlimmer. Sprich lieber über das konkrete Problem: „Gestern bist du spät gekommen, und ich habe mir Sorgen gemacht. Kannst du mir beim nächsten Mal Bescheid sagen?“ Denk daran: Ihr seid ein {9|Team}, und das Problem ist euer gemeinsamer Gegner.
+h: 10. Erinnere nicht an alte Fehler
+p: Wenn du bei einem kleinen {10|Streit} heute an einen Fehler von vor einem Jahr erinnerst, öffnest du eine alte Wunde. Wenn du verziehen hast, dann schließ das Thema. Wer bei jedem Streit alte Geschichten hört, denkt: „Mir wird nie verziehen.“
+h: 11. Zeig auch selbst Initiative
+p: Gemeinsame Zeit zu planen ist nicht die Aufgabe von nur einer Person. Warte nicht immer, bis dein Partner eine Idee hat. Schlag selbst etwas vor: einen Spaziergang, ein Lieblingscafé, einen Besuch bei Verwandten oder einen {11|Ausflug} am Wochenende. So zeigst du, dass dir die Beziehung wichtig ist.
+h: 12. Pflege eure Beziehung wie eine Blume
+p: Nach der Hochzeit oder dem Kennenlernen denken viele Paare: „Jetzt ist alles gut“ – und geben sich keine Mühe mehr. Aber eine {12|Beziehung} ist wie eine Blume: Ohne Wasser und Sonne wird sie langsam welk. Achtet aufeinander, sagt euch liebe Worte und nehmt euch Zeit, zusammen zu lachen.
+h: 13. Unterstütze seine Freundschaften
+p: Versuch nicht, der einzige Mensch im Leben deines Partners zu sein. Lass ihm Zeit für Freunde, Eltern und Verwandte. Jeder braucht auch Raum für sich selbst. Wer Freunde getroffen hat, kommt meistens fröhlicher und {13|entspannter} nach Hause.
+h: 14. Lass deinen Partner nie wählen
+p: Der Satz „Entweder ich oder sie“ zerstört jede Beziehung. Dein Partner hat schon vor dir Menschen geliebt: Eltern, Geschwister, alte Freunde. Er muss sie nicht {14|verlieren}. Im Gegenteil: Wenn du seine Familie und Freunde {15|respektierst}, schätzt er dich noch mehr.
+t: Denk daran: Unterstützung besteht nicht aus großen Taten, sondern aus kleiner Aufmerksamkeit und Liebe jeden Tag.
+
+= unterbrechen|gapini bo'lmoq|прерывать|to interrupt :: unterrichten; unterschreiben; untersuchen :: Lass mich bitte ausreden! Du darfst mich nicht immer ___.
+= der Erfolg, -e|muvaffaqiyat, yutuq|успех|success :: Erlass; Verfolger; Anfang :: Alle Karten sind verkauft, das Konzert war ein großer ___.
+= bestehen (bestanden)|(imtihondan) o'tmoq|сдать (экзамен)|to pass (an exam) :: bestellen; bestrafen; bestätigen :: Sie hat viel gelernt und wird die Prüfung sicher ___.
+= unterstützen|qo'llab-quvvatlamoq|поддерживать|to support :: unterschätzen; unterscheiden; unterdrücken :: Meine Eltern wollen mich im Studium mit 200 Euro im Monat ___.
+= übernehmen|o'z zimmasiga olmoq|брать на себя|to take on :: überweisen; übernachten; übertreiben :: Ich habe keine Zeit zum Kochen. Kannst du das heute ___?
+= die Andeutung, -en|shama, ishora|намёк|hint :: Bedeutung; Anleitung; Änderung :: Sie sagte nichts direkt, sie machte nur eine kleine ___.
+= dankbar|minnatdor|благодарный|grateful :: denkbar; essbar; furchtbar :: Du hast mir sehr geholfen. Ich bin dir wirklich ___.
+= der Verlust, -e|yo'qotish|убыток, потеря|loss :: Gewinn; Vorteil; Erfolg :: Der Laden hat mehr ausgegeben als eingenommen. Das war ein Jahr mit ___.
+= das Team, -s|jamoa|команда|team :: Thema; Theater; Teil :: Allein schafft das keiner. Wir arbeiten zusammen als ___.
+= der Streit, -s|janjal|ссора|argument :: Streik; Staub; Strich :: Die Brüder schreien sich an. Es gibt schon wieder ___ um das Fahrrad.
+= der Ausflug, ¨-e|sayr, kichik sayohat|поездка, экскурсия|trip :: Abflug; Ausweg; Auszug :: Am Sonntag machen wir einen ___ in die Berge und picknicken dort.
+= die Beziehung, -en|munosabat|отношения|relationship :: Erziehung; Bedeutung; Bezahlung :: Meine Schwester und ich erzählen uns alles. Wir haben eine enge ___.
+= entspannt|xotirjam|расслабленный|relaxed :: gespannt; enttäuscht; entfernt :: Nach dem Urlaub war er braun, ausgeschlafen und ganz ___.
+= verlieren|yo'qotmoq|терять|to lose :: verleihen; verletzen; verbieten :: Steck die Schlüssel in die Tasche, sonst wirst du sie ___.
+= respektieren|hurmat qilmoq|уважать|to respect :: reparieren; reservieren; reagieren :: Du musst meine Meinung nicht gut finden, aber du solltest sie ___.
+
+? Warum soll man nicht sagen: „Das hatte ich auch schon …“? :: Der Partner glaubt, dass ihm niemand zuhört. / Der Partner findet das Gespräch zu lustig. / Der Partner möchte sofort einen Rat haben. / Der Partner kennt die Geschichte schon.
+? Was ist laut Text einer der größten Fehler in Beziehungen? :: Zu denken, dass der andere alles errät. / Zu oft „Danke“ zu sagen. / Den anderen oft und direkt um Hilfe zu bitten. / Zu viele Ausflüge zu planen.
+? Was soll man bei einem Streit tun? :: Über das konkrete Problem sprechen. / An ähnliche alte Fehler erinnern. / Den anderen zwischen zwei Dingen wählen lassen. / Bis zur nächsten Woche schweigen.

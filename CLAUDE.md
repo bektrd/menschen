@@ -12,7 +12,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 ## Fayllar
 | Fayl | Vazifasi |
 |---|---|
-| `index.html` | Faqat ulanishlar: meta/OG, iPhone splash, shrift preload, mavzuni darhol qo'yadigan skript, yuklanish oynasi (`#loader`, uslubi ham shu yerda), `style.css` (`body` boshida: logo CSS kelmasdan oldin chiqadi). Skriptlar tartibi muhim: `ui, bg, config, vocab, grammar, grammar-m, grammar-a2, saetze, saetze2, exam, learn, hoeren, lesen, lesen-a2, supabase-js (aniq versiya), kurs, mashq, marker, mock, app` |
+| `index.html` | Faqat ulanishlar: meta/OG, iPhone splash, shrift preload, mavzuni darhol qo'yadigan skript, yuklanish oynasi (`#loader`, uslubi ham shu yerda), `style.css` (`body` boshida: logo CSS kelmasdan oldin chiqadi). Skriptlar tartibi muhim: `ui, bg, config, vocab, grammar, grammar-m, grammar-a2, saetze, saetze2, exam, learn, hoeren, lesen, supabase-js (aniq versiya), kurs, mashq, marker, zeitung, mock, app` |
 | `style.css` | **Butun CSS (Dizayn 3.0).** Boshida tokenlar (`:root`, `[data-theme=dark]`), keyin `/* ---- */` izohli bo'limlar. Ranglarni faqat tokenlar orqali bering |
 | `app.js` | Asosiy ilova: hash-router `route()`, tepa menyu va pastki tablar, bosh sahifa, testlar, natijalar, reyting, profil, do'stlar, xabarlar, Arena, imtihon, admin, Telegram |
 | `kurs.js` | Kunlik dars, boshlash savollari, yo'l xaritasi, dars sahifasi, qidiruv, ilova sahifasi, sahifa animatsiyalari. `app.js` dan **oldin** ulanadi: yuklanishda faqat `window.*` ga tegadi. Matnlari `window.T2` da |
@@ -26,7 +26,8 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 | `vocab.js` | `window.VOCAB = [{id,u,de,uz,ru,en,e}]` — u=dars (1–12), e=emoji |
 | `grammar.js` | `window.GRAMMAR` — lektionlar bo'yicha grammatika qoidalari va mashqlar (pastda "Grammatika" bo'limi) |
 | `grammar-m.js` | Momente A1.1 va A1.2 grammatikasi. **Avtomatik yasaladi** (`python3 tools/momente/build.py`), qo'lda tahrirlamang: matn `tools/momente/m1–m4.txt` da (pastda «Momente grammatikasi») |
-| `grammar-a2.js`, `lesen-a2.js` | Menschen A2 grammatikasi va o'qish matnlari. **Avtomatik yasaladi**, manba `tools/menschen/` (pastda «Menschen A2») |
+| `grammar-a2.js` | Menschen A2 grammatikasi. **Avtomatik yasaladi**, manba `tools/menschen/` (pastda «Menschen A2») |
+| `zeitung.js` | Lesen: gazeta sahifalari, kartochka, test (pastda «Lesen: gazeta»). `marker.js` dan keyin, `mock.js` dan **oldin** ulanadi, matnlari `window.T2` da |
 | `config.js` | `SUPABASE_URL`, `SUPABASE_KEY` (publishable — ochiq kalit, maxfiy emas) |
 | `supabase.sql`, `admin.sql` | Baza sxemasi (SQL Editor'da qo'lda ishga tushirilgan) |
 | `profiles.sql` | Profil, prefiks, blok, parol tiklash, avatar ombori, `site_settings`. Qayta ishga tushirish xavfsiz |
@@ -34,7 +35,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 | `panel.sql` | Reyting turlari (`leaderboard(p_kind)`), `admin_set_role`, `admin_delete_user`. `account.sql` dan keyin |
 | `messages.sql` | Xabarlar jadvali va funksiyalari, `report_telegram` sozlamasi. `panel.sql` dan keyin |
 | `saetze.js`, `saetze2.js` | Gaplar: A1 (600 ta) va A2 (600 ta). `saetze2.js` **avtomatik yasaladi** (`python3 tools/saetze/build_a2.py`, matn `tools/saetze/a21.txt`, `a22.txt`). `saetze.js` formatini o'zgartirmang: kun so'zi misoli (sayt va bot) ham shundan olinadi |
-| `lesen.js` | `window.LESEN_BOOKS`, `window.LESEN` — o'qish matnlari va ularning lug'ati (uz/ru/en), kitoblar bo'yicha |
+| `lesen.js` | `window.LESEN` — 30 ta gazeta maqolasi, `window.LESEN_X` — xato variantlar ma'nosi. **Avtomatik yasaladi** (`python3 tools/lesen/build.py`, manba `tools/lesen/NN.txt`) |
 | `activity.sql` | Saytdagi vaqt (`heartbeat`), kunlik/haftalik/oylik seriya (`activity_of`). `messages.sql` dan keyin |
 | `live.sql` | Jonli o'yin: xonalar, takliflar, ball, chat. `activity.sql` dan keyin |
 | `reyting.sql` | Reytingga Lesen qo'shadi (`leaderboard(p_kind)`: all / vocab / grammar / lesen). `live.sql` dan keyin |
@@ -75,7 +76,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - **Parol tiklash**: email yo'q, shuning uchun "Parolni unutdingizmi?" admin Telegram'iga yo'naltiradi (`site_settings.support_telegram`). Admin `admin_set_password` bilan yangi parol qo'yadi (≥6 belgi); eski parolni hech kim ko'ra olmaydi.
 
 ## Holat va keyingi ishlar
-- Tayyor: telc B1 mock (1–10-variantlar, kod bilan); Menschen A1.1 (357 so'z), A1.2 (452), A2.1 (466), A2.2 (474), Momente A1 (1365), grammatika (Menschen 48 dars, Momente 24 dars), 31 o'qish matni, 1200 gap (A1.1–A2.2), 240 audio (A1.1–A2.2), 25 imtihon varianti, 12 video dars, kunlik dars va yo'l xaritasi, Arena, bot, admin panel.
+- Tayyor: telc B1 mock (1–10-variantlar, kod bilan); Menschen A1.1 (357 so'z), A1.2 (452), A2.1 (466), A2.2 (474), Momente A1 (1365), grammatika (Menschen 48 dars, Momente 24 dars), 30 gazeta maqolasi (Lesen, B1–B2), 1200 gap (A1.1–A2.2), 240 audio (A1.1–A2.2), 25 imtihon varianti, 12 video dars, kunlik dars va yo'l xaritasi, Arena, bot, admin panel.
 - Tarjimalar Claude tomonidan yozilgan, to'liq tekshirilmagan.
 - Keyingi: Google Play (Android ilovasi tayyor, hisob kerak); A1.2 (13–24) uchun video darslar; premium nimani ochishini hal qilish; admin panelini 3 tilga o'tkazish.
 
@@ -137,12 +138,20 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - `heartbeat`: faol bo'lmagan oyna yoki qurilma (`p_sec = 0`) `last_hb` ni yangilamaydi (2026-12-11 tuzatish) — aks holda bir nechta oyna ochiq bo'lsa, faol oynaning vaqti kesilib qolardi.
 - Test vaqti (`attempts.duration`): har savolga ko'rsatilgandan "Keyingi" bosilguncha (ko'pi bilan 3 daqiqa). Test sahifasida jonli soat (`#qzT`). `next()` ikki marta saqlamaydi (`QZ.saving`).
 
-## Lesen (lesen.js)
-- Yo'llar: `#/lesen` kitoblar, `#/lesen/<kitob>` lektionlar, `#/lesen/<kitob>/<u>` matn + lug'at + mashqlar.
-- Matndagi lug'at so'zlari taxminiy shakl moslash bilan belgilanadi (`lForms`): artikl, ko'plik, fe'l qo'shimchalari, iboralar. Bosilganda tarjima oynasi (`#lwPop`).
-- Mashqlar: A — lug'at testi (natija `attempts` ga `mode: 'lesen'`, `direction: <kitob id>`, `units: 'Schritte Plus Neu A1.1 · L3'`), B — matndagi bo'shliqlar (saqlanmaydi).
-- Lesen so'zlari `LWMAP` da (id `L<kitob>:<u>:<k>`), `WMAP` ga qo'shilmaydi — Wortschatz statistikasi aralashmaydi.
-- Yangi kitob: `LESEN_BOOKS` ga qo'shing va `LESEN['<id>'] = [...]`. So'z qatori: `"nemischa|o'zbekcha|ruscha|inglizcha"`.
+## Lesen: gazeta (zeitung.js, 2027-01-02)
+Bekzodning qarori: eski Lesen matnlari (Schritte, Menschen A2) butunlay o'chirildi. O'rniga ustozining 30 ta gazetasi: **matn PDF'dagidek aynan**, 15 ta so'z ham o'sha jadvaldan. Egasi ruxsat bergan, kanal nomini yozish shart emas. Asosiysi o'qish, keyin kartochka, keyin 4 variantli test («So'zlarni logichno topib bo'lmasin»). PDF'dagi rasmlar ishlatilmaydi (manbasi noma'lum), suratlar Unsplash'dan: `z1`–`z30`.
+| Nima | Qayerda | Qisqacha |
+|---|---|---|
+| Yo'llar | `zRoute` | `#/lesen` — gazetaning birinchi sahifasi (`zHome`, bo'limlar `ZDE`), `#/lesen/<raqam>` — maqola (`zPage`) |
+| Manba | `tools/lesen/01.txt … 30.txt`, `woerter.txt` | `@raqam\|bo'lim\|daraja`, `h: s: p: l: x: q: t:` bloklar, `{k\|so'z}` — k-so'z matnda, `= so'z\|uz\|ru\|en :: 3 xato variant :: gap ___ [:: gapdagi shakllar]`, `? savol :: to'g'ri / xato / xato / xato`. Yig'ish: `python3 tools/lesen/build.py` (tekshiradi: variant ma'nolari ustma-ust tushmasin, har so'z matnda belgilangan bo'lsin) |
+| Xato variantlar | `zAsk` | Qo'lda tanlangan: so'z turkumi bir xil, yozilishi yoki ma'nosi yaqin (Betrug / Betrag / Betrieb / Beitrag). Nemischa variantlar **artiklsiz** |
+| Test | `zTest(n)` | 3 ta matn savoli + 12 ta so'z (avval xato qilingan va so'ralmaganlari): yarmi gapdagi bo'sh joy, qolgani tarjima |
+| So'z id | `Lz:30:<maqola>-<k>`, matn savoli `…-q<k>` | O'rtadagi 30 — bazadagi ball uchun daraja (`_score`), hamma maqolada bir xil. So'z va savol tartibini o'zgartirmang |
+| Natija | `attempts` | `mode 'lesen'`, `direction 'z'`, `units 'Zeitung · Nr. 7'`. Eski matnlar natijasi bazada qolgan, ular uchun «Bu matn saytdan olib tashlangan» chiqadi |
+| Tarjima | `zTaps`, `zFind`, `zOnline` | Istalgan so'z bosilsa: gazetaning o'z so'zi → sayt lug'ati (shakl moslash taxminiy) → onlayn |
+| Ovoz | `tools/lesen/build_audio.py t` / `w` | `audio/t/<raqam>.mp3` (xatboshi vaqtlari `audio.json` → `lesen.js` dagi `m`), yangi so'zlar `audio/w/z<maqola>-<k>.mp3`. Ovozdan keyin `build.py` ni yana bir marta ishga tushiring |
+- **Yangi gazeta qo'shish**: matnni `tools/lesen/31.txt` ga yozing (shaklini boshqa fayldan oling), surat `z31` (`tools/ui/photos.py`), `build.py` → `build_audio.py t 31` va `w` → `build.py`, versiyani oshiring. Sahifada o'zi chiqadi.
+- Manbadagi xato tuzatilgan joy: 11-son, odamda «3.000 gen» emas, «20.000» (ustozning PDF'ida eski son turibdi).
 
 ## Arena · Live battle (live.sql)
 - Nomi: "Arena" (katta sarlavha), ostida "Live battle". Kartochkada nechta odam onlayn (`live_online_count`, 30 s kesh).
@@ -154,7 +163,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - Taymer va sanoq `requestAnimationFrame` da, server soatiga moslab (eng tez javobdagi o'lchov, `LV.off`). Keyingi tekshiruv bosqich almashadigan aniq vaqtga rejalashtiriladi.
 - Tezkor signal: Supabase Realtime broadcast kanallari `arena-<kod>` va `inv-<login>` (`rtOn`, `rtPing`). Signal faqat "hozir tekshir" degani, ichidagi ma'lumotga ishonilmaydi. Realtime ishlamasa ham hammasi oddiy so'rovlar bilan ishlaydi (takliflar 5 s da bir).
 - Ball: `1000 - 500 * o'tgan_vaqt / savol_vaqti`, noto'g'ri — 0. Kamida 2 o'yinchi, ko'pi bilan 30.
-- Sozlamalar (`_live_check_settings`): `types` — bir nechta bo'lim (vocab / grammar / lesen), `lv` — darajalar (A1.1, A1.2…), `units` — Menschen lektionlari (1–40), `type` = bitta bo'lim yoki `mix` (eski mijozlar uchun). Eski sozlamalar `lvNorm` bilan yangisiga aylanadi. Savollar bo'limlar bo'yicha navbatma-navbat olinadi (`liveQuestions`), Lesen kitoblari ham darajasi bo'yicha tanlanadi.
+- Sozlamalar (`_live_check_settings`): `types` — bir nechta bo'lim (vocab / grammar / lesen…), `lv` — darajalar (A1.1, A1.2…), `units` — Menschen lektionlari (1–40), `type` = bitta bo'lim yoki `mix` (eski mijozlar uchun). Eski sozlamalar `lvNorm` bilan yangisiga aylanadi. Savollar bo'limlar bo'yicha navbatma-navbat olinadi (`liveQuestions`); Lesen savollari gazeta so'zlaridan, daraja va lektionga bog'liq emas.
 
 ## Reyting (reyting.sql)
 - Tablar: 🔥 Umumiy, 📚 Wortschatz, ✍️ Grammatik, 📖 Lesen. Wortschatz tabiga grammatika va lesen testlari kirmaydi.
@@ -262,7 +271,6 @@ Bekzod yuborgan «Menschen A2.1 / A2.2 Kursbuch» asosida. Kitobdan faqat mavzul
 |---|---|---|
 | So'zlar | `tools/menschen/v21.txt`, `v22.txt` → `python3 tools/menschen/build_v.py` → `vocab.js`, `a2.sql` | id **2175–3114**, `"b": "a2.1" \| "a2.2"`, `u` kitobdagidek (1–12, 13–24). Menschen A1 da o'tilgan so'z kiritilmagan (skript ko'rsatadi). Yangi so'zni faqat dars oxiriga qo'shing: bor so'zning id si saqlanadi, yangisiga navbatdagisi beriladi. Keyin `a2.sql` ni bazada ishga tushiring va ovozini yasang |
 | Grammatika | `g1–g4.txt` → `build_g.py` → `grammar-a2.js` | 24 dars, 52 mavzu, 960 savol. Format Momente bilan bir xil. Savol id oxirida **`b`**: `g5-m3b`. Misol ovozi `audio/l/bg<u>-<k>-<j>.mp3` |
-| Lesen | `lesen.txt` → `node tools/menschen/build_l.js` → `lesen-a2.js` | 24 matn, kitob id `me-a2.1`, `me-a2.2`. Lug'ati: `=` qatorlari + matnda uchragan A2 so'zlari; 5-maydon — boshqa shakllari (gestritten). `qs` — 5 ta Richtig / Falsch gap (natija saqlanmaydi). Ovozi `audio/t/<kitob>-<dars>.mp3`, `build_t.py` |
 | Hören | `tools/hoeren/a21_*.txt`, `a22_*.txt` → `build_h.py` | id `h3-…` (A2.1), `h4-…` (A2.2). Variantlar tartibini skript aralashtiradi |
 | Gaplar | `MOMENTE_MAP['a2.1' \| 'a2.2']` (`grammar.js`) | Darsga mavzusi mos `saetze2.js` gaplari (u 25–48) |
 | Rasmlar | `assets/ph/k1…k24`, `a2.1`, `a2.2`, `learn3` | Dars surati `lnPh(b, u)` |
@@ -325,7 +333,7 @@ Namuna: Bekzod yuborgan skrinshotlar. Mock (Lesen, Hören), Lesen bo'limi matnla
 | Nima | Qayerda | Qisqacha |
 |---|---|---|
 | Ulash | `data-hl="<nomi>"`, `MARK.page('<hujjat>', { ro })` | Sahifa chizilgandan **keyin** chaqiriladi, har qayta chizishda ham. `ro: 1` — faqat ko'rsatish (natija). `route()` boshida `MARK.off()` |
-| Hujjat nomi | `mk<bo'lim id>`, `ls-<kitob>-<dars>`, `ex<variant>-<t0>` → `exr<attempt id>` | Mock'da har urinishda toza varaq; imtihon topshirilganda `MARK.move` |
+| Hujjat nomi | `mk<bo'lim id>`, `ls-z-<maqola>`, `ex<variant>-<t0>` → `exr<attempt id>` | Mock'da har urinishda toza varaq; imtihon topshirilganda `MARK.move` |
 | Saqlash | `localStorage.mz_hl_<login>` | Faqat shu qurilmada, oxirgi 40 ta hujjat. So'z tartib raqami bilan: blok matni o'zgarsa belgilar suriladi |
 | Barmoq | `touch-action: pan-y` | Bosish — bitta so'z, yonga surish — oraliq, tepaga-pastga surish sahifani aylantiradi. Tugma va ro'yxatlar (`CTRL`) marker yoqiq paytda ham ishlaydi |
 - Sinf nomlari faqat `mkr-` bilan (`.kw` — kun so'zi kartochkasi, band).

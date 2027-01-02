@@ -1,0 +1,32 @@
+@30|wissen|B1
+# Kann man auf dem Mars leben?
+
+p: Seit vielen Jahren träumen Forscher, Schriftsteller und viele andere Menschen vom Mars. Er ist der Planet in unserem Sonnensystem, der der Erde am {1|ähnlichsten} ist. Deshalb glauben viele, dass er einmal ein zweites Zuhause für die Menschen werden kann. Aber ist das wirklich möglich? Schauen wir uns die Fakten an.
+h: Warum ausgerechnet der Mars?
+p: Man nennt den Mars oft den „Zwilling“ der Erde, denn die beiden Planeten haben einige {2|Gemeinsamkeiten}: Ein Tag auf dem Mars dauert etwa 24,5 Stunden, es gibt {3|Jahreszeiten}, und an den Polen liegt Eis. Weltraumagenturen wie die NASA und Firmen wie SpaceX schicken Roboterfahrzeuge zum Mars. Sie planen auch Missionen, um zu {5|erforschen}, ob dort später Menschen leben können.
+h: Herausforderungen
+p: Trotzdem ist der Mars kein {4|gemütlicher} Ort. Die {6|Atmosphäre} ist sehr dünn und besteht hauptsächlich aus Kohlendioxid. Deshalb brauchen Astronauten {7|Druckanzüge} oder spezielle Häuser, um zu atmen. Im Durchschnitt hat es etwa −60 °C, nachts wird es noch kälter. Außerdem gibt es kein starkes Magnetfeld, darum trifft gefährliche {8|Strahlung} aus dem Weltall direkt die Oberfläche.
+p: Auch Essen und Wasser sind ein Problem. Forscher haben zwar Eis unter der Oberfläche gefunden, aber Pflanzen können nur in speziellen {9|Gewächshäusern} wachsen. Fast alles – vom Sauerstoff bis zum Baumaterial – müsste man von der Erde mitbringen oder vor Ort aus {10|Rohstoffen} herstellen. Diese Idee nennt man „In-situ-Ressourcennutzung“.
+h: Mögliche Lösungen
+p: Ingenieure testen schon heute Ideen für ein realistisches Leben auf dem Mars. Zum Beispiel {11|unterirdische} Häuser, die vor Strahlung schützen, Gebäude aus Marsboden, die ein 3D-Drucker baut, und Systeme, die Wasser und Luft {12|wiederverwenden}. Manche Forscher denken sogar an „Terraforming“: Man würde den Planeten langsam wärmer machen und eine dichtere Atmosphäre schaffen. Das würde aber, wenn es überhaupt geht, Hunderte von Jahren dauern.
+p: Leben auf dem Mars ist keine Science-Fiction mehr, aber es ist noch weit weg und sehr schwierig. Mit der heutigen Technik können nur kleine, gut vorbereitete Gruppen von Astronauten für kurze Zeit dort {13|überleben} – und nur mit viel Hilfe von der Erde. Ob der Mars einmal wirklich eine zweite Heimat wird, hängt von neuer Technik, genug Geld und internationaler {14|Zusammenarbeit} ab. Im Moment ist der Mars eine der größten {15|Herausforderungen} und einer der größten Träume der Raumfahrt.
+
+= ähnlich|o'xshash, bir xil|похожий|similar :: ehrlich; ängstlich; üblich :: Die beiden Schwestern sehen sich sehr ___. Ich verwechsle sie immer.
+= die Gemeinsamkeit|umumiy jihat, o'xshashlik|общая черта|thing in common :: Gemeinheit; Einsamkeit; Genauigkeit :: Wir sind sehr verschieden, aber wir haben eine ___: Wir lieben Musik.
+= die Jahreszeit|yil fasli|время года|season :: Jahrhundert; Uhrzeit; Mahlzeit :: Der Herbst ist meine liebste ___, weil die Bäume so bunt sind.
+= gemütlich|shinam, qulay|уютный|cosy :: vermutlich; gefährlich; gründlich :: Kerzen, warme Decken und Tee: Bei Oma ist es immer so ___.
+= erforschen|o'rganmoq, tadqiq qilmoq|исследовать|to explore, to research :: erfrieren; erfinden; erschrecken :: Wissenschaftler wollen mit Tauchrobotern die Tiefsee ___.
+= die Atmosphäre|atmosfera|атмосфера|atmosphere :: Amtssprache; Affäre; Karriere :: Auf dem Mond gibt es keine Luft, denn er hat keine ___.
+= der Druckanzug|bosimli skafandr|скафандр|pressure suit :: Trainingsanzug; Schlafanzug; Badeanzug :: Ohne ___ kann ein Astronaut außerhalb des Raumschiffs nicht überleben.
+= die Strahlung|nurlanish, radiatsiya|излучение, радиация|radiation :: Strömung; Stallung; Zahlung :: Die ___ der Sonne ist mittags sehr stark, creme dich ein.
+= das Gewächshaus|issiqxona|теплица|greenhouse :: Hochhaus; Kaufhaus; Krankenhaus :: Im ___ wachsen auch im Winter Tomaten, weil es dort warm ist.
+= der Rohstoff|xom ashyo|сырьё|raw material :: Klebstoff; Impfstoff; Brennstoff :: Holz ist der wichtigste ___ für Papier.
+= unterirdisch|yer osti, yer ostidagi|подземный|underground :: überirdisch; oberflächlich; unterschiedlich :: Die U-Bahn fährt in der Innenstadt ___.
+= wiederverwenden|qayta ishlatmoq|использовать повторно|to reuse :: wiederherstellen; wiedersehen; wiederfinden :: Wirf das leere Glas nicht weg, man kann es ___.
+= überleben|omon qolmoq|выживать|to survive :: überlegen; überreden; übersetzen :: Ohne Wasser kann ein Mensch nur wenige Tage ___.
+= die Zusammenarbeit|hamkorlik|сотрудничество|cooperation :: Zusammenfassung; Zusammenhang; Hausarbeit :: Die ___ mit den Kollegen aus Japan klappt sehr gut.
+= die Herausforderung|qiyin vazifa, sinov|вызов, трудная задача|challenge :: Voraussetzung; Hoffnung; Entspannung :: Zwei Jobs und ein Baby, das ist eine große ___.
+
+? Warum nennt man den Mars den „Zwilling“ der Erde? :: Beide haben zum Beispiel Jahreszeiten. / Beide haben ein starkes Magnetfeld. / Beide haben eine dichte Atmosphäre. / Beide sind genau gleich groß.
+? Wovor sollen unterirdische Häuser schützen? :: Vor der Strahlung aus dem Weltall. / Vor dem Kohlendioxid in der Luft. / Vor dem Eis an den beiden Polen. / Vor den Robotern aus Marsboden.
+? Was ist mit der heutigen Technik möglich? :: Kleine Gruppen könnten kurz dort bleiben. / Familien könnten für immer umziehen. / Man könnte den Planeten in zehn Jahren erwärmen. / Pflanzen könnten draußen auf dem Boden wachsen.

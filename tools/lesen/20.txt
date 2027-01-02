@@ -1,0 +1,55 @@
+@20|psyche|B1
+# 15 Wege zu mehr Spaß im Leben
+## Langweilig? Probier diese einfachen Tipps für mehr Glück und gute Laune
+
+p: Bist du müde, oder ist jeder Tag gleich langweilig? Dann wünschst du dir bestimmt mehr Leichtigkeit und Spaß. Keine Sorge – du musst dein Leben nicht komplett ändern. Laut einer Studie hängen mindestens 40 Prozent unseres Glücks von unseren kleinen täglichen {1|Entscheidungen} ab. Hier sind 15 einfache Wege, die dich zum Lächeln bringen.
+h: 1. Erst spazieren, dann sprinten
+p: Schon ein schneller Spaziergang von 10 Minuten stärkt das {2|Selbstvertrauen} und senkt Angst und Stress. Bewegung baut Stresshormone ab und bildet Glückshormone. Wenn du am Ende 30 Sekunden sprintest, ist deine Laune bis zu 90 Minuten besser.
+h: 2. Raus in die Natur
+p: Der Duft von frisch gemähtem Rasen macht glücklich – das haben Forscher gezeigt. Wenn du jeden Tag mindestens 15 Minuten {3|draußen} bist, bekommt dein Körper Vitamin D von der Sonne. Das senkt das Risiko für Depressionen.
+h: 3. Mach etwas Spontanes
+p: Fahr {15|spontan} in den Urlaub oder geh ohne Plan mit Freunden aus. Wenn wir unseren {4|Alltag} unterbrechen, merken wir: Wir haben die Freiheit, selbst für unser Glück zu sorgen.
+h: 4. Umarme deine Liebsten
+p: Einen geliebten Menschen zu küssen oder zu {5|umarmen}, ist gut für die Beziehung und macht glücklicher. Dabei bildet der Körper Glückshormone, und die Laune steigt.
+h: 5. Riech mal
+p: Vanille hebt nachweislich die Stimmung. Ihr {6|Duft} macht froh und entspannt. Kauf dir eine Kerze oder ein Duftöl mit Vanille und atme tief ein.
+h: 6. Genieß Schokolade
+p: Greifst du zur Schokolade, wenn du schlecht gelaunt bist? Dafür gibt es einen Grund: In Kakao steckt ein Stoff, der ein leichtes Glücksgefühl {7|auslöst} – fast wie Verliebtsein.
+h: 7. Mach einen Tagesausflug
+p: Psychologen sagen: {8|Erlebnisse} machen uns glücklicher als neue Dinge. Die Freude über einen Kauf ist schnell vorbei, Erinnerungen bleiben lange. Geh also nicht shoppen, sondern mach einen kurzen Ausflug.
+h: 8. Nutze eine App
+p: Wenn du jeden Tag aufschreibst, wie du dich fühlst, denkst du positiver. Mit der App Daylio kannst du deine Laune mit Emojis notieren. Mit der Zeit siehst du, welche Aktivitäten dich glücklich machen.
+h: 9. Lächle einfach
+p: Auch ein falsches Lächeln hebt die {14|Laune}. Experten sagen: Was unser Körper tut, {9|beeinflusst} unsere Gefühle. Und wenn du lächelst, lächeln andere zurück.
+h: 10. Erreiche ein Ziel
+p: Eine Arbeit pünktlich abgeben oder ein Papier in den Mülleimer werfen – jeder kleine {10|Erfolg} macht gute Laune. Setz dir ein einfaches, klares Ziel und freu dich, wenn du es erreichst.
+h: 11. Drück dich aus
+p: Tagebuch, Gedichte oder Geschichten schreiben – so bringst du deine Gedanken und Gefühle nach außen. Experten sagen: Du kannst dich auch durch deine Kleidung oder deine Musik ausdrücken.
+h: 12. Triff andere Menschen
+p: Nach der Corona-Pandemie wissen wir, wie wichtig Kontakte sind. Forscher haben gezeigt: Wenn wir {11|einsam} sind oder ausgeschlossen werden, reagiert das Gehirn fast wie bei körperlichen Schmerzen. Triff deshalb oft Freunde und Familie.
+h: 13. Lach laut
+p: Viele Studien zeigen: Lachen ist gut für die Psyche. Beim Lachen bildet das Gehirn mehr Stoffe, die die Laune verbessern und gegen Depressionen helfen. Schau eine Komödie oder triff einen lustigen Freund.
+h: 14. Mach ein Selfie
+p: Forscher in den USA haben Studenten gebeten, vier Wochen lang jeden Tag ein lächelndes Selfie zu machen. Danach waren die Studenten glücklicher und hatten mehr Selbstvertrauen vor der Kamera. Keine Sorge, du musst die Fotos niemandem {12|zeigen}!
+h: 15. Tanz einfach los
+p: Mach dein Lieblingslied an und tanz, als ob niemand zuschaut. Eine Studie aus Australien zeigt: Menschen, die tanzen, haben weniger Angst, Stress und {13|Depressionen}.
+
+= die Entscheidung, -en|qaror, tanlov|решение|decision :: Entschuldigung; Entfernung; Entwicklung :: Berlin oder Wien? Ich muss bis morgen eine ___ treffen.
+= das Selbstvertrauen|o'ziga ishonch|уверенность в себе|self-confidence :: Misstrauen; Verständnis; Selbstmitleid :: Er glaubt nie, dass er etwas kann. Ihm fehlt ___.
+= draußen|tashqarida, ochiq havoda|снаружи, на улице|outside :: drinnen; drüben; außerdem :: Die Sonne scheint. Die Kinder spielen ___ im Garten.
+= der Alltag|kundalik hayot|повседневная жизнь|everyday life :: Feiertag; Geburtstag; Auftrag :: Nach dem Urlaub beginnt wieder der ___: früh aufstehen, Arbeit, Haushalt.
+= umarmen|quchoqlamoq|обнимать|to hug :: umziehen; umdrehen; umtauschen :: Oma ist da! Lauf zu ihr, sie will dich ___.
+= der Duft, ¨-e|xushbo'y hid|аромат|scent :: Luft; Dampf; Durst :: Mmh, der ___ von frischem Brot kommt aus der Bäckerei.
+= auslösen|uyg'otmoq, keltirib chiqarmoq|вызывать (реакцию)|to trigger :: auslassen; auflösen; ausleihen :: Der Geruch von Rauch kann den Feueralarm ___.
+= das Erlebnis, -se|taassurot, kechinma|впечатление, событие|experience :: Ergebnis; Erlaubnis; Zeugnis :: Unser Flug mit dem Ballon war ein tolles ___. Das vergesse ich nie.
+= beeinflussen|ta'sir qilmoq|влиять|to influence :: beobachten; beantragen; beschreiben :: Kinder sehen viel Werbung. Das kann ihre Wünsche stark ___.
+= der Erfolg, -e|muvaffaqiyat|успех|success :: Erlass; Verfolger; Anfang :: Alle Karten sind verkauft, das Konzert war ein großer ___.
+= einsam|yolg'iz|одинокий|lonely :: gemeinsam; einzeln; einig :: Er kennt in der neuen Stadt niemanden und fühlt sich ___.
+= zeigen|ko'rsatmoq|показывать|to show :: zählen; ziehen; zeichnen :: Kannst du mir auf der Karte ___, wo du wohnst?
+= die Depression, -en|tushkunlik, depressiya|депрессия|depression :: Diskussion; Expression; Kommission :: Sie ist seit Monaten traurig und kann nicht aufstehen. Der Arzt sagt, es ist eine ___.
+= die Laune, -n|kayfiyat|настроение (минутное)|mood :: Lampe; Lücke; Leine :: Sprich lieber morgen mit ihm. Heute hat er schlechte ___.
+= spontan|kutilmaganda, rejasiz|спонтанно|spontaneous(ly) :: langfristig; regelmäßig; pünktlich :: Wir hatten nichts geplant und sind ganz ___ ans Meer gefahren.
+
+? Warum macht ein Ausflug glücklicher als Shoppen? :: An Erlebnisse erinnert man sich länger. / Ausflüge kosten immer weniger Geld. / Beim Shoppen trifft man keine Freunde. / In der Natur gibt es mehr Schokolade.
+? Was passiert, wenn man auch ohne Grund lächelt? :: Die Laune wird trotzdem besser. / Die anderen finden das seltsam. / Man bekommt schneller Schmerzen. / Man verliert sein Selbstvertrauen.
+? Was geschieht im Gehirn, wenn wir ausgeschlossen werden? :: Es reagiert ähnlich wie bei Schmerzen. / Es bildet mehr Glückshormone. / Es arbeitet schneller als sonst. / Es vergisst die ganze Situation fast sofort.

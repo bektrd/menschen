@@ -1,0 +1,29 @@
+@27|leben|B1
+# Die Kunst des langsamen Lebens
+
+p: Die Welt sagt dir: Geh schneller, mach mehr und schaff am besten alles schon gestern. Aber Tempo bedeutet nicht immer {1|Fortschritt}. Manchmal heißt es nur, dass du dich {2|im Kreis drehst}, ohne es überhaupt zu {3|merken}.
+p: Langsam leben heißt nicht, {4|faul} zu sein, sondern {5|bewusst} zu leben. Es bedeutet: Qualität statt Menge, Tiefe statt Breite und die {6|Gegenwart} statt Produktivität.
+p: Wenn du langsamer wirst, {7|schmeckst} du dein Essen wirklich, statt es nur {8|herunterzuschlucken}. Du hörst Menschen wirklich zu, statt nur darauf zu warten, dass du sprechen darfst. Du bemerkst den Himmel, die Bäume und die kleinen schönen Momente, die du in der {9|Eile} {10|verpasst}.
+p: Langsam leben heißt, Nein zu Dingen zu sagen, die dir Energie {11|rauben}, damit du Ja zu Dingen sagen kannst, die dich {12|erfüllen}. Es heißt, eine Sache nach der anderen zu machen – und sie gut zu machen.
+p: Du musst nicht auf jede Nachricht sofort antworten. Du musst nicht jede {13|Einladung} {14|annehmen}. Du musst deinen Wert nicht durch ständige {15|Beschäftigung} beweisen. Dein Wert kommt nicht davon, wie viel du schaffst, sondern davon, wer du bist.
+p: Also: Atme. Mach eine Pause. Beweg dich in deinem eigenen Rhythmus. Das Leben ist kein Rennen, sondern eine Reise, die man tief fühlen soll.
+
+= der Fortschritt|taraqqiyot, oldinga siljish|прогресс|progress :: Rückschritt; Abschnitt; Schnitt :: Vor einem Jahr konnte sie kein Wort Deutsch, jetzt liest sie Bücher. Was für ein ___!
+= sich im Kreis drehen|bir joyda aylanib qolmoq|ходить по кругу|to go round in circles :: sich auf den Weg machen; sich an den Tisch setzen; sich in die Schlange stellen :: Wir reden seit Stunden und kommen nicht weiter. Mir scheint, dass wir uns nur ___. :: im Kreis drehen; auf den Weg machen; an den Tisch setzen; in die Schlange stellen
+= merken|sezmoq, payqamoq|замечать|to notice :: messen; melden; mischen :: Ich färbe mir die Haare nur ein bisschen. Das wird keiner ___.
+= faul|dangasa|ленивый|lazy :: fleißig; feucht; fair :: Er liegt den ganzen Tag auf dem Sofa und hilft nie. Er ist einfach ___.
+= bewusst|ongli, o'ylab|осознанный|conscious :: bekannt; beliebt; bequem :: Das war kein Versehen. Er hat den Brief ganz ___ nicht beantwortet.
+= die Gegenwart|hozirgi lahza, ayni dam|настоящее|present (time) :: Vergangenheit; Zukunft; Gegenseite :: Denk nicht an gestern oder morgen, leb in der ___!
+= schmecken|ta'mini his qilmoq|чувствовать вкус|to taste :: schmücken; schminken; schmelzen :: Ich habe Schnupfen und kann beim Essen gar nichts ___.
+= herunterschlucken|yutib yubormoq|проглатывать|to gulp down :: herunterfallen; herunterladen; hinuntergehen :: Kau das Brot langsam, du sollst es nicht sofort ___!
+= die Eile|shoshilish|спешка|hurry :: Ehe; Meile; Weile :: Wir haben noch eine Stunde Zeit. Es gibt keinen Grund zur ___.
+= verpassen|o'tkazib yubormoq|упускать, опаздывать (на)|to miss :: verpacken; anpassen; verfassen :: Lauf schnell, sonst werden wir den Zug ___!
+= rauben|tortib olmoq (kuchni)|отнимать, грабить|to rob :: rauchen; räumen; glauben :: Der laute Nachbar wird mir noch den letzten Nerv ___.
+= erfüllen|qalbni to'ldirmoq, quvontirmoq|наполнять (радостью), исполнять|to fulfil :: erfinden; erfahren; füllen :: Meine Arbeit mit Kindern macht mir Freude. Sie kann mich ganz ___.
+= die Einladung|taklif|приглашение|invitation :: Einleitung; Entladung; Einrichtung :: Ich habe eine ___ zur Hochzeit bekommen. Was soll ich anziehen?
+= annehmen|qabul qilmoq|принимать|to accept :: abnehmen; ablehnen; ausnehmen :: Die neue Stelle ist gut bezahlt. Ich werde das Angebot ___.
+= die Beschäftigung|bandlik, ish bilan band bo'lish|занятость, занятие|being busy, occupation :: Beschädigung; Besichtigung; Beschreibung :: Mein Opa braucht im Ruhestand eine ___, sonst wird ihm langweilig.
+
+? Was heißt „langsam leben“ laut Text? :: Bewusst zu leben. / Weniger zu arbeiten. / Viel zu schlafen. / Allein zu bleiben.
+? Wozu sagt man Nein, wenn man langsam lebt? :: Zu Dingen, die Energie kosten. / Zu Menschen, die freundlich sind. / Zu Essen, das gut schmeckt. / Zu Reisen, die lange dauern.
+? Wovon kommt laut Text der Wert eines Menschen? :: Davon, wer er ist. / Davon, wie viel er schafft. / Davon, was er verdient. / Davon, wen er kennt.

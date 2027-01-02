@@ -1,0 +1,36 @@
+@24|geld|B1
+# Reden wir über Geld: die besten Tipps
+
+h: Gib dein Geld klug aus
+p: Wie reiche Menschen leben heißt nicht, jeden Tag shoppen zu gehen und unnötige Dinge zu kaufen. Im Gegenteil: Wirklich reiche Menschen {1|überlegen} gut, bevor sie Geld ausgeben. Sie geben ihr Geld nicht einfach aus, sondern wissen, wie man es vermehrt. Das kann jeder lernen – egal, wie viel Geld du gerade hast. Es gibt drei einfache Schritte: Fang an zu {2|sparen}, lass dein Geld für dich arbeiten und werde deine {3|Schulden} los.
+p: Vielleicht hast du diese Tipps schon gehört. Aber hören und machen sind zwei verschiedene Dinge. Fang heute an!
+h: Deine Denkweise
+p: Ändere zuerst, wie du über Geld denkst. Ja, Geld kommt und geht. Aber du solltest es nicht ohne Nachdenken ausgeben. Ein reicher Mensch weiß: Er könnte das Produkt locker dreimal kaufen. Deshalb ist er ruhig. Wer „arm“ denkt, kauft Dinge, die er sich nicht {4|leisten} kann, und sagt sich: „Mit dem nächsten {5|Gehalt} kommt wieder Geld.“ Denk daran: Geld ist kein Ziel, sondern ein {6|Werkzeug}. Du brauchst es, um weiterzukommen und ruhig zu leben.
+h: Lass dein Geld arbeiten
+p: Wenn du Geld gespart hast, lass es nicht einfach liegen – {9|investiere} es in etwas, das {15|Gewinn} bringt. Zum Beispiel in einen {10|Nebenjob}. Wenn du dich gut auskennst, kannst du auch in Aktien oder Wohnungen investieren. Ich mag Nebenjobs am liebsten: Man braucht wenig Geld und verdient gut. Aber Vorsicht: Manche Investitionen sind {11|riskant}. Lerne also zuerst – und entscheide dann.
+h: Spar Geld
+p: Leg jeden Monat einen Teil deines Gehalts zur Seite: für deine Träume und für {7|unerwartete} Probleme. Ich mag die 50/30/20-Regel sehr: 50 Prozent für wichtige Dinge ({14|Miete}, Essen, Fahrkarten), 30 Prozent für deine Wünsche und 20 Prozent zum Sparen. Wenn du für etwas Großes sparst, kannst du mehr sparen. Mit einer eigenen Karte oder einem eigenen {8|Konto} für jeden Teil hast du dein Geld besser im Blick.
+h: Leb ohne Schulden
+p: Auch wenn du nichts Großes kaufen willst: Mach keine unnötigen Schulden. Schulden sind schlecht für deine {12|Kreditwürdigkeit}, und das kann später ein großes Problem werden.
+p: Wenn du jetzt Schulden hast, mach einen Plan, wie du sie {13|zurückzahlst}, und nimm keine neuen Kredite. Vorsicht vor unnötigen Kreditkarten, Autokrediten und allem, was du mit Zinsen zurückzahlen musst.
+p: Mein bester Tipp: Kauf nur Dinge, die du dir dreimal leisten kannst. Und versteh den Unterschied: Manche Dinge bringen dir Geld (zum Beispiel eine Wohnung, die du vermietest), andere kosten dich Geld (zum Beispiel ein teures Handy). Mehr vom Ersten, weniger vom Zweiten!
+
+= überlegen|o'ylab ko'rmoq|обдумывать|to think over :: überleben; überholen; überreden :: Kauf das Auto nicht sofort, das solltest du dir gut ___.
+= sparen|tejamoq, pul yig'moq|экономить, копить|to save :: spüren; spielen; sprechen :: Ich will jeden Monat 50 Euro für ein neues Fahrrad ___.
+= die Schulden (Pl.)|qarzlar|долги|debts :: Schultern; Gulden; Zinsen :: Er hat sich viel Geld geliehen und kann seine ___ nicht bezahlen.
+= sich (D) etw. leisten können|biror narsaga qurbi yetmoq|позволить себе (по деньгам)|to be able to afford sth. :: sich etw. merken können; sich etw. vorstellen können; sich etw. aussuchen können :: So ein teures Auto kostet 90.000 Euro. Das kann ich mir nicht ___. :: leisten; merken; vorstellen; aussuchen
+= das Gehalt, ¨-er|oylik maosh|зарплата|salary :: Geschäft; Gewalt; Inhalt :: Am Ende des Monats überweist die Firma das ___ auf mein Konto.
+= das Werkzeug, -e|vosita, asbob|инструмент|tool :: Fahrzeug; Spielzeug; Flugzeug :: Hammer, Säge, Zange: Ohne ___ kann ich das Regal nicht bauen.
+= unerwartet|kutilmagan|неожиданный|unexpected :: unbekannt; unverändert; ungeduldig :: Plötzlich stand Opa vor der Tür. Sein Besuch kam ganz ___.
+= das Konto, Konten|bank hisobi|банковский счёт|bank account :: Kino; Komma; Kosten :: Das Geld ist noch nicht auf meinem ___. Hast du es wirklich überwiesen?
+= investieren (in + A)|sarmoya kiritmoq|инвестировать|to invest :: interessieren; informieren; installieren :: Die Firma will zwei Millionen in neue Maschinen ___.
+= der Nebenjob, -s|qo'shimcha ish|подработка|side job :: Nebenfluss; Nebensatz; Beruf :: Neben dem Studium arbeitet sie abends im Café. Das ist ihr ___.
+= riskant|xavfli, tavakkalli|рискованный|risky :: elegant; tolerant; interessant :: Ohne Seil auf den Berg klettern? Das ist viel zu ___.
+= die Kreditwürdigkeit|kredit tarixi|кредитоспособность|creditworthiness :: Sehenswürdigkeit; Großzügigkeit; Merkwürdigkeit :: Die Bank prüft meine ___, bevor sie mir Geld leiht.
+= zurückzahlen|qaytarib to'lamoq|возвращать (деньги)|to pay back :: zurückziehen; zurückkommen; zurückrufen :: Danke, dass du mir 20 Euro leihst. Am Freitag werde ich sie dir ___.
+= die Miete, -n|ijara haqi|арендная плата|rent :: Münze; Ware; Kasse :: Die Wohnung gehört mir nicht. Ich zahle jeden Monat 600 Euro ___.
+= der Gewinn, -e|foyda|прибыль|profit :: Verlust; Betrag; Umsatz :: Er hat ein Rad für 80 Euro gekauft und für 120 verkauft. 40 Euro sind sein ___.
+
+? Was unterscheidet reiche Menschen laut Text? :: Sie überlegen, bevor sie Geld ausgeben. / Sie gehen gern und oft ohne Plan einkaufen. / Sie nehmen viele Kredite auf. / Sie sprechen nie über Geld.
+? Was bedeutet die „20“ in der 50/30/20-Regel? :: So viel Prozent soll man sparen. / So viel Prozent kostet die Miete. / So viel Prozent sind für Wünsche. / So viel Prozent bekommt die Bank.
+? Welcher Kauf bringt laut Text Geld? :: Eine Wohnung, die man vermietet. / Ein teures Handy, das man auf Raten kauft. / Ein neues Auto mit Kredit. / Kleidung für den Nebenjob.

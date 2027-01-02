@@ -1,0 +1,30 @@
+@29|leben|B2
+# Reife oder Vermeidung?
+
+p: Es gibt etwas, das heute ganz normal geworden ist: Man geht Konflikten aus dem Weg und nennt das „Reife“. Man spricht von Ruhe und {1|Selbstbeherrschung} und hält das für {2|Weisheit}. In Wirklichkeit steckt oft nur Angst dahinter. Viele loben Schweigen und Abstand als Stärke. Dabei sollte man sich seinen Problemen stellen, statt sie zu ignorieren. In unserer Welt ist es leichter geworden, Konflikte zu {3|vermeiden}, als darüber nachzudenken, ob das richtig ist.
+h: Reife
+p: Reife dagegen hat keine Angst vor Konflikten, sie respektiert sie. Wer wirklich reif ist, weiß: Ein Konflikt ist nicht automatisch schlecht. Er ist eine natürliche {12|Folge} davon, dass Menschen verschieden sind, dass sie {13|Bedürfnisse} haben und dass sich ihre {14|Grenzen} verändern. Reife wird nicht wütend und laut, aber sie schweigt auch nicht einfach. Sie spricht mit guten {15|Absichten} und klar. Reife spricht, um zu verstehen. Vermeidung sucht einen Ausweg, Reife sucht Klarheit.
+p: Das Problem ist nicht der Wunsch nach Frieden. Das Problem ist die Idee, dass Frieden von selbst kommt, wenn man so tut, als wäre alles in Ordnung.
+h: Vermeidung
+p: Wer Konflikten ausweicht, hat meistens ein {4|Unbehagen}: Er will keine Spannung, keine {5|Verantwortung} und kein emotionales {6|Risiko}. Ihm ist schnelle Ruhe wichtiger als eine Lösung für später. Er wählt kurze {7|Erleichterung} statt eines ehrlichen Gesprächs. Das sieht man zum Beispiel so: Man antwortet nicht mehr (Ghosting), schreibt nur kurze Antworten oder sagt: „Ich schütze nur meinen Frieden.“ Und das, obwohl jemand verletzt wurde.
+p: Besonders gefährlich ist, dass heute fast alle das {8|akzeptieren}: Der {9|Rückzug} wird gelobt, ein offenes Gespräch gilt als unreif. Schweigen wird mit Weisheit {10|verwechselt}, und wer sich zurückzieht, nennt es {11|Selbstachtung}. Wer ein Problem direkt anspricht, wirkt schnell „übertrieben“. Wer ausweicht, gilt dagegen als entspannt und weit entwickelt.
+
+= die Selbstbeherrschung|o'zini tuta bilish|самообладание|self-control :: Selbstbedienung; Selbstverteidigung; Herrschaft :: Er war sehr wütend, aber er blieb ruhig und höflich. Er hat eine starke ___.
+= die Weisheit|donolik, aql-idrok|мудрость|wisdom :: Wahrheit; Dummheit; Freiheit :: Mein Großvater wusste in jeder Lage einen guten Rat. Ich bewundere seine ___.
+= vermeiden|qochmoq, chetlab o'tmoq|избегать|to avoid :: vermieten; vermehren; vermuten :: Fahr langsam, dann kannst du einen Unfall ___.
+= das Unbehagen|noqulaylik, bezovtalik|дискомфорт, неловкость|discomfort :: Vergnügen; Unternehmen; Versagen :: Allein im dunklen Wald spürte sie ein leichtes ___.
+= die Verantwortung|mas'uliyat, javobgarlik|ответственность|responsibility :: Antwort; Verabredung; Verbesserung :: Wer ein Tier hat, trägt ___ dafür.
+= das Risiko|xavf, tavakkal|риск|risk :: Vertrauen; Ergebnis; Gewicht :: Ohne Helm Motorrad fahren? Das ___ ist mir zu groß.
+= die Erleichterung|yengillik, ko'ngil yengilligi|облегчение|relief :: Erklärung; Erfindung; Erkältung :: Mein Kind war zwei Stunden weg. Was für eine ___, als es vor der Tür stand!
+= akzeptieren|qabul qilmoq, rozi bo'lmoq|принимать|to accept :: aktivieren; addieren; existieren :: Er sagt Nein, und das musst du ___.
+= der Rückzug|chekinish, chetga chiqib ketish|отступление, уход|retreat, withdrawal :: Rückschritt; Umzug; Rucksack :: Die Armee hatte verloren und trat den ___ an.
+= verwechseln (mit)|(bilan) adashtirmoq|путать|to mix up :: auswechseln; vergessen; versöhnen :: Die Zwillinge sehen gleich aus, man kann sie leicht ___.
+= die Selbstachtung|o'zini hurmat qilish|самоуважение|self-respect :: Beobachtung; Verachtung; Selbstbedienung :: So darf niemand mit mir reden. Ich gehe, denn ich habe ___.
+= die Folge, -n|oqibat, natija|последствие|consequence :: Farbe; Falle; Feder :: Er hat jahrelang geraucht. Die ___ ist eine kranke Lunge.
+= das Bedürfnis, -se|ehtiyoj|потребность|need :: Ergebnis; Begräbnis; Verständnis :: Nach dem langen Tag habe ich nur ein ___: schlafen.
+= die Grenze, -n|chegara|граница|border, limit :: Gegend; Grippe; Größe :: An der ___ zwischen den beiden Ländern kontrolliert man die Pässe.
+= die Absicht, -en|niyat, maqsad|намерение|intention :: Aussicht; Abschied; Vorsicht :: Es tut mir leid! Ich wollte dir nicht wehtun, das war keine ___.
+
+? Was steckt laut Text oft hinter der „Reife“? :: Die Angst vor einem Konflikt. / Der Wunsch nach Gerechtigkeit. / Die Erfahrung aus vielen Jahren. / Die Liebe zu anderen Menschen.
+? Wie geht ein wirklich reifer Mensch mit Konflikten um? :: Er spricht klar, um zu verstehen. / Er schweigt, bis alles vorbei ist. / Er wird laut, damit man ihn hört. / Er sucht schnell einen Ausweg.
+? Was findet der Autor an unserer Zeit gefährlich? :: Dass man den Rückzug sogar lobt. / Dass man zu offen miteinander spricht. / Dass man sich zu oft entschuldigt. / Dass man keine Ruhe mehr findet.

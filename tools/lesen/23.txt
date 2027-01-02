@@ -1,0 +1,67 @@
+@23|psyche|B1
+# Wer denkt deine Gedanken?
+
+p: Viele Menschen glauben: Andere Leute und Ereignisse machen meine Laune kaputt. Aber das stimmt nicht ganz. Wenn du denkst „Meine Laune hängt nur von anderen ab“, gibst du die Kontrolle über dein Leben an andere.
+p: Wir haben oft feste {1|Erwartungen}: „Die Leute sollten so mit mir sprechen“, „Alles sollte so sein, wie ich es will“. Aber das Leben ist nicht immer so. Dann sind wir traurig oder wütend und {2|beschweren} uns.
+p: Das Komische ist: Wir ändern nicht uns selbst, sondern wir wollen, dass die ganze Welt sich ändert.
+p: Dann machen wir noch einen Fehler: Wir denken immer wieder an die Situation, die uns geärgert hat. „Er hat das zu mir gesagt … und ich …“ Jedes Mal, wenn wir daran denken, ärgern wir uns wieder. Die Situation ist nur einmal passiert, aber wir leiden zehnmal.
+p: Kennst du das? Jemand war unhöflich zu dir, und du wusstest keine Antwort. Später zu Hause denkst du stundenlang: „Das hätte ich sagen sollen!“
+p: Solche Gedanken sind nicht gut für dich:
+l: Die negativen Gedanken werden stärker.
+l: Du kannst den Moment nicht genießen und verlierst Zeit und Energie.
+l: Dein Körper hat {3|Stress}, als ob die Situation gerade jetzt passiert. Das macht schneller alt und schwächt dein {4|Immunsystem}.
+p: Manche Forscher sagen: Nur Menschen machen das. Tiere denken nicht immer wieder an alte Probleme. Wir Menschen ärgern uns über Dinge, die schon lange vorbei sind.
+p: Das heißt: Oft macht uns nicht die Situation selbst traurig, sondern unsere Gedanken über die Situation.
+h: Was kann man tun?
+s: 1. Vergiss das Wort „sollte“
+p: “. Im Leben ist nicht immer alles so, wie wir es wollen – und das ist normal. Manchmal ist etwas, das wir nicht mögen, später sogar gut für uns. Ein bekannter Satz sagt: „Lerne, die Dinge ruhig zu {5|akzeptieren}, die du nicht ändern kannst.“
+s: 2. Reagiere nicht sofort
+p: Wenn dich jemand ärgert, antworte nicht gleich wütend („Machst du das schon wieder?!“). Warte ein, zwei Sekunden.
+s: 3. Schau von außen
+p: {6|Beobachte} die Situation wie ein Zuschauer im Kino. Spring nicht mitten in das Gefühl hinein.
+s: 4. Denk an die andere Person
+p: Man kann jede Situation von verschiedenen Seiten sehen. Wir denken oft: „Ich habe recht, die anderen nicht.“ Versuch, die Situation mit den Augen der anderen Person zu sehen. Vielleicht hat sie auch einen {7|Grund}.
+p: Auch wenn du schon sehr wütend oder traurig bist: Es ist nicht zu spät. Geh einen Schritt zurück und sag dir: „Das ist nur ein Gefühl. Das bin nicht ich.“
+p: Gedanken und Gefühle sind wie Wolken: Sie kommen und gehen. Du bist wie der Himmel – du bleibst immer da.
+p: Wenn du wütend oder traurig bist, frag dich nicht: „Warum bin ich so?“ Kämpf auch nicht gegen das Gefühl. Sag einfach: „Jetzt bin ich wütend.“ Nach einiger Zeit geht die Wut von allein weg. Wut und Traurigkeit sind ganz normal und {8|menschlich}.
+p: Denk daran: Du und deine Gefühle sind nicht dasselbe. Sag zum Beispiel nicht „Ich bin ein wütender Mensch“, sondern „Ich bin gerade wütend“. Der erste Satz macht dich zu deinem Gefühl. Der zweite Satz zeigt: Das ist nur ein Moment. Wenn du dein Gefühl von außen siehst, kann es dich nicht {9|kontrollieren} – du kontrollierst es.
+p: In jeder Situation können wir {10|wählen}: Werden wir wütend, sind wir traurig, lachen wir oder bleiben wir ruhig? Natürlich möchten wir alle ruhig bleiben.
+p: Aber oft werden wir ohne Nachdenken sofort wütend oder traurig – aus {11|Gewohnheit}. Die gute Nachricht: Das kann man ändern. Wenn du ein bisschen übst, kannst du dir jedes Mal sagen: „Nicht die anderen, sondern ich entscheide, wie ich mich fühle.“
+q: „Das Leben ist zu 10 %, was dir passiert, und zu 90 %, wie du darauf reagierst.“ Charles Swindoll
+p: Dazu gibt es eine lustige Geschichte über den bekannten schottischen Komiker Billy Connolly.
+p: Einmal gab es in Amerika einen großen {12|Stau}. Ein Bus stand mitten auf einer Kreuzung und konnte nicht weiterfahren. Ein Autofahrer konnte das nicht aushalten. Er stieg aus, ging zum Bus und schimpfte laut mit den Fahrgästen! Als ob die Fahrgäste schuld wären, dass der Bus da stand.
+p: Connolly ging gerade vorbei, sah das und musste laut lachen.
+p: Er hätte sich auch ärgern können: „Was für ein unhöflicher Mann!“ Aber das hat er nicht gemacht. Er hat sofort die lustige Seite gesehen: Die armen Fahrgäste standen ja selbst im Stau!
+p: Eine Situation – zwei Menschen. Für den Autofahrer war es Ärger und Stress. Für Connolly war es eine lustige Geschichte. Der Unterschied war nicht die Situation, sondern wie die beiden sie gesehen haben. Connolly hatte kein „Das sollte nicht so sein“ im Kopf – deshalb blieb seine Laune gut.
+p: Und du? Was wählst du beim nächsten Mal? Wenn du oft so reagierst wie der Autofahrer, dann gewöhn dir an, dich selbst zu beobachten. Du wirst sehen, wie viele Möglichkeiten du hast. Wenn du ganz in deinem Gefühl bist, siehst du diese Möglichkeiten gar nicht.
+q: Wer nicht im Gefühl versinkt, leidet weniger.
+p: Wenn du dich von außen beobachtest, kannst du selbst wählen, was du denkst und fühlst. Dann verstehst du auch andere Menschen besser: Jeder macht das, was er für richtig hält.
+p: Wenn du aber ganz in deinem Gefühl bist, bist du schnell beleidigt und denkst schlecht über andere. Du bleibst {13|sauer} und denkst immer wieder an die Situation. Am Ende geht dir die Person nicht mehr aus dem Kopf – als ob sie kostenlos in deinem Kopf wohnt („Das lasse ich mir nicht {15|gefallen}!“).
+p: Wenn die Situation schon vorbei ist, du aber immer noch daran denkst, frag dich ehrlich: „Wer denkt diese Gedanken? Wer macht diese Gefühle?“
+p: Die Antwort ist einfach: du selbst. Das heißt, du machst dich jetzt selbst traurig. Das ist keine schlechte Nachricht – es ist eine gute! Denn wenn du deine Traurigkeit selbst machst, kannst du auch Ruhe selbst wählen. Das gibt dir viel {14|Kraft}!
+h: Fang heute an
+l: Denk daran: Du hast ein Gefühl, aber du bist nicht das Gefühl
+l: Denk nicht „Es sollte so sein“, sondern „Es wäre schön, wenn …“. Sei offen und flexibel
+l: Achte auf deine Gedanken und lass schlechte Gedanken los
+l: Wenn du deine Gefühle beobachtest, denk daran: Du bist größer als sie
+l: Sag dir in jeder Situation: Ich muss nicht sofort wütend werden – ich wähle meine Reaktion selbst
+
+= die Erwartung, -en|kutish, umid|ожидание|expectation :: Erfahrung; Erinnerung; Einladung :: Der Film war viel besser als gedacht. Er hat jede ___ übertroffen.
+= sich beschweren|shikoyat qilmoq, nolimoq|жаловаться (на что-л.)|to complain :: sich bewerben; sich bedanken; sich beteiligen :: Die Suppe war kalt. Der Gast will sich beim Kellner ___.
+= der Stress|stress, asabiylik|стресс|stress :: Streit; Spaß; Strand :: Drei Prüfungen in einer Woche! Ich habe im Moment viel ___.
+= das Immunsystem, -e|immunitet|иммунная система|immune system :: Verkehrssystem; Nervensystem; Betriebssystem :: Ich bin nie erkältet. Ich habe wohl ein starkes ___.
+= akzeptieren|qabul qilmoq|принимать|to accept :: aktivieren; addieren; existieren :: Er sagt Nein, und das musst du ___.
+= beobachten|kuzatmoq|наблюдать|to observe :: beunruhigen; bedeuten; beantworten :: Vom Fenster aus kann man die Vögel im Garten gut ___.
+= der Grund, ¨-e|sabab|причина|reason :: Gruß; Mund; Hund :: Warum kommst du nicht mit? Nenn mir einen ___!
+= menschlich|insoniy, insonga xos|человеческий, свойственный человеку|human :: freundlich; männlich; persönlich :: Jeder macht Fehler. Das ist ___.
+= kontrollieren|boshqarmoq, nazorat qilmoq|контролировать|to control :: kritisieren; konzentrieren; korrigieren :: An der Grenze müssen die Beamten alle Pässe ___.
+= wählen|tanlamoq|выбирать|to choose :: zählen; wohnen; wehen :: Tee, Saft oder Wasser? Sie dürfen ein Getränk ___.
+= die Gewohnheit, -en|odat|привычка|habit :: Gelegenheit; Gesundheit; Gemeinheit :: Jeden Morgen trinkt er zuerst ein Glas Wasser. Das ist so eine ___ von ihm.
+= der Stau, -s|tirbandlik|пробка|traffic jam :: Staub; Stock; Stuhl :: Auf der Autobahn bewegt sich nichts. Wir stehen seit einer Stunde im ___.
+= sauer sein|jahli chiqqan bo'lmoq, ranjimoq|злиться, обижаться|to be angry :: satt sein; stolz sein; sicher sein :: Wenn du ihren Geburtstag vergisst, wird sie auf dich ___.
+= die Kraft, ¨-e|kuch|сила|strength :: Kunst; Karte; Kälte :: Ich kann den Koffer nicht heben, mir fehlt die ___.
+= sich etw. gefallen lassen|biror narsaga chidab turmoq|терпеть что-л.|to put up with sth. :: sich etw. einfallen lassen; sich etw. schenken lassen; sich etw. zeigen lassen :: Er beleidigt dich jeden Tag! Das darfst du dir nicht ___. :: gefallen lassen; einfallen lassen; schenken lassen; zeigen lassen
+
+? Was macht uns laut Text oft traurig? :: Unsere Gedanken über eine Situation. / Die Situation, die gerade passiert. / Die Menschen, mit denen wir leben. / Die Erwartungen unserer Familie.
+? Warum ist „Ich bin gerade wütend“ besser als „Ich bin ein wütender Mensch“? :: Der Satz zeigt, dass es nur ein Moment ist. / Der Satz klingt für andere viel höflicher. / Der Satz erklärt den Grund für die Wut. / Der Satz macht die Wut sofort stärker.
+? Was zeigt die Geschichte mit dem Bus? :: Zwei Menschen sehen dieselbe Situation anders. / Fahrgäste sind meistens selbst schuld an einem Stau. / Komiker ärgern sich schneller als andere. / Im Stau sollte man lieber aussteigen.

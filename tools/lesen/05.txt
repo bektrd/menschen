@@ -1,0 +1,39 @@
+@5|gesund|B1
+# Warum weinen wir?
+## Fast jedes Gefühl kann unsere Augen wie einen undichten Wasserhahn tropfen lassen. Aber warum eigentlich?
+
+p: Du siehst einen {15|rührenden} Film, eine bewegende {1|Erinnerung} kommt hoch, oder du hattest einfach einen richtig schweren Tag – und plötzlich laufen dir salzige Tränen über die Wangen. Geweint haben wir alle schon seit dem Tag unserer Geburt. Doch warum tut unser Körper das eigentlich? Augenärzte erklären, was dahintersteckt.
+h: Warum weinen wir?
+p: Die meisten Tiere schreien, wenn sie Schmerzen oder Angst haben. Tränen, die durch Gefühle {2|ausgelöst} werden, gibt es dagegen nur beim Menschen. {13|Tränen} bestehen größtenteils aus Salzwasser, das von den {3|Tränendrüsen} oberhalb der Augen gebildet wird, sowie aus Schleim und Öl.
+p: Es gibt drei Arten von Tränen:
+l: 1. Basale Tränen halten das Auge bei jedem Lidschlag feucht und schützen die Hornhaut.
+l: 2. Reflextränen entstehen als Reaktion auf {4|Reizstoffe} wie Staub, Rauch oder Zwiebeln und spülen das Auge sauber.
+l: 3. Emotionale Tränen fließen, wenn das limbische System – der Teil des Gehirns, der Stimmungen und Gefühle {5|steuert} – durch starke Emotionen oder belastende Situationen aktiviert wird. Es sendet Signale an die Nerven in den Augenlidern, an die Tränendrüsen und an die Gesichtsmuskeln.
+p: Eine Theorie besagt, dass der Mensch die Fähigkeit zu weinen entwickelt hat, um eine {6|Verbindung} zu anderen herzustellen. Emotionale Tränen zeigen Verletzlichkeit und {7|Mitgefühl} – sie signalisieren unserem Umfeld: „Ich brauche Unterstützung.“
+h: Ist Weinen gesund?
+p: Viele Menschen fühlen sich nach dem Weinen {8|erleichtert}. Weinen kann das System im Körper aktivieren, das für Beruhigung sorgt, und es bringt nahestehende Menschen dazu, uns zu trösten. Tränen muss man deshalb nicht immer verstecken – sie sind keine Schwäche, sondern etwas ganz Natürliches. Das gilt für Männer genauso wie für Frauen.
+h: Und nicht nur, wenn wir traurig sind…
+p: {14|Weinen} wird zwar meist mit Traurigkeit verbunden, doch jede starke Emotion kann im limbischen System dieselbe Reaktion {9|hervorrufen}. Deshalb kommen dir vielleicht auch bei schöner Musik, auf einer Hochzeit oder bei guten Nachrichten vom Arzt die Tränen – vor Rührung oder {10|Erleichterung}. Man spricht dann von Freudentränen.
+h: Wenn Tränen etwas anderes bedeuten
+p: Mit zunehmendem Alter tränen die Augen manchmal ohne Grund. Das kann ein Zeichen für {11|trockene} Augen sein. Im Alter werden weniger basale Tränen gebildet. Fehlt die ölige Flüssigkeit, produzieren die Drüsen wässrige Tränen, um das Auge zu befeuchten – doch diese verdunsten schnell. Auch Kontaktlinsen, bestimmte Medikamente und langes Starren auf Bildschirme können die Augen austrocknen. Lass dich von einer Augenärztin oder einem Augenarzt zur besten {12|Behandlung} beraten.
+x: Praktischer Tipp: Halte dich bei der Bildschirmarbeit an die „20-20-20-Regel“: Schau alle 20 Minuten für 20 Sekunden auf etwas, das etwa sechs Meter entfernt ist. Das entspannt die Augen und beugt Trockenheit vor.
+
+= die Erinnerung, -en|xotira|воспоминание|memory :: Erfahrung; Erklärung; Erwartung :: Das Foto ist eine schöne ___ an unseren Urlaub vor fünf Jahren.
+= auslösen|keltirib chiqarmoq|вызывать (реакцию)|to trigger :: auslassen; auflösen; ausleihen :: Der Geruch von Rauch kann den Feueralarm ___.
+= die Tränendrüse, -n|ko'z yoshi bezi|слёзная железа|tear gland :: Wimper; Wange; Augenbraue :: Das Wasser im Auge kommt aus der ___.
+= der Reizstoff, -e|qitiqlovchi modda|раздражающее вещество|irritant :: Rohstoff; Nährstoff; Kunststoff :: Das Gas in der Zwiebel ist ein ___: Die Augen brennen und tränen.
+= steuern|boshqarmoq|управлять|to control, to steer :: stören; stürzen; streiten :: Die Heizung kann man auch mit dem Handy ___.
+= die Verbindung, -en|bog'lanish, aloqa|связь, соединение|connection :: Verspätung; Verletzung; Verpackung :: Im Tunnel ist das Telefongespräch weg. Die ___ ist sehr schlecht.
+= das Mitgefühl|hamdardlik|сочувствие|compassion :: Glücksgefühl; Gefühl; Mitglied :: Als ihr Hund starb, zeigten alle Nachbarn ___.
+= erleichtert|yengil tortgan|испытывающий облегчение|relieved :: erschrocken; erfahren; erkältet :: Der Arzt sagte, alles ist in Ordnung. Da war ich sehr ___.
+= hervorrufen|uyg'otmoq, keltirib chiqarmoq|вызывать|to cause, to evoke :: zurückrufen; herausfinden; anrufen :: Nüsse können bei manchen Menschen eine Allergie ___.
+= die Erleichterung|yengillik|облегчение|relief :: Erklärung; Erfindung; Erkältung :: Mein Kind war zwei Stunden weg. Was für eine ___, als es vor der Tür stand!
+= trocken|quruq|сухой|dry :: feucht; dunkel; locker :: Es hat seit Wochen nicht geregnet, die Erde ist ganz ___.
+= die Behandlung, -en|davolash|лечение|treatment :: Verhandlung; Handlung; Bedeutung :: Die ___ beim Zahnarzt hat zwei Stunden gedauert, jetzt habe ich keine Schmerzen mehr.
+= die Träne, -n|ko'z yoshi|слеза|tear :: Traube; Trauer; Treppe :: Als sie Abschied nahm, lief ihr eine ___ über die Wange.
+= weinen|yig'lamoq|плакать|to cry :: lachen; warnen; wohnen :: Das Kind hat sich wehgetan und beginnt laut zu ___.
+= rührend|ta'sirli|трогательный|touching :: während; störend; führend :: Der alte Mann bringt seiner Frau jeden Tag Blumen. Das finde ich ___.
+
+? Was unterscheidet den Menschen von den meisten Tieren? :: Er weint, weil er etwas fühlt. / Er schreit, wenn er Schmerzen hat. / Seine Augen sind immer feucht. / Seine Tränen sind ohne Salz.
+? Wozu dienen Reflextränen? :: Sie waschen Staub oder Rauch aus dem Auge. / Sie zeigen anderen, dass wir Hilfe brauchen. / Sie halten das Auge beim Blinzeln feucht. / Sie aktivieren das limbische System.
+? Warum tränen im Alter manchmal die Augen? :: Weil die Augen zu trocken sind. / Weil alte Menschen trauriger sind. / Weil die Drüsen zu viel Öl bilden. / Weil sie zu wenig lesen.

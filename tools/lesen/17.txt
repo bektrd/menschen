@@ -1,0 +1,53 @@
+@17|lernen|B2
+# Gewohnheiten von Top-Studenten, über die niemand spricht
+
+h: 1. Sie bereiten sich vor, statt nur nachzuarbeiten
+p: Bereits eine zehnminütige {1|Vorbereitung} vor dem Unterricht kann einen erheblichen Unterschied ausmachen. Wer sich vorab mit dem Thema beschäftigt hat, erkennt im Unterricht vieles wieder und kann den Erklärungen der Lehrkraft deutlich leichter folgen.
+h: 2. Sie warten nicht auf Motivation
+p: Den Satz „Heute habe ich keine Lust, ich lerne morgen“ hört man von erfolgreichen Studierenden kaum. Selbst an Tagen, an denen ihnen die Lust fehlt, setzen sie sich hin und erledigen zumindest einen kleinen Teil ihrer Aufgaben. Motivation ist schließlich {2|vergänglich} – Disziplin hingegen bleibt.
+h: 3. Sie scheuen sich nicht, Fragen zu stellen
+p: Bleibt im Unterricht etwas unklar, lassen sie es nicht einfach auf sich beruhen, sondern wenden sich direkt an die Lehrkraft. Schließlich kann aus einer heute nicht gestellten Frage morgen schnell eine ganze Reihe von {3|Missverständnissen} werden.
+h: 4. Sie gehen bewusst mit ihrer Energie um
+p: Ständig klagende Freunde, überflüssiger Klatsch und stundenlanges Scrollen bis spät in die Nacht rauben Zeit und Kraft. Erfolgreiche Studierende sind sich dessen bewusst und setzen ihre Energie {4|gezielt} für wirklich wichtige Dinge ein.
+h: 5. Sie schreiben nicht alles mit
+p: Anstatt jedes Wort der Lehrkraft festzuhalten, beschränken sie sich auf die {5|wesentlichen} Gedanken, Daten, Formeln und Beispiele. Mit eigenen Symbolen, Pfeilen und Farben entstehen so übersichtliche Notizen, die sich später leicht wiederholen lassen.
+h: 6. Sie überprüfen ihr Wissen regelmäßig
+p: Nach dem Lesen schließen sie das Buch und versuchen, den Inhalt aus dem Gedächtnis {6|wiederzugeben}. Alternativ arbeiten sie mit Karteikarten: vorne eine Frage, hinten die Antwort. Alles, woran man sich nicht erinnern kann, zeigt, wo noch Lücken bestehen.
+h: 7. Sie lernen in kurzen, intensiven Einheiten
+p: Auf 25 bis 40 Minuten volle Konzentration folgt eine kurze Pause. Währenddessen bleibt das Handy in einem anderen Raum. Eine Stunde konzentriertes Lernen ist schließlich weitaus {7|effektiver} als drei Stunden, in denen man ständig abgelenkt wird.
+h: 8. Sie folgen einer festen Routine
+p: Sie lernen täglich am selben Ort und zur selben Uhrzeit, beispielsweise jeden Abend um 19 Uhr am eigenen Schreibtisch. Mit der Zeit {8|verknüpft} das Gehirn diesen Moment mit dem Lernen, sodass die Konzentration schneller einsetzt.
+h: 9. Sie wiederholen noch am selben Tag
+p: Studien zufolge vergessen wir einen beträchtlichen Teil neuer Informationen bereits innerhalb der ersten 24 Stunden. Eine kurze Wiederholung von fünf bis zehn Minuten am Abend genügt daher oft, um das Gelernte im {9|Langzeitgedächtnis} zu verankern.
+h: 10. Sie planen wochenweise statt tageweise
+p: Am Sonntagabend nehmen sie sich eine Viertelstunde Zeit, um die kommende Woche zu {10|strukturieren}: Wann bereite ich mich auf welches Fach vor? Wann steht eine Prüfung an? Wann gönne ich mir eine Pause? So lassen sich durchgearbeitete Nächte vor Prüfungen vermeiden.
+h: 11. Sie halten digitale Ordnung
+p: Für jedes Fach gibt es einen eigenen Ordner, und die Dateien tragen eindeutige Namen wie „Englisch – Lektion 5“. Wer seine Unterlagen {11|systematisch} ablegt, findet sie in wenigen Sekunden, statt minutenlang danach suchen zu müssen.
+h: 12. Sie haben keine Angst vor Pausen
+p: Erholung ist kein Zeichen von Faulheit, sondern ein fester Bestandteil {12|produktiver} Arbeit. Ausreichend Schlaf, Spaziergänge und Treffen mit Freunden laden das Gehirn wieder auf. Ein erschöpftes Gehirn arbeitet hingegen langsamer und macht mehr Fehler.
+h: 13. Sie wollen verstehen, nicht nur auswendig lernen
+p: Statt Fakten bloß {13|einzuprägen}, stellen sie sich Fragen wie „Warum?“ und „Wie hängt das zusammen?“. Im Fach Geschichte lernen sie beispielsweise nicht nur Jahreszahlen, sondern versuchen nachzuvollziehen, weshalb es zu bestimmten Ereignissen kam. Was man wirklich verstanden hat, bleibt deutlich länger im Gedächtnis.
+h: 14. Sie schaffen sich eine angenehme Lernumgebung
+p: Ein aufgeräumter Schreibtisch, gutes Licht, ein sauberes Zimmer und ein Glas Wasser – je angenehmer der Arbeitsplatz gestaltet ist, desto leichter fällt es, sich zum Lernen zu {14|überwinden}.
+h: 15. Sie betrachten ihr Studium als langfristiges Projekt
+p: Ein misslungener Tag bringt sie nicht aus der Bahn. Sie wissen, dass sich kleine, aber regelmäßige Schritte über Jahre hinweg zu großen Erfolgen summieren. Entscheidend ist letztlich {15|Beständigkeit}.
+
+= die Vorbereitung, -en|tayyorgarlik|подготовка|preparation :: Verarbeitung; Vorstellung; Verbreitung :: Ohne gute ___ fällt man durch die Prüfung.
+= vergänglich|o'tkinchi|преходящий|transient :: verständlich; zugänglich; vergesslich :: Blumen verblühen nach ein paar Tagen. Schönheit ist ___.
+= das Missverständnis, -se|tushunmovchilik|недоразумение|misunderstanding :: Verständnis; Misserfolg; Geständnis :: Du meintest Dienstag, ich dachte Donnerstag. Das war ein ___.
+= gezielt|maqsadli ravishda|целенаправленно|targeted, deliberate(ly) :: geheim; gering; gespannt :: Lern nicht alles auf einmal, sondern übe ___ das, was du nicht kannst.
+= wesentlich|asosiy, muhim|существенный|essential :: wissentlich; wöchentlich; wörtlich :: Erzähl nicht jedes Detail, sag nur die ___en Dinge.
+= wiedergeben|qayta aytib bermoq|передавать, пересказывать|to reproduce, to retell :: wiedersehen; weitergeben; wiederholen :: Kannst du den Inhalt des Films in drei Sätzen ___?
+= effektiv|samarali|эффективный|effective :: negativ; aktiv; relativ :: Mit dieser Methode lerne ich 30 Wörter in zehn Minuten. Sie ist sehr ___.
+= verknüpfen|bog'lamoq|связывать|to link :: verkaufen; verknallen; verkürzen :: Ich merke mir Namen leichter, wenn ich sie mit einem Bild ___. :: verknüpfe; verkaufe; verkürze; verknalle
+= das Langzeitgedächtnis|uzoq muddatli xotira|долговременная память|long-term memory :: Kurzzeitgedächtnis; Missverständnis; Langzeitstudie :: An das Lied aus meiner Kindheit erinnere ich mich noch. Es ist im ___.
+= strukturieren|tartibga solmoq, rejalashtirmoq|структурировать|to structure :: studieren; stolzieren; kopieren :: Dein Text ist ein Durcheinander. Du musst ihn besser ___.
+= systematisch|tizimli ravishda|систематически|systematic(ally) :: automatisch; sympathisch; dramatisch :: Die Polizei sucht den Wald ___ ab, Meter für Meter.
+= produktiv|unumli, samarali|продуктивный|productive :: passiv; primitiv; positiv :: Heute habe ich fünf Aufgaben geschafft. Ich war sehr ___.
+= sich (D) etw. einprägen|yodda saqlamoq|запоминать|to memorise :: sich eintragen; sich einigen; sich einbilden :: Die Nummer ist wichtig. Du solltest sie dir gut ___.
+= sich überwinden|o'zini majburlamoq|пересиливать себя|to bring oneself (to do) :: sich überlegen; sich übergeben; sich überschätzen :: Das Wasser ist eiskalt! Ich muss mich ___, hineinzuspringen.
+= die Beständigkeit|doimiylik|постоянство|consistency :: Selbstständigkeit; Zuständigkeit; Geschwindigkeit :: Nicht das Tempo zählt, sondern die ___: jeden Tag ein bisschen.
+
+? Wie prüfen gute Studierende ihr Wissen? :: Sie geben den Inhalt ohne Buch wieder. / Sie lesen den Text noch fünfmal. / Sie schreiben jedes Wort der Lehrkraft mit. / Sie lernen in der Nacht vor der Prüfung.
+? Warum lernen sie immer am selben Ort und zur selben Zeit? :: Das Gehirn stellt sich darauf ein. / Andere Plätze sind meistens besetzt. / So können sie drei Stunden am Stück lernen. / Die Lehrkraft verlangt es von ihnen.
+? Was hilft laut Text, damit man weniger vergisst? :: Eine kurze Wiederholung am selben Abend. / Eine lange Pause nach jedem Fach. / Bunte Notizen auf dem Handy. / Ein genauer Plan für jeden einzelnen Tag.

@@ -1,0 +1,66 @@
+@11|wissen|B1
+# Biologie
+
+p: Biologie ist die Wissenschaft vom Leben und von {1|Lebewesen}. Biologen untersuchen, wie Leben entsteht, wie es überlebt, wie es sich entwickelt oder verändert und wie Lebewesen miteinander in Kontakt treten. Die Biologie ist sehr breit: Sie umfasst Zellen, Pflanzen, Tiere, den menschlichen Körper, Genetik und Ökologie.
+h: In einem Wort
+p: Das Wort Biologie kommt aus dem Griechischen: „bios“ bedeutet „Leben“ und „logos“ bedeutet „Lehre“. Zusammen heißt es also „Lehre vom Leben“.
+h: Das Leben erforschen
+p: Zu den Lebewesen gehört die sichtbare Welt der Tiere und Pflanzen, aber auch die unsichtbare Welt der Bakterien und anderer Mikroorganismen.
+p: Die Bausteine des Lebens sind Zellen (die kleinste Einheit des Lebens) und Energie (Nahrung zum Überleben und Wachsen). Leben ist geordnet: Es wächst, {2|vermehrt sich}, reagiert auf {3|Reize} und passt sich an.
+p: Taxonomie bedeutet, Lebewesen nach ihren Eigenschaften und ihrer Herkunft zu benennen und in Gruppen zu ordnen.
+h: Wichtige Theorien
+p: Die Zelle ist die Grundeinheit des Lebens. Jedes Lebewesen besteht aus einer oder mehreren Zellen.
+p: Genetik untersucht, wie Lebewesen ihre {4|Merkmale} an die nächste Generation weitergeben.
+p: Homöostase bedeutet, dass ein Organismus oder eine Zelle den inneren Zustand stabil hält. Zum Beispiel bleibt die Körpertemperatur des Menschen bei etwa 37 °C.
+p: Energie brauchen alle Lebewesen. Menschen bekommen sie zum Beispiel aus Gemüse und Fleisch. Pflanzen gewinnen Energie aus der Sonne durch Fotosynthese.
+p: Evolution ist jede Veränderung in einer Population, die über mehrere Generationen weitergegeben wird. Sie kann klein oder groß, sichtbar oder kaum sichtbar sein.
+h: Zellen
+p: Alle Lebewesen bestehen aus Zellen. Zellen geben einem Organismus Struktur und Stabilität. Sie liefern Energie und machen die {5|Fortpflanzung} möglich.
+p: Sehr kleine Zellen sind 1 bis 100 Mikrometer groß. Zellen haben verschiedene Formen und Größen – je nachdem, welche Aufgabe sie haben.
+p: Der menschliche Körper besteht aus etwa 37 Billionen Zellen. Ein rotes Blutkörperchen braucht 20 Sekunden für eine Runde durch den Körper. Die Eizelle ist die größte Zelle im menschlichen Körper.
+h: Mikroorganismen
+p: Mikroorganismen sind so klein, dass man sie nur mit einem Mikroskop sieht. Die Wissenschaft, die sie untersucht, heißt Mikrobiologie.
+t: Antoni van Leeuwenhoek benutzte ein Mikroskop, das er selbst gebaut hatte. Er gilt als Vater der Mikrobiologie.
+p: Sie können aus einer oder aus mehreren Zellen bestehen. Sie leben überall, wo es Flüssigkeit oder nur ein bisschen Feuchtigkeit gibt.
+p: Unter guten Bedingungen vermehren sie sich sehr schnell. Manche sind nützlich für ihren {6|Wirt} (Pflanze, Tier oder Mensch), andere dringen in den Körper ein und machen krank.
+h: Bakterien
+p: Bakterien sind Mikroorganismen, die es überall gibt – in der Luft, im Wasser, im Boden, in Pflanzen, Tieren, Menschen und im Essen. Ohne Bakterien können wir nicht leben. Manche Bakterien sind {7|schädlich} und machen krank, aber viele sind nützlich. Im Boden und im Wasser helfen sie, Kohlenstoff, Stickstoff, Schwefel und andere Elemente {8|wiederzuverwerten}. Diese winzigen Organismen spielen auch bei der {9|Verdauung} von Tieren und Menschen eine wichtige Rolle. Man nutzt Bakterien sogar, um Lebensmittel und Medikamente herzustellen.
+h: Der menschliche Körper
+p: Der menschliche Körper hat mehrere wichtige Systeme. Jedes System arbeitet mit den anderen zusammen, damit der Körper funktioniert.
+p: Dazu gehören das Kreislauf-, Immun-, Skelett-, Ausscheidungs-, Muskel-, Hormon-, Verdauungs-, Nerven- und Atmungssystem.
+p: Das größte Organ des Menschen ist die Haut. Die rechte Gehirnhälfte steuert die Muskeln auf der linken Körperseite, die linke Hälfte die rechte Seite.
+h: Genetik
+p: Genetik ist die Wissenschaft, die untersucht, wie Merkmale von Eltern an Kinder {10|vererbt} werden. Der genetische Code steckt in einem Molekül namens DNA. Chromosomen kommen in Paaren vor und bestehen aus DNA und Eiweiß. Die Zahl der Gene auf einem Chromosom hängt meistens von seiner Größe ab. Menschen haben 46 Chromosomen (23 Paare) mit etwa 20.000 Genen. Mäuse haben 40 Chromosomen, aber fast genauso viele Gene wie Menschen.
+p: Geschlecht, Intelligenz und Aussehen werden von der DNA beeinflusst.
+h: Pflanzen
+p: Die Wissenschaft von den Pflanzen heißt Botanik. Man kennt etwa 400.000 Pflanzenarten auf der Erde, viele sind noch nicht entdeckt. Botaniker untersuchen die Gene der Pflanzen und wie sie sich vermehren und wachsen.
+p: Fotosynthese bedeutet: Pflanzen stellen mit Sonnenlicht ihre eigene Nahrung her.
+p: Pilze machen keine Fotosynthese. Sie holen sich {11|Nährstoffe} aus organischem Material in ihrer Umgebung. Früher zählte man sie zu den Pflanzen, heute bilden sie ein eigenes Reich. Die Wissenschaft von den Pilzen heißt Mykologie.
+h: Tiere
+p: Zoologie ist die Wissenschaft von den Tieren. Alle Tiere wachsen, bewegen sich selbst, suchen Nahrung, haben Sinnes- und Nervensysteme und reagieren auf ihre Umwelt.
+p: Tiere ohne {12|Wirbelsäule} heißen Wirbellose. Ein Hummer hat zum Beispiel statt eines Skeletts einen harten Panzer außen. Manche, wie die Qualle, sind ganz weich. Wirbellose sind Kaltblüter und machen etwa 95 Prozent aller Tiere auf der Erde aus.
+p: Wirbeltiere haben eine Wirbelsäule und ein inneres Skelett. Es gibt dem Tier Halt, Kraft und Form.
+h: Evolution
+p: Evolution passiert, wenn sich eine Art über viele Generationen verändert. In Millionen Jahren haben sich Pflanzen und Tiere in viele Formen entwickelt: Manche wurden groß, manche klein, manche leben an Land, andere im Meer. Die Evolution folgt einem einfachen Gesetz: Die am besten Angepassten überleben.
+p: Die Theorie der gemeinsamen Abstammung sagt, dass alle Lebewesen auf der Erde von gemeinsamen {13|Vorfahren} abstammen.
+p: Früher war das nur eine {14|Vermutung}, heute ist es durch die Genetik gut {15|bewiesen}.
+
+= das Lebewesen, -|tirik mavjudot|живое существо|living being :: Lebensmittel; Lebenslauf; Erdbeben :: Auch eine Pflanze ist ein ___, obwohl sie nicht laufen kann.
+= sich vermehren|ko'paymoq|размножаться|to reproduce :: sich verstecken; sich verabschieden; sich verlieben :: Im Sommer gibt es plötzlich viele Mücken, weil sie sich am Wasser schnell ___.
+= der Reiz, -e|ta'sir, qo'zg'atuvchi|раздражитель|stimulus :: Reis; Kreis; Geiz :: Licht ist ein ___, auf den das Auge sofort reagiert.
+= das Merkmal, -e|belgi, xususiyat|признак, черта|feature :: Denkmal; Material; Mittel :: Der lange Hals ist ein typisches ___ der Giraffe.
+= die Fortpflanzung|ko'payish, nasl qoldirish|размножение|reproduction :: Fortsetzung; Fortbewegung; Entwicklung :: Bei der ___ geben Tiere und Pflanzen ihre Gene weiter.
+= der Wirt, -e|mikrob yashaydigan organizm (xo'jayin)|хозяин (организм)|host (organism) :: Gast; Wert; Hirt :: Das Virus kann allein nicht leben. Es braucht einen ___.
+= schädlich|zararli|вредный|harmful :: nützlich; schrecklich; schwierig :: Rauchen ist ___ für die Lunge.
+= wiederverwerten|qayta ishlamoq|перерабатывать|to recycle :: wiederholen; wiedergeben; wiedererkennen :: Altes Papier wirft man nicht weg, man kann es ___.
+= die Verdauung|ovqat hazm qilish|пищеварение|digestion :: Verspätung; Verpackung; Verletzung :: Nach einem schweren Essen ist ein Spaziergang gut für die ___.
+= vererben|nasldan naslga o'tkazmoq|передавать по наследству|to pass on (genes) :: verderben; verbergen; verbessern :: Eltern können ihren Kindern die Augenfarbe ___.
+= der Nährstoff, -e|ozuqa moddasi|питательное вещество|nutrient :: Kunststoff; Rohstoff; Klebstoff :: Eiweiß ist ein wichtiger ___ für die Muskeln.
+= die Wirbelsäule|umurtqa pog'onasi|позвоночник|spine :: Waschmaschine; Litfaßsäule; Wirklichkeit :: Setz dich gerade hin, das ist besser für deine ___.
+= der Vorfahr, -en|ajdod|предок|ancestor :: Nachbar; Nachfolger; Vorgänger :: Ein ___ meiner Familie kam vor 200 Jahren aus Polen.
+= die Vermutung, -en|taxmin|предположение|assumption :: Verspätung; Vergütung; Verbindung :: Ich weiß nicht sicher, wer es war. Es ist nur eine ___.
+= beweisen (bewiesen)|isbotlamoq|доказывать|to prove :: bewegen; bewundern; bewerten :: Die Polizei glaubt, dass er der Dieb ist, aber sie kann es nicht ___.
+
+? Was bedeutet „Homöostase“? :: Der innere Zustand bleibt stabil. / Eine Zelle teilt sich in zwei. / Pflanzen machen Energie aus Licht. / Arten verändern sich langsam.
+? Warum zählt man Pilze heute nicht zu den Pflanzen? :: Sie machen keine Fotosynthese. / Sie bestehen nicht aus Zellen. / Sie brauchen keine Nährstoffe. / Sie leben nur im Wasser.
+? Was ist der Unterschied zwischen Wirbeltieren und Wirbellosen? :: Wirbellose haben keine Wirbelsäule. / Wirbellose haben immer einen Panzer. / Wirbeltiere sind viel häufiger. / Wirbeltiere haben kein Skelett.

@@ -1,0 +1,52 @@
+@7|psyche|B2
+# Wie Farben dir helfen, aufzublühen
+## Entdecke, wie Farben deine Stimmung heben und dir zu mehr Gleichgewicht im Leben verhelfen können
+
+p: Hast du dir schon einmal überlegt, dass die Farben um uns herum unsere {14|Stimmung} und unser {1|Wohlbefinden} beeinflussen können? Seit Jahrtausenden geben Menschen Farben eine besondere Bedeutung – in Kleidung, in der Einrichtung, ja sogar beim Essen. Heute untersucht die Wissenschaft, wie Farben auf unsere Psyche wirken. Das Beste daran: Farben gezielt einzusetzen, ist einfach und kostenlos.
+h: Schlaf und die Farbe Blau
+p: Frag dich ehrlich: Schlafe ich genug? Die meisten von uns versuchen, tagsüber möglichst viel zu erledigen, und gehen dadurch immer später ins Bett. Dabei wissen wir, dass wir uns nach einer erholsamen Nacht am besten fühlen und unsere Ziele leichter erreichen.
+p: Blau gilt als {2|beruhigende} Farbe, die viele mit dem Himmel und dem Meer verbinden. Helle Blautöne im Schlafzimmer können den Raum daher friedlicher wirken lassen. Eine Studie hat außerdem gezeigt, dass 30 Minuten unter speziellem blauem Licht am Tag den {3|Blutdruck} senken können.
+t: Wichtig: Verwechsle blaue Farbe nicht mit blauem Licht! Das blaue Licht von Handy- und Computerbildschirmen {4|beeinträchtigt} abends den Schlaf, weil es dem Gehirn signalisiert: „Es ist noch Tag.“ Leg deshalb eine Stunde vor dem Schlafengehen die Bildschirme weg oder aktiviere den Nachtmodus.
+x: Ein Beispiel: Eine Frau in den Fünfzigern gestaltete ihr Schlafzimmer in Blau- und Hellblautönen und legte abends das Handy weg – seitdem schläft sie deutlich ruhiger.
+h: Energie und die Farbe Rot
+p: Was aber, wenn wir morgens kaum aus dem Bett kommen oder uns müde und kraftlos fühlen? Dann kann Rot helfen. In der Psychologie wird Rot mit starken Gefühlen verbunden – mit {5|Leidenschaft}, Kraft und Selbstvertrauen, aber auch mit Ungeduld und Wut.
+p: Eine Studie hat gezeigt, dass Rot die Reaktionsgeschwindigkeit und -stärke erhöhen kann, weil wir die Farbe mit {6|Wachsamkeit} verbinden – man denke an rote Ampeln oder Warnschilder. Diese Wirkung hält jedoch oft nur kurz an und kann mit Unruhe einhergehen. Setze Rot daher mit Bedacht ein.
+x: Zum Beispiel: Trag zu einem wichtigen Termin oder zum Sport einen roten Schal oder ein rotes Accessoire – aber streich dein Schlafzimmer lieber nicht rot.
+h: Gleichgewicht und Grün
+p: Gibt es eine Farbe, die allen guttut? Ja! Das Grün der Natur bringt uns ins {15|Gleichgewicht}, verbessert unsere Gesundheit und unterstützt Wachstum und {7|Erneuerung}. Eine Studie aus dem Jahr 2016 ergab, dass Menschen, die in der Nähe von Grünflächen leben, länger leben und psychisch gesünder sind.
+p: Grün holen wir uns mit Blattgemüse und Kräutern, mit Pflanzen zu Hause und am Arbeitsplatz und mit viel Zeit in der Natur ins Leben.
+x: Zum Beispiel: Stell eine Zimmerpflanze auf deinen Schreibtisch oder geh einmal pro Woche im Park spazieren.
+h: Die Kraft von Orange
+p: Mehr Orange im Leben kann wahre Wunder wirken. Eine große Studie aus dem Jahr 2020 mit Menschen aus über 30 Ländern zeigte, dass Orange häufig mit Freude und {8|Begeisterung} verbunden wird. Es ist eine helle, aufmunternde Farbe.
+p: Außerdem kannst du mit orangefarbenem Obst und Gemüse wie Orangen, Mandarinen, Kaki oder Kürbis dein {9|Immunsystem} stärken – sie enthalten viele Vitamine.
+h: Gefühle und Rosa
+p: Von allen Farben leidet Rosa am meisten unter dem {10|Klischee}, eine „Mädchenfarbe“ zu sein. Dabei kann es auf jeden Menschen angenehm wirken: Viele verbinden Rosa mit Zuneigung, Fürsorge und Sanftheit. In manchen Ländern wurden sogar Räume rosa gestrichen, um Menschen zu beruhigen – die Forschung ist sich darüber allerdings noch nicht einig.
+x: Zum Beispiel: Nach einem anstrengenden Tag kann schon eine weiche, hellrosa Decke oder eine Teekanne für Gemütlichkeit sorgen.
+h: Tiefes Denken und Schwarz
+p: Im Gegensatz zu Rosa gilt Schwarz als „klassische“ Farbe, die fast allen steht – die meisten von uns tragen schwarze Kleidung. Schwarz wird mit Ernsthaftigkeit und tiefem Nachdenken verbunden. Es kann aber auch dazu führen, dass wir uns {11|zurückziehen}. Nutze es daher bewusst und ergänze schwarze Kleidung mit einem farbigen Accessoire.
+h: Das ganze Farbspektrum
+p: Wer beim Essen, in der Kleidung und in den eigenen vier Wänden viele Farben {12|einsetzt}, kann von all ihren positiven Wirkungen profitieren. Welche Farben dir am meisten guttun, ist ganz individuell – beobachte, welche Farben dich glücklich machen.
+l: Auf deinem Teller sollten mindestens drei verschiedene Farben sein – das sieht schön aus und ist gesund.
+l: Ruhige Farben wie Blau und Grün helfen im Arbeits- oder Lernzimmer, sich zu konzentrieren.
+l: Trag an Tagen mit schlechter Laune bewusst etwas Farbenfrohes – so kannst du richtig {13|aufblühen}.
+p: Egal, welche Farben es sind – bring mehr Farbe in dein Leben und genieße die Freude, die sie dir schenkt!
+
+= das Wohlbefinden|o'zini yaxshi his qilish|хорошее самочувствие|well-being :: Wohnzimmer; Vermögen; Verhalten :: Schlaf, Bewegung und gutes Essen sind wichtig für unser ___.
+= beruhigend|tinchlantiruvchi|успокаивающий|calming :: beunruhigend; beleidigend; anstrengend :: Das leise Geräusch des Regens wirkt auf mich ___. Ich schlafe sofort ein.
+= der Blutdruck|qon bosimi|кровяное давление|blood pressure :: Blutgruppe; Eindruck; Ausdruck :: Der Arzt misst meinen ___: 120 zu 80, alles normal.
+= beeinträchtigen|salbiy ta'sir qilmoq, buzmoq|ухудшать, нарушать|to impair :: beabsichtigen; beauftragen; beseitigen :: Zu wenig Schlaf kann die Konzentration stark ___.
+= die Leidenschaft, -en|ishtiyoq, ehtiros|страсть|passion :: Eigenschaft; Mannschaft; Wissenschaft :: Er kocht jeden Tag stundenlang, Kochen ist seine ___.
+= die Wachsamkeit|hushyorlik|бдительность|alertness :: Langsamkeit; Einsamkeit; Sparsamkeit :: Die ___ des Hundes hat uns geholfen: Er bellte, als der Dieb kam.
+= die Erneuerung|yangilanish|обновление|renewal :: Erinnerung; Erhöhung; Erziehung :: Die Fenster sind 60 Jahre alt. Wir planen ihre ___.
+= die Begeisterung|g'ayrat, zavq|восторг, воодушевление|enthusiasm :: Besichtigung; Beschreibung; Befürchtung :: Das Publikum klatschte zehn Minuten lang voller ___.
+= das Immunsystem|immunitet tizimi|иммунная система|immune system :: Verkehrssystem; Nervensystem; Betriebssystem :: Ich bin nie erkältet. Ich habe wohl ein starkes ___.
+= das Klischee, -s|stereotip, qolip|стереотип, клише|cliché :: Klima; Komitee; Klassiker :: „Alle Deutschen sind pünktlich“, das ist nur ein ___.
+= sich zurückziehen|o'z ichiga yopilmoq, chekinmoq|уединяться, отступать|to withdraw :: sich umziehen; sich ausziehen; sich zurechtfinden :: Nach der lauten Party möchte ich mich in mein Zimmer ___.
+= einsetzen|foydalanmoq, qo'llamoq|применять|to use, to deploy :: einsteigen; einschlafen; einladen :: Die Polizei will bei der Suche auch Hunde ___.
+= aufblühen|gullab-yashnamoq|расцветать|to blossom :: aufblasen; aufgeben; aufhören :: Gib der Rose Wasser und Sonne, dann wird sie bald ___.
+= die Stimmung, -en|kayfiyat|настроение|mood :: Stimme; Bestimmung; Störung :: Alle haben gelacht und getanzt. Die ___ war super.
+= das Gleichgewicht|muvozanat|равновесие|balance :: Gewicht; Gleichgültigkeit; Übergewicht :: Auf dem Seil verlor er das ___ und fiel hinunter.
+
+? Warum soll man abends blaues Licht vermeiden? :: Das Gehirn glaubt, es ist noch Tag. / Der Blutdruck wird dadurch zu niedrig. / Blau macht die meisten Menschen traurig. / Die Augen sehen dann kein Grün mehr.
+? Was kann die Farbe Rot bewirken? :: Man reagiert für kurze Zeit schneller. / Man schläft in der Nacht viel tiefer. / Man bleibt den ganzen Tag entspannt. / Man verliert das Selbstvertrauen.
+? Welchen Nachteil hat Schwarz laut Text? :: Man zieht sich vielleicht zurück. / Man wird schneller wütend. / Es steht nur wenigen Menschen. / Es schwächt das Immunsystem.

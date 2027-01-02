@@ -1,0 +1,37 @@
+@26|lernen|B1
+# Lerne weiter – immer
+
+p: Hallo, meine Liebe! Intelligenz bekommen wir bei der Geburt mit, aber ob wir sie weiterentwickeln, entscheiden wir selbst. Ich finde es spannend, immer nach neuem Wissen zu {1|streben}. Das heißt: offen sein und auch außerhalb der eigenen {2|Komfortzone} Neues lernen.
+h: 3 Gründe
+p: **1. Persönliche Erfüllung:** Wissen hilft dir, dich selbst und die Welt um dich herum besser zu verstehen. Du entdeckst {3|Vorlieben}, von denen du vorher nichts wusstest. Neue Erfahrungen, Ideen und Sichtweisen {4|bereichern} dein Leben – und du beginnst, {5|über den Tellerrand hinaus} zu denken.
+p: **2. Es macht dich attraktiv:** Nichts ist besser, als Schönheit und Köpfchen zu haben. Aber attraktiv sein heißt nicht nur romantisch attraktiv, sondern auch im {6|Umgang} mit anderen Menschen. Wissen kann deine sozialen Kontakte und deine beruflichen Chancen verbessern. Wenn du Karriere machen willst, sind Kontakte alles. Warum also nicht Menschen {7|anziehen}, von denen du lernen kannst und die dir helfen, die Zukunft zu erreichen, die du dir wünschst? So öffnen sich auch neue berufliche Wege.
+p: **3. Anpassungsfähigkeit:** Wenn du dein Gehirn immer wieder Neues lernen lässt – beim Analysieren von Situationen, beim Erkennen von Problemen, beim Finden von Lösungen und beim Treffen von Entscheidungen –, kannst du jede {8|Herausforderung} leichter {9|meistern} und Chancen besser nutzen.
+h: 4 Wege
+p: **1. Bücher:** Es gibt viele Arten von Büchern: Geschichten, Romane, Biografien, {10|Sachbücher} und Philosophie. Es ist egal, was du liest, solange du dein Gehirn mit neuen Ideen fütterst. Probiere verschiedene Genres aus, um deinen {11|Geschmack} zu finden.
+p: **2. Newsletter und Artikel:** Damit kannst du gut in den Morgen starten und den Abend schön beenden. Sie zeigen dir die Welt da draußen: die Gedanken anderer Menschen und Themen, an die du noch nie gedacht hast. Und vielleicht entdeckst du dabei ganz {12|nebenbei} ein paar nützliche Lifehacks.
+p: **3. Wortsuchrätsel, Sudoku, Kreuzworträtsel:** Diese Logikspiele sind eine gute Alternative zum Handy – morgens als Erstes und abends als Letztes. Unsere Generation sollte ihre Geräte weniger benutzen, denn sie {13|schaden} oft mehr, als sie nützen.
+p: **4. YouTube-Dokumentationen:** Ich schaue solche Videos gern beim Essen oder wenn ich mich für den Tag fertig mache. Auf YouTube gibt es Videos über Geschichte, Geografie, Kunst, Sport, Mode, menschliches {14|Verhalten}, Filme und Wissenschaft.
+x: All das kannst du digital oder auf Papier machen. Wenn du am Bildschirm mehr liest, als in sozialen Medien zu scrollen, ist das überhaupt kein Problem. Trotzdem lohnt es sich, gedruckte Bücher und Zeitschriften zu kaufen: Sie erinnern dich öfter daran, zu lesen oder dein Gehirn zu trainieren.
+h: Noch ein Tipp
+p: Wenn du klüger werden und mehr wissen willst, halte dich von Menschen fern, die nicht wie du denken und dir nicht helfen können, mehr zu lernen. Die Menschen, mit denen du Zeit verbringst, zeigen, wer du bist. Wenn deine Freunde nicht ernsthaft über ihre Zukunft nachdenken, ist es besser, {15|Abstand zu nehmen} und dich auf dich selbst zu konzentrieren.
+p: Ich hoffe, dieser Artikel weckt in dir den Wunsch nach mehr Wissen. Denk daran: Lernen hört nach der Schule nicht auf.
+
+= streben (nach + D)|intilmoq|стремиться|to strive :: streiten; streichen; sterben :: Viele Menschen ___ nach Erfolg und Geld.
+= die Komfortzone|qulaylik zonasi|зона комфорта|comfort zone :: Fußgängerzone; Zeitzone; Schutzzone :: Vor fremden Leuten singen? Dafür muss ich meine ___ verlassen.
+= die Vorliebe|yoqtirgan narsa, moyillik|пристрастие|preference :: Vorlage; Vorsicht; Verliebte :: Sie isst jeden Tag Schokolade. Sie hat eine ___ für Süßes.
+= bereichern|boyitmoq|обогащать|to enrich :: berichten; bereiten; speichern :: Neue Freunde aus anderen Ländern können unser Leben ___.
+= über den Tellerrand hinaus denken|qolipdan tashqari, keng fikrlamoq|мыслить шире привычного|to think outside the box :: an das Wochenende denken; an sich selbst denken; von anderen schlecht denken :: Interessier dich auch für andere Fächer und Länder! Man sollte ___.
+= der Umgang (mit + D)|muomala, munosabat|обращение, общение|dealing (with), manner :: Umzug; Umweg; Umfang :: Der Pfleger ist geduldig und freundlich im ___ mit den Kranken.
+= anziehen|o'ziga jalb qilmoq|притягивать, привлекать|to attract :: anzeigen; anrufen; anzünden :: Licht kann in der Nacht viele Insekten ___.
+= die Herausforderung|qiyinchilik, sinov|вызов, трудная задача|challenge :: Voraussetzung; Hoffnung; Entspannung :: Zwei Jobs und ein Baby, das ist eine große ___.
+= meistern|uddalamoq, yengib o'tmoq|справляться|to master :: meinen; melden; mieten :: Die Prüfung war schwer, aber sie konnte sie mit Humor ___.
+= das Sachbuch|ilmiy-ommabop kitob|научно-популярная книга|non-fiction book :: Tagebuch; Kochbuch; Märchenbuch :: Kein Roman, sondern Fakten über Wale: Ich lese gerade ein ___.
+= der Geschmack|did|вкус|taste :: Geschenk; Geruch; Geschwätz :: Ihre Wohnung ist wunderschön eingerichtet. Sie hat einen guten ___.
+= nebenbei|yo'l-yo'lakay, shunchaki|между делом|on the side, in passing :: daneben; dabei; vorbei :: Ich lerne nicht richtig Spanisch, ich höre nur ___ beim Kochen ein paar Lieder.
+= schaden (+ D)|zarar keltirmoq|вредить|to harm :: schalten; schaffen; schenken :: Zu viel Sonne kann der Haut ___.
+= das Verhalten|xulq-atvor|поведение|behaviour :: Verhältnis; Vertrauen; Vermögen :: Die Lehrerin lobt das gute ___ der Kinder im Museum.
+= Abstand nehmen|uzoqlashmoq, oraga masofa qo'ymoq|дистанцироваться|to distance oneself :: Platz nehmen; Urlaub nehmen; Rücksicht nehmen :: Diese Freunde tun dir nicht gut. Du solltest von ihnen ___.
+
+? Was entscheiden wir laut Text selbst? :: Ob wir unsere Intelligenz weiterentwickeln. / Wie intelligent wir auf die Welt kommen. / Welche Sprache unser Gehirn versteht. / Wann wir mit der Schule aufhören.
+? Warum sind gedruckte Bücher trotzdem gut? :: Man denkt öfter daran zu lesen. / Man liest darin viel schneller. / Sie sind billiger als Zeitschriften. / Sie haben bessere Geschichten.
+? Was empfiehlt der Text statt des Handys am Morgen und am Abend? :: Logikspiele wie Sudoku. / Videos in sozialen Medien. / Ein Gespräch mit Freunden. / Einen langen Spaziergang.

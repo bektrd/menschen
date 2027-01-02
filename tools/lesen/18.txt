@@ -1,0 +1,40 @@
+@18|wissen|B1
+# Sind Zoos eine gute Sache?
+
+p: Zoos sind bei Erwachsenen und Kindern sehr beliebt. Am Wochenende mit der Familie Löwen, Elefanten und Affen anschauen – das ist toll. Aber hast du schon einmal darüber nachgedacht, ob das auch für die Tiere gut ist? Schauen wir uns beide Seiten an.
+h: Dagegen
+p: Kritiker sagen, dass Tiere im Zoo körperlich und seelisch {1|leiden}, weil sie {13|eingesperrt} sind. Stell dir vor: In der Natur läuft ein Elefant jeden Tag viele Kilometer und lebt in einer großen Herde. Im Zoo hat er oft nur ein paar hundert Meter Platz. Auch der beste Zoo kann nicht so viel Platz, {2|Vielfalt} und Freiheit bieten wie die Natur.
+p: Deshalb haben viele Zootiere Stress. Vielleicht hast du schon einen Löwen gesehen, der stundenlang im {3|Käfig} hin und her läuft, oder einen Elefanten, der ständig den Kopf hin und her bewegt. Das ist kein Spiel, sondern ein Zeichen von Langeweile und Stress.
+p: Außerdem werden Familien getrennt, wenn man Tiere in der Wildnis fängt. Manche Zoos zwingen Tiere zu unnatürlichem Verhalten: In Meeresparks müssen Delfine und Wale springen und mit Bällen spielen. Ein Orca schwimmt im Ozean jeden Tag viele Kilometer – im Zoo lebt er in einem Becken. Solche Tiere sterben oft viel früher als ihre Verwandten in der Natur.
+h: Dafür
+p: Auf der anderen Seite bringen Zoos Menschen und Tiere zusammen. Wenn ein Kind einen Elefanten nicht nur im Buch oder auf dem Handy, sondern in echt sieht, liebt es Tiere mehr. Vielleicht wird genau dieses Kind später die Natur {4|schützen}.
+p: Manche Zoos sind ein sicheres Zuhause für Tiere, die im Zirkus schlecht behandelt, illegal verkauft oder von ihren Besitzern {5|ausgesetzt} wurden. Ein verletztes Tierbaby ohne Mutter kann in der Natur oft nicht überleben – im Zoo kümmert man sich um es. Außerdem {6|erforschen} Wissenschaftler im Zoo das Verhalten von Tieren und wie man ihre Krankheiten behandelt.
+h: Seltene Tiere retten
+p: Eine der wichtigsten Aufgaben moderner Zoos ist die {7|Zucht} von Tieren, die vom {8|Aussterben} bedroht sind. In der Natur finden sehr seltene Tiere manchmal keinen Partner. Außerdem sind sie durch {14|Wilderer}, den Verlust ihres {9|Lebensraums} und Raubtiere in Gefahr.
+p: Dafür gibt es tolle Beispiele. Das Przewalski-Pferd war in den 1960er-Jahren in der Natur ausgestorben. Nur in Zoos gab es noch ein paar Dutzend Tiere. Man hat sie gezüchtet und später in die Mongolei zurückgebracht – heute leben sie dort wieder frei. Oder der Kalifornische Kondor, ein riesiger Vogel in Amerika: 1987 gab es so wenige, dass man die letzten Vögel gefangen und im Zoo gezüchtet hat. Heute gibt es wieder mehrere hundert, und viele fliegen frei.
+p: Es gibt noch ein Problem: Wenn es von einer Art nur noch wenige Tiere gibt, sind sie oft zu eng miteinander verwandt. Ihre Babys sind dann häufiger krank und schwach. Im Zoo geborene Tiere aus verschiedenen Orten können in die Natur {10|freigelassen} werden und so helfen.
+h: Aber …
+p: {11|Gegner} sagen, dass die meisten im Zoo geborenen Tiere nie in die Natur zurückkommen. Erfolgreiche Beispiele wie oben sind selten. „Überzählige“ Tiere werden nicht nur an andere Zoos verkauft, sondern auch an Zirkusse oder Jagdfarmen. Dort bezahlen manche Menschen viel Geld, um ein Tier in einem eingezäunten Gebiet zu {12|jagen}. Diese Tiere kennen Menschen und haben kaum eine Chance zu fliehen.
+h: Fazit
+p: Sind Zoos also gut für Tiere oder nicht? Vielleicht hängt alles davon ab, wie gut ein Zoo geführt wird. Ein Zoo, der seinen Tieren viel natürlichen Platz gibt und seltene Arten schützt, kann mehr {15|Nutzen} als Schaden bringen. Zoos mit kleinen Käfigen, in denen Tiere nur zum Anschauen leben, schaden dagegen mehr.
+p: Trotzdem kann man verstehen, dass viele Menschen sagen: „Tiere einzusperren ist immer falsch.“ Wenn du das nächste Mal in einen Zoo gehst, schau die Tiere mit diesen Augen an: Sind sie glücklich? Und du – auf welcher Seite stehst du?
+
+= leiden|azob chekmoq|страдать|to suffer :: leiten; leihen; landen :: Viele Tiere ___ im Sommer unter der großen Hitze.
+= die Vielfalt|xilma-xillik|разнообразие|variety, diversity :: Einfalt; Vielzahl; Gewalt :: Blumen, Vögel, Käfer: Die ___ der Arten in diesem Wald ist groß.
+= der Käfig, -e|qafas|клетка|cage :: Koffer; Keller; Kessel :: Der Vogel sitzt traurig in seinem ___ und kann nicht fliegen.
+= schützen|asramoq, himoya qilmoq|защищать|to protect :: schätzen; schwitzen; stützen :: Eine Mütze kann dich vor der Sonne ___.
+= aussetzen|(hayvonni) tashlab ketmoq|бросать (животное)|to abandon (an animal) :: aussteigen; aussuchen; ausstellen :: Man darf einen Hund nicht einfach im Wald ___, wenn man ihn nicht mehr will.
+= erforschen|tadqiq qilmoq|исследовать|to explore, to research :: erfrieren; erfinden; erschrecken :: Wissenschaftler wollen mit Tauchrobotern die Tiefsee ___.
+= die Zucht|ko'paytirish, naslchilik|разведение|breeding :: Sucht; Zunft; Flucht :: Der Bauer verdient sein Geld mit der ___ von Pferden.
+= das Aussterben|yo'qolib ketish|вымирание|extinction :: Aussteigen; Auswandern; Aussehen :: Es leben nur noch wenige Nashörner. Sie sind vom ___ bedroht.
+= der Lebensraum, ¨-e|yashash joyi|среда обитания|habitat :: Lebenslauf; Warteraum; Weltraum :: Wenn man den Wald abholzt, verlieren die Affen ihren ___.
+= freilassen|qo'yib yubormoq|отпускать на волю|to set free :: verlassen; zulassen; hinterlassen :: Der verletzte Vogel ist wieder gesund. Morgen werden wir ihn ___.
+= der Gegner, -|qarshi chiquvchi|противник|opponent :: Partner; Gärtner; Gegenstand :: Unser ___ im Finale war stark, aber wir haben gewonnen.
+= jagen|ov qilmoq|охотиться|to hunt :: jubeln; joggen; jammern :: Löwen ___ meistens in der Nacht Zebras und Antilopen.
+= eingesperrt|qamalgan|запертый|locked up :: eingeladen; eingebildet; eingerichtet :: Die Tür ging nicht mehr auf. Wir waren eine Stunde im Aufzug ___.
+= der Wilderer, -|brakoner|браконьер|poacher :: Förster; Wanderer; Bewohner :: Der ___ tötet Elefanten und verkauft illegal ihre Zähne.
+= der Nutzen|foyda|польза|benefit :: Schaden; Notizen; Netz :: Das alte Gerät steht nur herum. Es hat für mich keinen ___.
+
+? Was bedeutet es, wenn ein Löwe stundenlang hin und her läuft? :: Er langweilt sich und hat Stress. / Er möchte mit den Menschen spielen. / Er sucht im Käfig nach seinem Futter. / Er trainiert für die Jagd in der Natur.
+? Was geschah mit dem Przewalski-Pferd? :: Zoos haben es gezüchtet und in die Natur zurückgebracht. / Man hat es in der Mongolei gejagt, bis keines mehr lebte. / Zoos haben die letzten Tiere an Zirkusse verkauft. / Es lebt heute nur noch in europäischen Zoos.
+? Was kritisieren die Gegner? :: Die meisten Zootiere kommen nie in die Natur zurück. / Zoos geben jedes Jahr zu viel Geld für die Forschung aus. / Kinder haben im Zoo Angst vor großen Tieren. / Im Zoo leben zu viele Tiere ohne Partner.
