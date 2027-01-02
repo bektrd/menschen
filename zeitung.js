@@ -38,13 +38,6 @@ function zTest(n) {
   QZ = { qs: [...tx, ...shuffle(ws.map((w, i) => zAsk(w, ks[i])))], o: { kind: 'lesen', book: 'z', u: n, mode: 'choice', lang: LANG, url: '#/lesen/' + n }, i: 0, res: [], done: false }; location.hash = '#/quiz';
 }
 const zCards = n => startCards(zWords(n), { from: 'lesen', lang: LANG, url: '#/lesen/' + n, n, keep: 1 });
-// Arena uchun savol: { q: {k, p, o}, a }
-function zLive(w) {
-  const r = Math.random(), mk = (k, p, f) => { const o = shuffle(f.map((x, i) => [x, i])); return { q: { k, p, o: o.map(x => x[0]), e: '' }, a: o.findIndex(x => x[1] == 0) } };
-  if (r < .5) { const q = zAsk(w, 'g'); return mk('g', w.gap, [q.a, ...q.om.keys()]) }
-  if (r < .75) return mk('d', w.de, [{ uz: w.uz, ru: w.ru, en: w.en }, ...w.ds.map(d => ({ uz: ZX[d][0], ru: ZX[d][1], en: ZX[d][2] }))]);
-  return mk('x', { uz: w.uz, ru: w.ru, en: w.en }, [w.h, ...w.ds]);
-}
 
 /* ---------- gazetaning birinchi sahifasi ---------- */
 const ZF = { r: '' }, zCut = (s, n) => s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n)).replace(/[\s.,;:–-]+$/, '') + ' …';

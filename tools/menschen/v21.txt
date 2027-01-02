@@ -319,7 +319,7 @@ Hoffentlich ist es nichts Schlimmes!|Ishqilib og'ir narsa bo'lmasin!|Надею�
 Ist alles in Ordnung?|Hammasi joyidami?|Всё в порядке?|Is everything all right?|🤔|wishph
 @9|Mehnat hayoti|Трудовая жизнь|Working life
 der Betrieb, -e|korxona|предприятие|company, business|🏭|firm
-die Halle, -n|sex, katta zal|цех, зал|hall, workshop floor|🏗️|firm
+die Halle, -n|katta zal, ishlab chiqarish binosi|цех, зал|hall, workshop floor|🏗️|firm
 das Lager, -|ombor|склад|warehouse, store|📦|firm
 die Maschine, -n|mashina, dastgoh|машина, станок|machine|⚙️|firm
 das Fließband, ¨-er|konveyer|конвейер|assembly line|🔩|firm

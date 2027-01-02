@@ -36,6 +36,15 @@ create table if not exists public.live_answers(
   q int not null, choice int not null, ms int not null, points int not null,
   primary key (room_id, user_id, q)
 );
+-- «Yashirin so'z» bellashuvi (2027-01-02): har urinish va uning rangi (2 — joyida, 1 — boshqa joyda, 0 — yo'q)
+create table if not exists public.live_guesses(
+  room_id bigint not null references public.live_rooms(id) on delete cascade,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  q int not null, i int not null check (i between 1 and 6), guess text not null, m text not null,
+  primary key (room_id, user_id, q, i)
+);
+alter table public.live_guesses enable row level security;
+revoke all on public.live_guesses from anon, authenticated;
 create table if not exists public.live_invites(
   id bigserial primary key,
   room_id bigint not null references public.live_rooms(id) on delete cascade,
@@ -66,12 +75,20 @@ create or replace function public._live_check_settings(s jsonb)
 returns jsonb language plpgsql immutable as $$
 declare n int := coalesce((s->>'n')::int, 10); tm int := coalesce((s->>'time')::int, 20); ty text := coalesce(s->>'type', 'mix'); tys jsonb; lv jsonb;
 begin
-  if n not in (5, 10, 15, 20, 30) then n := 10; end if;
-  if tm not in (5, 10, 15, 20, 30, 60) then tm := 20; end if;
-  if ty not in ('mix', 'vocab', 'grammar', 'lesen', 'saetze', 'artikel', 'hoeren') then ty := 'mix'; end if;
-  -- bir nechta bo'lim: vocab / grammar / lesen (2026-12-11); saetze / artikel / hoeren (2026-12-14)
-  tys := (select jsonb_agg(x order by x) from (select distinct v x from jsonb_array_elements_text(case when jsonb_typeof(s->'types') = 'array' then s->'types' else '[]'::jsonb end) v where v in ('vocab', 'grammar', 'lesen', 'saetze', 'artikel', 'hoeren')) q);
-  if tys is null then tys := case ty when 'mix' then '["grammar","lesen","vocab"]'::jsonb else jsonb_build_array(ty) end; end if;
+  -- «Yashirin so'z» alohida o'yin: test bo'limlari bilan aralashmaydi (2027-01-02)
+  if ty = 'wort' or coalesce(s->'types', '[]'::jsonb) @> '["wort"]'::jsonb then
+    if n not in (1, 3, 5, 7) then n := 3; end if;
+    if tm not in (60, 90, 120, 180) then tm := 120; end if;
+    ty := 'wort';
+  else
+    if n not in (5, 10, 15, 20, 30) then n := 10; end if;
+    if tm not in (5, 10, 15, 20, 30, 60) then tm := 20; end if;
+  end if;
+  if ty not in ('mix', 'vocab', 'grammar', 'artikel', 'wort') then ty := 'mix'; end if;
+  -- bo'limlar: vocab / grammar / artikel. Lesen, Gaplar va Hören 2027-01-02 da olib tashlangan (Bekzodning qarori)
+  tys := (select jsonb_agg(x order by x) from (select distinct v x from jsonb_array_elements_text(case when jsonb_typeof(s->'types') = 'array' then s->'types' else '[]'::jsonb end) v where v in ('vocab', 'grammar', 'artikel')) q);
+  if ty = 'wort' then tys := '["wort"]'::jsonb; end if;
+  if tys is null then tys := case ty when 'mix' then '["artikel","grammar","vocab"]'::jsonb else jsonb_build_array(ty) end; end if;
   ty := case when jsonb_array_length(tys) = 1 then tys->>0 else 'mix' end;
   -- darajalar: A1.1, A1.2, ...
   lv := (select jsonb_agg(x order by x) from (select distinct v x from jsonb_array_elements_text(case when jsonb_typeof(s->'lv') = 'array' then s->'lv' else '[]'::jsonb end) v where v ~ '^[ABC][12]\.[12]$') q);
@@ -167,7 +184,9 @@ begin
   if r.status not in ('lobby', 'done') then raise exception 'live_started'; end if;
   if (select count(*) from live_players where room_id = r.id and not left_room) < 2 then raise exception 'live_need2'; end if;
   if n < 1 or n > 30 or coalesce(array_length(p_answers, 1), 0) <> n then raise exception 'live_bad_questions'; end if;
+  if r.settings->>'type' = 'wort' and exists (select 1 from jsonb_array_elements(p_questions) q where q->>'k' is distinct from 'w' or coalesce(q->>'w', '') !~ '^[a-zäöüß]{5}$') then raise exception 'live_bad_questions'; end if;
   delete from live_answers where room_id = r.id;
+  delete from live_guesses where room_id = r.id;
   update live_players set score = 0 where room_id = r.id;
   update live_rooms set status = 'playing', questions = p_questions, answers = p_answers, q_index = 0,
     q_start = now() + interval '4 seconds', q_reveal = null, updated_at = now() where id = r.id;
@@ -190,6 +209,7 @@ begin
   if r.id is null or r.status <> 'playing' then raise exception 'live_no_room'; end if;
   if not exists (select 1 from live_players where room_id = r.id and user_id = me and not left_room) then raise exception 'live_not_in_room'; end if;
   if p_q <> r.q_index or r.q_reveal is not null then raise exception 'live_too_late'; end if;
+  if r.questions->p_q->>'k' = 'w' then raise exception 'live_bad_questions'; end if;   -- yashirin so'zga live_guess
   tm := (r.settings->>'time')::int; el := extract(epoch from now() - r.q_start);
   if el < 0 then raise exception 'live_too_early'; end if;
   if el > tm + 0.5 then raise exception 'live_too_late'; end if;
@@ -202,10 +222,46 @@ begin
   return json_build_object('ok', ok, 'points', pts);
 end $$;
 
+-- «Yashirin so'z»: harflarni server tekshiradi, so'zning o'zi o'yinchilarga raund tugagach boradi.
+-- Ball: topganga 400 + qolgan har urinishga 60 + tezlikka 300 gacha (400–1000), topilmasa 0.
+create or replace function public._wort_mark(g text, a text) returns text language plpgsql immutable as $$
+declare r text[] := array['0', '0', '0', '0', '0']; u boolean[] := array[false, false, false, false, false];
+begin
+  for i in 1..5 loop if substr(g, i, 1) = substr(a, i, 1) then r[i] := '2'; u[i] := true; end if; end loop;
+  for i in 1..5 loop
+    if r[i] = '0' then for j in 1..5 loop if not u[j] and substr(g, i, 1) = substr(a, j, 1) then r[i] := '1'; u[j] := true; exit; end if; end loop; end if;
+  end loop;
+  return array_to_string(r, '');
+end $$;
+create or replace function public.live_guess(p_code text, p_q int, p_guess text)
+returns json language plpgsql security definer set search_path = public as $$
+declare me uuid := auth.uid(); r live_rooms := _live_room(p_code); tm int; el numeric; a text; k int; mk text; won boolean; pts int;
+begin
+  if r.id is null or r.status <> 'playing' then raise exception 'live_no_room'; end if;
+  perform 1 from live_players where room_id = r.id and user_id = me and not left_room for update;   -- ikki marta bosilsa navbat bilan
+  if not found then raise exception 'live_not_in_room'; end if;
+  if p_q <> r.q_index or r.q_reveal is not null then raise exception 'live_too_late'; end if;
+  a := r.questions->p_q->>'w';
+  if a is null or coalesce(p_guess, '') !~ '^[a-zäöüß]{5}$' then raise exception 'live_bad_questions'; end if;
+  tm := (r.settings->>'time')::int; el := extract(epoch from now() - r.q_start);
+  if el < 0 then raise exception 'live_too_early'; end if;
+  if el > tm + 0.5 then raise exception 'live_too_late'; end if;
+  if exists (select 1 from live_answers where room_id = r.id and user_id = me and q = p_q) then raise exception 'live_answered'; end if;
+  select count(*) + 1 into k from live_guesses where room_id = r.id and user_id = me and q = p_q;
+  mk := _wort_mark(p_guess, a); won := mk = '22222';
+  insert into live_guesses(room_id, user_id, q, i, guess, m) values (r.id, me, p_q, k, p_guess, mk);
+  if won or k >= 6 then
+    pts := case when won then 400 + (6 - k) * 60 + round(300 * greatest(0, 1 - el / tm))::int else 0 end;
+    insert into live_answers(room_id, user_id, q, choice, ms, points) values (r.id, me, p_q, case when won then r.answers[p_q + 1] else -1 end, round(el * 1000)::int, pts);
+    update live_players set score = score + pts, last_seen = now() where room_id = r.id and user_id = me;
+  else update live_players set last_seen = now() where room_id = r.id and user_id = me; end if;
+  return json_build_object('m', mk, 'k', k, 'won', won, 'points', pts);
+end $$;
+
 -- xona holati: o'yin bosqichlarini ham shu yerda oldinga suradi (vaqt tugasa yoki hamma javob bersa)
 create or replace function public.live_state(p_code text, p_chat_after bigint default 0)
 returns json language plpgsql security definer set search_path = public as $$
-declare me uuid := auth.uid(); r live_rooms; tm int; n int; act int; ans int; cur json; rev int; myc int; myp int;
+declare me uuid := auth.uid(); r live_rooms; tm int; n int; act int; ans int; cur jsonb; rev int; myc int; myp int; wt boolean;
 begin
   if me is null then raise exception 'not_signed_in'; end if;
   select * into r from live_rooms where id = (_live_room(p_code)).id for update;
@@ -218,6 +274,7 @@ begin
     update live_rooms set host = (select user_id from live_players where room_id = r.id and not left_room order by last_seen desc limit 1), updated_at = now()
       where id = r.id returning host into r.host;
   end if;
+  wt := r.questions->0->>'k' = 'w';   -- «Yashirin so'z»
   tm := coalesce((r.settings->>'time')::int, 20); n := coalesce(jsonb_array_length(r.questions), 0);
   if r.status = 'playing' then
     select count(*) into act from live_players where room_id = r.id and not left_room and last_seen > now() - interval '20 seconds';
@@ -225,7 +282,7 @@ begin
     if r.q_reveal is null and (now() >= r.q_start + make_interval(secs => tm) or (now() >= r.q_start and ans >= greatest(act, 1))) then
       r.q_reveal := least(now(), r.q_start + make_interval(secs => tm));
       update live_rooms set q_reveal = r.q_reveal, updated_at = now() where id = r.id;
-    elsif r.q_reveal is not null and now() >= r.q_reveal + interval '5 seconds' then
+    elsif r.q_reveal is not null and now() >= r.q_reveal + make_interval(secs => case when wt then 8 else 5 end) then
       if r.q_index + 1 < n then
         r.q_index := r.q_index + 1; r.q_start := now() + interval '1 second'; r.q_reveal := null;
         update live_rooms set q_index = r.q_index, q_start = r.q_start, q_reveal = null, updated_at = now() where id = r.id;
@@ -234,7 +291,7 @@ begin
       end if;
     end if;
   end if;
-  if r.status = 'playing' and now() >= r.q_start then cur := r.questions -> r.q_index; end if;
+  if r.status = 'playing' and now() >= r.q_start then cur := (r.questions -> r.q_index) - 'w'; end if;   -- w: yashirin so'z, javob faqat 'correct' (so'z id si) bilan boradi
   if r.status = 'playing' and r.q_reveal is not null then rev := r.answers[r.q_index + 1]; end if;
   select choice, points into myc, myp from live_answers where room_id = r.id and user_id = me and q = r.q_index;
   return json_build_object(
@@ -242,10 +299,13 @@ begin
     'host', (select username from profiles where id = r.host),
     'online_n', (select count(*) from profiles p where p.last_active > now() - interval '3 minutes' and not p.blocked),
     'now', now(), 'q_index', r.q_index, 'n', n, 'q_start', r.q_start, 'q_reveal', r.q_reveal,
-    'question', cur, 'correct', rev, 'my_choice', myc, 'my_points', case when r.q_reveal is not null or r.status <> 'playing' then myp end,
+    'question', cur, 'correct', rev, 'my_choice', myc,
+    'my_g', case when wt then (select coalesce(json_agg(json_build_array(g.guess, g.m) order by g.i), '[]'::json) from live_guesses g where g.room_id = r.id and g.user_id = me and g.q = r.q_index) end,
+    'words', case when wt and r.status = 'done' then to_json(r.answers) end, 'my_points', case when r.q_reveal is not null or r.status <> 'playing' then myp end,
     'players', (select coalesce(json_agg(json_build_object('name', p.username, 'prefix', p.prefix, 'prefix_color', p.prefix_color, 'score', lp.score, 'host', lp.user_id = r.host,
         'me', lp.user_id = me, 'answered', exists (select 1 from live_answers a where a.room_id = r.id and a.user_id = lp.user_id and a.q = r.q_index),
         'last', case when r.q_reveal is not null or r.status = 'done' then (select a.points from live_answers a where a.room_id = r.id and a.user_id = lp.user_id and a.q = r.q_index) end,
+        'g', case when wt then (select json_agg(g.m order by g.i) from live_guesses g where g.room_id = r.id and g.user_id = lp.user_id and g.q = r.q_index) end,
         'online', lp.last_seen > now() - interval '20 seconds') order by lp.score desc, lp.joined_at), '[]'::json)
       from live_players lp join profiles p on p.id = lp.user_id where lp.room_id = r.id and not lp.left_room),
     'chat', (select coalesce(json_agg(json_build_object('id', c.id, 'name', p.username, 'body', c.body, 'at', c.created_at, 'me', c.user_id = me) order by c.id), '[]'::json)
@@ -300,7 +360,9 @@ begin
   insert into live_chat(room_id, user_id, body) values (r.id, me, b);
 end $$;
 
-revoke all on function public._live_room(text), public._live_check_settings(jsonb) from public, anon, authenticated;
+revoke all on function public.live_guess(text, int, text) from public, anon;
+grant execute on function public.live_guess(text, int, text) to authenticated;
+revoke all on function public._live_room(text), public._live_check_settings(jsonb), public._wort_mark(text, text) from public, anon, authenticated;
 revoke all on function public.live_close(text), public.live_online_count() from public, anon;
 grant execute on function public.live_close(text), public.live_online_count() to authenticated;
 revoke all on function public.live_create(jsonb), public.live_join(text), public.live_leave(text), public.live_settings(text, jsonb), public.live_start(text, jsonb, int[]),

@@ -156,8 +156,9 @@ Bekzodning qarori: eski Lesen matnlari (Schritte, Menschen A2) butunlay o'chiril
 - Manbadagi xato tuzatilgan joy: 11-son, odamda «3.000 gen» emas, «20.000» (ustozning PDF'ida eski son turibdi).
 
 ## Arena · Live battle (live.sql)
+- **Ikki o'yin** (2027-01-02, Bekzodning qarori): «Yashirin so'z» bellashuvi va «Test bellashuvi» (faqat vocab / grammar / artikel). Arena'dan **Lesen, Gaplar va Hören olib tashlangan**, qaytarmang. Eski sozlamalar `lvNorm` va `_live_check_settings` da tozalanadi.
 - Nomi: "Arena" (katta sarlavha), ostida "Live battle". Kartochkada nechta odam onlayn (`live_online_count`, 30 s kesh).
-- Yo'llar: `#/live` (xona ochish / kod bilan qo'shilish), `#/live/<6 xonali kod>` (lobbi, o'yin, natija). Havola orqali kirgan foydalanuvchi avtomatik qo'shiladi.
+- Yo'llar: `#/live` (ikki o'yindan birida xona ochish / kod bilan qo'shilish), `#/live/<6 xonali kod>` (lobbi, o'yin, natija). Havola orqali kirgan foydalanuvchi avtomatik qo'shiladi.
 - Xona egasi chiqib ketsa (`live_leave`) yoki 45 soniya javob bermasa (`live_state`), egalik boshqa faol o'yinchiga o'tadi. Xona faqat egasi "Xonani yopish" (`live_close`) ni bossa yoki hamma chiqsa yopiladi.
 - Xonadan boshqa sahifaga o'tilsa, tepada "🎮 Siz Arena xonasidasiz — Qaytish" paneli chiqadi (`roomBar`, sessionStorage `mz_room`).
 - Lobbi bir marta chiziladi, keyin faqat qismlari yangilanadi (`lobbyUpd`) — telefonda bosish yo'qolmaydi. Sozlama bosilganda darhol ko'rinadi (`LV.set`), server javobi kelguncha eski holat ustidan yozilmaydi.
@@ -165,7 +166,8 @@ Bekzodning qarori: eski Lesen matnlari (Schritte, Menschen A2) butunlay o'chiril
 - Taymer va sanoq `requestAnimationFrame` da, server soatiga moslab (eng tez javobdagi o'lchov, `LV.off`). Keyingi tekshiruv bosqich almashadigan aniq vaqtga rejalashtiriladi.
 - Tezkor signal: Supabase Realtime broadcast kanallari `arena-<kod>` va `inv-<login>` (`rtOn`, `rtPing`). Signal faqat "hozir tekshir" degani, ichidagi ma'lumotga ishonilmaydi. Realtime ishlamasa ham hammasi oddiy so'rovlar bilan ishlaydi (takliflar 5 s da bir).
 - Ball: `1000 - 500 * o'tgan_vaqt / savol_vaqti`, noto'g'ri — 0. Kamida 2 o'yinchi, ko'pi bilan 30.
-- Sozlamalar (`_live_check_settings`): `types` — bir nechta bo'lim (vocab / grammar / lesen…), `lv` — darajalar (A1.1, A1.2…), `units` — Menschen lektionlari (1–40), `type` = bitta bo'lim yoki `mix` (eski mijozlar uchun). Eski sozlamalar `lvNorm` bilan yangisiga aylanadi. Savollar bo'limlar bo'yicha navbatma-navbat olinadi (`liveQuestions`); Lesen savollari gazeta so'zlaridan, daraja va lektionga bog'liq emas.
+- **«Yashirin so'z» bellashuvi** (`wtArena`, `wtLiveQs`): sozlama `types: ['wort']` test bo'limlari bilan aralashmaydi, `n` 1/3/5/7, `time` 60/90/120/180. Savol `{k:'w', w: so'z, h: maslahat}`, `answers` — so'z id si; `w` ni `live_state` yashiradi, ranglarni `live_guess(p_code, p_q, p_guess)` beradi, urinishlar `live_guesses` da. Raqiblar harfsiz rangli katakcha bo'lib ko'rinadi (`wtRivals`). Ball: 400 + qolgan har urinishga 60 + tezlikka 300 gacha. Natija 8 soniya turadi (testda 5).
+- Sozlamalar (`_live_check_settings`): `types` — bir nechta bo'lim (vocab / grammar / artikel), `lv` — darajalar (A1.1, A1.2…), `units` — Menschen lektionlari (1–40), `type` = bitta bo'lim yoki `mix` (eski mijozlar uchun). Eski sozlamalar `lvNorm` bilan yangisiga aylanadi. Savollar bo'limlar bo'yicha navbatma-navbat olinadi (`liveQuestions`). Oxirgi sozlama qurilmada: `mz_live` (test), `mz_livew` (yashirin so'z).
 
 ## Reyting (reyting.sql)
 - Tablar: 🔥 Umumiy, 📚 Wortschatz, ✍️ Grammatik, 📖 Lesen. Wortschatz tabiga grammatika va lesen testlari kirmaydi.
@@ -245,7 +247,6 @@ Bekzodning qoidasi: **"less guess, more think"** — javob taxmin bilan emas, bi
 | **So'z audiosi** | `audio/w/<id>.mp3` (`tools/build_w.py`) | Har so'z 5 tagacha variantda (thorsten/kerstin) yasaladi va Whisper eng to'g'ri tanigani olinadi. 🔊 tugmalarida `data-wid` bo'lsa mp3, bo'lmasa qurilma ovozi (`sayWord`, `speak`). Yangi so'z qo'shsangiz `build_w.py` ni qayta ishga tushiring |
 | **Kunlik vazifalar** | `daily.sql` | **2026-12-24 da saytdan olib tashlangan** (Bekzodning qarori). SQL funksiyalari bazada qolgan, eski `mode: 'bonus'` qatorlar statistikaga kirmaydi |
 | **Kun so'zi** | app.js `dayWord/dayExample/kwCard`, bot `word()` | Toshkent sanasidan FNV-hash bilan so'z + `saetze.js` dan misol. Bot 08:00 da (pg_cron `tg-word`, 03:00 UTC) audio bilan yuboradi (`tg_word_targets`). **Sayt va botdagi funksiyalar bir xil bo'lishi kerak** |
-| **Arena** | `live.sql` | `types` ga `saetze`, `artikel`, `hoeren` qo'shildi |
 | **Reyting** | `ball.sql` | Tablar: Umumiy, Wortschatz, Grammatik, Lesen, Sätze, Hören, Artikel, Arena. Bo'lim koeffitsiyenti: artikel 0.5, saetze 1.2, hoeren 1.4 (⭐⭐ ×1.3, ⭐⭐⭐ ×1.6) |
 
 ## Momente A1 (2026-12-19)
@@ -279,7 +280,6 @@ Bekzod yuborgan «Menschen A2.1 / A2.2 Kursbuch» asosida. Kitobdan faqat mavzul
 - **Kitob oilalari** (`kurs.js`): `FAMS` — `a` Menschen A1, `b` Menschen A2, `m` Momente A1; `famOf(b)`, `lvB(b)` (m1.2 → a1.2). `b[0]` bilan ajratmang: A1 va A2 ikkalasi ham «a». Yo'llar: `#/learn/b`, `#/learn/b<n>`. Bekatlar `STN2` (Bregenz … Zürich), nomi `stn(b, u)`.
 - **Kunlik dars**: A1 (Menschen ham, Momente ham) tugasa, o'zi A2 ga o'tadi (`planUnits`). Boshlash savollarida «A2 darajadaman» bor, tekshiruv testi 18 tagacha savol.
 - **Dars tartibi**: A2 L1 = 25-dars. Saytda `gU(w)` (test variantlari), bazada `vocab_units` va `_score` (ball).
-- Arena'da A2 gaplari uchun xato variant — shu mavzudan uzunligi yaqin 3 ta gap.
 
 ## Yozish mashqlari va xatolar (mashq.js, 2026-12-29)
 Bekzodning qarori: Gaplar'da kitob, dars va eski topshiriq turlari yo'q, faqat **2 qism**; Der·Die·Das'da kitoblar yo'q, faqat **daraja**; umumiy «Xatolarim» sahifasi yo'q (`#/mistakes` → `#/vocab`), **har bo'limning o'z xatolari** bor. Namuna: Instagram `newslang_de` videolari.
@@ -355,7 +355,8 @@ Sababi: bazada 63 oddiy foydalanuvchidan 29 tasi birorta test tugatmagan, hech k
 |---|---|---|
 | So'zlar | `tools/wort/words.txt` → `build.py` → `wortlist.js` | 226 kun (2027-08-15 gacha), keyin boshidan aylanadi. Qator raqami = kun raqami: **faqat oxiriga qo'shing**, o'rtasini o'zgartirmang. Skript kun so'zi javobni aytib qo'yadigan kunni ham ko'rsatadi |
 | Taxmin lug'ati | `tools/wort/taxmin.txt` → `assets/wort5.txt` | 7367 ta so'z (npm `all-the-german-words`, MIT). O'zgarsa `wort.js` dagi `wort5.txt?v=` ni oshiring. Yuklanmasa istalgan 5 harf qabul qilinadi |
-| O'yin | `#/wort`: `wortPage`, `wtPress`, `wtMark` | Mehmonga ham ochiq. Rangdan tashqari shakli ham farq qiladi (boshqa joyda — dumaloq). ß katta harfga aylantirilmaydi: `wtUp` |
+| Uch xil o'yin | `WA` — ochiq taxta, `wtBoard(s, {save, hint, alive, end, send})` | Kunlik `#/wort` (`WT`), erkin `#/wort/free` (`wortFree`, cheksiz, faqat akkaunt bilan, statistika faqat qurilmada `mz_wtf_<login>`), Arena (`LV.wb`). Kunlik so'z (bugun va 7 kun oldinga) erkin o'yin va Arena'da chiqmaydi (`wtPick`) |
+| O'yin | `#/wort`: `wortPage`, `wtPress`, `wtOpen`, `wtMark` | Mehmonga ham ochiq. Rangdan tashqari shakli ham farq qiladi (boshqa joyda — dumaloq). ß katta harfga aylantirilmaydi: `wtUp` |
 | Maslahat | `wtHintHtml` | 2-urinishdan keyin turkumi va mavzusi, 4-dan keyin ma'nosi. Ulashish matnida 💡 bo'lib ko'rinadi |
 | Saqlash | `mz_wort_<login\|guest>` → `wort_save` | Internet uzilsa keyingi ochilishda (3 kungacha) yoziladi. Mehmon o'yini akkauntiga o'tadi (`wtAdopt`). Ball berilmaydi: javob sayt kodida bor, aldash oson |
 | Do'stlar | `wort_day` | Do'st nechanchi urinishda topgani faqat o'zi tugatgandan keyin keladi |
@@ -385,7 +386,7 @@ Sababi: bazada 63 oddiy foydalanuvchidan 29 tasi birorta test tugatmagan, hech k
 | **Artikl tekshiruvi** | app.js `artFb` | Yozma javob …→DE: so'z to'g'ri, artikl xato/yo'q bo'lsa — alohida izoh. Javob baribir xato hisoblanadi |
 | **Aqlli takrorlash** | app.js `srsState/srsDue/reviewPage/startReview`, `#/review` (pastki menyuda «Takrorlash») | Leitner: 6 quti, muddat 1/2/4/8/16/32 kun. Wortschatz testlaridan (`ATT`) hisoblanadi, bazada alohida jadval yo'q. To'g'ri — keyingi quti (muddatning yarmidan oldin qayta to'g'ri topilsa oshmaydi), xato — 1-quti. Natija `attempts`: `units: '🔁 Takrorlash · N'`, `mode: choice|type`, `direction: '<til>:<yo'nalish>'` |
 | **Kartochkalar** | app.js `startCards/cardsPage`, `#/cards` | So'zlar ro'yxatidan (🃏) yoki Takrorlashdan. O'ngga surish — bilaman, chapga — bilmayman, bosish — aylantirish, klaviatura ← → Probel. Oxirida bilmaganlarni qayta yoki test. Natija saqlanmaydi |
-| **Momente gaplari** | `grammar.js` oxiri `MOMENTE_MAP` | Kunlik dars, dars sahifasi va Arena'da Momente darsiga mos Menschen darsidagi gaplar olinadi (`szPick(lv, units)`). Moslik mavzu bo'yicha, rasmiy emas. Momente grammatikasi alohida (`grammar-m.js`). Dars surati ham shu jadval bo'yicha tanlanadi (`lnPh(b, u)`) |
+| **Momente gaplari** | `grammar.js` oxiri `MOMENTE_MAP` | Kunlik dars va dars sahifasida Momente darsiga mos Menschen darsidagi gaplar olinadi (`szPick(lv, units)`). Moslik mavzu bo'yicha, rasmiy emas. Momente grammatikasi alohida (`grammar-m.js`). Dars surati ham shu jadval bo'yicha tanlanadi (`lnPh(b, u)`) |
 | **PWA** | `manifest.json`, `sw.js`, `assets/icon-*.png`, app.js `canInstall/doInstall/instCard` | SW: HTML — tarmoq, keyin kesh; `?v=` skriptlar va `@versiya` CDN — kesh; `audio/` — kesh (≤1500 fayl, Range so'rovlariga 206). Telegram ichida SW ro'yxatdan o'tmaydi va o'rnatish taklifi chiqmaydi. **SW o'zgarsa `VER` ni oshiring.** Playwright testlarida `service_workers='block'` qo'ying, aks holda mock ishlamaydi |
 | **Haftalik hisobot** | `weekly.sql` (`tg_weekly_targets`, `tg_users.last_weekly`), bot `weekly()` | Yakshanba 19:00 Toshkent (pg_cron `tg-weekly`, `0 14 * * 0`). Faqat ulangan va oxirgi 4 haftada mashq qilganlarga: testlar, aniqlik, ball (o'tgan hafta bilan), faol kunlar, seriya, haftalik o'rin. Tugmalar: Takrorlash, Mashq |
 
