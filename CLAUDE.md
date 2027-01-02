@@ -12,7 +12,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 ## Fayllar
 | Fayl | Vazifasi |
 |---|---|
-| `index.html` | Faqat ulanishlar: meta/OG, iPhone splash, shrift preload, mavzuni darhol qo'yadigan skript, yuklanish oynasi (`#loader`, uslubi ham shu yerda), `style.css` (`body` boshida: logo CSS kelmasdan oldin chiqadi). Skriptlar tartibi muhim: `ui, bg, config, vocab, grammar, grammar-m, grammar-a2, saetze, saetze2, exam, learn, hoeren, lesen, supabase-js (aniq versiya), kurs, mashq, marker, zeitung, mock, app` |
+| `index.html` | Faqat ulanishlar: meta/OG, iPhone splash, shrift preload, mavzuni darhol qo'yadigan skript, yuklanish oynasi (`#loader`, uslubi ham shu yerda), `style.css` (`body` boshida: logo CSS kelmasdan oldin chiqadi). Skriptlar tartibi muhim: `ui, bg, config, vocab, grammar, grammar-m, grammar-a2, saetze, saetze2, exam, learn, hoeren, lesen, supabase-js (aniq versiya), kurs, mashq, marker, zeitung, wortlist, wort, mock, app` |
 | `style.css` | **Butun CSS (Dizayn 3.0).** Boshida tokenlar (`:root`, `[data-theme=dark]`), keyin `/* ---- */` izohli bo'limlar. Ranglarni faqat tokenlar orqali bering |
 | `app.js` | Asosiy ilova: hash-router `route()`, tepa menyu va pastki tablar, bosh sahifa, testlar, natijalar, reyting, profil, do'stlar, xabarlar, Arena, imtihon, admin, Telegram |
 | `kurs.js` | Kunlik dars, boshlash savollari, yo'l xaritasi, dars sahifasi, qidiruv, ilova sahifasi, sahifa animatsiyalari. `app.js` dan **oldin** ulanadi: yuklanishda faqat `window.*` ga tegadi. Matnlari `window.T2` da |
@@ -28,6 +28,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 | `grammar-m.js` | Momente A1.1 va A1.2 grammatikasi. **Avtomatik yasaladi** (`python3 tools/momente/build.py`), qo'lda tahrirlamang: matn `tools/momente/m1–m4.txt` da (pastda «Momente grammatikasi») |
 | `grammar-a2.js` | Menschen A2 grammatikasi. **Avtomatik yasaladi**, manba `tools/menschen/` (pastda «Menschen A2») |
 | `zeitung.js` | Lesen: gazeta sahifalari, kartochka, test (pastda «Lesen: gazeta»). `marker.js` dan keyin, `mock.js` dan **oldin** ulanadi, matnlari `window.T2` da |
+| `wort.js`, `wortlist.js` | «Yashirin so'z» kun o'yini (pastda). `zeitung.js` dan keyin, `mock.js` dan **oldin**. `wortlist.js` **avtomatik yasaladi** (`python3 tools/wort/build.py`), uni bot ham o'qiydi |
 | `config.js` | `SUPABASE_URL`, `SUPABASE_KEY` (publishable — ochiq kalit, maxfiy emas) |
 | `supabase.sql`, `admin.sql` | Baza sxemasi (SQL Editor'da qo'lda ishga tushirilgan) |
 | `profiles.sql` | Profil, prefiks, blok, parol tiklash, avatar ombori, `site_settings`. Qayta ishga tushirish xavfsiz |
@@ -48,6 +49,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 | `rol.sql` | Admin belgisi faqat adminlarga ko'rinadi: `_role_vis()` va uni ishlatadigan `get_profile`, `leaderboard`, `leaderboard2`, `people`, `my_threads`. `levels.sql` dan keyin |
 | `mock.sql` | telc mock: `mocks`, `mock_codes`, `mock_parts`, `mock_tries` va hamma `mock_*` funksiyalar. `rol.sql` dan keyin |
 | `mock2.sql` | telc mock: AI navbati (`ai_n`, `ai_next`, `mock_rec`, cron `mock-ai-retry`), `mock_live_ok(p_id, p_teil)`, `mock_probe`, `mock_sp_err`. `mock.sql` dan keyin |
+| `wort.sql` | «Yashirin so'z»: `wort_results`, `wort_day`, `wort_save`, `admin_wort`. `friends.sql` va `levels.sql` dan keyin |
 | `supabase/functions/tg-bot` | Bot (`index.ts`, matnlar `texts.ts`, obunachilar ro'yxati `subs.ts`; Supabase'da nomi **`quick-endpoint`**, webhook shu yerda): /start, /parol, /stop, /on, /help, admin tasdiqlash tugmalari, navbatni yuborish |
 | `supabase/functions/mock-ai` | telc mock: Schreiben va Sprechen'ni baholash, jonli suhbat uchun vaqtinchalik kalit |
 | `supabase/functions/tg-site` | Saytdan chaqiriladi: Mini App initData tekshirib akkauntni ulash (`link`), kod bilan parolni yangilash (`reset`) |
@@ -76,7 +78,7 @@ O'zgarishlarni bosqichma-bosqich tushuntiring (oldin/keyin solishtiring).
 - **Parol tiklash**: email yo'q, shuning uchun "Parolni unutdingizmi?" admin Telegram'iga yo'naltiradi (`site_settings.support_telegram`). Admin `admin_set_password` bilan yangi parol qo'yadi (≥6 belgi); eski parolni hech kim ko'ra olmaydi.
 
 ## Holat va keyingi ishlar
-- Tayyor: telc B1 mock (1–10-variantlar, kod bilan); Menschen A1.1 (357 so'z), A1.2 (452), A2.1 (466), A2.2 (474), Momente A1 (1365), grammatika (Menschen 48 dars, Momente 24 dars), 30 gazeta maqolasi (Lesen, B1–B2), 1200 gap (A1.1–A2.2), 240 audio (A1.1–A2.2), 25 imtihon varianti, 12 video dars, kunlik dars va yo'l xaritasi, Arena, bot, admin panel.
+- Tayyor: «Yashirin so'z» kun o'yini; telc B1 mock (1–10-variantlar, kod bilan); Menschen A1.1 (357 so'z), A1.2 (452), A2.1 (466), A2.2 (474), Momente A1 (1365), grammatika (Menschen 48 dars, Momente 24 dars), 30 gazeta maqolasi (Lesen, B1–B2), 1200 gap (A1.1–A2.2), 240 audio (A1.1–A2.2), 25 imtihon varianti, 12 video dars, kunlik dars va yo'l xaritasi, Arena, bot, admin panel.
 - Tarjimalar Claude tomonidan yozilgan, to'liq tekshirilmagan.
 - Keyingi: Google Play (Android ilovasi tayyor, hisob kerak); A1.2 (13–24) uchun video darslar; premium nimani ochishini hal qilish; admin panelini 3 tilga o'tkazish.
 
@@ -346,6 +348,23 @@ GitHub Pages yangilanish paytida bir lahza 503 berishi, telefon interneti uzilis
 | Profil yoki natijalar so'rovi o'tmadi | `app.js`: `must()`, `soon()`, `NETX`, `dpNet()` | «0 ta test» ko'rsatilmaydi, shu tugma chiqadi; internet qaytsa sahifa o'zi ochiladi. supabase-js GET so'rovni o'zi 3 marta takrorlaydi — ustiga yana takror qo'shmang |
 | Server 5xx (qayta kirgan odam) | `sw.js`: `net()` | Yarim soniyadan keyin yana so'raydi, HTML uchun keshdagi nusxa beriladi |
 | Android ilovasi | `MainActivity`: `showOffline(why)` | 0 — internet yo'q, 1 — telefon sanasi noto'g'ri (sertifikat), 2 — server javob bermadi (15 soniyada o'zi qayta urinadi) |
+
+## Yashirin so'z: kun o'yini (wort.js, 2027-01-02)
+Sababi: bazada 63 oddiy foydalanuvchidan 29 tasi birorta test tugatmagan, hech kim 10 kunga yetmagan edi. O'yin — har kuni qaytishga sabab: hammaga bitta 5 harfli so'z, 6 urinish, ertaga yangisi.
+| Nima | Qayerda | Qisqacha |
+|---|---|---|
+| So'zlar | `tools/wort/words.txt` → `build.py` → `wortlist.js` | 226 kun (2027-08-15 gacha), keyin boshidan aylanadi. Qator raqami = kun raqami: **faqat oxiriga qo'shing**, o'rtasini o'zgartirmang. Skript kun so'zi javobni aytib qo'yadigan kunni ham ko'rsatadi |
+| Taxmin lug'ati | `tools/wort/taxmin.txt` → `assets/wort5.txt` | 7367 ta so'z (npm `all-the-german-words`, MIT). O'zgarsa `wort.js` dagi `wort5.txt?v=` ni oshiring. Yuklanmasa istalgan 5 harf qabul qilinadi |
+| O'yin | `#/wort`: `wortPage`, `wtPress`, `wtMark` | Mehmonga ham ochiq. Rangdan tashqari shakli ham farq qiladi (boshqa joyda — dumaloq). ß katta harfga aylantirilmaydi: `wtUp` |
+| Maslahat | `wtHintHtml` | 2-urinishdan keyin turkumi va mavzusi, 4-dan keyin ma'nosi. Ulashish matnida 💡 bo'lib ko'rinadi |
+| Saqlash | `mz_wort_<login\|guest>` → `wort_save` | Internet uzilsa keyingi ochilishda (3 kungacha) yoziladi. Mehmon o'yini akkauntiga o'tadi (`wtAdopt`). Ball berilmaydi: javob sayt kodida bor, aldash oson |
+| Do'stlar | `wort_day` | Do'st nechanchi urinishda topgani faqat o'zi tugatgandan keyin keladi |
+| Kartochka | `wortCard()` | Bosh sahifada kunlik darsdan keyin, kun yakunida (`#/day`) hali o'ynamagan bo'lsa |
+| Ulashish | `wtTxt`, `startapp=wort` | 🟩🟨⬜, so'zning o'zi ko'rinmaydi |
+| Bot | `index.ts` `wortDay` | Ertalabki kun so'zi xabarida o'yin raqami, kechagi javob va tugma; kechki eslatmada ham tugma. «Faol bo'lmaganlarga eslatma» matni ham o'yinga chaqiradi. Hisob `wtNo`/`wtWord` bilan bir xil bo'lsin |
+| Admin | `#grow` | Oxirgi 7 kun: o'ynagan / topgan |
+
+**Birinchi 2 daqiqa** (app.js `firstQuiz`, `fqAsk`, `fqGrow`): ro'yxatdan o'tgan odam darrov 5 ta savolga tushadi, birinchisi hammaga tanish so'z (`FQ_EASY`), to'g'ri javobdan keyin qiyinroq (A1.1 → A2.2), xatodan keyin osonroq. Natijadan keyin `#/start`, topilgan pog'ona (`mz_fq`) daraja tavsiyasi bo'ladi (`obRec`). Hali test ishlamagan eski foydalanuvchi ham bosh sahifadan shu yerga tushadi (sessiyada 1 marta).
 
 ## Keshlash va versiya
 - `.apk` fayliga service worker tegmaydi (aks holda bosh sahifa keshiga tushib qolardi).

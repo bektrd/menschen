@@ -44,7 +44,7 @@ begin
   loop
     n := n + 1;
     if p_send then
-      perform public._tg_push(u.id, 'comeback', jsonb_build_object('u', u.username, 'go', 'exam'), 'comeback', interval '7 days');
+      perform public._tg_push(u.id, 'comeback', jsonb_build_object('u', u.username, 'go', 'wort'), 'comeback', interval '7 days');
     end if;
   end loop;
   return n;

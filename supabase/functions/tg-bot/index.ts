@@ -161,7 +161,7 @@ async function remind() {
   const xs: any[] = (await rpc('tg_remind_targets')) ?? [];
   for (const x of xs) {
     const l = lang(x.lang), s = x.streak > 0 ? tx('remindStreak', l, { n: x.streak }) : '';
-    const r = await send(x.tg_id, TX.remind[l].replace('{s}', s), [[{ text: TX.bPractice[l], web_app: { url: SITE } }]]);
+    const r = await send(x.tg_id, TX.remind[l].replace('{s}', s), [[{ text: TX.bPractice[l], web_app: { url: SITE } }], [{ text: TX.bWort[l], web_app: { url: go('wort') } }]]);
     if (r.status === 403) await save({ id: x.tg_id }, { blocked: true });
     await new Promise((ok) => setTimeout(ok, 40));   // Telegram cheklovi: sekundiga ~30 xabar
   }
@@ -212,6 +212,14 @@ async function loadJs(file: string, name: string) {   // saytdagi vocab.js / sae
   const i = txt.indexOf(name), a = txt.indexOf(name.endsWith('VOCAB') ? '[' : '{', i), b = txt.lastIndexOf(name.endsWith('VOCAB') ? ']' : '}');
   return JSON.parse(txt.slice(a, b + 1));
 }
+// «Yashirin so'z» (wort.js): saytdagi wortlist.js dan bugungi raqam va kechagi javob. Hisob wort.js dagi wtNo/wtWord bilan bir xil
+async function wortDay(V: W[]) {
+  try {
+    const txt = await (await fetch(SITE + 'wortlist.js?t=' + Date.now())).text(), i = txt.indexOf('window.WORTE'), ids: number[] = JSON.parse(txt.slice(txt.indexOf('[', i), txt.lastIndexOf(']') + 1));
+    const n = Math.round((Date.parse(tashDate() + 'T00:00:00Z') - Date.parse('2027-01-02T00:00:00Z')) / 864e5); if (n < 0 || !ids.length) return null;
+    return { n: n + 1, old: n ? V.find((w) => w.id === ids[(n - 1) % ids.length]) ?? null : null };
+  } catch { return null }   // o'yin qismi chiqmasa ham, kun so'zi boraveradi
+}
 async function word() {
   const xs: any[] = (await rpc('tg_word_targets')) ?? [];
   if (!xs.length) return 0;
@@ -221,13 +229,14 @@ async function word() {
     const [de0, , uz, ru, en] = String(line).split('¦').map((x) => x.trim());
     SS.push({ u: +u, de: de0.replace(/\s*\{[^}]*\}/, '').replace(/\[|\]/g, ''), uz, ru, en });
   }
-  const w = dayWord(tashDate(), V), ex = dayExample(w, SS);
+  const w = dayWord(tashDate(), V), ex = dayExample(w, SS), wd = await wortDay(V);
   let fileId: string | null = null, sent = 0;
   for (const x of xs) {
     const l = lang(x.lang);
     let cap = tx('word', l, { e: w.e ? w.e + ' ' : '', de: w.de, tr: w[l] || w.uz });
     if (ex) cap += tx('wordEx', l, { de: ex.de, tr: ex[l] || ex.uz });
-    const kb = { inline_keyboard: [[{ text: TX.bWords[l], web_app: { url: go('words/' + ((w as any).b || 'a1.1')) } }]] };
+    if (wd) cap += tx('wortNew', l, { n: wd.n }) + (wd.old ? tx('wortOld', l, { de: wd.old.de, tr: wd.old[l] || wd.old.uz }) : '');
+    const kb = { inline_keyboard: [...(wd ? [[{ text: TX.bWort[l], web_app: { url: go('wort') } }]] : []), [{ text: TX.bWords[l], web_app: { url: go('words/' + ((w as any).b || 'a1.1')) } }]] };
     let r = await tg('sendAudio', { chat_id: x.tg_id, audio: fileId ?? `${SITE}audio/w/${w.id}.mp3`, title: w.de.split(/,| \/ /)[0], performer: 'diePerspektive', caption: cap, parse_mode: 'HTML', reply_markup: kb });
     if (r.ok && !fileId) fileId = r.j?.result?.audio?.file_id ?? null;
     if (!r.ok && r.status !== 403) r = await tg('sendMessage', { chat_id: x.tg_id, text: cap, parse_mode: 'HTML', reply_markup: kb });
